@@ -109,7 +109,7 @@ The cloud routine does the first unchecked task and checks it off. Smallest firs
 - [ ] Play Music Implant's game modes on screen (Light and Horror, Satiation, a few perks) and say what to change
 - [x] Port Clairvoyant PD (the Apprentice hero with the Channeller, Spell Hand, Eighterstaff, Power Bracelet, Wild Magic, stable elementals). See PORTING.md
 - [ ] Play the Apprentice on screen (spell hand, Wild Magic, Channeller) and say what to change
-- [ ] Run the headless tests for Soft, WuWuWu and the Buttered Arena (`scripts/test-one.sh GameModesTest` after `FAST=1 scripts/check.sh --quick`), then play the Arena on screen and say what to change
+- [ ] Run the headless tests for Soft, WuWuWu and the Buttered Arena (`scripts/test-one.sh GameModesTest` after `FAST=1 scripts/check.sh --quick`), then play the Arena on screen and say what to change Headless part done 2026-11-13, GameModesTest passed 402 of 402 and the Arena played all its waves. Only the on screen play is left.
 - [ ] Play Elemental PD's Alchemist and its three boss floors (Special floors in the sandbox panel). Built 2026-10-30, not seen on screen yet.
 - [ ] Play the Sprouted mod ports on screen. The nine Easier Sprouted modes and the four Deistic races in the Game modes window, a Deistic race run to floor 10 (race artifact from the floor 5 boss, Tome of Specialty from Tengu), and the Sacrificial Dagger, Monster Soul and Machine Kit from the sandbox item list
 - [x] Balance check (2026-11-01). `scripts/test/BalanceReport.java` builds 150 seeded runs and lists every monster and item per floor, `scripts/balance-report.py` turns it into charts (page at https://claude.ai/artifact/7jX1cz5JRVjYiSV9YJXbbB).
