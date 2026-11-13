@@ -168,6 +168,7 @@ public abstract class RegularLevel extends Level {
 			specials++;
 		}
 		specials += com.shatteredpixel.shatteredpixeldungeon.actors.CommunityHooks.extraSpecialRooms(); //Community PD, Broken Treasure Box
+		if (com.shatteredpixel.shatteredpixeldungeon.LoreGoo.noItems()) specials = 0; //lore, also no extra room on large floors
 		SpecialRoom.initForFloor();
 		for (int i = 0; i < specials; i++) {
 			SpecialRoom s = SpecialRoom.createRoom();
@@ -178,6 +179,7 @@ public abstract class RegularLevel extends Level {
 		int secrets = SecretRoom.secretsForFloor(Dungeon.depth);
 		//one additional secret for secret levels
 		if (feeling == Feeling.SECRETS) secrets++;
+		if (com.shatteredpixel.shatteredpixeldungeon.LoreGoo.noItems()) secrets = 0; //lore, secret rooms hold chests too
 		for (int i = 0; i < secrets; i++) {
 			initRooms.add(SecretRoom.createRoom());
 		}

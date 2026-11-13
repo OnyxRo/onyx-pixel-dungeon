@@ -145,3 +145,5 @@ The cloud routine does the first unchecked task and checks it off. Smallest firs
 - [ ] Play Noa (Re Blue Archive) to Tengu, pick Double Barrel and equip a second handgun, it should ask which hand. Look at a gun in the upgrade window (bullet damage line), and with 2000 favor at the blacksmith check the Engrave button. As Mari, the miracle damage numbers should carry a small new icon.
 - [x] Title screen Game Modes button in place of Tower defense, a grid of every mod with game modes plus Tower defense, each with its mod icon (2026-11-13)
 - [ ] Look at the Game Modes grid on the title screen. Turn a mode on from a tile, press Play and check it is on in the run. Press the Tower defense tile and check it still opens tower defense.
+- [x] Port Shattered Ice Dungeon as one sewers world, the Frozen Sewers, with its tiles, icy water and drifting snow (2026-11-13)
+- [ ] Look at the Frozen Sewers world on screen. In the sandbox pick it for floor 2 or 3, check the walls, floor, water and doors look right and the snow drifts

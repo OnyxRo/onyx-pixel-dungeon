@@ -45,7 +45,7 @@ regrown|https://github.com/sldenis09/RegrownPixelDungeon|Regrown PD, on Sprouted
 espd|https://github.com/G2159687/ESPD|Easier Sprouted PD, on Sprouted 0.4.1|0.2.4
 deistic|https://github.com/BrightBotTeam/DeisticPixelDungeon|Deistic PD, on Sprouted 0.3.5|0.2.4
 palantir|https://github.com/QuasiStellar/PalantirPD|Palantir PD, on Sprouted 0.4.1|0.2.4
-icedungeon|https://github.com/Meduris/shattered-ice-dungeon|Shattered Ice Dungeon|0.3.0e
+icedungeon|https://github.com/Meduris/shattered-ice-dungeon|Shattered Ice Dungeon, one world (Frozen Sewers)|0.3.0e
 buttered|https://github.com/EthanJoyce/Buttered-Pixel-Dungeon|Buttered PD|0.3.0
 minecraft|https://github.com/Meduris/MinecraftPixelDungeon|Minecraft PD, retexture|0.6.5c
 soft|https://github.com/wolispace/soft-pixel-dungeon|Soft PD, easier Shattered|0.2.3
