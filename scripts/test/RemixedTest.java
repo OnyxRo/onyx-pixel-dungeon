@@ -174,6 +174,29 @@ public class RemixedTest {
 		check( vll instanceof VeryLastLevel, "floor 27 is the very last floor, got " + vll.getClass().getSimpleName() );
 		check( vll.getTransition( null ) != null && vll.getTransition( null ).destDepth == 26, "floor 27 leads back up" );
 
+		//the Re-Remixed skills mode, the Warrior uses each of his three skills
+		Hero war = newRun( HeroClass.WARRIOR, RemixedLayout.SKILLS );
+		build( 3 );
+		check( RemixedSkills.usesSkills( war ), "the warrior has skills in the skills mode" );
+		check( war.MAX_MP == com.shatteredpixel.shatteredpixeldungeon.actors.hero.RemixedClassSkills.WARRIOR_MANA && war.MP == 0, "warrior mana " + war.MP + "/" + war.MAX_MP );
+		for (RemixedSkills.Skill s : RemixedSkills.skills( war )) check( hasText( s.title() ) && hasText( s.desc() ), "skill text " + s );
+		int hp = war.HP;
+		check( RemixedSkills.use( war, RemixedSkills.Skill.OVERCOMING ) && war.HP == hp - 5 && war.MP == 1, "overcoming trades 5 health for 1 mana, mana " + war.MP );
+		war.MP = war.MAX_MP;
+		Mob foe = ratNextTo( war );
+		foe.HP = foe.HT = 1000;
+		Dungeon.level.heroFOV[foe.pos] = true;
+		boolean butted = com.shatteredpixel.shatteredpixeldungeon.actors.hero.RemixedClassSkills.useAt( war, RemixedSkills.Skill.HEADBUTT, foe.pos );
+		check( butted && war.MP == war.MAX_MP - 5, "headbutt hits, used " + butted + ", foe health " + foe.HP + ", mana " + war.MP + "/" + war.MAX_MP );
+		check( RemixedSkills.use( war, RemixedSkills.Skill.BATTLECRY ) && foe.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Doom.class ) != null, "battlecry dooms the foe" );
+		for (RemixedSkills.Skill s : RemixedSkills.Skill.values()) check( hasText( s.title() ) && hasText( s.desc() ), "skill text " + s );
+		Hero mage = newRun( HeroClass.MAGE, RemixedLayout.SKILLS );
+		check( mage.MAX_MP == 100 && RemixedSkills.skills( mage ).length == 3, "the mage has 100 mana and three skills" );
+		Hero duelist = newRun( HeroClass.DUELIST, RemixedLayout.SKILLS );
+		check( !RemixedSkills.usesSkills( duelist ), "the duelist gets no skills" );
+		Hero plain = newRun( HeroClass.WARRIOR );
+		check( !RemixedSkills.usesSkills( plain ), "no skills without the mode" );
+
 		//without the mode nothing changes
 		newRun( HeroClass.WARRIOR );
 		check( Dungeon.depth == 1, "a normal run starts on floor 1" );

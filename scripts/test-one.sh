@@ -14,6 +14,8 @@ ARGS="$ROOT/build/cp-run.args"
 if [ -n "${FAST:-}" ]; then
   python -I -c "import sys; s=open(sys.argv[1]).read(); b=chr(92)*2; s=s.replace('core'+b+'build'+b+'classes'+b+'java'+b+'main', 'build'+b+'fast').replace('core/build/classes/java/main', 'build/fast'); open(sys.argv[2],'w').write(s)" "$ARGS" "$ROOT/build/cp-fast-run.args"
   ARGS="$ROOT/build/cp-fast-run.args"
+  # the test class itself is not built by fastjavac, so recompile it here (2026-11-13, an edited test ran stale)
+  [ -f "$ROOT/scripts/test/$1.java" ] && javac -nowarn -encoding UTF-8 @"$(W "$ARGS")" -d "$(W "$ROOT/build/test")" "$ROOT/scripts/test/$1.java" 2>&1 | grep -v "^Note:"
 fi
 cd "$ROOT/core/src/main/assets" || exit 1
 java -Dsrc.root="$(W "$ROOT")" -Dmob.baseline="$(W "$ROOT/scripts/test/mob-baseline.txt")" @"$(W "$ARGS")" "$@"
