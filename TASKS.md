@@ -148,4 +148,5 @@ The cloud routine does the first unchecked task and checks it off. Smallest firs
 - [x] Goo's Story, the Goo absorbs items it lands on, its talents have icons, hero select is locked to the Goo (2026-11-13)
 - [ ] Play the Goo's Story again. Walk onto an item, check the talent window shows four icons, and check hero select only offers the Goo. Then decide whether floors 1 to 4 should be locked to plain sewers.
 - [x] Port Shattered Ice Dungeon as one sewers world, the Frozen Sewers, with its tiles, icy water and drifting snow (2026-11-13)
+- [x] Check PD-ice for anything Shattered Ice Dungeon did not already bring. Nothing new, its other region sheets are plain old Shattered art (2026-11-13)
 - [ ] Look at the Frozen Sewers world on screen. In the sandbox pick it for floor 2 or 3, check the walls, floor, water and doors look right and the snow drifts
