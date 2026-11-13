@@ -69,7 +69,12 @@ public class RemixedSkills {
 
 	public enum Skill {
 		DEATHLING(5), PLUNDER(10), REVITALIZATION(10),
-		MADNESS(5), DECOY(10), DISGUISE(15);
+		MADNESS(5), DECOY(10), DISGUISE(15),
+		//the four Shattered heroes, in the Re-Remixed skills game mode (RemixedClassSkills)
+		OVERCOMING(0), HEADBUTT(5), BATTLECRY(15),
+		RECHARGE(20), FLOCK(40), DEVASTATION(100),
+		THEFT(4), BYPASS(4), ILLUSION(4),
+		PIERCING(5), FLOWERFIRE(10), BLAST(15);
 
 		public final int cost;
 
@@ -91,13 +96,16 @@ public class RemixedSkills {
 	private static final float GNOLL_HUNGER_PER_MANA = 18f;
 
 	public static boolean usesSkills( Hero hero ){
-		return hero != null && (hero.heroClass == HeroClass.NECROMANCER || hero.heroClass == HeroClass.GNOLL);
+		return hero != null && (hero.heroClass == HeroClass.NECROMANCER || hero.heroClass == HeroClass.GNOLL
+				|| RemixedClassSkills.has(hero));
 	}
 
 	public static Skill[] skills( Hero hero ){
 		if (hero == null) return new Skill[0];
 		if (hero.heroClass == HeroClass.NECROMANCER) return new Skill[]{Skill.DEATHLING, Skill.PLUNDER, Skill.REVITALIZATION};
 		if (hero.heroClass == HeroClass.GNOLL) return new Skill[]{Skill.MADNESS, Skill.DECOY, Skill.DISGUISE};
+		Skill[] classic = RemixedClassSkills.skills(hero);
+		if (classic != null) return classic;
 		return new Skill[0];
 	}
 
@@ -110,11 +118,13 @@ public class RemixedSkills {
 			hero.MAX_MP = GNOLL_MANA;
 			hero.MP = GNOLL_MANA;
 		}
-		if (usesSkills(hero)) Buff.affect(hero, SkillAction.class);
+		if (hero.heroClass == HeroClass.NECROMANCER || hero.heroClass == HeroClass.GNOLL) Buff.affect(hero, SkillAction.class);
+		else RemixedClassSkills.initHero(hero);
 	}
 
 	//the Gnoll's mana is read from his hunger
 	public static void syncMana( Hero hero ){
+		RemixedClassSkills.syncMana(hero);
 		if (hero == null || hero.heroClass != HeroClass.GNOLL) return;
 		Hunger h = hero.buff(Hunger.class);
 		if (h == null) return;
@@ -123,6 +133,7 @@ public class RemixedSkills {
 	}
 
 	public static void earnMana( Hero hero, int amount ){
+		if (RemixedClassSkills.earnMana(hero, amount)) return;
 		hero.MP = Math.max(0, Math.min(hero.MP + amount, hero.MAX_MP));
 		if (hero.heroClass == HeroClass.GNOLL){
 			Hunger h = hero.buff(Hunger.class);
@@ -149,7 +160,7 @@ public class RemixedSkills {
 				}
 				return false;
 			default:
-				return true;
+				return RemixedClassSkills.visible(hero, s);
 		}
 	}
 
@@ -186,8 +197,8 @@ public class RemixedSkills {
 				GameScene.selectCell(new DecoyTarget());
 				return true;
 			case DISGUISE: return disguise(hero);
+			default: return RemixedClassSkills.use(hero, s);
 		}
-		return false;
 	}
 
 	private static void finish( Hero hero, Skill s ){
@@ -271,6 +282,15 @@ public class RemixedSkills {
 			type = buffType.NEUTRAL;
 		}
 
+		//turns counted toward the Mage's and the Rogue's mana
+		public int turns = 0;
+
+		@Override
+		public void storeInBundle( Bundle bundle ){
+			super.storeInBundle(bundle);
+			bundle.put("turns", turns);
+		}
+
 		@Override
 		public boolean attachTo( Char target ){
 			if (super.attachTo(target)){
@@ -284,7 +304,10 @@ public class RemixedSkills {
 		public boolean act(){
 			//other buttons can take the slot for a while, take it back when it is free
 			if (ActionIndicator.action == null && target instanceof Hero && usesSkills((Hero) target)) ActionIndicator.setAction(this);
-			if (target instanceof Hero) syncMana((Hero) target);
+			if (target instanceof Hero){
+				RemixedClassSkills.tick((Hero) target, this);
+				syncMana((Hero) target);
+			}
 			spend(TICK);
 			return true;
 		}
@@ -292,6 +315,7 @@ public class RemixedSkills {
 		@Override
 		public void restoreFromBundle( Bundle bundle ){
 			super.restoreFromBundle(bundle);
+			turns = bundle.getInt("turns");
 			ActionIndicator.setAction(this);
 		}
 

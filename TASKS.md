@@ -105,6 +105,8 @@ The cloud routine does the first unchecked task and checks it off. Smallest firs
 - [ ] Onyx checks the 33 rebuilt worlds on the Fixed Worlds Check page (`build/world-stage-check/Fixed Worlds Check.html`, he pastes his answers)
 - [ ] Play the Elf, Necromancer and Gnoll on screen (Skills button, deathlings, Gnoll sheep) and the Town and Two Amulets game mode
 - [ ] Play the new game modes on screen (Speedrun timer and restart, Bones%, The Goo's Story, Trap Dungeon) and Re-Remixed's three boss arenas in the sandbox
+- [x] Port Re-Remixed Dungeon's twelve skills for the Warrior, Mage, Rogue and Huntress with their mana, as the Re-Remixed skills game mode (2026-11-13)
+- [ ] Play the Re-Remixed skills mode on screen with each of the four heroes
 - [x] Port Music Implant SPD (light, horror, satiation and 34 perks as game modes, candle, torch, wax and wick). See PORTING.md
 - [ ] Play Music Implant's game modes on screen (Light and Horror, Satiation, a few perks) and say what to change
 - [x] Port Clairvoyant PD (the Apprentice hero with the Channeller, Spell Hand, Eighterstaff, Power Bracelet, Wild Magic, stable elementals). See PORTING.md

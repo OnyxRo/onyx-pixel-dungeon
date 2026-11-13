@@ -41,8 +41,16 @@ public class RemixedLayout {
 	public static final String LAYOUT = "reremixed_layout";
 	public static final String MOD = "Re-Remixed Dungeon";
 
+	//the skills the mod gives the Warrior, Mage, Rogue and Huntress, with their mana (RemixedClassSkills)
+	public static final String SKILLS = "reremixed_skills";
+
 	public static void register(){
 		GameModes.register(LAYOUT, MOD, 1, "layout");
+		GameModes.register(SKILLS, MOD, 1, null);
+	}
+
+	public static boolean skillsOn(){
+		return !ModsUnlock.locked() && GameModes.on(SKILLS);
 	}
 
 	public static boolean on(){
@@ -52,6 +60,7 @@ public class RemixedLayout {
 	//Dungeon.init, the run starts above floor 1
 	public static void onStart( Hero hero ){
 		if (on() && !Dungeon.bossCrawl) Dungeon.depth = 0;
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.RemixedClassSkills.initHero(hero);
 	}
 
 	//Dungeon.newLevel, the town and the floor below the false amulet

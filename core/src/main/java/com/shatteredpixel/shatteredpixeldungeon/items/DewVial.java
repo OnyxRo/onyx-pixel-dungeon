@@ -124,6 +124,11 @@ public class DewVial extends Item {
 
 	public void empty() {volume = 0; updateQuickslot();}
 
+	//reremixed, the Huntress's mana in the Re-Remixed skills mode is the dew in her vial
+	public int volume() {return volume;}
+
+	public void addVolume( int amount ) {volume = Math.max(0, Math.min(MAX_VOLUME, volume + amount)); updateQuickslot();}
+
 	@Override
 	public boolean isUpgradable() {
 		return false;
