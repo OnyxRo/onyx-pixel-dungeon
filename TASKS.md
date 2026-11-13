@@ -147,3 +147,5 @@ The cloud routine does the first unchecked task and checks it off. Smallest firs
 - [ ] Look at the Game Modes grid on the title screen. Turn a mode on from a tile, press Play and check it is on in the run. Press the Tower defense tile and check it still opens tower defense.
 - [x] Goo's Story, the Goo absorbs items it lands on, its talents have icons, hero select is locked to the Goo (2026-11-13)
 - [ ] Play the Goo's Story again. Walk onto an item, check the talent window shows four icons, and check hero select only offers the Goo. Then decide whether floors 1 to 4 should be locked to plain sewers.
+- [x] Port Shattered Ice Dungeon as one sewers world, the Frozen Sewers, with its tiles, icy water and drifting snow (2026-11-13)
+- [ ] Look at the Frozen Sewers world on screen. In the sandbox pick it for floor 2 or 3, check the walls, floor, water and doors look right and the snow drifts

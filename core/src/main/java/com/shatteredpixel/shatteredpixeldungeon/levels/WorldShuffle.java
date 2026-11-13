@@ -223,7 +223,9 @@ public class WorldShuffle {
 			//Re Blue Archive Pixel Dungeon
 			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.RBADarkSewersLevel.class,
 			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.RBADesertPrisonLevel.class,
-			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.RBABlossomCavesLevel.class
+			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.RBABlossomCavesLevel.class,
+			//Shattered Ice Dungeon
+			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.IceSewersLevel.class
 	};
 
 	/** A world that fits any region, used for Transformation's tower styles. */
@@ -290,7 +292,9 @@ public class WorldShuffle {
 			//Blue Archive Pixel Dungeon, its caves sheet (the mod's only new tile sheet)
 			CAVES,
 			//Re Blue Archive Pixel Dungeon, its redraws of the sewers, prison and caves sheets
-			SEWERS, PRISON, CAVES
+			SEWERS, PRISON, CAVES,
+			//Shattered Ice Dungeon, its snowy sewers sheet for floors 1 to 5
+			SEWERS
 	};
 
 	//the source mod's app icon for each world, in the same order as WORLDS. Null for Shattered's own
@@ -317,6 +321,7 @@ public class WorldShuffle {
 	private static final String SPS = "interfaces/mods/sps.png";
 	private static final String BLUEARCHIVE = "interfaces/mods/bluearchive.png";
 	private static final String REBLUEARCHIVE = "interfaces/mods/rebluearchive.png";
+	private static final String ICEDUNGEON = "interfaces/mods/icedungeon.png";
 	private static final String[] LOGOS = {
 			null, null, null, null, null,
 			COMBUSTED, COMBUSTED, COMBUSTED,
@@ -369,7 +374,9 @@ public class WorldShuffle {
 			//Blue Archive Pixel Dungeon
 			BLUEARCHIVE,
 			//Re Blue Archive Pixel Dungeon
-			REBLUEARCHIVE, REBLUEARCHIVE, REBLUEARCHIVE
+			REBLUEARCHIVE, REBLUEARCHIVE, REBLUEARCHIVE,
+			//Shattered Ice Dungeon
+			ICEDUNGEON
 	};
 
 	/** The asset path of the icon of the mod a floor's world comes from, or null for Shattered's own worlds. */

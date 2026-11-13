@@ -194,11 +194,15 @@ public class GameModesTest {
 			for (int d = 1; d <= 5; d++) {
 				l = build( d );
 				int loot = 0;
+				String found = "";
 				for (com.shatteredpixel.shatteredpixeldungeon.items.Heap h : l.heaps.valueList()) for (Item i : h.items) {
 					if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem || i instanceof com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion
-							|| i instanceof com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll || i instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand) loot++;
+							|| i instanceof com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll || i instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand) {
+						loot++;
+						found += " " + i.getClass().getSimpleName() + "(" + h.type + ")";
+					}
 				}
-				check( loot == 0 || d == 5, "Goo floor " + d + " holds no loot, has " + loot );
+				check( loot == 0 || d == 5, "Goo floor " + d + " holds no loot, has " + loot + " in " + l.getClass().getSimpleName() + found );
 			}
 			check( l instanceof com.shatteredpixel.shatteredpixeldungeon.levels.SewerBossLevel, "the Goo meets Shattered's Goo on floor 5, got " + l.getClass().getSimpleName() );
 			float before = com.shatteredpixel.shatteredpixeldungeon.LoreGoo.moisture( Dungeon.hero ).level();

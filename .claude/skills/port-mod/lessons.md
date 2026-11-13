@@ -342,3 +342,8 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - **Isolated worktree agents** cannot write to the session scratchpad and get bash commands refused when they mix cd, heredocs and git or javac with computed paths. Keep helper scripts in `build/<job>/` inside the worktree, run them with an absolute path, and call javac with plain relative paths (`javac @build/cp-javac.args -d build/test ...`).
 - **`scripts/test-recompile.sh` only compiles the test and TestBoot.** A test that calls `MobArenaTest.level` needs `scripts/test/MobArenaTest.java` on the same javac line.
 - **"Only after metamorphosis" talent parts** are lines in the mod that test `heroClass != OWN_CLASS`. Grep the mod for each talent with that test and give each one hook in the mod helper class, as `XunTalents` does.
+
+## Added after Shattered Ice Dungeon (2026-11-13)
+- One picture of one world from a worktree: `JAVA_TOOL_OPTIONS="-Donyx.gallery=<abs out> -Donyx.gallery.fromworld=N -Donyx.gallery.toworld=N -Donyx.gallery.wait=20" ./gradlew desktop:debug`. N is the world's index in WorldShuffle.WORLDS (count the .class lines). gallery.sh needs a desktop jar the worktree does not have.
+- An old 256x64 sheet goes through `scripts/convert-oldtiles.py OLD BASE OUT` in one step and maps walls, floor, water and doors right (checked on the Frozen Sewers picture).
+- Appending a world changes later seed rolls, so a seeded test can fail in a different world. Read the failure for the level class before blaming the new world.
