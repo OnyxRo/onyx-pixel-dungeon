@@ -145,3 +145,5 @@ The cloud routine does the first unchecked task and checks it off. Smallest firs
 - [ ] Play Noa (Re Blue Archive) to Tengu, pick Double Barrel and equip a second handgun, it should ask which hand. Look at a gun in the upgrade window (bullet damage line), and with 2000 favor at the blacksmith check the Engrave button. As Mari, the miracle damage numbers should carry a small new icon.
 - [x] Title screen Game Modes button in place of Tower defense, a grid of every mod with game modes plus Tower defense, each with its mod icon (2026-11-13)
 - [ ] Look at the Game Modes grid on the title screen. Turn a mode on from a tile, press Play and check it is on in the run. Press the Tower defense tile and check it still opens tower defense.
+- [x] Goo's Story, the Goo absorbs items it lands on, its talents have icons, hero select is locked to the Goo (2026-11-13)
+- [ ] Play the Goo's Story again. Walk onto an item, check the talent window shows four icons, and check hero select only offers the Goo. Then decide whether floors 1 to 4 should be locked to plain sewers.

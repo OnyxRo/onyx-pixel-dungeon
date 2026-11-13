@@ -1872,13 +1872,17 @@ public class Hero extends Char {
 	public boolean waitOrPickup = false;
 
 	private boolean actPickUp( HeroAction.PickUp action ) {
-		if (com.shatteredpixel.shatteredpixeldungeon.LoreGoo.blockPickUp(this)) { ready(); return false; } //lore
 		int dst = action.dst;
 		if (pos == dst) {
 			
 			Heap heap = Dungeon.level.heaps.get( pos );
 			if (heap != null) {
 				Item item = heap.peek();
+				//lore, the Goo walks onto the item and absorbs it instead of carrying it
+				if (com.shatteredpixel.shatteredpixeldungeon.LoreGoo.absorb( this, heap, item )) {
+					curAction = null;
+					return false;
+				}
 				if (item.doPickUp( this )) {
 					heap.pickUp();
 

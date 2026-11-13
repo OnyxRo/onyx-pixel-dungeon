@@ -86,6 +86,7 @@ public class HeroSelectScene extends PixelScene {
 	//fading UI elements
 	private RenderedTextBlock title;
 	private ArrayList<StyledButton> heroBtns = new ArrayList<>();
+	private static boolean gooShown = false; //lore, whether this screen was built for the Goo's story
 	private RenderedTextBlock heroName; //only on landscape
 	private RenderedTextBlock heroDesc; //only on landscape
 	private StyledButton startBtn;
@@ -205,6 +206,7 @@ public class HeroSelectScene extends PixelScene {
 			if (com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()
 					&& !com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.isShatteredHero(cl)) continue;
 			if (com.shatteredpixel.shatteredpixeldungeon.BlueArchiveModes.hides(cl)) continue; //bluearchive, students only
+			if (com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on() && cl != HeroClass.WARRIOR) continue; //lore, in the Goo's story you are the Goo, one button only
 			HeroBtn button = new HeroBtn(cl);
 			add(button);
 			heroBtns.add(button);
@@ -416,6 +418,8 @@ public class HeroSelectScene extends PixelScene {
 		if (GamesInProgress.selectedClass != null && !GamesInProgress.selectedClass.isUnlocked()){
 			GamesInProgress.selectedClass = null;
 		}
+		gooShown = com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on();
+		if (gooShown) GamesInProgress.selectedClass = HeroClass.WARRIOR; //lore, the Goo is picked already
 		if (GamesInProgress.selectedClass != null){
 			setSelectedHero(GamesInProgress.selectedClass);
 		}
@@ -472,6 +476,10 @@ public class HeroSelectScene extends PixelScene {
 			background.texture(TextureCache.createSolid(0xFF2d2f31));
 			background.frame(0, 0, 800, 450);
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on()){ //lore, no Warrior art behind the Goo
+			background.texture(TextureCache.createSolid(0xFF1E2A1C));
+			background.frame(0, 0, 800, 450);
+		}
 		background.visible = true;
 		background.hardlight(1.5f,1.5f,1.5f);
 
@@ -486,6 +494,12 @@ public class HeroSelectScene extends PixelScene {
 			align(heroName);
 
 			heroDesc.text(cl.shortDesc());
+			if (com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on()){ //lore
+				heroName.text(Messages.get(com.shatteredpixel.shatteredpixeldungeon.LoreGoo.class, "hero_name"));
+				heroName.setPos(insets.left + (leftPortion - heroName.width() - 20)/2f, heroName.top());
+				align(heroName);
+				heroDesc.text(Messages.get(com.shatteredpixel.shatteredpixeldungeon.LoreGoo.class, "hero_desc"));
+			}
 			heroDesc.maxWidth(80);
 			heroDesc.setPos(insets.left +(leftPortion - heroDesc.width())/2f, heroName.bottom() + 5);
 			align(heroDesc);
@@ -504,7 +518,7 @@ public class HeroSelectScene extends PixelScene {
 
 			startBtn.visible = startBtn.active = true;
 
-			infoButton.visible = infoButton.active = true;
+			infoButton.visible = infoButton.active = !com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on(); //lore, the Warrior's info means nothing for the Goo
 			infoButton.setPos(heroName.right(), heroName.top() + (heroName.height() - infoButton.height())/2f);
 			align(infoButton);
 
@@ -514,13 +528,13 @@ public class HeroSelectScene extends PixelScene {
 			title.visible = false;
 
 			startBtn.visible = startBtn.active = true;
-			startBtn.text(Messages.titleCase(cl.title()));
+			startBtn.text(com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on() ? Messages.get(com.shatteredpixel.shatteredpixeldungeon.LoreGoo.class, "hero_name") : Messages.titleCase(cl.title())); //lore
 			startBtn.setSize(startBtn.reqWidth() + 8, 21);
 
 			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (heroBtns.get(0).top() - 1 - startBtn.height()));
 			PixelScene.align(startBtn);
 
-			infoButton.visible = infoButton.active = true;
+			infoButton.visible = infoButton.active = !com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on(); //lore
 			infoButton.setPos(startBtn.right(), startBtn.top());
 
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
@@ -630,6 +644,7 @@ public class HeroSelectScene extends PixelScene {
 			this.cl = cl;
 
 			icon(cl.selectIcon());
+			if (com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on()) icon(com.shatteredpixel.shatteredpixeldungeon.LoreGoo.selectIcon()); //lore, the Goo's own picture
 
 		}
 
@@ -955,6 +970,7 @@ public class HeroSelectScene extends PixelScene {
 							self.text(com.shatteredpixel.shatteredpixeldungeon.windows.WndGameModes.label());
 							updateOptionsColor();
 							if (com.shatteredpixel.shatteredpixeldungeon.BlueArchiveModes.rosterChanged()) ShatteredPixelDungeon.switchNoFade(HeroSelectScene.class); //bluearchive
+							else if (gooShown != com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on()) ShatteredPixelDungeon.switchNoFade(HeroSelectScene.class); //lore, the Goo's story turned on or off
 						}
 					}));
 				}

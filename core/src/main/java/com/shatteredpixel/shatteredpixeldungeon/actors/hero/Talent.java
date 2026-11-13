@@ -1239,7 +1239,8 @@ public enum Talent {
 	//Purity T4, the mod's armor had one power and no talents for it, these three were written for this game
 	CAUSTIC_CLOUD(105, 4), RING_OF_FLAME(106, 4), CLEANSING_VAPOR(107, 4),
 	//lore, Shattered Pixel Lore's Goo talents, all on the icon the mod gave them
-	CAUSTIC_OOZE(27), HARD_GOO(27), SHARP_GOOP(27), SLIPPERY_SLIME(27),
+	//the Goo talents pointed at an empty icon (27) in Shattered Pixel Lore too, these four were drawn for them (2026-11-13)
+	CAUSTIC_OOZE(1079), HARD_GOO(1080), SHARP_GOOP(1081), SLIPPERY_SLIME(1082),
 	//clairvoyant, Clairvoyant PD's Apprentice, icons from 60000 come from its own sheet
 	SNACK_SAVING(60000), APPRENTICES_INTUITION(60001), PHILOSOPHILE(60002), MAGIC_SHIELD(60003),
 	UNLEASHING_MEAL(60004), MATTER_DISSIPATION(60005), OPTIMIZED_TRANSMUTATION(60006), ARCANE_STABILIZATION(60008),

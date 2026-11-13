@@ -206,7 +206,16 @@ public class GameModesTest {
 			com.shatteredpixel.shatteredpixeldungeon.LoreGoo.onHeroTurn( Dungeon.hero );
 			check( !l.water[Dungeon.hero.pos] || com.shatteredpixel.shatteredpixeldungeon.LoreGoo.moisture( Dungeon.hero ).level() > before, "water raises moisture" );
 			check( Dungeon.hero.damageRoll() >= 0, "the Goo rolls damage" );
-			check( com.shatteredpixel.shatteredpixeldungeon.LoreGoo.blockPickUp( Dungeon.hero ), "the Goo cannot pick up items" );
+			{
+				//the Goo soaks up an item it lands on instead of carrying it, it used to stop at items like walls
+				int cell = Dungeon.hero.pos;
+				com.shatteredpixel.shatteredpixeldungeon.items.Heap hp = l.drop( new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Dagger(), cell );
+				int packBefore = Dungeon.hero.belongings.backpack.items.size();
+				boolean took = com.shatteredpixel.shatteredpixeldungeon.LoreGoo.absorb( Dungeon.hero, hp, hp.peek() );
+				check( took && l.heaps.get( cell ) == null, "the Goo absorbs an item it lands on" );
+				check( Dungeon.hero.belongings.backpack.items.size() == packBefore, "an absorbed item does not go in the pack" );
+				check( !com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.CAUSTIC_OOZE.equals( null ) && com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.SHARP_GOOP.icon() == 1081, "the Goo talents have their own icons" );
+			}
 			Bundle gb = new Bundle();
 			Dungeon.hero.storeInBundle( gb );
 			com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero h2 = new com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero();

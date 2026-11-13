@@ -139,16 +139,34 @@ public class LoreGoo {
 		return hero.pointsInTalent(Talent.SLIPPERY_SLIME) == 1 ? 1.1f : 1.25f;
 	}
 
-	//Hero.actPickUp, the Goo cannot carry anything
-	public static boolean blockPickUp( Hero hero ){
-		if (!on()) return false;
-		GLog.w( Messages.get(LoreGoo.class, "no_pickup") );
+	//Hero.actPickUp, the Goo cannot carry anything, so it soaks up what it lands on and the item is gone.
+	//It used to refuse the pick up before walking there, so an item on the floor stopped the Goo like a wall.
+	//Keys, dew and the like never go in the backpack, so they are picked up as normal.
+	public static boolean absorb( Hero hero, com.shatteredpixel.shatteredpixeldungeon.items.Heap heap,
+	                              com.shatteredpixel.shatteredpixeldungeon.items.Item item ){
+		if (!on() || item == null) return false;
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.Key
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.Dewdrop
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.journal.Guidebook) {
+			return false;
+		}
+		heap.pickUp();
+		GLog.i( Messages.get(LoreGoo.class, "absorb", item.name()) );
+		if (hero.sprite != null) hero.sprite.operate( hero.pos );
+		hero.spendAndNext( 1f );
 		return true;
 	}
 
 	//no items on the floors, no loot, no special rooms, no ghost and no rat king
 	public static boolean noItems(){
 		return on();
+	}
+
+	//hero select, the Goo's button picture, the first frame of its sprite
+	public static com.watabou.noosa.Image selectIcon(){
+		com.watabou.noosa.Image img = new com.watabou.noosa.Image( SPRITE );
+		img.frame( 0, 0, 12, 15 );
+		return img;
 	}
 
 	//the hero sprite
