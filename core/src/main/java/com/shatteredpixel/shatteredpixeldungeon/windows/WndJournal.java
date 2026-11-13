@@ -905,9 +905,13 @@ public class WndJournal extends WndTabbed {
 				}
 
 				CharSprite sprite = mob.sprite();
-				sprite.idle();
-
-				icon = new Image(sprite);
+				if (sprite != null) {
+					sprite.idle();
+					icon = new Image(sprite);
+				} else {
+					//a ported monster whose sprite failed to load used to crash the bestiary (crash bfaed6d6)
+					icon = com.shatteredpixel.shatteredpixeldungeon.ui.Icons.get(com.shatteredpixel.shatteredpixeldungeon.ui.Icons.WARNING);
+				}
 				if (seen) {
 					title = Messages.titleCase(mob.name());
 					desc = mob.description();

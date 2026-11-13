@@ -1026,3 +1026,9 @@ A copy from GitHub plays plain Shattered until Yog is beaten, then every mod ope
 - `LockedModeTest` builds 10 locked dungeons of 26 floors (30 were run once, 915 checks, 0 failures) and fails on any level, monster, floor item or Generator roll from a mod.
 - Not seen on screen yet. Turn Friend view on and look at the title screen, hero select and a few floors.
 
+
+## Game Modes grid and two crash fixes (2026-11-13)
+
+The title screen's Tower defense button is now Game Modes. It opens `WndModeGrid`, a grid of tiles (6 across in landscape, 4 in portrait), one for Tower defense and one for each mod in `GameModes.mods()`, with the mod's app icon from `interfaces/mods/` (the name to file map is `WndModeGrid.ICONS`, a mod not in it shows Radar's icon, which is Shattered's). A tile opens the same `WndGameModes.WndModeList` as hero select, tiles with modes on light up, Play starts a new run on the first empty slot, and the Tower defense tile calls `TowerLevelSelectScene.start()`. Twelve new icons were taken at 32x32 from the mods' desktop icons or mdpi launcher icons. The tower news glow that was on the old title button is gone. The ui tour (`-Donyx.gallery.only=ui`) now pictures the grid as window 18.
+
+Crashes b607a6fa and bfaed6d6. The Sandals of Nature crashed the inventory when fed a seed from a ported mod (no charge cost or colour in its tables), it now falls back to 20 charge and green. The bestiary crashed on monsters whose sprite failed to build. SPS's Brown Bat used Shattered's one row bat sheet but asked for second row frames, it now uses SPS's own sheet (`sprites/sps/bat.png`). Magic Ling's White Yan boss asked for 24 pixel frames past 100 from a sheet of five 16 pixel frames (broken in Magic Ling too), it now uses the frames that exist. `WndJournal` shows a warning icon instead of crashing if a sprite is missing, and `ItemSpriteTest` checks every bestiary monster has a sprite class.

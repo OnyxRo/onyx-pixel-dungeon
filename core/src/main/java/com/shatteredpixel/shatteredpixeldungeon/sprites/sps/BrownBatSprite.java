@@ -27,7 +27,7 @@ public class BrownBatSprite extends MobSprite {
 	public BrownBatSprite() {
 		super();
 
-		texture(Assets.Sprites.BAT);
+		texture("sprites/sps/bat.png"); //SPS bat sheet, its brown bat is on the second row (crash bfaed6d6)
 
 		TextureFilm frames = new TextureFilm(texture, 15, 15);
 

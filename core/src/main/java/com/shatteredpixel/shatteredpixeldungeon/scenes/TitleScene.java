@@ -189,7 +189,14 @@ public class TitleScene extends PixelScene {
 		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) add(btnCrawl);
 
 		//tower, Tower PD's tower defense game as a mode of its own, see TowerDefense
-		btnTowers = com.shatteredpixel.shatteredpixeldungeon.scenes.TowerLevelSelectScene.titleButton(GREY_TR);
+		//the Game Modes grid, every mod's game modes and tower defense in one window (WndModeGrid, 2026-11-13)
+		btnTowers = new StyledButton(GREY_TR, Messages.get(this, "game_modes")){
+			@Override
+			protected void onClick() {
+				ShatteredPixelDungeon.scene().addToFront(new com.shatteredpixel.shatteredpixeldungeon.windows.WndModeGrid());
+			}
+		};
+		btnTowers.icon(Icons.get(Icons.CHALLENGE_COLOR));
 		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) add(btnTowers);
 
 		btnSupport = new SupportButton(GREY_TR, Messages.get(this, "support"));

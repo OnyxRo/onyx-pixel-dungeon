@@ -130,7 +130,7 @@ public class SandalsOfNature extends Artifact {
 		if (isEquipped( hero )
 				&& !curseActive()
 				&& curSeedEffect != null
-				&& charge >= seedChargeReqs.get(curSeedEffect)) {
+				&& charge >= chargeReq(curSeedEffect)) {
 			actions.add(AC_ROOT);
 		}
 		return actions;
@@ -150,7 +150,7 @@ public class SandalsOfNature extends Artifact {
 
 			if (!isEquipped( hero ))                                GLog.i( Messages.get(Artifact.class, "need_to_equip") );
 			else if (curSeedEffect == null)                         GLog.i( Messages.get(this, "no_effect") );
-			else if (charge < seedChargeReqs.get(curSeedEffect))    GLog.i( Messages.get(this, "low_charge") );
+			else if (charge < chargeReq(curSeedEffect))    GLog.i( Messages.get(this, "low_charge") );
 			else {
 				GameScene.selectCell(cellSelector);
 			}
@@ -179,10 +179,21 @@ public class SandalsOfNature extends Artifact {
 		}
 	}
 
+	//seeds from ported mods are not in the tables, they used to crash the inventory (crash b607a6fa)
+	private static int chargeReq( Class<? extends Plant.Seed> seed ){
+		Integer req = seedChargeReqs.get(seed);
+		return req != null ? req : 20;
+	}
+
+	private static int seedColor( Class<? extends Plant.Seed> seed ){
+		Integer col = seedColors.get(seed);
+		return col != null ? col : 0x44CC44;
+	}
+
 	@Override
 	public ItemSprite.Glowing glowing() {
 		if (curSeedEffect != null){
-			return new ItemSprite.Glowing(seedColors.get(curSeedEffect));
+			return new ItemSprite.Glowing(seedColor(curSeedEffect));
 		}
 		return null;
 	}
@@ -211,7 +222,7 @@ public class SandalsOfNature extends Artifact {
 		if (curSeedEffect != null){
 				desc += "\n\n" + Messages.get(this, "desc_ability",
 					Messages.titleCase(Messages.get(curSeedEffect, "name")),
-					seedChargeReqs.get(curSeedEffect));
+					chargeReq(curSeedEffect));
 		}
 
 		if (!seeds.isEmpty()){
@@ -345,7 +356,7 @@ public class SandalsOfNature extends Artifact {
 						CellEmitter.get( c ).burst( LeafParticle.GENERAL, 6 );
 					}
 
-					Splash.at(DungeonTilemap.tileCenterToWorld( cell ), -PointF.PI/2, PointF.PI/2, seedColors.get(curSeedEffect), 6);
+					Splash.at(DungeonTilemap.tileCenterToWorld( cell ), -PointF.PI/2, PointF.PI/2, seedColor(curSeedEffect), 6);
 					Invisibility.dispel(curUser);
 
 					Plant plant = ((Plant.Seed) Reflection.newInstance(curSeedEffect)).couch(cell, null);
@@ -354,10 +365,10 @@ public class SandalsOfNature extends Artifact {
 					Sample.INSTANCE.playDelayed(Assets.Sounds.TRAMPLE, 0.25f, 1, Random.Float( 0.96f, 1.05f ) );
 
 					if (Actor.findChar(cell) != null){
-						artifactProc(Actor.findChar(cell), visiblyUpgraded(), seedChargeReqs.get(curSeedEffect));
+						artifactProc(Actor.findChar(cell), visiblyUpgraded(), chargeReq(curSeedEffect));
 					}
 
-					charge -= com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.sandalsCost(seedChargeReqs.get(curSeedEffect)); //transformation, Journey Nature
+					charge -= com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.sandalsCost(chargeReq(curSeedEffect)); //transformation, Journey Nature
 					Talent.onArtifactUsed(Dungeon.hero);
 					updateQuickslot();
 					curUser.spendAndNext(1f);

@@ -16,18 +16,18 @@ public class WhiteYanBossSprite extends MobSprite {
     public WhiteYanBossSprite() {
         texture( Assets.Sprites.WHITEYAN );
 
-        TextureFilm textureFilm = new TextureFilm(this.texture, 24, 24);
+        TextureFilm textureFilm = new TextureFilm(this.texture, 16, 16); //the sheet is 5 frames of 16, Magic Ling asked for 24 and frames past 100, so the sprite never built (crash bfaed6d6)
 
         idle = new MovieClip.Animation(9, true);
-        idle.frames(textureFilm, 0,1,2,3,4,5);
+        idle.frames(textureFilm, 0,1,0,1);
 
         attack = new Animation( 20, false );
-        attack.frames( textureFilm, 98, 99, 100, 101, 102 );
+        attack.frames( textureFilm, 2, 3, 4 );
 
         cast = attack.clone();
 
         run = new MovieClip.Animation(10, true);
-        run.frames(textureFilm, 105,106,107,108,109);
+        run.frames(textureFilm, 0, 1);
 
         die = new MovieClip.Animation(10, false);
         die.frames(textureFilm, 0);

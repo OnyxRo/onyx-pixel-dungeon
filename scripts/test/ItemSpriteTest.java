@@ -48,6 +48,20 @@ public class ItemSpriteTest {
 					failures++;
 					System.out.println( "FAIL: " + cls.getName() + " cannot load with no hero, " + (t.getCause() != null ? t.getCause() : t) );
 				}
+				//the bestiary grid draws every monster's sprite, a monster with no sprite class crashed it (crash bfaed6d6)
+				if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob.class.isAssignableFrom( cls )) {
+					try {
+						Object m = com.watabou.utils.Reflection.newInstance( cls );
+						java.lang.reflect.Field f = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob.class.getDeclaredField( "spriteClass" );
+						f.setAccessible( true );
+						if (m != null && f.get( m ) == null) {
+							failures++;
+							System.out.println( "FAIL: " + cls.getName() + " has no sprite class, the bestiary would crash" );
+						}
+					} catch (Throwable t) {
+						//creation problems are covered by the monster arena
+					}
+				}
 			}
 		}
 		for (Catalog cat : Catalog.values()) {

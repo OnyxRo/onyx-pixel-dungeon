@@ -78,23 +78,28 @@ public class TowerLevelSelectScene extends PixelScene {
 	private StyledButton btnBranch;
 
 	/** The button on the title screen that starts setting up a tower defense run. */
+	//starts tower defense, from the tile in the title screen's Game Modes grid (WndModeGrid)
+	public static void start(){
+		int slot = GamesInProgress.firstEmpty();
+		if (slot == -1){
+			ShatteredPixelDungeon.scene().add( new WndMessage( Messages.get( TitleScene.class, "sandbox_full" ) ) );
+			return;
+		}
+		Dungeon.sandbox = false;
+		Dungeon.bossCrawl = false;
+		TowerDefense.active = true;
+		//start on the newest arena open in story mode
+		if (TowerDefense.branch() == 0) TowerDefense.arena = Math.min( TowerDefense.unlocked( WndModes.current ), TowerDefense.STORY.size() );
+		GamesInProgress.selectedClass = null;
+		GamesInProgress.curSlot = slot;
+		ShatteredPixelDungeon.switchScene( HeroSelectScene.class );
+	}
+
 	public static StyledButton titleButton( Chrome.Type type ){
 		StyledButton b = new StyledButton( type, Messages.get( TowerLevelSelectScene.class, "title_button" ) ){
 			@Override
 			protected void onClick() {
-				int slot = GamesInProgress.firstEmpty();
-				if (slot == -1){
-					ShatteredPixelDungeon.scene().add( new WndMessage( Messages.get( TitleScene.class, "sandbox_full" ) ) );
-					return;
-				}
-				Dungeon.sandbox = false;
-				Dungeon.bossCrawl = false;
-				TowerDefense.active = true;
-				//start on the newest arena open in story mode
-				if (TowerDefense.branch() == 0) TowerDefense.arena = Math.min( TowerDefense.unlocked( WndModes.current ), TowerDefense.STORY.size() );
-				GamesInProgress.selectedClass = null;
-				GamesInProgress.curSlot = slot;
-				ShatteredPixelDungeon.switchScene( HeroSelectScene.class );
+				start();
 			}
 
 			@Override

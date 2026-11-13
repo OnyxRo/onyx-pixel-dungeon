@@ -417,6 +417,7 @@ public class Gallery {
 				break;
 			case 16: uiWindow = new WndAddToPlaylist( WndSongs.byPath().get( SongPlayer.nowPlaying() ) ); break;
 			case 17: uiWindow = new WndSongs(); break;
+			case 18: uiWindow = new com.shatteredpixel.shatteredpixeldungeon.windows.WndModeGrid(); break; //title screen Game Modes grid
 			default:
 				Gdx.app.exit();
 				return;
