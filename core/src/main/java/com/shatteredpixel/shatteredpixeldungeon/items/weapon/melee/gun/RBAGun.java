@@ -899,7 +899,7 @@ public class RBAGun extends MeleeWeapon {
     public Emitter emitter() {
         if (kit == null) return super.emitter();
         Emitter emitter = new Emitter();
-        emitter.pos(ItemSpriteSheet.film.width(image)/2f + 2f, ItemSpriteSheet.film.height(image)/3f);
+        emitter.pos(ItemSpriteSheet.frameWidth(image)/2f + 2f, ItemSpriteSheet.frameHeight(image)/3f);
         emitter.fillTarget = false;
         emitter.pour(Speck.factory( Speck.BLUE_LIGHT ), 0.6f);
         return emitter;

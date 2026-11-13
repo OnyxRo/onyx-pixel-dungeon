@@ -85,6 +85,19 @@ public class ItemSpriteTest {
 					failures++;
 					System.out.println( "FAIL: " + cls.getName() + " image " + item.image + " is not on the item sheet" );
 				}
+				//a sealed armor draws a glow placed by its picture's size, mod pictures crashed it (crash 73192b63)
+				if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) {
+					try {
+						java.lang.reflect.Field sf = com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor.class.getDeclaredField( "seal" );
+						sf.setAccessible( true );
+						sf.set( item, new com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal() );
+						item.emitter();
+						sf.set( item, null );
+					} catch (Throwable t) {
+						failures++;
+						System.out.println( "FAIL: " + cls.getName() + " with a seal, " + t );
+					}
+				}
 				//the journal shows item text from the title screen, before any hero exists
 				com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero = null;
 				try {

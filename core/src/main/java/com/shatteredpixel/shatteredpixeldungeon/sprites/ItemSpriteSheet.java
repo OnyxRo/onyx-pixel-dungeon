@@ -35,6 +35,16 @@ public class ItemSpriteSheet {
 
 	public static TextureFilm film = new TextureFilm( TX_WIDTH, TX_HEIGHT, SIZE, SIZE );
 
+	//the size of an item's frame, or a full tile when the picture is on another sheet (a ported mod's own sheet).
+	//Emitters read this, and an armor with a seal and a mod picture crashed the backpack (crash 73192b63)
+	public static float frameWidth( int image ){
+		return film.get( image ) == null ? SIZE : film.width( image );
+	}
+
+	public static float frameHeight( int image ){
+		return film.get( image ) == null ? SIZE : film.height( image );
+	}
+
 	private static int xy(int x, int y){
 		x -= 1; y -= 1;
 		return x + WIDTH*y;

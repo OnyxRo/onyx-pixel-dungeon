@@ -883,7 +883,7 @@ public class Armor extends EquipableItem {
 		Emitter skinned = com.shatteredpixel.shatteredpixeldungeon.items.SkinPaint.sealEmitter(this, seal); //Shittened PD seal skins
 		if (skinned != null) return skinned;
 		Emitter emitter = new Emitter();
-		emitter.pos(ItemSpriteSheet.film.width(image)/2f + 2f, ItemSpriteSheet.film.height(image)/3f);
+		emitter.pos(ItemSpriteSheet.frameWidth(image)/2f + 2f, ItemSpriteSheet.frameHeight(image)/3f);
 		emitter.fillTarget = false;
 		emitter.pour(Speck.factory( Speck.RED_LIGHT ), 0.6f);
 		return emitter;

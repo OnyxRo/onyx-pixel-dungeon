@@ -283,7 +283,7 @@ public class MusicPlayer extends Artifact {
 	public Emitter emitter() {
 		if (playing) {
 			Emitter emitter = new Emitter();
-			emitter.pos(ItemSpriteSheet.film.width(image)/2f, ItemSpriteSheet.film.height(image)/2f - 3f);
+			emitter.pos(ItemSpriteSheet.frameWidth(image)/2f, ItemSpriteSheet.frameHeight(image)/2f - 3f);
 			emitter.fillTarget = false;
 			emitter.pour(Speck.factory(Speck.NOTE), 1f);
 			return emitter;
