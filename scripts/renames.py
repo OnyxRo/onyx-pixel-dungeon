@@ -33,7 +33,8 @@ RENAMES = [
     ('mod package three levels deep', r'com\.shatteredpixel\.yasd\.general\.', PKG + '.'),
     ('Too Cruel PD watabou function package', r'\bcom\.watabou\.utils\.function\.', 'java.util.function.'),
     ('Too Cruel PD ListUtils lives in core utils', r'\bcom\.watabou\.utils\.(ListUtils|UnorderedPair)\b', r'com.shatteredpixel.shatteredpixeldungeon.utils.\1'),
-    ('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
+        ('Arknights damageRoll with target and magic flag', r'\bint\s+damageRoll\s*\(\s*Char\s+\w+\s*,\s*boolean\s+\w+\s*\)', 'int damageRoll()'),
+('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
     # Shattered before 0.8 kept every asset name flat in Assets
     ('old flat sound names moved to Assets.Sounds', r'\bAssets\.SND_(\w+)', r'Assets.Sounds.\1'),
     ('old flat sprite sheet names moved to Assets.Sprites', r'\bAssets\.(?!Sounds|Sprites|Music|Environment|Interfaces|Effects|Splashes|Messages|Fonts)([A-Z][A-Z0-9_]+)\b', r'Assets.Sprites.\1'),
@@ -515,3 +516,17 @@ def sps_fixups(t):
             t = re.sub(r'(package [\w.]+;\r?\n)', r'\1\nimport ' + imp + ';\n', t, count=1)
             fired.append('SPS added the ' + sym + ' import')
     return t, fired
+
+
+if __name__ == '__main__':
+    #python -I scripts/renames.py File.java ...   runs the table over files already copied (added 2026-11-14).
+    #The new text is built before the file is opened for writing, so a crash never leaves a file empty.
+    import sys
+    for path in sys.argv[1:]:
+        with open(path, encoding='utf-8', newline='') as fh:
+            old = fh.read()
+        new, why = apply(old)
+        if new != old:
+            with open(path, 'w', encoding='utf-8', newline='') as fh:
+                fh.write(new)
+            print(path, '|', ', '.join(why))

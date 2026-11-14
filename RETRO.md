@@ -231,3 +231,6 @@ The wand pictures did not copy because the mod keeps its own items on a second s
 
 ## 2026-11-14 Chancel PD
 The copier followed `GasBlob` and the scrolls into the mod's geyser system (22 actors, a sprite sheet) and its game class, and pulled back classes I had already deleted (bracelet, preservation, cleansing). `port-skip.txt` now lists them. Chancel's scrolls carry `doShout` and `empoweredRead` overrides, `super.price()` and `HP()` calls, three rename rows fix those now. A one line Python rewrite that crashed half way left a copied file empty, so write helpers as files and check the result before moving on.
+
+## 2026-11-14 Arknights PD
+The same empty file trap as Chancel. A helper that called `renames.apply` and got a tuple crashed after opening the file for writing, and wiped `BlackwaterOriginiumSlug.java`. `scripts/renames.py` now runs on files directly (`python -I scripts/renames.py File.java ...`) and builds the new text before it opens anything, so no more one off helpers for that. `add-renames.py` again put the new row in the SPS list, pass `--before="('mod package name is not ours'"`. A `sed -i` on actors.properties turned the whole file to LF, fixed back to CRLF with Python. Most of the 84 errors were the mod's own damage system (`damageRoll(Char, boolean)`, multi hit and reflect), one rename row and one scripted method drop cleared them.

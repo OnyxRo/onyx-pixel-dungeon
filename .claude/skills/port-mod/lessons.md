@@ -365,3 +365,10 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - Chancel PD (Noodlemire) has more potions and scrolls than labels, handled by its `ItemExistenceHandler`. Here they go outside the decks (picture in the initializer, `isKnown` true), and a harmful potion adds itself to `mustThrowPots` in its initializer so it is thrown by default. Its `isDangerKnown`, `setDangerKnown`, `harmful` and `AC_SHOUT` lines can simply be deleted.
 - Shattered Trap Dungeon was built on Chancel, so check it first. Skelecrabat and ThunderCloud were already here and mod-report showed no monsters for that reason.
 - `Dungeon.playAt(sound, cell)` exists now as a shim for mods that scale sound by distance.
+
+## Added after Arknights PD (2026-11-14)
+
+- Mods on the 0.6.5 base with a multi hit or reflect damage system (Arknights) override `multipleDamage`, `multipleDefenseProc`, `pretendDefenseFactor` and `magicalDamage`. Drop the first three (they only serve the mod's heroes) and turn `magicalDamage` into `damage` with an `AntiMagic.RESISTS.contains(src.getClass())` check. `onAttackComplete(rangeType)` becomes `onAttackComplete()`.
+- To rerun the rename table on files already copied, use `python -I scripts/renames.py File.java ...`, never a one off helper.
+- A mod whose heroes are Shattered's classes rebuilt in place (Chen is the Warrior, Exusiai the Huntress) and whose guns are hero skills, not items, has no hero class to port. Check `HeroClass` for new enum values before planning a hero batch.
+- A mod whose `Assets` sprite constants were not copied (port-copier stops when the compile fails) needs them added by hand next to the last ported mod's constants, with the sheets copied to `sprites/<key>/`.

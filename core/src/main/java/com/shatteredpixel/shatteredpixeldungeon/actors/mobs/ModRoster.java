@@ -871,6 +871,25 @@ public class ModRoster {
 		add( "powered", JellyFish.class, 0, 4, 99 );
 		add( "powered", ShopGuardian.class, 0, 1, 99 );
 		add( "toocruel", MirrorWraith.class, 0, 1, 99 );
+		//arknights, Arknights PD has no worlds, so these only show in the sandbox list and the bestiary. Depths follow its Bestiary,
+		//the last three come from its Frost Nova quest on floors 2 to 4, Witherer replaced the prison skeleton, the rest stand in for
+		//piranha, statue, bee and wraith on any floor
+		add( "arknights", OriginiumSlug.class, 0, 1, 4 );
+		add( "arknights", DublinnScout.class, 0, 2, 4 );
+		add( "arknights", TouchOfTheSanguinarch.class, 0, 2, 4 );
+		add( "arknights", DublinnSniper.class, 0, 3, 4 );
+		add( "arknights", DublinnSnifferHound.class, 0, 3, 4 );
+		add( "arknights", SarkazRequisitionedEngineeringDrone.class, 0, 3, 4 );
+		add( "arknights", DublinnPhalanxInfantry.class, 0, 4, 4 );
+		add( "arknights", DublinnShadowcaster.class, 0, 3, 4 );
+		add( "arknights", SarkazWitherer.class, 0, 6, 9 );
+		add( "arknights", NetherseaPredator.class, 0, 1, 26 );
+		add( "arknights", Gopnik.class, 0, 1, 26 );
+		add( "arknights", Free.class, 0, 1, 26 );
+		add( "arknights", SentryAgent.class, 0, 1, 26 );
+		add( "arknights", BlackwaterOriginiumSlug.class, 0, 2, 4 );
+		add( "arknights", DublinnHeavyDefender.class, 0, 2, 4 );
+		add( "arknights", SarkazSniper.class, 0, 2, 4 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

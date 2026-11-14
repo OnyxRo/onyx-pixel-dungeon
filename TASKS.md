@@ -162,7 +162,9 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Port the original Too Cruel PD's better curses (Ain't No Rest For the Wicked, key `toocruelold`, 17 weapon curses in `items/weapon/curses/challenged`, Zealot the biggest) as a game mode
 - [x] Port Chancel PD (key `chancel`, 9%). Done 2026-11-14. Gear only, its crab and cloud were already here from Trap Dungeon and its bow is a Huntress rework. Pavise, knobkerry, kpinga, two darts, four stones, four scrolls, four potions, ring of aptitude and more, see `docs/game-notes.md`
 - [ ] Try Chancel PD's gear. In the sandbox item list pick the pavise, the scroll of supernova, the potion of thunderstorm and the stone of linkage, and check each one does what its description says
-- [ ] Port Arknights PD (key `arknights`, 8%). Arknights operators with skill trees, sniper rifle, shotgun. Early and unfinished.
+- [x] Port Arknights PD (key `arknights`, 8%). Done 2026-11-14. Its sixteen monsters, in the sandbox and the bestiary. The heroes, the guns (Exusiai's skills) and the Frost Nova story stay out, see `docs/game-notes.md`
+- [ ] Look at Arknights PD's monsters. In the sandbox monster list pick the Dublinn scout, the touch of the Sanguinarch and the Sarkaz engineering drone and check they fight the way their descriptions say
+- [ ] Port Arknights PD's Sarkaz centurion, its floor 5 boss (`SarkazCenturion`, 394 lines, `SewerBossLevel` summons slugs and scouts), as a boss floor like the Devoted bosses
 - [ ] Port Expanded SPD (key `expanded`, 6%). Stronger versions of every regular monster, soul pact rooms.
 - [ ] Port Ringed PD (key `ringed`, 4%). New rings, elemental buffs, traveler spells.
 - [ ] Port Torment PD (key `torment`, 4%). Bows and arrows, venom wands, new swords.

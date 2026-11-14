@@ -571,6 +571,7 @@ Cloned into `~/mod-sources/<key>` (keys in `scripts/mods.txt`), each run through
 | Half PD | half | 3.2.1 | GPL-3.0 | none | 0 | 0 | 0 | none | The dungeon cut to 15 floors plus balance changes. A game mode, nothing to port |
 | Too Cruel PD Trials | toocruel | 3.0.0 | GPL-3.0 | none | 0 | 0 | 0 | none | A large set of extra challenge modifiers. A game mode |
 | Chancel PD | chancel | 2025.1.0 | GPL-3.0 | none | 0 | 0 | 21 items | none | Gear only. Pavise, two thrown weapons, darts, stones, four scrolls, four potions, ring of aptitude |
+| Arknights PD | arknights | 0.0.1 | GPL-3.0 (no license file, Shattered's) | none | 16 | 0 | 0 | none | Monsters only, sandbox and bestiary. Heroes, guns and the centurion boss stay out |
 | Too Cruel PD (original) | toocruelold | 1.1.0-dev4 | GPL-3.0 | none | 1 | 0 | 4 wands | none | The first Too Cruel. Nature Wands and Mirror of Rage as game modes |
 | Even Shorter PD | evenshorter | 3.1.1 | GPL-3.0 | none | 0 | 0 | 2 buffs | none | A shorter dungeon. A game mode |
 | Custom PD | custom | 2.0.0 | GPL-3.0 | none | 0 | 0 | 0 | none | A loader for player made mods. Nothing to port |
@@ -1051,6 +1052,10 @@ Ported by hand, since nearly all of the mod is its own rework (see `docs/game-no
 ## Chancel PD (2026-11-14, key `chancel`)
 
 Repo `~/mod-sources/chancel` (Noodlemire). Item only port, see `docs/game-notes.md` for what came over and what was left out. Loot in `items/ChancelLoot.java` (reuses `CommunityLoot.add`, now package visible). `Dungeon.playAt` is a shim for the mod's distance scaled sounds. Scrolls and potions outside the decks follow the ScrollOfWipeOut pattern (picture set in the initializer, `isKnown` returns true). `port-skip.txt` now lists the geyser system, `ChancelPixelDungeon` and the reworked item systems, so a later copy does not drag them back. Three rename rows added (`doShout` and `empoweredRead` lose `@Override`, `super.price()` to `super.value()`, `HP()` and `HT()` to fields).
+
+## Arknights PD (2026-11-14, key `arknights`)
+
+Repo `~/mod-sources/arknights` (1015561267). Monster only port, see `docs/game-notes.md`. Sixteen monsters in `actors/mobs` with sprites in `sprites/arknights/` (constants beside `POWERED_JELLYFISH` in `Assets.Sprites`), roster key `arknights` at weight 0. The mod's own damage system was cut by hand. `multipleDamage`, `multipleDefenseProc` and `pretendDefenseFactor` overrides removed, `magicalDamage` became `damage` with an `AntiMagic.RESISTS` check (Dublinn scout), the shadowcaster's reflect aware `magicHit` became a plain zap with a `DarkBolt` source, `onAttackComplete(rangeType)` became `onAttackComplete()`, the Phalanx loot counter reuses `SLIME_WEP`, bullets use `RBA_SINGLE_BULLET`. One rename row added (`damageRoll(Char, boolean)` to `damageRoll()`), and `scripts/renames.py` can now be run on files directly. Icon `interfaces/mods/arknights.png` (the mod's own 32 pixel icon), mod info `windows.wndmodinfo.arknightspd`. Follow up task for the Sarkaz centurion boss is in TASKS.md.
 
 ## Goo's Story fixes (2026-11-13)
 
