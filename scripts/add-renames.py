@@ -35,3 +35,6 @@ if new:
         open(p, 'w', encoding='utf-8', newline='').write(s)
         sys.exit('renames.py broke, change undone: %s' % e)
 print('added', len(new), 'skipped', len(rows) - len(new))
+if new and s.find(before) > s.find('SPS_RULES = ['):
+    print('NOTE these rows went into SPS_RULES, which only run on SPS code (and Magic Ling rows). '
+          'For a rule every copier should use, add --before="(\'mod package name is not ours\'"')

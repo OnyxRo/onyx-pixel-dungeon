@@ -352,3 +352,10 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 
 - Smujb's YASD mods (Powered PD, key `powered`) keep code in `com.shatteredpixel.yasd.general`. `renames.py` rewrites that package now. Their "easy" weapons and armor (Basic, Blunt, Sharp, BasicArmor and so on) are tierless stand ins for Shattered's own gear, and their rings and stat potions feed a power, focus and perception system this game lacks. Skip them, port the monsters and the self contained items, and turn morale effects into something Shattered has (Powered's drinks now clear fear).
 - A mod difficulty setting fits as a `GameModes` group (see `PoweredPD`), scaling health in `Mob.onAdd` beside the Ascension and Too Cruel hooks.
+
+## Second item sheets and rename rows (2026-11-13, original Too Cruel PD)
+
+- A mod with a second item sheet (Too Cruel's `items_tcpd.png`, `film_TCPD`, `xy(TCPD, x, y)`) is handled by `port-itemsprites.py` now.
+- `add-renames.py` inserts before the Magic Ling row, which sits in `SPS_RULES`. Those rows only run on SPS code. For a general rule pass `--before="('mod package name is not ours'"` so it lands in `RENAMES`.
+- Too Cruel's `com.watabou.utils.function` is `java.util.function`, and its `ListUtils` and `UnorderedPair` are in core `utils/`. Rename rows do both.
+- A recipe that changes an item in place (Too Cruel's tri wand augment) must return a copy here, the alchemy pot keeps inputs in slots and would hand back the same object twice.

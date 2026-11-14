@@ -204,6 +204,11 @@ public class WandOfRegrowth extends Wand {
 		return chargeLimit(  heroLvl, level() );
 	}
 
+	//toocruelold, the fluid wand shares the grass limit
+	public static int chargeLimitFor( int heroLvl, int wndLvl ){
+		return new WandOfRegrowth().chargeLimit( heroLvl, wndLvl );
+	}
+
 	private int chargeLimit( int heroLvl, int wndLvl ){
 		if (wndLvl >= 10){
 			return Integer.MAX_VALUE;

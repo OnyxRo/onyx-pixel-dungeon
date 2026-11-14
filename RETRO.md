@@ -225,3 +225,6 @@ A worktree has no desktop jar, and the main checkout's jar cannot be read from a
 
 ## 2026-11-13 Powered PD
 The item copier left every `com.shatteredpixel.yasd.general` import as it was, because the package rule only knew two level mod packages, so the first copy came out with 55 errors. `renames.py` now rewrites the YASD package. Most of the mod is its own rework of weapons, stats and elements, so the report listed many easy classes that are only stand ins for Shattered weapons. Reading the generic weapon classes for a minute settled it, and the notes say so for Smujb's later mods.
+
+## 2026-11-13 Too Cruel PD, the original
+The wand pictures did not copy because the mod keeps its own items on a second sheet (`items_tcpd.png`, cells numbered after the first with `xy(TCPD, x, y)`). `port-itemsprites.py` now reads second sheets. `add-renames.py` puts rows in the SPS list by default, so two new rows did nothing until moved into `RENAMES`. The brief called Zealot a monster, it is a weapon curse, a grep of the mod would have shown that at once.

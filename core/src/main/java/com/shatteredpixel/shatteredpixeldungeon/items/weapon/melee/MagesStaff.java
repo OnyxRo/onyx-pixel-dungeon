@@ -431,7 +431,8 @@ public class MagesStaff extends MeleeWeapon {
 
 		@Override
 		public boolean itemSelectable(Item item) {
-			return item instanceof Wand;
+			return item instanceof Wand && !(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.BasisWand)
+					&& !(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.TriWand); //toocruelold
 		}
 
 		@Override

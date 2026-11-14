@@ -153,6 +153,7 @@ public class GameModes {
 		RemixedLayout.register(); //reremixed
 		BlueArchiveModes.register(); //bluearchive and rebluearchive, students only
 		PoweredPD.register(); //powered
+		TooCruelOld.register(); //toocruelold
 	}
 
 	//other ports add their modes here, Too Cruel's modifiers among them

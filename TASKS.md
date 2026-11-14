@@ -157,7 +157,9 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 
 - [x] Port Powered PD (key `powered`, about 9% the size of Shattered). Smujb's rework, elements and a custom game setup. Skip what newer Cursed PD would bring. Done 2026-11-13. Jellyfish, shop guardians, beer and whiskey, and its difficulty as game modes. The rest is its own weapon and stat system, see `docs/game-notes.md`
 - [ ] Try Powered PD in play. Turn on Powered Shops in Game modes, rob a shop and see the four golden guardians rise. Drink a beer and check the stumbling feels fair. Look for jellyfish in piranha pools from floor 4
-- [ ] Port what the original Too Cruel PD has beyond Trials (key `toocruelold`, 9%). TriWands, Zealot mob, blackjack room, dance floor.
+- [x] Port what the original Too Cruel PD has beyond Trials (key `toocruelold`, 9%). Done 2026-11-13. Nature Wands (basis wand, thermal, fluid and cycling tri wands) and Mirror of Rage (Mirror Wraith) as game modes. Zealot turned out to be a weapon curse. Blackjack, Dance Dance and Dynasties left out, see PORTING.md
+- [ ] Try Nature Wands and Mirror of Rage. Turn on Nature Wands in Game modes, find a basis wand, put it in the alchemy pot with two seeds (for example Firebloom and Icecap) and zap the tri wand. Turn on Mirror of Rage and see the wraiths rise
+- [ ] Port the original Too Cruel PD's better curses (Ain't No Rest For the Wicked, key `toocruelold`, 17 weapon curses in `items/weapon/curses/challenged`, Zealot the biggest) as a game mode
 - [ ] Port Chancel PD (key `chancel`, 9%). Bows, new scrolls, cloud and crab monsters.
 - [ ] Port Arknights PD (key `arknights`, 8%). Arknights operators with skill trees, sniper rifle, shotgun. Early and unfinished.
 - [ ] Port Expanded SPD (key `expanded`, 6%). Stronger versions of every regular monster, soul pact rooms.

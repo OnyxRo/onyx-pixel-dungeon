@@ -31,6 +31,8 @@ SUMMONING_TALENTS = ('SPECIAL_DELIVERY|COLD_FRONT|ACUTENESS|HYPERSPACE|PERDERE_C
 RENAMES = [
     # Smujb's YASD based mods (Powered PD) keep their code one level deeper, com.shatteredpixel.yasd.general
     ('mod package three levels deep', r'com\.shatteredpixel\.yasd\.general\.', PKG + '.'),
+    ('Too Cruel PD watabou function package', r'\bcom\.watabou\.utils\.function\.', 'java.util.function.'),
+    ('Too Cruel PD ListUtils lives in core utils', r'\bcom\.watabou\.utils\.(ListUtils|UnorderedPair)\b', r'com.shatteredpixel.shatteredpixeldungeon.utils.\1'),
     ('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
     # Shattered before 0.8 kept every asset name flat in Assets
     ('old flat sound names moved to Assets.Sounds', r'\bAssets\.SND_(\w+)', r'Assets.Sounds.\1'),

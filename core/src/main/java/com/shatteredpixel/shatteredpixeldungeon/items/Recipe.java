@@ -261,6 +261,7 @@ public abstract class Recipe {
 	
 	private static Recipe[] twoIngredientRecipes = new Recipe[]{
 		new Blandfruit.CookFruit(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.TriWand.ClearAugment(), //toocruelold
 		new com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfTrapSkill.Recipe(), //trap dungeon
 		new Bomb.EnhanceBomb(),
 		new UnstableBrew.Recipe(),
@@ -332,6 +333,8 @@ public abstract class Recipe {
 	};
 
 	private static Recipe[] threeIngredientRecipes = new Recipe[]{
+		new com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.TriWand.CraftingRecipe(), //toocruelold, basis wand and two seeds
+		new com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.TriWand.Augmentation(), //toocruelold
 		new Potion.SeedToPotion(),
 		new StewedMeat.threeMeat(),
 		new MeatPie.Recipe(),

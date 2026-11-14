@@ -1607,6 +1607,12 @@ public enum Catalog {
 		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.alcohol.Beer.class);
 		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.alcohol.Whiskey.class);
 
+		//items ported from toocruelold
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.BasisWand.class);
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.CircularTriWand.class);
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.FluidTriWand.class);
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.ThermalTriWand.class);
+
 
 	}
 

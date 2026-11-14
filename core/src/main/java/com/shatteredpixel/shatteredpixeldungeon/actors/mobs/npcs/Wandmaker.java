@@ -368,6 +368,10 @@ public class Wandmaker extends NPC {
 				}
 				wand2.cursed = false;
 				wand2.upgrade();
+				if (com.shatteredpixel.shatteredpixeldungeon.GameModes.on(com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.NATURE_WANDS)){ //toocruelold, Nature Wands, tri wands as rewards
+					wand1 = com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.questWand(null);
+					wand2 = com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.questWand(wand1);
+				}
 				com.shatteredpixel.shatteredpixeldungeon.EspdModes.questReward(wand1); //espd quest tweaks
 				com.shatteredpixel.shatteredpixeldungeon.EspdModes.questReward(wand2);
 				

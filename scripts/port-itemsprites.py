@@ -50,6 +50,8 @@ def value(name, depth=0):
     assert depth < 20, name
     expr = defs[name]
     expr = re.sub(r'xy\(\s*(\d+)\s*,\s*(\d+)\s*\)', lambda m: str(int(m.group(1)) - 1 + MW * (int(m.group(2)) - 1)), expr)
+    # xy(OFFSET, x, y), a second sheet's cells numbered after the first (Too Cruel PD's TCPD)
+    expr = re.sub(r'xy\(\s*(\w+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)', lambda m: '(%s + %d)' % (m.group(1), int(m.group(2)) - 1 + MW * (int(m.group(3)) - 1)), expr)
     expr = re.sub(r'[A-Za-z_]\w*', lambda m: str(value(m.group(0), depth + 1)) if m.group(0) in defs else m.group(0), expr)
     assert re.fullmatch(r'[\d\s+\-*()]+', expr), (name, expr)
     return int(eval(expr))
@@ -61,6 +63,12 @@ if not os.path.exists(sheet_path): sheet_path = LP(MOD + 'core/src/main/assets/s
 if not os.path.exists(sheet_path): sheet_path = LP(MOD + 'android/src/main/assets/items.png')   # 0.7 mods built for Android keep assets there (Re-Remixed)
 if not os.path.exists(sheet_path): sheet_path = LP(MOD + 'assets/items.png')   # Android era mods with assets at the top (SPS)
 src = Image.open(sheet_path).convert('RGBA')
+# second sheets, film_X = new TextureFilm( Assets.Sprites.ITEMS_X ...) with constant X the first cell (Too Cruel PD)
+EXTRA = []
+for base, suffix in re.findall(r'film_(\w+)\s*=\s*new\s+TextureFilm\(\s*Assets\.Sprites\.ITEMS_(\w+)', ms):
+    p2 = os.path.join(os.path.dirname(sheet_path), 'items_' + suffix.lower() + '.png')
+    if base in defs and os.path.exists(p2): EXTRA.append((value(base), Image.open(p2).convert('RGBA')))
+EXTRA.sort(key=lambda e: -e[0])
 # a sheet with no WIDTH constant and plain ROWn + k numbers (SPS is 20 cells wide) gets its width from the picture
 if not _w and 'xy(' not in body: MW = src.width // 16
 dstp = ROOT + 'core/src/main/assets/sprites/items.png'
@@ -97,8 +105,12 @@ for spec in NAMES:
     if mod_name not in defs:
         print('NOT IN MOD', mod_name); continue
     i = value(mod_name)
+    sheet = src
+    for base, img in EXTRA:
+        if i >= base:
+            i -= base; sheet = img; break
     x, y = (i % MW) * 16, (i // MW) * 16
-    tile = src.crop((x, y, x + 16, y + 16)); bb = tile.getbbox()
+    tile = sheet.crop((x, y, x + 16, y + 16)); bb = tile.getbbox()
     if not bb:
         print('EMPTY CELL', name); continue
     c, r = free_cell()

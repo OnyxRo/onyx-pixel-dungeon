@@ -1017,6 +1017,8 @@ public class Generator {
 	private static Item randomForCategory( Category cat ) {
 		Item rbaGun = RBALoot.gunFor(cat); //rebluearchive, students with guns find guns
 		if (rbaGun != null) return rbaGun;
+		Item basis = com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.basisWandInstead(cat); //toocruelold, Nature Wands
+		if (basis != null) return basis;
 		switch (cat) {
 			case ARMOR:
 				return randomArmor();

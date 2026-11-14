@@ -138,6 +138,7 @@ public abstract class Wand extends Item {
 			
 			curUser = hero;
 			curItem = this;
+			showAimVisuals(); //toocruelold
 			GameScene.selectCell( zapper );
 
 		}
@@ -542,6 +543,12 @@ public abstract class Wand extends Item {
 		particle.radiateXY(0.5f);
 	}
 
+	//toocruelold, the tri wands show their effect chances while aiming
+	protected void showAimVisuals(){
+	}
+	protected void hideAimVisuals(){
+	}
+
 	public void wandUsed() {
 		if (modify != null) decreaseModDurability(); //xun
 		if (!isIdentified()) {
@@ -768,7 +775,9 @@ public abstract class Wand extends Item {
 		
 		@Override
 		public void onSelect( Integer target ) {
-			
+
+			if (curItem instanceof Wand) ((Wand) curItem).hideAimVisuals(); //toocruelold
+
 			if (target != null) {
 				
 				//FIXME this safety check shouldn't be necessary

@@ -1354,6 +1354,12 @@ public class GameScene extends PixelScene {
 		if (scene != null) scene.effects.add( effect );
 	}
 
+	//toocruelold, the tri wand aiming ring draws over the fog
+	@SuppressWarnings("unchecked")
+	public static <T extends com.watabou.noosa.Gizmo> T recycleOverFog( Class<T> c ) {
+		return (T) scene.overFogEffects.recycle( c );
+	}
+
 	public static void effectOverFog( Visual effect ) {
 		if (scene != null) scene.overFogEffects.add( effect );
 	}
