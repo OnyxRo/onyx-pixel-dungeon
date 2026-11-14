@@ -43,6 +43,7 @@ public class Regeneration extends Buff {
 	}
 
 	public static void regenerate(com.shatteredpixel.shatteredpixeldungeon.actors.Char ch, int amount, boolean visible, boolean showHPString){
+		amount = com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfHeal.boost(ch, amount); //ringed, ring of healing
 		int healAmt = Math.min( amount, ch.HT - ch.HP );
 		if (healAmt > 0 && ch.isAlive()) {
 			ch.HP += healAmt;
@@ -127,7 +128,7 @@ public class Regeneration extends Buff {
 				//Matt Edition, the Sin of Gluttony slows regeneration by a quarter
 				if (Dungeon.isSinActive(com.shatteredpixel.shatteredpixeldungeon.Sins.GLUTTONY)) delay /= 0.75f;
 
-				partialRegen += 1f / delay;
+				partialRegen += com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfHeal.healMultiplier(target) / delay; //ringed, ring of healing
 
 				if (partialRegen >= 1) {
 					target.HP += (int)partialRegen;

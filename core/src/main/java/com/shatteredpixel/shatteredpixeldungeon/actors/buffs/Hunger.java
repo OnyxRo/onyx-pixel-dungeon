@@ -207,7 +207,7 @@ public class Hunger extends Buff implements Hero.Doom {
 		energy = com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.hungerEnergy(energy); //xun, Eat Little and Often
 		level -= energy;
 		if (level < 0 && !overrideLimits) {
-			level = com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.hungerFloor(level); //xun
+			level = Math.min(com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.hungerFloor(level), Math.max(level, -com.shatteredpixel.shatteredpixeldungeon.items.trinkets.ShardOfHunger.extraHunger())); //xun, ringed shard of hunger
 		} else if (level > STARVING) {
 			float excess = level - STARVING;
 			level = STARVING;

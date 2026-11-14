@@ -1457,6 +1457,7 @@ public class Hero extends Char {
 
 	@Override
 	public void spend( float time ) {
+		time *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfTimetraveler.timeMultiplier(this); //ringed, ring of time traveler
 		super.spend(time);
 		checkLeech( time );
 	}
@@ -2688,6 +2689,7 @@ public class Hero extends Char {
 		dmg = Talent.onHeroDamage( this, dmg, src );
 		XunTalents.onHeroDamaged( this, dmg, src ); //xun, Psionic Blast
 
+		dmg = com.shatteredpixel.shatteredpixeldungeon.items.rings.specialrings.IronRing.capDamage(this, dmg); //ringed, iron thimble
 		int preHP = HP + shielding();
 		if (src instanceof Hunger) preHP -= shielding();
 		super.damage( dmg, src );
@@ -3136,6 +3138,7 @@ public class Hero extends Char {
 			if (lvl < com.shatteredpixel.shatteredpixeldungeon.GameModes.maxLevel()) { //even shorter caps the level
 				lvl++;
 				levelUp = true;
+				com.shatteredpixel.shatteredpixeldungeon.items.rings.RingedRing.refreshAllEquippedOfType(this, com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfDiscount.class); //ringed
 				TransformationTalents.onLevelUp(this); //Transformation PD talent catalog
 				RBAHero.onLevelUp(this); //rebluearchive
 				

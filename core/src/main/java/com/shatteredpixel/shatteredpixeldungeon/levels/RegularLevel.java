@@ -611,6 +611,19 @@ public abstract class RegularLevel extends Level {
 			}
 		Random.popGenerator();
 
+		//Ringed PD, a pile of remains with a wedding ring, once a run on a floor from 6 to 19
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked() && Dungeon.branch == 0
+				&& Dungeon.depth == com.shatteredpixel.shatteredpixeldungeon.items.rings.specialrings.WeddingRing.ringDepth()) {
+			Random.pushGenerator( Random.Long() );
+				int wcell = randomDropCell();
+				if (map[wcell] == Terrain.HIGH_GRASS || map[wcell] == Terrain.FURROWED_GRASS) {
+					map[wcell] = Terrain.GRASS;
+					losBlocking[wcell] = false;
+				}
+				drop( new com.shatteredpixel.shatteredpixeldungeon.items.rings.specialrings.WeddingRing(), wcell ).type = Heap.Type.REMAINS;
+			Random.popGenerator();
+		}
+
 		Random.pushGenerator( Random.Long() );
 			DriedRose rose = Dungeon.hero.belongings.getItem( DriedRose.class );
 			if (rose != null && rose.isIdentified() && !rose.cursed && Ghost.Quest.completed()){

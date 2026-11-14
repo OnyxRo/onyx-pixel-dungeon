@@ -921,6 +921,10 @@ public class ModRoster {
 		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongStatue.class, 0, 1, 26 );
 		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongPiranha.class, 0, 1, 26 );
 		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.npc.WanderingImp.class, 0, 1, 26 );
+		//ringed, Ringed PD has no worlds, so these only show in the sandbox list and the bestiary.
+		//Its own spawner put vipers in the prison and a slime with a ring very rarely anywhere.
+		add( "ringed", Viper.class, 0, 6, 9 );
+		add( "ringed", SlimeWithRing.class, 0, 1, 4 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

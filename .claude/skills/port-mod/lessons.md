@@ -377,3 +377,9 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - When a mod keeps all its classes under one folder of its own (`shatteredpixeldungeon/expanded/...`), copy that folder straight across under the same package. No renames are needed and nothing clashes. Give its English text its own bundle (`messages/<key>/<key>.properties` plus a line in `Messages.prop_files`) instead of merging into actors.properties.
 - A mod "challenge" whose window says coming soon may never be wired to spawning (Expanded's talented enemies). Check where the classes are created before assuming a hook exists, and turn it into a game mode.
 - An item class with no name string in the mod is unfinished (Expanded's MonkeyFist, also a testing STRReq). Grep the properties for each class before copying, and leave such items out.
+
+## Added after Ringed PD batch 1 (2026-11-14)
+
+- **A mod that rebuilt the Ring class** (Ringed PD added efficiency, sockets and a per ring tick). Do not copy its rings as they are. Write them on `items/rings/RingedRing.java`, which gives efficiency, a fixed picture through `ringImage()`, always known, and a `RingedBuff` whose `act` calls `tick`. Rings that are Shattered rings merged in pairs (agility, kung fu and the like) duplicate what we have, leave them out.
+- **Ring pictures in 8 pixel half cells** (`half_xy` in the mod's ItemSpriteSheet). `port-itemsprites.py` reads them now. A `xy(` inside `half_xy(` used to be parsed as a normal cell.
+- **port-item drags in whole systems through one item.** A thrown weapon called `ElementBuff.apply` and pulled in the element system. Grep each class for mod only helpers before the copy, or delete the dragged files after.

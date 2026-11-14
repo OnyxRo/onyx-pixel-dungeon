@@ -215,6 +215,7 @@ public abstract class Char extends Actor {
 		float reduction = 0f;
 		for (Buff b : buffs()) if (b instanceof HealingModifier) reduction += ((HealingModifier) b).incomingHealingReduction();
 		int modified = Math.max(0, (int)(h * (1f - Math.min(0.95f, reduction))));
+		modified = com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfHeal.boost(this, modified); //ringed, ring of healing
 		int before = HP;
 		Heal( modified );
 		int gained = HP - before;
@@ -1089,6 +1090,7 @@ public abstract class Char extends Actor {
 		if (!isAlive() || dmg < 0) {
 			return;
 		}
+		if (src == Dungeon.hero && Dungeon.hero != null && dmg > 0) com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfTimetraveler.reduceEfficiency(Dungeon.hero); //ringed
 
 		if (buff(Cursed.class) != null) dmg = Math.round(dmg * 1.1f);
 		//Transformation PD talent catalog

@@ -235,10 +235,17 @@ public class Shopkeeper extends NPC {
 
 	//Matt Edition, Sin of Greed raises shop prices over time
 	private static int greedPrice(int price){
+		price = discountPrice(price); //ringed, ring of discount
 		if (Dungeon.hero != null && Dungeon.hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Greed.class) != null){
 			return Math.round(price * Dungeon.hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Greed.class).getShopMultiplier());
 		}
 		return price;
+	}
+
+	//Ringed PD, the ring of discount takes 1% off per level, never below 1 gold
+	private static int discountPrice(int price){
+		if (Dungeon.hero == null || com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked() || price <= 1) return price;
+		return Math.max(1, Math.round(price * com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfDiscount.discountMultiplier(Dungeon.hero)));
 	}
 
 	private static int sellPriceBase(Item item){

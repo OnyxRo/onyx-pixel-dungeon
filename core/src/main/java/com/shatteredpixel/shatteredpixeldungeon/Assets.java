@@ -692,6 +692,8 @@ public class Assets {
 	}
 
 	public static class Sprites {
+		public static final String VIPER = "sprites/ringed/viper.png"; //ported, ringed
+		public static final String SLIME_WITH_RING = "sprites/ringed/slime_with_ring.png"; //ported, ringed
 		public static final String INCUBUS         = "sprites/expanded/incubus.png"; //ported, expanded
 		public static final String STRONG_MONK     = "sprites/expanded/strong_monk.png"; //ported, expanded
 		public static final String STRONG_SKELETON = "sprites/expanded/strong_skeleton.png"; //ported, expanded

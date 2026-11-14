@@ -339,6 +339,7 @@ public abstract class Mob extends Char {
 	protected boolean act() {
 
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.riverErosion(this); //xun
+		com.shatteredpixel.shatteredpixeldungeon.items.rings.specialrings.WeddingRing.allyActs(this); //ringed, wedding ring
 		super.act();
 
 		com.shatteredpixel.shatteredpixeldungeon.mechanics.Cycles.scale( this );

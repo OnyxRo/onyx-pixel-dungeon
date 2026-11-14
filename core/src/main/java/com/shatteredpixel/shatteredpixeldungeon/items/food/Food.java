@@ -210,6 +210,7 @@ public class Food extends Item {
 		}
 
 		foodVal *= com.shatteredpixel.shatteredpixeldungeon.GameModes.foodMult(); //even shorter halves food
+		foodVal = com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfTakeout.onEat(hero, foodVal); //ringed, ring of take out
 		if (!com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.toilsomeMeal(hero, foodVal, eatingTime())) //xun
 		Buff.affect(hero, Hunger.class).satisfy(foodVal);
 		com.shatteredpixel.shatteredpixeldungeon.RearrangedChallenges.onEat(hero); //rearranged, food clears Fatigue

@@ -173,6 +173,10 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Try the wooden spoon. In the sandbox give yourself the Wooden spoon trinket, then pick up food on the next floors. Rations, pasties, berries and cooked meat should turn into the mod's foods (bread, buns, honey, ribs, golden berries and more)
 - [ ] Try Talented Enemies. Turn it on in Game modes, start a run and read a few monster descriptions, each says its new ability at the end. Shamans should bless their friends and golems should seal doors
 - [ ] Port Ringed PD (key `ringed`, 4%). New rings, elemental buffs, traveler spells.
+  - Batch 1 done 2026-11-14. Rings of healing, take out, time traveler and discount, the iron thimble, the wedding ring, the old ring, the shard of hunger, the viper and the slime with a ring
+  - Left, batch 2. The Traveler subclass for the Mage with its spells and elemental reactions (`TravelerSpells`, `ElementBuff` and the element buffs, `TravelerCorrosiveGas`, `ElementalSentry`), the ring of Nahida, the Nanbei green beans and the gnosis eye
+  - Left, batch 3. The Hacker hero class (`PortableTerminal`, `Hacked`, `Overclock`, `BroadcastStorm`, `ArchitectMapping`, `HackerArmor`, `HologramDagger`, `CrackedTerminal`) and the Alice threshold challenge
+- [ ] Try the Ringed PD rings. In the sandbox give yourself a ring of time traveler and a ring of take out and wear both. Walking should feel quicker, the time traveler ring's percent shows on its icon after you hit things, and a free meal message turns up now and then. Then visit the blacksmith with 1500 favor for the iron thimble
 - [ ] Port Torment PD (key `torment`, 4%). Bows and arrows, venom wands, new swords.
 - [ ] Port Scorched PD (key `scorched`, 3%). Elemental spells, pistol, siege machine.
 - [ ] Port Survival PD (key `survival`, 3%). Yharnam level, mercenaries, second Caves boss.

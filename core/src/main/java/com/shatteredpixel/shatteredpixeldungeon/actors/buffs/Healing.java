@@ -51,7 +51,7 @@ public class Healing extends Buff {
 	public boolean act(){
 
 		if (target.HP < target.HT) {
-			target.HP = Math.min(target.HT, target.HP + (target.buff(Miasma.class) != null ? healingThisTick() / 2 : healingThisTick()));
+			target.HP = Math.min(target.HT, target.HP + com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfHeal.boost(target, target.buff(Miasma.class) != null ? healingThisTick() / 2 : healingThisTick())); //ringed, ring of healing
 
 			if (target.HP == target.HT && target instanceof Hero) {
 				((Hero) target).resting = false;

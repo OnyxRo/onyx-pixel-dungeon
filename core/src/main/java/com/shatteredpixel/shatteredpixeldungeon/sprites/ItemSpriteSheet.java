@@ -492,6 +492,13 @@ public class ItemSpriteSheet {
 	public static final int DOGSTICK = xy(4, 60);
 	public static final int FISHSKELETON = xy(5, 60);
 	public static final int WOODEN_BOOMERANG = MOD_ITEMS+1;
+	public static final int IRON_RING = xy(8, 76);
+	public static final int WEDDING_RING = xy(9, 76);
+	public static final int RING_VOID = xy(10, 76);
+	public static final int RING_OBSIDIAN = xy(11, 76);
+	public static final int RING_CHINA = xy(12, 76);
+	public static final int RING_CRYSTAL = xy(13, 76);
+	public static final int RING_GLASS = xy(14, 76);
 	public static final int PACT_ICON = xy(7, 76);
 	public static final int BUN = xy(6, 75);
 	public static final int DRIED_MEAT = xy(7, 75);
@@ -1763,6 +1770,13 @@ public class ItemSpriteSheet {
 		assignItemRect(DOGSTICK, 11, 15);
 		assignItemRect(FISHSKELETON, 16, 16);
 		assignItemRect(WOODEN_BOOMERANG, 12, 12);
+		assignItemRect(IRON_RING, 8, 9);
+		assignItemRect(WEDDING_RING, 8, 10);
+		assignItemRect(RING_VOID, 8, 10);
+		assignItemRect(RING_OBSIDIAN, 8, 10);
+		assignItemRect(RING_CHINA, 8, 10);
+		assignItemRect(RING_CRYSTAL, 8, 10);
+		assignItemRect(RING_GLASS, 8, 10);
 		assignItemRect(PACT_ICON, 9, 13);
 		assignItemRect(BUN, 14, 12);
 		assignItemRect(DRIED_MEAT, 13, 9);

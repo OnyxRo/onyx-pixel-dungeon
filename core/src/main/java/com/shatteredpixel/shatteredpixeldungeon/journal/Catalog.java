@@ -1659,6 +1659,16 @@ public enum Catalog {
 				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.SurvivalRation.class,
 				com.shatteredpixel.shatteredpixeldungeon.expanded.items.GoldenRation.class);
 
+		//items ported from ringed
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfHeal.class);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfTakeout.class);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfTimetraveler.class);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfDiscount.class);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.specialrings.IronRing.class);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.specialrings.WeddingRing.class);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.OldRing.class);
+		TRINKETS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.trinkets.ShardOfHunger.class);
+
 
 	}
 

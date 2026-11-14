@@ -46,10 +46,14 @@ defs =dict(re.findall(r'int\s+(\w+)\s*=\s*([^;]+);', body))
 _w = re.search(r'int\s+WIDTH\s*=\s*(\d+)\s*;', body)
 MW = int(_w.group(1)) if _w else 16
 
+HALF = 1000000
+
 def value(name, depth=0):
     assert depth < 20, name
     expr = defs[name]
-    expr = re.sub(r'xy\(\s*(\d+)\s*,\s*(\d+)\s*\)', lambda m: str(int(m.group(1)) - 1 + MW * (int(m.group(2)) - 1)), expr)
+    # half_xy(x, y), Ringed PD's 8 pixel wide ring cells, two per normal cell. Coded as HALF + index
+    expr = re.sub(r'half_xy\(\s*(\d+)\s*,\s*(\d+)\s*\)', lambda m: str(HALF + int(m.group(1)) - 1 + MW * 2 * (int(m.group(2)) - 1)), expr)
+    expr = re.sub(r'(?<!\w)xy\(\s*(\d+)\s*,\s*(\d+)\s*\)', lambda m: str(int(m.group(1)) - 1 + MW * (int(m.group(2)) - 1)), expr)
     # xy(OFFSET, x, y), a second sheet's cells numbered after the first (Too Cruel PD's TCPD)
     expr = re.sub(r'xy\(\s*(\w+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)', lambda m: '(%s + %d)' % (m.group(1), int(m.group(2)) - 1 + MW * (int(m.group(3)) - 1)), expr)
     expr = re.sub(r'[A-Za-z_]\w*', lambda m: str(value(m.group(0), depth + 1)) if m.group(0) in defs else m.group(0), expr)
@@ -109,8 +113,14 @@ for spec in NAMES:
     for base, img in EXTRA:
         if i >= base:
             i -= base; sheet = img; break
-    x, y = (i % MW) * 16, (i // MW) * 16
-    tile = sheet.crop((x, y, x + 16, y + 16)); bb = tile.getbbox()
+    if i >= HALF:
+        j = i - HALF
+        x, y = (j % (MW * 2)) * 8, (j // (MW * 2)) * 16
+        tile = Image.new('RGBA', (16, 16)); tile.paste(sheet.crop((x, y, x + 8, y + 16)), (0, 0))
+    else:
+        x, y = (i % MW) * 16, (i // MW) * 16
+        tile = sheet.crop((x, y, x + 16, y + 16))
+    bb = tile.getbbox()
     if not bb:
         print('EMPTY CELL', name); continue
     c, r = free_cell()

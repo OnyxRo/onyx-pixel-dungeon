@@ -243,3 +243,6 @@ Quick batch, about 50 tool calls. The mod's foods all go through one map (`Woode
 
 ## 2026-11-14 Expanded SPD, batch 3
 About 45 tool calls. A rare room is hard to see in a normal test run, so `scripts/test/ExpandedSoulPactTest.java` forces the chance to 100 and checks the room, the Wanderer, the heaps, the key and a save and reload. Its one false failure was an iron key inside a mimic, the test now looks there too. Copy that test for the next mod room that is rolled outside the special room pool.
+
+## 2026-11-14 Ringed PD, batch 1
+About 100 tool calls. port-itemsprites crashed on the mod's half width ring cells, fixed in the tool (`half_xy`). The mod rebuilt `Ring`, so copied rings would not compile against ours. `RingedRing` now holds the efficiency and outside the deck setup in one place, so batch 2 (ring of Nahida) only needs to extend it.

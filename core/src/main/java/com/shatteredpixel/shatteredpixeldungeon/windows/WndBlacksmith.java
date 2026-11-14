@@ -164,6 +164,37 @@ public class WndBlacksmith extends Window {
 		};
 		smith.enable(Blacksmith.Quest.favor >= 2000);
 		buttons.add(smith);
+
+		//Ringed PD, the troll sells an Iron Thimble for 1500 favor
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) {
+			RedButton ironRing = new RedButton(Messages.get(this, "ironring", 1500), 6){
+				@Override
+				protected void onClick() {
+					GameScene.show(new WndOptions(
+							troll.sprite(),
+							Messages.titleCase( troll.name() ),
+							Messages.get(WndBlacksmith.class, "ironring_verify"),
+							Messages.get(WndBlacksmith.class, "ironring_yes"),
+							Messages.get(WndBlacksmith.class, "ironring_no")
+					){
+						@Override
+						protected void onSelect(int index) {
+							if (index == 0){
+								Item ring = new com.shatteredpixel.shatteredpixeldungeon.items.rings.specialrings.IronRing().identify();
+								if (!ring.doPickUp( Dungeon.hero )) {
+									Dungeon.level.drop( ring, Dungeon.hero.pos ).sprite.drop();
+								}
+								Blacksmith.Quest.favor -= 1500;
+								WndBlacksmith.this.hide();
+							}
+						}
+					});
+				}
+			};
+			ironRing.enable(Blacksmith.Quest.favor >= 1500
+					&& Dungeon.hero.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.rings.specialrings.IronRing.class) == null);
+			buttons.add(ironRing);
+		}
 		RBAEngrave.addButton(this, buttons); //rebluearchive, engraving a gun
 
 		RedButton cashOut = new RedButton(Messages.get(this, "cashout"), 6){
