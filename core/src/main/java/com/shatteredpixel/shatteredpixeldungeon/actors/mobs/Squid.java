@@ -66,6 +66,10 @@ public class Squid extends UMob {
             return true;
         } else {
             //this causes squid to move away when a door is closed on them.
+            //Char.act makes the field of view, but this runs before it, so a new squid had none yet (crash, 2026-11-14)
+            if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()){
+                fieldOfView = new boolean[Dungeon.level.length()];
+            }
             Dungeon.level.updateFieldOfView( this, fieldOfView );
             enemy = chooseEnemy();
             if (state == this.HUNTING &&
@@ -88,7 +92,8 @@ public class Squid extends UMob {
 
     @Override
     public void die( Object cause ) {
-        Dungeon.level.drop( new MysteryMeat(), pos ).sprite.drop();
+        com.shatteredpixel.shatteredpixeldungeon.items.Heap meat = Dungeon.level.drop( new MysteryMeat(), pos );
+        if (meat.sprite != null) meat.sprite.drop();
         super.die(cause);
     }
 
