@@ -72,7 +72,9 @@ public class Heap implements Bundlable {
 		GOLD_CHEST,
 		TOMB,
 		SKELETON,
-		REMAINS
+		REMAINS,
+		//from Expanded SPD, an item the Wanderer trades for max health
+		FOR_SOUL_SALE
 	}
 	public Type type = Type.HEAP;
 
@@ -172,7 +174,7 @@ public class Heap implements Bundlable {
 	public void drop( Item item ) {
 		hidden = false;
 		
-		if (item.stackable && type != Type.FOR_SALE) {
+		if (item.stackable && type != Type.FOR_SALE && type != Type.FOR_SOUL_SALE) {
 			
 			for (Item i : items) {
 				if (i.isSimilar( item )) {
@@ -185,7 +187,7 @@ public class Heap implements Bundlable {
 		}
 
 		//certain items always go on the bottom of a heap if possible
-		if ((item.dropsDownHeap && type != Type.FOR_SALE)) {
+		if ((item.dropsDownHeap && type != Type.FOR_SALE && type != Type.FOR_SOUL_SALE)) {
 			items.add( item );
 		//lost backpack must always be on top of a heap
 		} else if (peek() instanceof LostBackpack){
@@ -403,6 +405,8 @@ public class Heap implements Bundlable {
 
 	public String title(){
 		switch(type){
+			case FOR_SOUL_SALE: //expanded
+				if (size() == 1) return peek().title();
 			case FOR_SALE:
 				Item i = peek();
 				if (size() == 1) {

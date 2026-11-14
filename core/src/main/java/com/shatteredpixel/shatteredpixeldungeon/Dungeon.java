@@ -201,7 +201,9 @@ public class Dungeon {
 		SPECTRE_RAT,
 		//xun, Xun's PD's food pouch
 		FOOD_POCKET,
-		XUN_PARA_MISSILE;
+		XUN_PARA_MISSILE,
+		//expanded, Expanded SPD's soul pact room chance, saved up floor by floor
+		EXPANDED_PACT_CHANCE;
 
 		public int count = 0;
 
@@ -648,6 +650,7 @@ public class Dungeon {
 		Statistics.qualifiedForBossRemainsBadge = false;
 		
 		level.create();
+		com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.afterNewLevel(); //expanded, soul pact room chance
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ElementalTalents.onNewFloor( hero ); //elemental, Fluid Moves
 
 		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel();

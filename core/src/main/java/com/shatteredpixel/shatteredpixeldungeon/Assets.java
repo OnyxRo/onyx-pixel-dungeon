@@ -111,6 +111,7 @@ public class Assets {
 		public static final String WATER_HALLS  = "environment/water4.png";
 
 		public static final String CARPET           = "environment/custom_tiles/carpet.png";
+		public static final String SOUL_PACT_ROOM   = "environment/custom_tiles/soul_pact_room.png"; //ported, expanded
 		public static final String RAT_KING_ROOM    = "environment/custom_tiles/rat_king_room.png";
 		public static final String WEAK_FLOOR       = "environment/custom_tiles/weak_floor.png";
 		public static final String SEWER_BOSS       = "environment/custom_tiles/sewer_boss.png";
@@ -699,6 +700,7 @@ public class Assets {
 		public static final String STRONG_PIRANHA  = "sprites/expanded/strong_piranha.png"; //ported, expanded
 		public static final String WEAK_WRAITH     = "sprites/expanded/weak_wraith.png"; //ported, expanded
 		public static final String GOLDEN_SKELETON = "sprites/expanded/golden_skeleton.png"; //ported, expanded
+		public static final String WANDERING_IMP   = "sprites/expanded/wandering_imp.png"; //ported, expanded
 		public static final String TILES_SEWERS = "sprites/sps/tiles0.png"; //ported, sps
 		public static final String ZOT = "sprites/sps/zot.png"; //ported, sps
 		public static final String TILES_VAULT = "sprites/sps/tiles_vault.png"; //ported, sps

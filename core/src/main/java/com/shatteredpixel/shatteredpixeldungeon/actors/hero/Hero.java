@@ -459,6 +459,7 @@ public class Hero extends Char {
 		HT = TransformationTalents.maxHP(this, HT); //Transformation PD talent catalog
 		HT = RBAHero.maxHP(this, HT); //rebluearchive
 		HT = com.shatteredpixel.shatteredpixeldungeon.MusicImplant.maxHP(this, HT); //musicimplant, sturdy, frail and satiation
+		HT -= com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.soulPact(this); //expanded, soul pact
 		if (HT < 1) HT = 1;
 
 		if (boostHP){
@@ -1830,6 +1831,13 @@ public class Hero extends Char {
 						GameScene.show( new WndTradeItem( heap ) );
 					}
 				});
+			} else if (heap != null && heap.type == Type.FOR_SOUL_SALE && heap.size() == 1) { //expanded
+				Game.runOnRenderThread(new Callback() {
+					@Override
+					public void call() {
+						GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.expanded.windows.WndSoulTradeItem( heap ) );
+					}
+				});
 			}
 
 			return false;
@@ -3013,7 +3021,7 @@ public class Hero extends Char {
 			case HEAP:
 				curAction = new HeroAction.PickUp( cell );
 				break;
-			case FOR_SALE:
+			case FOR_SALE: case FOR_SOUL_SALE:
 				curAction = heap.size() == 1 && heap.peek().value() > 0 ?
 					new HeroAction.Buy( cell ) :
 					new HeroAction.PickUp( cell );

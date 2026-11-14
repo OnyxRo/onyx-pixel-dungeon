@@ -219,4 +219,30 @@ public class ExpandedPD {
 	public static boolean bookCurse( Char ch ){
 		return !ModsUnlock.locked() && Spectronomicon.curseProc(ch);
 	}
+
+	//how much max health the hero gave up at soul pact rooms
+	public static int soulPact( Hero hero ){
+		if (ModsUnlock.locked()) return 0;
+		com.shatteredpixel.shatteredpixeldungeon.expanded.actors.buffs.SoulPact p = hero.buff(com.shatteredpixel.shatteredpixeldungeon.expanded.actors.buffs.SoulPact.class);
+		return p != null ? p.value() : 0;
+	}
+
+	//a soul pact room for the floor being built, or null. Main dungeon only.
+	public static com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room soulPactRoom(){
+		if (ModsUnlock.locked() || Dungeon.branch != 0) return null;
+		return com.shatteredpixel.shatteredpixeldungeon.expanded.rooms.SoulPactRoom.pactForFloor(Dungeon.depth);
+	}
+
+	//after each new floor of the main dungeon the pact chance grows, more after a boss floor (the mod's Dungeon.newLevel)
+	public static void afterNewLevel(){
+		if (ModsUnlock.locked() || Dungeon.branch != 0) return;
+		int d = Dungeon.depth;
+		if (d == 1){
+			com.shatteredpixel.shatteredpixeldungeon.expanded.rooms.SoulPactRoom.addPactChance(1);
+		} else if (d > 4){
+			com.shatteredpixel.shatteredpixeldungeon.expanded.rooms.SoulPactRoom.addPactChance(d % 5 == 0
+					? com.shatteredpixel.shatteredpixeldungeon.expanded.rooms.SoulPactRoom.BOSS_CHANCE_INCREASE
+					: com.shatteredpixel.shatteredpixeldungeon.expanded.rooms.SoulPactRoom.REGULAR_CHANCE_INCREASE);
+		}
+	}
 }

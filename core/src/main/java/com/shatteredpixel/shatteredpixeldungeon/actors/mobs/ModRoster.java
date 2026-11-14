@@ -920,6 +920,7 @@ public class ModRoster {
 		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongDemonSpawner.class, 0, 21, 24 );
 		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongStatue.class, 0, 1, 26 );
 		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongPiranha.class, 0, 1, 26 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.npc.WanderingImp.class, 0, 1, 26 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

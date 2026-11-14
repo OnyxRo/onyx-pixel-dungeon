@@ -150,7 +150,9 @@ public class Notes {
 
 		DEMON_SPAWNER,
 		//from Polished Pixel Dungeon
-		WELL_OF_CHANGE;
+		WELL_OF_CHANGE,
+		//from Expanded SPD
+		WANDERING_IMP;
 	}
 	
 	public static class LandmarkRecord extends Record {
@@ -226,6 +228,8 @@ public class Notes {
 					return new Image(new com.shatteredpixel.shatteredpixeldungeon.sprites.HalfRipperSprite());
 				case RANDOMIZER:
 					return Icons.get(Icons.RANDOMIZER);
+				case WANDERING_IMP: //expanded
+					return new Image(new com.shatteredpixel.shatteredpixeldungeon.expanded.sprites.WanderingImpSprite());
 
 				case DEMON_SPAWNER:
 					return new Image(new SpawnerSprite());
@@ -288,6 +292,7 @@ public class Notes {
 				case ELDRITCH_BRAIN: return Messages.get(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.altregion.EldritchBrain.class, "desc");
 
 				case HALF_RIPPER:    return Messages.get(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.HalfRipper.class, "desc");
+				case WANDERING_IMP:  return Messages.get(com.shatteredpixel.shatteredpixeldungeon.expanded.actors.npc.WanderingImp.class, "desc"); //expanded
 				case RANDOMIZER:
 					if (depth == 1)		return com.shatteredpixel.shatteredpixeldungeon.windows.WndRandomizerDisplay.getRandomizerDescriptionForRegion(1);
 					if (depth == 6)		return com.shatteredpixel.shatteredpixeldungeon.windows.WndRandomizerDisplay.getRandomizerDescriptionForRegion(2);

@@ -240,3 +240,6 @@ The mod keeps every new class under its own `expanded/` package, so mod-report.p
 
 ## 2026-11-14 Expanded SPD, batch 2
 Quick batch, about 50 tool calls. The mod's foods all go through one map (`WoodenSpoon.foodToVariant`), so one `ExpandedPD.food` helper covered eleven core spots instead of eleven separate hooks. Time lost: the monkey fist compiled fine but has no text and a testing strength value, found only when checking strings. Before porting an item from a mod mod-report cannot read, grep the mod's properties for its name first, no name means unfinished.
+
+## 2026-11-14 Expanded SPD, batch 3
+About 45 tool calls. A rare room is hard to see in a normal test run, so `scripts/test/ExpandedSoulPactTest.java` forces the chance to 100 and checks the room, the Wanderer, the heaps, the key and a save and reload. Its one false failure was an iron key inside a mimic, the test now looks there too. Copy that test for the next mod room that is rolled outside the special room pool.

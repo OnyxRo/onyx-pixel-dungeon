@@ -161,6 +161,13 @@ public abstract class RegularLevel extends Level {
 		if (Dungeon.shopOnLevel())
 			initRooms.add(new ShopRoom());
 
+		//Expanded SPD, now and then a locked soul pact room with the Wanderer, see ExpandedPD.soulPactRoom
+		Room soulPact = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.soulPactRoom();
+		if (soulPact != null){
+			initRooms.add(soulPact);
+			addItemToSpawn(new com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey(Dungeon.depth));
+		}
+
 		//force max special rooms and add one more for large levels
 		int specials = specialRooms(feeling == Feeling.LARGE);
 		if (com.shatteredpixel.shatteredpixeldungeon.LoreGoo.noItems()) specials = 0; //lore
