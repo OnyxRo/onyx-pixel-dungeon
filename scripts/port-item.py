@@ -93,10 +93,29 @@ def new_java():
     # only files that are new (??), never a game file that was merely edited
     return [l[3:].strip()[len(PK):] for l in out.split('\n') if l.startswith('??') and l.strip().endswith('.java') and l[3:].strip().startswith(PK)]
 
+def fix_prefixed_parent(path):
+    # Torment 2026-11-14. The mod's Bow clashed with ours, so port-prefix.py copied it as TormentBow first. The bows
+    # copied after it still said "extends Bow" with no import (same package in the mod). Point them at the one
+    # <Prefix>Parent in the same folder when Parent itself is not there and not imported.
+    src = rd(path)
+    m = re.search(r'\bextends\s+([A-Z]\w*)', src)
+    if not m: return False
+    parent = m.group(1)
+    d = os.path.dirname(path)
+    if os.path.exists(os.path.join(d, parent + '.java')): return False
+    if re.search(r'import\s+[\w.]+\.' + parent + r'\s*;', src): return False
+    cands = [f[:-5] for f in os.listdir(d) if f.endswith(parent + '.java') and re.match(r'[A-Z][a-z]+' + parent + r'\.java$', f)]
+    if len(cands) != 1: return False
+    src = src[:m.start(1)] + cands[0] + src[m.end(1):]
+    with open(path, 'w', encoding='utf-8', newline='') as fh: fh.write(src)
+    print('  ' + os.path.basename(path) + ' now extends ' + cands[0] + ' (the prefixed copy of ' + parent + ')')
+    return True
+
 def fix_all():
     n = 0
     for rel in new_java():
         if fix_file(ROOT + '/' + PK + rel): n += 1
+        if fix_prefixed_parent(ROOT + '/' + PK + rel): n += 1
     return n
 
 print('fixed drift in', fix_all(), 'files')

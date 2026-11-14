@@ -1107,6 +1107,7 @@ public abstract class Char extends Actor {
 		dmg = TowerChar.damageTaken(this, dmg, src); //tower
 		if (dmg >= 0) dmg = com.shatteredpixel.shatteredpixeldungeon.TooCruel.incomingDamage(this, dmg, src); //toocruel
 		if (dmg < 0) return;
+		com.shatteredpixel.shatteredpixeldungeon.TormentPD.onDamage(this, dmg, src); //torment, electroshock
 
 		if (!(src instanceof LifeLink || src instanceof Hunger) && buff(LifeLink.class) != null){
 			HashSet<LifeLink> links = buffs(LifeLink.class);

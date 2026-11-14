@@ -179,7 +179,10 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Try the Ringed PD rings. In the sandbox give yourself a ring of time traveler and a ring of take out and wear both. Walking should feel quicker, the time traveler ring's percent shows on its icon after you hit things, and a free meal message turns up now and then. Then visit the blacksmith with 1500 favor for the iron thimble
 - [ ] Try the Traveler. Start a Mage, beat Tengu (or use the sandbox) and pick the Traveler from the mask. You get a gnosis eye. Zap the staff at a monster, it now uses an elemental skill for 2 charges. Fire a wand of fire at something standing in water to see a reaction name pop up. When the eye shows 100, use its Elemental burst. The toggle action on the eye switches back to normal zaps
 - [ ] Try the Hacker. Pick him on the hero select screen. Tap the portable terminal and pick a monster, a number pops up and its health bar shrinks for good. Hit things to add more. Watch the temperature on the terminal's quickslot, at the limit it stops working until it cools. Try the Threshold Line challenge too, you start with 1000 gold that slowly drains
-- [ ] Port Torment PD (key `torment`, 4%). Bows and arrows, venom wands, new swords.
+- [x] Port Torment PD (key `torment`, 4%). Bows and arrows, venom wands, new swords.
+  - Done 2026-11-14 in one batch. Six bows with arrows, eleven melee weapons, the cobalt scythe, wand of plasma, experience belt, impulse and soporific, composite armor, electroshock and four monsters. The Archer hero is a separate task below
+- [ ] Try the Torment PD bows. In the sandbox give yourself an exact bow and equip it. You should get a quiver of arrows. Tap the bow and pick a monster to shoot, then walk over to pick some arrows back up. Try the double shortswords too, their menu switches between a fast and an accurate style
+- [ ] Port Torment PD's Archer hero (key `torment`). A fifth class from the mod, 15% more damage, starts with the old bow and 50 arrows, has its own sprite (`archer.png`) and class armor
 - [ ] Port Scorched PD (key `scorched`, 3%). Elemental spells, pistol, siege machine.
 - [ ] Port Survival PD (key `survival`, 3%). Yharnam level, mercenaries, second Caves boss.
 - [ ] Port Satori PD (key `satori`, 2%). Touhou theme, hallow level and boss.

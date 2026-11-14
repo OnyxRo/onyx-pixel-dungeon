@@ -1200,6 +1200,7 @@ public abstract class Mob extends Char {
 				}
 				exp = com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHero.killExp(this, exp); //rebluearchive
 				exp = com.shatteredpixel.shatteredpixeldungeon.ButteredArena.killExp(this, exp); //buttered
+				exp = com.shatteredpixel.shatteredpixeldungeon.TormentPD.killExp(exp, EXP, maxLvl); //torment, experience belt
 
 				if (exp > 0) {
 					Dungeon.hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(exp), FloatingText.EXPERIENCE);

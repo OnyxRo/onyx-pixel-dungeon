@@ -254,3 +254,5 @@ RingOfKungfu
 RingOfMagicshooting
 RingString
 OriginGem
+SeedPouch
+WandHolster

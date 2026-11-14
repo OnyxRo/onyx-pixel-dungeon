@@ -719,7 +719,10 @@ abstract public class Weapon extends KindOfWeapon {
 				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Hunting.class,
 				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Sting.class,
 				//xun, Xun's PD
-				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Peaceful.class
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Peaceful.class,
+				//torment, Torment PD
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Impulse.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Soporific.class
 		};
 
 		public static final Class<?>[] rare = new Class<?>[]{

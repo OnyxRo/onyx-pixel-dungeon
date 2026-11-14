@@ -877,6 +877,7 @@ public class Generator {
 			ChancelLoot.apply(); //Chancel PD's pavise, knobkerry, kpinga and four runestones
 			ExpandedLoot.apply(); //expanded, claymore, monkey fist, Spectronomicon and wooden spoon
 			RingedLoot.apply(); //ringed, Shard of Hunger
+			TormentLoot.apply(); //torment, bows, tier 6 and 7 weapons, wand of plasma, experience belt
 
 			for (Category cat : Category.values()){
 				if (cat.defaultProbs2 != null){
@@ -1020,6 +1021,8 @@ public class Generator {
 	private static Item randomForCategory( Category cat ) {
 		Item ringed = RingedLoot.ringFor(cat); //ringed, Ringed PD's four rings
 		if (ringed != null) return ringed;
+		Item arrows = TormentLoot.arrowsFor(cat); //torment, arrows while the hero has a bow
+		if (arrows != null) return arrows;
 		Item rbaGun = RBALoot.gunFor(cat); //rebluearchive, students with guns find guns
 		if (rbaGun != null) return rbaGun;
 		Item basis = com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.basisWandInstead(cat); //toocruelold, Nature Wands

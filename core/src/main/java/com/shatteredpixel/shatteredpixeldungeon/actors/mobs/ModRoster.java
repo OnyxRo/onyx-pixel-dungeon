@@ -925,6 +925,12 @@ public class ModRoster {
 		//Its own spawner put vipers in the prison and a slime with a ring very rarely anywhere.
 		add( "ringed", Viper.class, 0, 6, 9 );
 		add( "ringed", SlimeWithRing.class, 0, 1, 4 );
+		//torment, Torment PD has no worlds, so these only show in the sandbox list and the bestiary.
+		//Its spawner put cursed gnolls on floors 18 to 24 and the other three on its own floors 27 to 30.
+		add( "torment", AdvGnoll.class, 0, 22, 26 );
+		add( "torment", Crabor.class, 0, 22, 26 );
+		add( "torment", CursedGnoll.class, 0, 18, 24 );
+		add( "torment", Ratinator.class, 0, 22, 26 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */
