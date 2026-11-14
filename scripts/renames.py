@@ -29,6 +29,8 @@ def mod_package_dir(mod):
 SUMMONING_TALENTS = ('SPECIAL_DELIVERY|COLD_FRONT|ACUTENESS|HYPERSPACE|PERDERE_CRIMEN|SCRAP_BRAIN|WELCOME_TO_EARTH|THE_SANDSTORM|TIME_TOGETHER|DIRECTIVE|GOOD_INTENTIONS|LIFE_ON_AXIOM|UNSIGHTED|PLAGUEBRINGER|WILD_SORCERY|TOXIC_RELATIONSHIP|DOG_BREEDING|NUCLEAR_RAGE|SNIPER_PATIENCE|ARCANE_CLOAK|ARMORED_ARMADA|TIMEBENDING|LUST_AND_DUST|TOWER_OF_POWER|JUST_ONE_MORE_TILE|NEVER_GONNA_GIVE_YOU_UP|ASSASSINATION|QUICK_HANDS|BREAD_AND_CIRCUSES|COMET_FALL|SUFFERING_AWAY|DETERMINED|MY_SUNSHINE|OLYMPIC_SKILLS|REAL_KNIFE_MASTER|BLOOD_DRIVE|UNSETTLING_GAZE|SUPPORT_POTION|WITCHING_STRIKE|SILENCE_OF_LAMBS|BLESSING_OF_SANITY|GUIDANCE_FLAME|THAUMATURGY|SHARP_VISION|CHEMISTRY_DEGREE')
 
 RENAMES = [
+    # Smujb's YASD based mods (Powered PD) keep their code one level deeper, com.shatteredpixel.yasd.general
+    ('mod package three levels deep', r'com\.shatteredpixel\.yasd\.general\.', PKG + '.'),
     ('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
     # Shattered before 0.8 kept every asset name flat in Assets
     ('old flat sound names moved to Assets.Sounds', r'\bAssets\.SND_(\w+)', r'Assets.Sounds.\1'),

@@ -1603,6 +1603,10 @@ public enum Catalog {
 		ENCHANTMENTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.EnchantmentEnergy.class);
 		ENCHANTMENTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.EnchantmentEnergy2.class);
 
+		//items ported from powered
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.alcohol.Beer.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.alcohol.Whiskey.class);
+
 
 	}
 

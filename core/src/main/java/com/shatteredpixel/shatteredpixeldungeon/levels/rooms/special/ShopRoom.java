@@ -373,6 +373,7 @@ public class ShopRoom extends SpecialRoom {
 		//we can use a random long for the seed as it will be the same long every time
 		Random.pushGenerator(Random.Long());
 			itemsToSpawn.addAll(com.shatteredpixel.shatteredpixeldungeon.MusicImplant.shopItems()); //musicimplant, torches and wax
+			itemsToSpawn.addAll(com.shatteredpixel.shatteredpixeldungeon.PoweredPD.shopItems()); //powered, beer or whiskey
 			Random.shuffle(itemsToSpawn);
 			com.shatteredpixel.shatteredpixeldungeon.actors.XunHooks.improveShopItems(itemsToSpawn); //xun, gold member card
 		Random.popGenerator();

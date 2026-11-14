@@ -347,3 +347,8 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - One picture of one world from a worktree: `JAVA_TOOL_OPTIONS="-Donyx.gallery=<abs out> -Donyx.gallery.fromworld=N -Donyx.gallery.toworld=N -Donyx.gallery.wait=20" ./gradlew desktop:debug`. N is the world's index in WorldShuffle.WORLDS (count the .class lines). gallery.sh needs a desktop jar the worktree does not have.
 - An old 256x64 sheet goes through `scripts/convert-oldtiles.py OLD BASE OUT` in one step and maps walls, floor, water and doors right (checked on the Frozen Sewers picture).
 - Appending a world changes later seed rolls, so a seeded test can fail in a different world. Read the failure for the level class before blaming the new world.
+
+## Rework mods (2026-11-13, Powered PD)
+
+- Smujb's YASD mods (Powered PD, key `powered`) keep code in `com.shatteredpixel.yasd.general`. `renames.py` rewrites that package now. Their "easy" weapons and armor (Basic, Blunt, Sharp, BasicArmor and so on) are tierless stand ins for Shattered's own gear, and their rings and stat potions feed a power, focus and perception system this game lacks. Skip them, port the monsters and the self contained items, and turn morale effects into something Shattered has (Powered's drinks now clear fear).
+- A mod difficulty setting fits as a `GameModes` group (see `PoweredPD`), scaling health in `Mob.onAdd` beside the Ascension and Too Cruel hooks.

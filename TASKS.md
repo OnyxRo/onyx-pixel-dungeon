@@ -155,7 +155,8 @@ The cloud routine does the first unchecked task and checks it off. Smallest firs
 
 Onyx's order. Finish one mod (port, check, commit) before starting the next, to keep usage down. Repos are in `scripts/mods.txt`.
 
-- [ ] Port Powered PD (key `powered`, about 9% the size of Shattered). Smujb's rework, elements and a custom game setup. Skip what newer Cursed PD would bring.
+- [x] Port Powered PD (key `powered`, about 9% the size of Shattered). Smujb's rework, elements and a custom game setup. Skip what newer Cursed PD would bring. Done 2026-11-13. Jellyfish, shop guardians, beer and whiskey, and its difficulty as game modes. The rest is its own weapon and stat system, see `docs/game-notes.md`
+- [ ] Try Powered PD in play. Turn on Powered Shops in Game modes, rob a shop and see the four golden guardians rise. Drink a beer and check the stumbling feels fair. Look for jellyfish in piranha pools from floor 4
 - [ ] Port what the original Too Cruel PD has beyond Trials (key `toocruelold`, 9%). TriWands, Zealot mob, blackjack room, dance floor.
 - [ ] Port Chancel PD (key `chancel`, 9%). Bows, new scrolls, cloud and crab monsters.
 - [ ] Port Arknights PD (key `arknights`, 8%). Arknights operators with skill trees, sniper rifle, shotgun. Early and unfinished.

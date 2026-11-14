@@ -152,6 +152,7 @@ public class GameModes {
 		ElementalPD.register(); //elemental
 		RemixedLayout.register(); //reremixed
 		BlueArchiveModes.register(); //bluearchive and rebluearchive, students only
+		PoweredPD.register(); //powered
 	}
 
 	//other ports add their modes here, Too Cruel's modifiers among them

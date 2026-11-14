@@ -1277,6 +1277,7 @@ public class Assets {
 		public static final String NEURON = "sprites/devoted/Neuron.png"; //ported, devoted
 		public static final String NEURON_SENTRY = "sprites/devoted/neuron_sentry.png"; //ported, devoted
 		public static final String LAVA_PIRANHA = "sprites/devoted/lava_piranha.png"; //ported, devoted
+		public static final String POWERED_JELLYFISH = "sprites/powered/jellyfish.png"; //ported, powered
 		public static final String FURNACEGOLEM = "sprites/devoted/furnace_golem.png"; //ported, devoted
 		public static final String FROGEAT = "sprites/devoted/Frogeat.png"; //ported, devoted
 		public static final String ESSENCE = "sprites/devoted/Vel-Essence.png"; //ported, devoted

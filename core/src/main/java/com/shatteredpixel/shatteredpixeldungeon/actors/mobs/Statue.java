@@ -88,6 +88,11 @@ public class Statue extends Mob {
 	public Weapon weapon(){
 		return weapon;
 	}
+
+	//Powered PD's shop guardians keep their weapons
+	protected boolean dropsWeapon(){
+		return true;
+	}
 	
 	private static final String WEAPON	= "weapon";
 	
@@ -171,7 +176,7 @@ public class Statue extends Mob {
 	public void die( Object cause ) {
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.onStatueDie(this, this instanceof com.shatteredpixel.shatteredpixeldungeon.levels.traps.GuardianTrap.Guardian); //transformation, Wealth Statue
 		//silently duplicated in this case, so don't drop original weapon
-		if (buff(Corrupting.CorruptingTracker.class) == null) {
+		if (buff(Corrupting.CorruptingTracker.class) == null && dropsWeapon()) {
 			weapon.identify(false);
 			Dungeon.level.drop(weapon, pos).sprite.drop();
 		}

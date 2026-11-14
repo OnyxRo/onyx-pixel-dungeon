@@ -492,6 +492,8 @@ public class ItemSpriteSheet {
 	public static final int DOGSTICK = xy(4, 60);
 	public static final int FISHSKELETON = xy(5, 60);
 	public static final int WOODEN_BOOMERANG = MOD_ITEMS+1;
+	public static final int BEER = xy(11, 66);
+	public static final int WHISKEY = xy(12, 66);
 	public static final int WAND_ACID = xy(9, 66);
 	public static final int WAND_POISON = xy(10, 66);
 	public static final int AIR_FRAGMENT = xy(1, 341);
@@ -1723,6 +1725,8 @@ public class ItemSpriteSheet {
 		assignItemRect(DOGSTICK, 11, 15);
 		assignItemRect(FISHSKELETON, 16, 16);
 		assignItemRect(WOODEN_BOOMERANG, 12, 12);
+		assignItemRect(BEER, 12, 15);
+		assignItemRect(WHISKEY, 14, 15);
 		assignItemRect(WAND_ACID, 15, 15);
 		assignItemRect(WAND_POISON, 15, 15);
 		assignItemRect(AIR_FRAGMENT, 16, 15);

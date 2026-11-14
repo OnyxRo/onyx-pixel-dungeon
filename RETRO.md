@@ -222,3 +222,6 @@ An edited headless test ran stale after fastjavac, because fastjavac builds only
 
 ## 2026-11-13 Shattered Ice Dungeon, the Frozen Sewers
 A worktree has no desktop jar, and the main checkout's jar cannot be read from an isolated worktree agent, so gallery.sh failed with ClassNotFoundException. Running `./gradlew desktop:debug` with the tour settings in JAVA_TOOL_OPTIONS (onyx.gallery, onyx.gallery.fromworld=N, onyx.gallery.toworld=N) took one picture of the new world in about four minutes. Adding a world shifted seed 21's floor 3 into Maintenance Deck, which showed the Goo lore mode still got a special room on large floors and secret rooms. RegularLevel now zeroes both, and GameModesTest prints the level class and items when loot is found.
+
+## 2026-11-13 Powered PD
+The item copier left every `com.shatteredpixel.yasd.general` import as it was, because the package rule only knew two level mod packages, so the first copy came out with 55 errors. `renames.py` now rewrites the YASD package. Most of the mod is its own rework of weapons, stats and elements, so the report listed many easy classes that are only stand ins for Shattered weapons. Reading the generic weapon classes for a minute settled it, and the notes say so for Smujb's later mods.

@@ -220,6 +220,7 @@ public abstract class Mob extends Char {
 			HT = Math.round(HT * AscensionChallenge.statModifier(this));
 			HP = Math.round(HT * percent);
 			com.shatteredpixel.shatteredpixeldungeon.TooCruel.mobFirstAdded(this); //toocruel
+			com.shatteredpixel.shatteredpixeldungeon.PoweredPD.mobFirstAdded(this); //powered, difficulty
 			firstAdded = false;
 		}
 	}

@@ -216,6 +216,8 @@ public class Piranha extends Mob {
 				return new Goldfish();
 			} else if (rand < 0.3f) {
 				return new Perch();
+			} else if (rand < 0.4f && Dungeon.depth > 3) {
+				return new JellyFish(); //Powered PD
 			} else {
 				return new Piranha();
 			}

@@ -847,6 +847,7 @@ public abstract class Char extends Actor {
 		if (attacker.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Gotted.class) != null) acuRoll *= 0.9f;
 		if (attacker.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ketchup.class) != null) acuRoll *= 1.5f;
 		if (attacker.buff(Cursed.class) != null) acuRoll *= 0.9f;
+		acuRoll *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drunk.factor(attacker); //powered
 		for (ChampionEnemy buff : attacker.buffs(ChampionEnemy.class)){
 			acuRoll *= buff.evasionAndAccuracyFactor();
 		}
@@ -866,6 +867,7 @@ public abstract class Char extends Actor {
 		if (defender.buff( com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.LeanyElixir.Lean.class) != null) defRoll *= 1.5f; //Community PD
 		if (defender.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Gotted.class) != null) defRoll *= 1.1f;
 		if (defender.buff(Cursed.class) != null) defRoll *= 0.7f;
+		defRoll *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drunk.factor(defender); //powered
 		for (ChampionEnemy buff : defender.buffs(ChampionEnemy.class)){
 			defRoll *= buff.evasionAndAccuracyFactor();
 		}
@@ -1745,7 +1747,8 @@ public abstract class Char extends Actor {
 	public void move( int step, boolean travelling ) {
 
 		if (travelling && Dungeon.level.adjacent( step, pos ) && (buff( Vertigo.class ) != null
-				|| buff( com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.LeanyElixir.Lean.class ) != null)) { //Community PD, lean staggers like vertigo
+				|| buff( com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.LeanyElixir.Lean.class ) != null //Community PD, lean staggers like vertigo
+				|| com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drunk.stumbles(this))) { //powered
 			sprite.interruptMotion();
 			int newPos = pos + PathFinder.NEIGHBOURS8[Random.Int( 8 )];
 			if (!(Dungeon.level.passable[newPos] || Dungeon.level.avoid[newPos])

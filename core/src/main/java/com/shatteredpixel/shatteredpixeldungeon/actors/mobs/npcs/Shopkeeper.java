@@ -195,6 +195,7 @@ public class Shopkeeper extends NPC {
 			sprite.killAndErase();
 			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
 		}
+		com.shatteredpixel.shatteredpixeldungeon.PoweredPD.shopkeeperFled(pos); //powered, shop guardians
 	}
 	
 	@Override
