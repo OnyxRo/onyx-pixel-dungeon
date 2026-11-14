@@ -1679,6 +1679,11 @@ public class GameScene extends PixelScene {
 						link.updateVisibility();
 					}
 				}
+				if (mob instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongGhoul){ //expanded
+					for (com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongGhoul.GhoulLifeLink link : mob.buffs(com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongGhoul.GhoulLifeLink.class)){
+						link.updateVisibility();
+					}
+				}
 			}
 		}
 	}

@@ -64,7 +64,7 @@ public class HighGrass {
 					|| ((Hero) ch).heroClass.is(HeroClass.ADVENTURER) || ((Hero) ch).heroClass == HeroClass.BA_MIYU || ((Hero) ch).heroClass == HeroClass.RBA_MIYU || ((Hero) ch).subClass.is(com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.SPECIALIST))){
 				//Do nothing
 				freezeTrample = true;
-			} else {
+			} else if (!(ch instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongSnake)) { //expanded, talented snakes leave the grass standing
 				Level.set(pos, Terrain.GRASS);
 			}
 			
@@ -76,7 +76,7 @@ public class HighGrass {
 				}
 				Level.set(pos, Terrain.FURROWED_GRASS);
 				freezeTrample = true;
-			} else {
+			} else if (!(ch instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongSnake)) { //expanded, talented snakes leave the grass standing
 				Level.set(pos, Terrain.GRASS);
 			}
 			

@@ -47,6 +47,7 @@ public class ScrollOfDread extends ExoticScroll {
 
 		for (Mob mob : Dungeon.level.mobs.toArray( new Mob[0] )) {
 			if (mob.alignment != Char.Alignment.ALLY && Dungeon.level.heroFOV[mob.pos]) {
+				if (mob instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongDemonSpawner) { ((com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongDemonSpawner)mob).triggerReflect(this); } //expanded
 				if (!mob.isImmune(Dread.class)){
 					Buff.affect( mob, Dread.class ).object = curUser.id();
 				} else {

@@ -562,6 +562,8 @@ public abstract class Char extends Actor {
 				}
 			}
 
+			dmg = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.attackDamage(this, enemy, dmg); //expanded, talented enemies' buffs
+
 			Berserk berserk = buff(Berserk.class);
 			if (berserk != null) dmg = berserk.damageFactor(dmg);
 
@@ -651,6 +653,7 @@ public abstract class Char extends Actor {
 				if (enemy.buff(Vulnerable.class) != null) {
 					effectiveDamage *= 1.33f;
 				}
+				effectiveDamage = Math.round(effectiveDamage * com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.takenFactor(enemy)); //expanded, blue shaman blessing
 				effectiveDamage = com.shatteredpixel.shatteredpixeldungeon.PolishedPD.brittleTaken(enemy, effectiveDamage); //polished, Brittle
 
 				effectiveDamage = attackProc(enemy, effectiveDamage);
@@ -848,6 +851,7 @@ public abstract class Char extends Actor {
 		if (attacker.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ketchup.class) != null) acuRoll *= 1.5f;
 		if (attacker.buff(Cursed.class) != null) acuRoll *= 0.9f;
 		acuRoll *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drunk.factor(attacker); //powered
+		acuRoll *= com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.rollFactor(attacker); //expanded, purple shaman blessing
 		for (ChampionEnemy buff : attacker.buffs(ChampionEnemy.class)){
 			acuRoll *= buff.evasionAndAccuracyFactor();
 		}
@@ -868,6 +872,7 @@ public abstract class Char extends Actor {
 		if (defender.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Gotted.class) != null) defRoll *= 1.1f;
 		if (defender.buff(Cursed.class) != null) defRoll *= 0.7f;
 		defRoll *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drunk.factor(defender); //powered
+		defRoll *= com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.rollFactor(defender); //expanded, purple shaman blessing
 		for (ChampionEnemy buff : defender.buffs(ChampionEnemy.class)){
 			defRoll *= buff.evasionAndAccuracyFactor();
 		}
@@ -992,6 +997,7 @@ public abstract class Char extends Actor {
 	public float speed() {
 		float speed = baseSpeed;
 		if ( buff( Cripple.class ) != null ) speed /= 2f;
+		speed *= com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.speedFactor(this); //expanded, sticky slime
 		if ( buff( Stamina.class ) != null) speed *= 1.5f;
 		speed *= com.shatteredpixel.shatteredpixeldungeon.LoreGoo.speed(this); //lore, Slippery Slime
 		if ( buff( Adrenaline.class ) != null) speed *= 2f;
@@ -1616,6 +1622,7 @@ public abstract class Char extends Actor {
 		} else if (buff( Chill.class ) != null) {
 			timeScale *= buff( Chill.class ).speedFactor();
 		}
+		timeScale *= com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.timeFactor(this); //expanded, swarm poison fever
 		if (buff( Speed.class ) != null) {
 			timeScale *= 2.0f;
 		}
@@ -1858,6 +1865,7 @@ public abstract class Char extends Actor {
 		}
 		if (glyphLevel(Brimstone.class) >= 0){
 			immunes.add(Burning.class);
+			immunes.add(com.shatteredpixel.shatteredpixeldungeon.expanded.actors.buffs.DemonicFire.class); //expanded
 		}
 		XunHooks.addImmunities(this, immunes); //xun, frost glyph
 		

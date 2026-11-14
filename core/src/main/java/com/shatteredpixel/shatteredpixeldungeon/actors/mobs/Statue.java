@@ -230,7 +230,7 @@ public class Statue extends Mob {
 		if (Random.Float() < altChance){
 			statue = new ArmoredStatue();
 		} else {
-			statue = new Statue();
+			statue = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.statue(new Statue()); //expanded, talented enemies
 		}
 
 		//calls to RNG vary based on statue type, which is influenced by rat skull

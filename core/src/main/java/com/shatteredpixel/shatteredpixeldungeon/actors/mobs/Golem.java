@@ -98,8 +98,8 @@ public class Golem extends Mob {
 	}
 
 	private boolean teleporting = false;
-	private int selfTeleCooldown = 0;
-	private int enemyTeleCooldown = 0;
+	protected int selfTeleCooldown = 0; //expanded, protected for the talented golem
+	protected int enemyTeleCooldown = 0;
 
 	private static final String TELEPORTING = "teleporting";
 	private static final String SELF_COOLDOWN = "self_cooldown";
@@ -182,7 +182,7 @@ public class Golem extends Mob {
 		enemyTeleCooldown = 20;
 	}
 
-	private boolean canTele(int target){
+	protected boolean canTele(int target){ //expanded, protected for the talented golem
 		if (enemyTeleCooldown > 0) return false;
 		PathFinder.buildDistanceMap(target, BArray.not(Dungeon.level.solid, null), Dungeon.level.distance(pos, target)+1);
 		//zaps can go around blocking terrain, but not through it
@@ -191,6 +191,7 @@ public class Golem extends Mob {
 		}
 		return true;
 	}
+
 
 	private class Wandering extends Mob.Wandering{
 

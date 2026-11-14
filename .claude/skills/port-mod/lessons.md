@@ -372,3 +372,7 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - To rerun the rename table on files already copied, use `python -I scripts/renames.py File.java ...`, never a one off helper.
 - A mod whose heroes are Shattered's classes rebuilt in place (Chen is the Warrior, Exusiai the Huntress) and whose guns are hero skills, not items, has no hero class to port. Check `HeroClass` for new enum values before planning a hero batch.
 - A mod whose `Assets` sprite constants were not copied (port-copier stops when the compile fails) needs them added by hand next to the last ported mod's constants, with the sheets copied to `sprites/<key>/`.
+
+## Mods with their own package folder (2026-11-14, Expanded SPD)
+- When a mod keeps all its classes under one folder of its own (`shatteredpixeldungeon/expanded/...`), copy that folder straight across under the same package. No renames are needed and nothing clashes. Give its English text its own bundle (`messages/<key>/<key>.properties` plus a line in `Messages.prop_files`) instead of merging into actors.properties.
+- A mod "challenge" whose window says coming soon may never be wired to spawning (Expanded's talented enemies). Check where the classes are created before assuming a hook exists, and turn it into a game mode.

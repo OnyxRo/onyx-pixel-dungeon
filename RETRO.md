@@ -234,3 +234,6 @@ The copier followed `GasBlob` and the scrolls into the mod's geyser system (22 a
 
 ## 2026-11-14 Arknights PD
 The same empty file trap as Chancel. A helper that called `renames.apply` and got a tuple crashed after opening the file for writing, and wiped `BlackwaterOriginiumSlug.java`. `scripts/renames.py` now runs on files directly (`python -I scripts/renames.py File.java ...`) and builds the new text before it opens anything, so no more one off helpers for that. `add-renames.py` again put the new row in the SPS list, pass `--before="('mod package name is not ours'"`. A `sed -i` on actors.properties turned the whole file to LF, fixed back to CRLF with Python. Most of the 84 errors were the mod's own damage system (`damageRoll(Char, boolean)`, multi hit and reflect), one rename row and one scripted method drop cleared them.
+
+## 2026-11-14 Expanded SPD, batch 1
+The mod keeps every new class under its own `expanded/` package, so mod-report.py filed 70 of 71 classes as "other" and listed none, and a per-file `find` loop to list them timed out. `mod-report.py` now sorts classes inside a mod's own top folder by the path below it. Listing new classes by basename with `join` on two sorted `find -printf "%f"` lists takes a second.

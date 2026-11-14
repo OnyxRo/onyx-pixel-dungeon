@@ -216,6 +216,7 @@ public class Assets {
 		public static final String SCENES   = "messages/scenes/scenes";
 		public static final String UI       = "messages/ui/ui";
 		public static final String WINDOWS  = "messages/windows/windows";
+		public static final String EXPANDED = "messages/expanded/expanded"; //expanded
 	}
 
 	public static class Music {
@@ -541,6 +542,7 @@ public class Assets {
 		public static final String SCAN     = "sounds/scan.mp3";
 		public static final String SHEEP    = "sounds/sheep.mp3";
 		public static final String MINE    = "sounds/mine.mp3";
+		public static final String RIPPER_SCREAM = "sounds/ripper_scream.mp3"; //ported, expanded
 
 		//Devoted Pixel Dungeon
 		public static final String DIG = "sounds/devoted_digging.mp3";
@@ -689,6 +691,14 @@ public class Assets {
 	}
 
 	public static class Sprites {
+		public static final String INCUBUS         = "sprites/expanded/incubus.png"; //ported, expanded
+		public static final String STRONG_MONK     = "sprites/expanded/strong_monk.png"; //ported, expanded
+		public static final String STRONG_SKELETON = "sprites/expanded/strong_skeleton.png"; //ported, expanded
+		public static final String STRONG_RIPPER   = "sprites/expanded/strong_ripper.png"; //ported, expanded
+		public static final String STRONG_WARLOCK  = "sprites/expanded/strong_warlock.png"; //ported, expanded
+		public static final String STRONG_PIRANHA  = "sprites/expanded/strong_piranha.png"; //ported, expanded
+		public static final String WEAK_WRAITH     = "sprites/expanded/weak_wraith.png"; //ported, expanded
+		public static final String GOLDEN_SKELETON = "sprites/expanded/golden_skeleton.png"; //ported, expanded
 		public static final String TILES_SEWERS = "sprites/sps/tiles0.png"; //ported, sps
 		public static final String ZOT = "sprites/sps/zot.png"; //ported, sps
 		public static final String TILES_VAULT = "sprites/sps/tiles_vault.png"; //ported, sps

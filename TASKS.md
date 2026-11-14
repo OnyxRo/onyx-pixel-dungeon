@@ -166,6 +166,10 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Look at Arknights PD's monsters. In the sandbox monster list pick the Dublinn scout, the touch of the Sanguinarch and the Sarkaz engineering drone and check they fight the way their descriptions say
 - [ ] Port Arknights PD's Sarkaz centurion, its floor 5 boss (`SarkazCenturion`, 394 lines, `SewerBossLevel` summons slugs and scouts), as a boss floor like the Devoted bosses
 - [ ] Port Expanded SPD (key `expanded`, 6%). Stronger versions of every regular monster, soul pact rooms.
+  - Batch 1 done 2026-11-14. The 22 talented enemies as the Talented Enemies game mode, the golden skeleton as a rare prison skeleton, the energy slime in the sandbox
+  - Batch 2 left. Its foods, claymore, monkey fist, Spectronomicon, vitality glyph and wooden spoon, see `build/expanded/handoff.md` and PORTING.md
+  - Batch 3 left. Soul pact rooms with the wandering imp
+- [ ] Try Talented Enemies. Turn it on in Game modes, start a run and read a few monster descriptions, each says its new ability at the end. Shamans should bless their friends and golems should seal doors
 - [ ] Port Ringed PD (key `ringed`, 4%). New rings, elemental buffs, traveler spells.
 - [ ] Port Torment PD (key `torment`, 4%). Bows and arrows, venom wands, new swords.
 - [ ] Port Scorched PD (key `scorched`, 3%). Elemental spells, pistol, siege machine.

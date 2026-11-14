@@ -110,7 +110,7 @@ public class RipperDemon extends Mob {
 		leapCooldown = bundle.getFloat(LEAP_CD);
 	}
 
-	private int lastEnemyPos = -1;
+	protected int lastEnemyPos = -1; //expanded, protected for the talented ripper
 
 	@Override
 	protected boolean act() {
@@ -163,7 +163,7 @@ public class RipperDemon extends Mob {
 		Dungeon.level.occupyCell(RipperDemon.this);
 		next();
 	}
-	private float leapCooldown = 0;
+	protected float leapCooldown = 0; //expanded, protected for the talented ripper
 
 	public class Hunting extends Mob.Hunting {
 

@@ -890,6 +890,36 @@ public class ModRoster {
 		add( "arknights", BlackwaterOriginiumSlug.class, 0, 2, 4 );
 		add( "arknights", DublinnHeavyDefender.class, 0, 2, 4 );
 		add( "arknights", SarkazSniper.class, 0, 2, 4 );
+		//expanded, Expanded SPD has no worlds. The talented enemies replace the normal ones under its Talented enemies
+		//game mode (ExpandedPD), the golden skeleton is a rare prison skeleton, the energy slime is sandbox only
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.GoldenSkeleton.class, 0, 6, 9 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.EnergySlime.class, 0, 2, 4 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongRat.class, 0, 1, 4 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongSnake.class, 0, 1, 4 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongGnoll.class, 0, 2, 4 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongSwarm.class, 0, 3, 6 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongCrab.class, 0, 3, 4 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongSlime.class, 0, 4, 4 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongSkeleton.class, 0, 6, 9 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongThief.class, 0, 6, 9 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongGuard.class, 0, 7, 9 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongBrute.class, 0, 11, 14 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongShaman.RedShaman.class, 0, 11, 14 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongShaman.BlueShaman.class, 0, 11, 14 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongShaman.PurpleShaman.class, 0, 11, 14 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongDM200.class, 0, 12, 14 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongGhoul.class, 0, 16, 19 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongElemental.StrongFireElemental.class, 0, 16, 19 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongElemental.StrongFrostElemental.class, 0, 16, 19 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongElemental.StrongShockElemental.class, 0, 16, 19 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongMonk.class, 0, 17, 19 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongWarlock.class, 0, 17, 19 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongGolem.class, 0, 18, 19 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongRipperDemon.class, 0, 21, 24 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongEye.class, 0, 22, 24 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongDemonSpawner.class, 0, 21, 24 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongStatue.class, 0, 1, 26 );
+		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongPiranha.class, 0, 1, 26 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

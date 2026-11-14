@@ -65,7 +65,14 @@ new = {rel: f for rel, f in theirs.items() if rel not in ours and not our_names.
 by_name = collections.defaultdict(list)
 for rel in theirs: by_name[os.path.basename(rel)[:-5]].append(rel)
 
+KNOWN_TOP = ('actors/', 'sprites/', 'items/', 'levels/', 'windows/', 'ui/', 'effects/', 'scenes/', 'plants/', 'journal/', 'messages/', 'mechanics/', 'utils/', 'tiles/')
+
 def kind(rel):
+    #a mod that keeps all its new classes under its own folder (Expanded SPD's expanded/actors/mobs/...)
+    #is sorted by the path inside that folder, otherwise every class lands in 'other' (2026-11-14)
+    parts = rel.split('/')
+    if len(parts) > 2 and not rel.startswith(KNOWN_TOP) and (parts[1] + '/') in KNOWN_TOP:
+        rel = '/'.join(parts[1:])
     if rel.startswith('actors/mobs/npcs/'): return 'npcs'
     if rel.startswith('actors/mobs/'): return 'monsters'
     if rel.startswith('sprites/'): return 'sprites'

@@ -47,7 +47,7 @@ public class DemonSpawnerRoom extends SpecialRoom {
 		Door door = entrance();
 		door.set(Door.Type.UNLOCKED); //cannot be hidden randomly under any circumstance
 
-		DemonSpawner spawner = new DemonSpawner();
+		DemonSpawner spawner = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.spawner(); //expanded, talented enemies
 		spawner.pos = cx + cy * level.width();
 		Statistics.spawnersAlive++;
 		spawner.spawnRecorded = true;

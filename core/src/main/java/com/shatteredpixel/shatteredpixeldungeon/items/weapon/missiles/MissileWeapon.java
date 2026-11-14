@@ -535,7 +535,8 @@ abstract public class MissileWeapon extends Weapon {
 		decrementDurability();
 		if (durability > 0 && !spawnedForEffect){
 			//ALL projectiles stick to the vault boss elemental, as it has custom logic for it
-			boolean doesStick = sticky || enemy instanceof VaultBossElemental;
+			boolean doesStick = sticky || enemy instanceof VaultBossElemental
+					|| enemy instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongElemental.StrongFrostElemental; //expanded
 			//attempt to stick the missile weapon to the enemy, just drop it if we can't.
 			if (doesStick && enemy != null && enemy.isActive() && enemy.alignment != Char.Alignment.ALLY){
 				PinCushion p = Buff.affect(enemy, PinCushion.class);

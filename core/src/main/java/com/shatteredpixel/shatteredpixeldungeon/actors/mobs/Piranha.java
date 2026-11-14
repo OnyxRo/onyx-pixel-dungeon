@@ -74,6 +74,7 @@ public class Piranha extends Mob {
 				sprite.emitter().burst(Speck.factory( Speck.JET ), 10);
 			}
 			dieOnLand();
+			if (this instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongPiranha) return super.act(); //expanded
 			return true;
 		} else {
 			return super.act();
@@ -219,7 +220,7 @@ public class Piranha extends Mob {
 			} else if (rand < 0.4f && Dungeon.depth > 3) {
 				return new JellyFish(); //Powered PD
 			} else {
-				return new Piranha();
+				return com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.piranha(new Piranha()); //expanded, talented enemies
 			}
 		}
 	}

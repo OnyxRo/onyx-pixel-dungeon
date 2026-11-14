@@ -154,6 +154,7 @@ public class GameModes {
 		BlueArchiveModes.register(); //bluearchive and rebluearchive, students only
 		PoweredPD.register(); //powered
 		TooCruelOld.register(); //toocruelold
+		ExpandedPD.register(); //expanded
 	}
 
 	//other ports add their modes here, Too Cruel's modifiers among them

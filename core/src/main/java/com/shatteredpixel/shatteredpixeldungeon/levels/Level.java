@@ -718,10 +718,12 @@ public abstract class Level implements Bundlable {
 			//Community PD has no worlds, its monsters join any floor (level feelings, rare alts)
 			if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CommunitySpawner.adjust(mobsToSpawn, this);
 			com.shatteredpixel.shatteredpixeldungeon.TrapDungeon.adjust(mobsToSpawn, this); //trap dungeon game mode
+			com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.adjust(mobsToSpawn); //expanded, golden skeleton and talented enemies
 		}
 
 		Mob m = Reflection.newInstance(mobsToSpawn.remove(0));
 		ChampionEnemy.rollForChampion(m);
+		if (m instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongSkeleton) com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongSkeleton.rollForWeapon(m); //expanded
 		if (m.buff(ChampionEnemy.class) == null) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BAQuestEnemy.rollForQuest(m); //bluearchive
 		com.shatteredpixel.shatteredpixeldungeon.RBAHooks.rollForQuest(m); //rebluearchive
 		return m;
@@ -1661,7 +1663,8 @@ public abstract class Level implements Bundlable {
 				if ((c instanceof Hero && ((Hero) c).subClass.is(HeroSubClass.WARDEN)) || com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHero.seesThroughGrass(c) //bluearchive
 						|| com.shatteredpixel.shatteredpixeldungeon.RBAHooks.seesThroughGrass(c) //rebluearchive, Miyu
 						|| (c instanceof Hero && ((Hero) c).pointsInTalent(Talent.MECHANICAL_GOGGLES) >= 2)
-						|| c instanceof YogFist.SoiledFist || c instanceof GnollGeomancer) {
+						|| c instanceof YogFist.SoiledFist || c instanceof GnollGeomancer
+						|| c instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongSnake) { //expanded
 					if (blocking == null) {
 						System.arraycopy(Dungeon.level.losBlocking, 0, modifiableBlocking, 0, modifiableBlocking.length);
 						blocking = modifiableBlocking;
