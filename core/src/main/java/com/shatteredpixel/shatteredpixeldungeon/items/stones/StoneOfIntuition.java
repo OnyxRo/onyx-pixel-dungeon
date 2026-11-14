@@ -57,6 +57,13 @@ public class StoneOfIntuition extends InventoryStone {
 
 	@Override
 	protected boolean usableOnItem(Item item) {
+		//ringed, Runestone Confusion lets the stone work on anything with something left to identify
+		if (Dungeon.hero != null && Dungeon.hero.hasTalent(Talent.RUNESTONE_CONFUSION)){
+			if (hasUpgradeInfo(item) && (!item.levelKnown || !item.cursedKnown)) return true;
+			if (hasHiddenType(item) && !typeKnown(item)) return true;
+			return item instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand
+					&& !((com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand) item).curChargeKnown;
+		}
 		if (item instanceof Ring){
 			return !((Ring) item).isKnown();
 		} else if (item instanceof Potion){
@@ -70,8 +77,80 @@ public class StoneOfIntuition extends InventoryStone {
 	@Override
 	protected void onItemSelected(Item item) {
 
+		if (Dungeon.hero != null && Dungeon.hero.hasTalent(Talent.RUNESTONE_CONFUSION)){ //ringed
+			hackConfuse(item);
+			return;
+		}
 		GameScene.show( new WndGuess(item));
-		
+
+	}
+
+	//ringed, Runestone Confusion. No guessing, each unknown piece (level, curse, type, wand charges) has its own
+	//chance, 10% or 20%, plus 5% or 10% for each piece that does not apply
+	private static boolean hasUpgradeInfo(Item item){
+		return item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand
+				|| item instanceof Ring
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
+	}
+
+	private static boolean hasHiddenType(Item item){
+		return item instanceof Ring || item instanceof Potion || item instanceof Scroll;
+	}
+
+	private static boolean typeKnown(Item item){
+		if (item instanceof Ring) return ((Ring) item).isKnown();
+		if (item instanceof Potion) return ((Potion) item).isKnown();
+		if (item instanceof Scroll) return ((Scroll) item).isKnown();
+		return true;
+	}
+
+	private void hackConfuse(Item item){
+		int points = Dungeon.hero.pointsInTalent(Talent.RUNESTONE_CONFUSION);
+		boolean isWand = item instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
+		int nonApplicable = 0;
+		if (!hasUpgradeInfo(item) || item.levelKnown) nonApplicable++;
+		if (!hasUpgradeInfo(item) || item.cursedKnown) nonApplicable++;
+		if (!hasHiddenType(item) || typeKnown(item)) nonApplicable++;
+		if (!isWand || ((com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand) item).curChargeKnown) nonApplicable++;
+		int chance = points * 10 + nonApplicable * points * 5;
+
+		boolean any = false;
+		if (hasUpgradeInfo(item) && !item.levelKnown && com.watabou.utils.Random.Int(100) < chance){
+			item.levelKnown = true; any = true;
+		}
+		if (hasUpgradeInfo(item) && !item.cursedKnown && com.watabou.utils.Random.Int(100) < chance){
+			item.cursedKnown = true; any = true;
+		}
+		if (hasHiddenType(item) && !typeKnown(item) && com.watabou.utils.Random.Int(100) < chance){
+			if (item instanceof Ring) ((Ring) item).setKnown();
+			else if (item instanceof Potion) ((Potion) item).setKnown();
+			else if (item instanceof Scroll) ((Scroll) item).setKnown();
+			any = true;
+		}
+		if (isWand && !((com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand) item).curChargeKnown && com.watabou.utils.Random.Int(100) < chance){
+			((com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand) item).curChargeKnown = true; any = true;
+		}
+
+		if (any){
+			Item.updateQuickslot();
+			GLog.p( Messages.get(this, "confused") );
+			if (curUser.sprite != null && curUser.sprite.parent != null) curUser.sprite.parent.add( new Identification( curUser.sprite.center().offset( 0, -16 ) ) );
+		} else {
+			GLog.w( Messages.get(this, "confused_fail") );
+		}
+
+		if (!anonymous) {
+			Catalog.countUse(StoneOfIntuition.class);
+			if (curUser.buff(IntuitionUseTracker.class) == null) {
+				Buff.affect(curUser, IntuitionUseTracker.class);
+			} else {
+				curItem.detach(curUser.belongings.backpack);
+				curUser.buff(IntuitionUseTracker.class).detach();
+			}
+			Talent.onRunestoneUsed(curUser, curUser.pos, StoneOfIntuition.class);
+		}
 	}
 
 	@Override

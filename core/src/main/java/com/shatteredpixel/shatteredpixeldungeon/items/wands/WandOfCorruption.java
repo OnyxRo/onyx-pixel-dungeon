@@ -282,4 +282,16 @@ public class WandOfCorruption extends Wand {
 		particle.shuffleXY(1f);
 	}
 
+
+	//ringed, Fancy Invasion picks one of these for a hacked enemy
+	public static Class<? extends FlavourBuff> randomMinorDebuff(Char target){
+		HashMap<Class<? extends Buff>, Float> debuffs = new HashMap<>(MINOR_DEBUFFS);
+		for (Buff existing : target.buffs()){
+			if (debuffs.containsKey(existing.getClass())) debuffs.put(existing.getClass(), 0f);
+		}
+		for (Class<? extends Buff> toAssign : debuffs.keySet()){
+			if (debuffs.get(toAssign) > 0 && target.isImmune(toAssign)) debuffs.put(toAssign, 0f);
+		}
+		return (Class<? extends FlavourBuff>) Random.chances(debuffs);
+	}
 }

@@ -246,3 +246,11 @@ ScrollOfCleansing
 StoneOfPreservation
 StoneOfBinding
 ItemExistenceHandler
+
+# Ringed PD, its own rings that merge two Shattered rings each, its ring bag and gem (2026-11-14)
+RingOfAgility
+RingOfDefender
+RingOfKungfu
+RingOfMagicshooting
+RingString
+OriginGem

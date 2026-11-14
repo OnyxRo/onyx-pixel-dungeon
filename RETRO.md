@@ -250,3 +250,6 @@ About 100 tool calls. port-itemsprites crashed on the mod's half width ring cell
 
 ## 2026-11-14 Ringed PD, batch 2
 About 75 tool calls. The rename table's Magic Ling "item quantity" rows turned `ElementBuff.quantity -= x` into `quantity() -= x`, they now skip any class that declares its own `quantity` field (`renames.py`). port-strings.py copied the whole Hacker hero's text along with the Traveler's because both live under `herosubclass` and `talent`, pruned by hand. The headless harness cannot draw effects, so `TravelerTest` counts screen limited casts apart from real failures instead of failing on them.
+
+## 2026-11-14 Ringed PD, batch 3 (the Hacker)
+About 110 tool calls. The copier ran for about 25 minutes because enum errors kept it compiling round after round, and it copied the mod's ring of agility, which batch 1 left out. The skip list now names the mod's merged rings, ring string and origin gem. It also missed `BroadcastStorm`, named by a fully qualified `new` with no import. `port-copier.py` now reads the class from that line too. Three test runs went to `MobArenaTest.level()` replacing the hero, now in lessons.md under the Hacker entry.

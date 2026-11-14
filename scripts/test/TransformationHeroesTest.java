@@ -53,7 +53,8 @@ public class TransformationHeroesTest {
 				check( hasText( cls.title() ) && hasText( cls.desc() ) && hasText( cls.shortDesc() ), n + " class text" );
 				boolean xun = cls == HeroClass.EXPLORER || cls == HeroClass.WRAITH || cls == HeroClass.ENGINEER; //xun heroes have three subclasses of five talents
 				check( cls.subClasses().length == (xun ? 3 : 2), n + " has " + (xun ? 3 : 2) + " subclasses" );
-				check( cls.armorAbilities().length == 3, n + " has three armor abilities" );
+				int abilities = cls == HeroClass.HACKER ? 1 : 3; //ringed, the Hacker has only Broadcast Storm, as in the mod
+				check( cls.armorAbilities().length == abilities, n + " has " + abilities + " armor abilities" );
 				check( hero.HT > 0 && hero.HP == hero.HT, n + " health " + hero.HP + "/" + hero.HT );
 				check( cls.splashArt() != null && cls.spritesheet() != null, n + " art" );
 				//Tower PD heroes start with hero spells, each needs text and must cast without crashing
@@ -92,7 +93,8 @@ public class TransformationHeroesTest {
 							check( hasText( t.title() ) && hasText( t.desc() ), n + " subclass talent " + t + " text" );
 						}
 					}
-					check( count == (xun ? 5 : 3), n + " subclass " + sub + " talents, found " + count );
+					int want = xun ? 5 : sub == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.ARCHITECT ? 2 : 3; //ringed, the Architect lost Dynamic Typing, see PORTING.md
+					check( count == want, n + " subclass " + sub + " talents, found " + count );
 				}
 				for (ArmorAbility a : cls.armorAbilities()) {
 					check( hasText( a.name() ) && hasText( a.shortDesc() ), n + " ability " + a.getClass().getSimpleName() + " text" );

@@ -561,6 +561,8 @@ public enum Icons {
 				return new ItemSprite(ItemSpriteSheet.HEROSPELL_SHIELD);
 			case APPRENTICE: //clairvoyant
 				return new ItemSprite(ItemSpriteSheet.SPELL_HAND);
+			case HACKER: //ringed
+				return new ItemSprite(ItemSpriteSheet.PORTABLE_TERMINAL);
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return com.shatteredpixel.shatteredpixeldungeon.actors.hero.RemixedHeroes.icon( cl );
 			case TOWERPRIEST:

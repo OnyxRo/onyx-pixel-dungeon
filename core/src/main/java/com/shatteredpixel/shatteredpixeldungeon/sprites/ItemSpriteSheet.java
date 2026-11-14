@@ -492,6 +492,10 @@ public class ItemSpriteSheet {
 	public static final int DOGSTICK = xy(4, 60);
 	public static final int FISHSKELETON = xy(5, 60);
 	public static final int WOODEN_BOOMERANG = MOD_ITEMS+1;
+	public static final int ARMOR_HACKER = xy(15, 76);
+	public static final int CRACKED_TERMINAL = xy(16, 76);
+	public static final int HOLOGRAM_DAGGER = xy(1, 77);
+	public static final int PORTABLE_TERMINAL = xy(2, 77);
 	public static final int IRON_RING = xy(8, 76);
 	public static final int WEDDING_RING = xy(9, 76);
 	public static final int RING_VOID = xy(10, 76);
@@ -1770,6 +1774,10 @@ public class ItemSpriteSheet {
 		assignItemRect(DOGSTICK, 11, 15);
 		assignItemRect(FISHSKELETON, 16, 16);
 		assignItemRect(WOODEN_BOOMERANG, 12, 12);
+		assignItemRect(ARMOR_HACKER, 15, 14);
+		assignItemRect(CRACKED_TERMINAL, 16, 15);
+		assignItemRect(HOLOGRAM_DAGGER, 13, 13);
+		assignItemRect(PORTABLE_TERMINAL, 15, 14);
 		assignItemRect(IRON_RING, 8, 9);
 		assignItemRect(WEDDING_RING, 8, 10);
 		assignItemRect(RING_VOID, 8, 10);

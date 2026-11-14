@@ -106,8 +106,10 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	
 	@Override
 	protected void onItemSelected(Item item) {
-		
+
+		int ringedLevel = item.level(); //ringed, Memory Recycling looks at the ring before it changes
 		Item result = changeItem(item);
+		if (result != null && ringedLevel >= 4) com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.onTransmuted(item);
 		
 		if (result == null){
 			//This shouldn't ever trigger

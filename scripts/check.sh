@@ -170,6 +170,17 @@ if [ $QUICK -eq 0 ]; then
   run "RemixedTest" RemixedTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY remixed)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #ringed, Ringed PD's Traveler, the gnosis eye, elemental skills and reactions, the ring of Nahida
+  run "TravelerTest" TravelerTest; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY traveler)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #ringed, Ringed PD's Hacker, its hacks, subclasses, Broadcast Storm and the Threshold Line challenge
+  run "HackerHeroesTest" TransformationHeroesTest HACKER; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|LIMIT|SUMMARY Transformation)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  run "HackerTest" HackerTest; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY hacker)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #xun, the talents wired into shared code (debuffs, traps, bombs, food, sleep, wells)
   run "XunTalentsTest" XunTalentsTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY xun)" | tail -12 | sed 's/^/  /'

@@ -304,6 +304,7 @@ public class Potion extends Item {
 	
 	protected void drink( Hero hero ) {
 		if (com.shatteredpixel.shatteredpixeldungeon.MusicImplant.clumsyFails(hero, this, true)) return; //musicimplant
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.onPotionDrunk(hero, this); //ringed, Liquid Cooling
 
 		//rearranged, the Adventurer's Safe Potion
 		if (!isKnown() && hero.hasTalent(Talent.SAFE_POTION)) {

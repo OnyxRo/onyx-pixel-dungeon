@@ -155,7 +155,9 @@ public enum HeroClass {
 	//reremixed, Re-Remixed Dungeon's three heroes, see RemixedHeroes
 	ELF( HeroSubClass.RR_SCOUT, HeroSubClass.RR_ALCHEMIST ),
 	NECROMANCER( HeroSubClass.RR_LICH, HeroSubClass.RR_SHADOWMASTER ),
-	GNOLL( HeroSubClass.RR_BRUTE, HeroSubClass.RR_SHAMAN );
+	GNOLL( HeroSubClass.RR_BRUTE, HeroSubClass.RR_SHAMAN ),
+	//ringed, Ringed PD's Hacker, see HackerHero
+	HACKER( HeroSubClass.TROJAN_MASTER, HeroSubClass.ARCHITECT );
 
 	//deranged, the Rat King counts as the classes he shares, everyone else only as themselves
 	public boolean is( HeroClass cls ){
@@ -291,6 +293,9 @@ public enum HeroClass {
 				break;
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				RemixedHeroes.init( this, hero );
+				break;
+			case HACKER: //ringed
+				HackerHero.init( hero );
 				break;
 			case TOWERPRIEST:
 				initTowerPriest( hero );
@@ -435,6 +440,8 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_APPRENTICE;
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return RemixedHeroes.masteryBadge( this );
+			case HACKER: //ringed
+				return Badges.Badge.MASTERY_HACKER;
 			case TOWERPRIEST:
 				return Badges.Badge.MASTERY_TOWERPRIEST;
 			//deranged
@@ -910,6 +917,8 @@ public enum HeroClass {
 				return new ArmorAbility[]{new Endure(), new Shockwave(), new HeroicLeap()};
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return RemixedHeroes.armorAbilities( this );
+			case HACKER: //ringed, the mod gives it only the one
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.hacker.BroadcastStorm()};
 			case APPRENTICE: //clairvoyant, the mod's own three
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.apprentice.ApprenticeWildMagic(), new Shockwave(), new Endure()};
 			case TOWERPRIEST:
@@ -995,6 +1004,8 @@ public enum HeroClass {
 				return Assets.Sprites.APPRENTICE;
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return RemixedHeroes.spritesheet( this );
+			case HACKER: //ringed
+				return Assets.Sprites.RINGED_HACKER;
 			case TOWERPRIEST:
 				return Assets.Sprites.PRIEST;
 			//deranged
@@ -1084,6 +1095,8 @@ public enum HeroClass {
 				return Assets.Splashes.APPRENTICE;
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return RemixedHeroes.splashArt( this );
+			case HACKER: //ringed
+				return Assets.Splashes.RINGED_HACKER;
 			case TOWERPRIEST:
 				return Assets.Splashes.CLERIC;
 			//deranged
@@ -1174,6 +1187,8 @@ public enum HeroClass {
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_TANK);
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return RemixedHeroes.isUnlocked( this );
+			case HACKER: //ringed, open from the start as in the mod
+				return true;
 			case APPRENTICE: //clairvoyant, always open in the mod
 				return true;
 			case TOWERPRIEST:

@@ -113,6 +113,9 @@ for rnd in range(ROUNDS):
             # the offending import line names the class
             m2 = re.search(r'import (?:static )?[\w.]*?\.([A-Z]\w+)[\w.]*;', b)
             if m2: want.add(m2.group(1))
+            # or a fully qualified name in the code, new a.b.c.Cls() (2026-11-14, Ringed's BroadcastStorm was missed)
+            m3 = None if m2 else re.search(re.escape(m.group(1)) + r'\.([A-Z]\w+)', b)
+            if m3: want.add(m3.group(1))
         m = re.search(r'symbol:\s+variable (\w+)\s*\n\s*location:\s+class (\w+)', b)
         if m and m.group(2) in ('Sprites', 'Sounds', 'Music', 'Environment', 'Interfaces', 'Effects', 'Splashes', 'Messages', 'Fonts'):
             if add_asset(m.group(1), m.group(2)):

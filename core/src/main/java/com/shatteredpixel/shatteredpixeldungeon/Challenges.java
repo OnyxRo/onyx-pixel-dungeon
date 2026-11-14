@@ -74,9 +74,11 @@ public class Challenges {
 	//Matt Edition, two challenges from its Seven Sins update
 	public static final int I_HATE_MYSELF		= 1 << 27;
 	public static final int CONSUMING_GREED		= 1 << 28;
+	//Ringed PD, a 1000 gold loan to pay back
+	public static final int ALICE_THRESHOLD		= 1 << 29;
 
-	public static final int MAX_VALUE           = (1 << 29) - 1;
-	public static final int MAX_CHALS           = 29;
+	public static final int MAX_VALUE           = (1 << 30) - 1;
+	public static final int MAX_CHALS           = 30;
 	/** Shattered's own nine, the only ones a copy from GitHub has until Yog is beaten. */
 	public static final int SHATTERED_MASK      = 511;
 
@@ -107,7 +109,9 @@ public class Challenges {
 			//deranged
 			"forget_path", "no_hp",
 			//Matt Edition
-			"i_hate_myself", "consuming_greed"
+			"i_hate_myself", "consuming_greed",
+			//ringed
+			"alice_threshold"
 	};
 
 	public static final int[] MASKS = {
@@ -122,7 +126,9 @@ public class Challenges {
 			//deranged
 			FORGET_PATH, NO_HP,
 			//Matt Edition
-			I_HATE_MYSELF, CONSUMING_GREED
+			I_HATE_MYSELF, CONSUMING_GREED,
+			//ringed
+			ALICE_THRESHOLD
 	};
 
 	//the nine challenges Shattered always has and Experienced's cycles, the rest have to be unlocked
@@ -132,7 +138,8 @@ public class Challenges {
 			| SUPERMAN | PYRO | CURSED_DUNGEON | FATIGUE | MUTATION | REARRANGED_HEROES //rearranged
 			| POLISHED_CHANGES //polished
 			| FORGET_PATH | NO_HP //deranged
-			| I_HATE_MYSELF | CONSUMING_GREED; //Matt Edition
+			| I_HATE_MYSELF | CONSUMING_GREED //Matt Edition
+			| ALICE_THRESHOLD; //ringed
 
 	public static int activeChallenges(){
 		return activeChallenges(Dungeon.challenges);

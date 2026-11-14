@@ -48,6 +48,7 @@ public abstract class AllyBuff extends Buff {
 	public boolean attachTo(Char target) {
 		if (super.attachTo(target)){
 			target.alignment = Char.Alignment.ALLY;
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.onTurnedAlly(target); //ringed, hacks end
 			if (target.buff(PinCushion.class) != null){
 				target.buff(PinCushion.class).detach();
 			}

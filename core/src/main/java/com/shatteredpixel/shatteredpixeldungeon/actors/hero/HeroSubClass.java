@@ -178,7 +178,10 @@ public enum HeroSubClass {
 	RR_BRUTE(HeroIcon.BERSERKER),
 	RR_SHAMAN(HeroIcon.WARDEN),
 	//ringed, Ringed PD's third Mage subclass
-	TRAVELER(HeroIcon.TRAVELER);
+	TRAVELER(HeroIcon.TRAVELER),
+	//ringed, the Hacker's two subclasses
+	TROJAN_MASTER(HeroIcon.RINGED + 10),
+	ARCHITECT(HeroIcon.RINGED + 11);
 
 	//Transformation PD asks this of subclasses. DERanged PD's King counts as every subclass he has the talent for
 	public boolean is(HeroSubClass sub) {

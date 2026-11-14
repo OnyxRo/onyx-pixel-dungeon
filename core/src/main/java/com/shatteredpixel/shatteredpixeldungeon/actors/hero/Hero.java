@@ -825,6 +825,7 @@ public class Hero extends Char {
 		//Matt Edition, sins and the consuming greed challenge
 		if (Dungeon.isSinActive(com.shatteredpixel.shatteredpixeldungeon.Sins.GREED)) Buff.affect(this, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Greed.class);
 		if (Dungeon.isChallenged(com.shatteredpixel.shatteredpixeldungeon.Challenges.CONSUMING_GREED)) Buff.affect(this, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ConsumingGreed.class);
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AliceThresholdBuff.start(this); //ringed, the Threshold Line challenge
 		if (Dungeon.isSinActive(com.shatteredpixel.shatteredpixeldungeon.Sins.SLOTH)) Buff.affect(this, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Sloth.class);
 		if (Dungeon.isSinActive(com.shatteredpixel.shatteredpixeldungeon.Sins.PRIDE)) Buff.affect(this, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Pride.class);
 		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) Buff.affect( this, MpRegen.class );
@@ -1391,7 +1392,7 @@ public class Hero extends Char {
 	}
 	
 	public float attackDelay() {
-		return com.shatteredpixel.shatteredpixeldungeon.DeisticPD.attackDelay(this, attackDelayBase()); //deistic, mercenary
+		return HackerHero.attackDelay(this, com.shatteredpixel.shatteredpixeldungeon.DeisticPD.attackDelay(this, attackDelayBase())); //deistic, mercenary. ringed, Overclock
 	}
 
 	private float attackDelayBase() {
@@ -2503,6 +2504,7 @@ public class Hero extends Char {
 	@Override
 	public int defenseProc( Char enemy, int damage ) {
 		damage = BAHero.defenseProc(this, enemy, damage); //bluearchive
+		damage = HackerHero.reverseProxy(this, enemy, damage); //ringed
 		ElementalTalents.onDefense(this, enemy); //elemental, Charming Chemicals
 
 		//Cursed PD's guard turns a blow aside, see Defense
@@ -3142,6 +3144,7 @@ public class Hero extends Char {
 			if (lvl < com.shatteredpixel.shatteredpixeldungeon.GameModes.maxLevel()) { //even shorter caps the level
 				lvl++;
 				levelUp = true;
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AliceThresholdBuff.onLevelUp(this); //ringed, the Threshold Line challenge
 				com.shatteredpixel.shatteredpixeldungeon.items.rings.RingedRing.refreshAllEquippedOfType(this, com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfDiscount.class); //ringed
 				TransformationTalents.onLevelUp(this); //Transformation PD talent catalog
 				RBAHero.onLevelUp(this); //rebluearchive
@@ -3834,6 +3837,10 @@ public class Hero extends Char {
 
 		int left, right;
 		int curr;
+		//ringed, the Hacker's Breadth-First Search picks its own cells, otherwise the usual square
+		ArrayList<Integer> searchCells = HackerHero.searchCells(this, foresight);
+		if (searchCells == null){
+		searchCells = new ArrayList<>();
 		for (int y = Math.max(0, c.y - distance); y <= Math.min(Dungeon.level.height()-1, c.y + distance); y++) {
 			if (!circular){
 				left = c.x - distance;
@@ -3849,6 +3856,12 @@ public class Hero extends Char {
 			right = Math.min(Dungeon.level.width()-1, c.x + c.x - left);
 			left = Math.max(0, left);
 			for (curr = left + y * Dungeon.level.width(); curr <= right + y * Dungeon.level.width(); curr++){
+				searchCells.add(curr);
+			}
+		}
+		}
+		for (int searchCell : searchCells) {
+				curr = searchCell;
 
 				if ((foresight || fieldOfView[curr]) && curr != pos) {
 
@@ -3922,7 +3935,6 @@ public class Hero extends Char {
 						}
 					}
 				}
-			}
 		}
 		
 		if (intentional) {

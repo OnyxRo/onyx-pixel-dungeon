@@ -96,6 +96,7 @@ public class Badges {
 		MASTERY_TANK, //tower
 		MASTERY_APPRENTICE, //clairvoyant
 		MASTERY_ELF, MASTERY_NECROMANCER, MASTERY_GNOLL, //reremixed
+		MASTERY_HACKER, //ringed
 		MASTERY_TOWERPRIEST, //tower
 		//bluearchive
 		MASTERY_BA_ARIS, MASTERY_BA_NONOMI, MASTERY_BA_MIYAKO, MASTERY_BA_HOSHINO, MASTERY_BA_SHIROKO,
@@ -215,6 +216,7 @@ public class Badges {
 		BOSS_SLAIN_1_WRAITH, //xun
 		BOSS_SLAIN_1_ENGINEER, //xun
 		BOSS_SLAIN_1_ELF, BOSS_SLAIN_1_NECROMANCER, BOSS_SLAIN_1_GNOLL, //reremixed
+		BOSS_SLAIN_1_HACKER, //ringed
 		BOSS_SLAIN_1_VIKING,
 		BOSS_SLAIN_1_DRAGONKNIGHT,
 		BOSS_SLAIN_1_ALL_CLASSES    ( 54, BadgeType.GLOBAL ),
@@ -292,6 +294,7 @@ public class Badges {
 		VICTORY_WRAITH, //xun
 		VICTORY_ENGINEER, //xun
 		VICTORY_ELF, VICTORY_NECROMANCER, VICTORY_GNOLL, //reremixed
+		VICTORY_HACKER, //ringed
 		VICTORY_VIKING,
 		VICTORY_DRAGONKNIGHT,
 		VICTORY_ALL_CLASSES         ( 103, BadgeType.GLOBAL ),
@@ -1029,6 +1032,7 @@ public class Badges {
 		firstBossClassBadges.put(HeroClass.ELF, Badge.BOSS_SLAIN_1_ELF); //reremixed
 		firstBossClassBadges.put(HeroClass.NECROMANCER, Badge.BOSS_SLAIN_1_NECROMANCER);
 		firstBossClassBadges.put(HeroClass.GNOLL, Badge.BOSS_SLAIN_1_GNOLL);
+		firstBossClassBadges.put(HeroClass.HACKER, Badge.BOSS_SLAIN_1_HACKER); //ringed
 		firstBossClassBadges.put(HeroClass.VIKING, Badge.BOSS_SLAIN_1_VIKING);
 		firstBossClassBadges.put(HeroClass.DRAGONKNIGHT, Badge.BOSS_SLAIN_1_DRAGONKNIGHT);
 		//rearranged
@@ -1070,6 +1074,7 @@ public class Badges {
 		victoryClassBadges.put(HeroClass.ELF, Badge.VICTORY_ELF); //reremixed
 		victoryClassBadges.put(HeroClass.NECROMANCER, Badge.VICTORY_NECROMANCER);
 		victoryClassBadges.put(HeroClass.GNOLL, Badge.VICTORY_GNOLL);
+		victoryClassBadges.put(HeroClass.HACKER, Badge.VICTORY_HACKER); //ringed
 		victoryClassBadges.put(HeroClass.VIKING, Badge.VICTORY_VIKING);
 		victoryClassBadges.put(HeroClass.DRAGONKNIGHT, Badge.VICTORY_DRAGONKNIGHT);
 		//rearranged
@@ -1287,6 +1292,9 @@ public class Badges {
 				break;
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				badge = com.shatteredpixel.shatteredpixeldungeon.actors.hero.RemixedHeroes.masteryBadge( Dungeon.hero.heroClass );
+				break;
+			case HACKER: //ringed
+				badge = Badge.MASTERY_HACKER;
 				break;
 			case TOWERPRIEST:
 				badge = Badge.MASTERY_TOWERPRIEST;

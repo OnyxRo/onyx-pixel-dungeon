@@ -122,6 +122,7 @@ public class TengusMask extends Item {
 		//summoning, each Conjurer subclass from Summoning PD brings five spells
 		com.shatteredpixel.shatteredpixeldungeon.items.magic.ConjurerSpell.giveSubclassSpells(curUser);
 
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.onSubclassChosen(curUser, way); //ringed, the Architect
 		if (way == HeroSubClass.ASSASSIN && curUser.invisible > 0){
 			Buff.affect(curUser, Preparation.class);
 		}

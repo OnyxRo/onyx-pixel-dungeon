@@ -1672,6 +1672,12 @@ public enum Catalog {
 		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GnosisEye.class);
 		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.NanBeiLvDou.class);
 
+		//items ported from ringed
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.PortableTerminal.class);
+		ARMOR.addItems(com.shatteredpixel.shatteredpixeldungeon.items.armor.HackerArmor.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HologramDagger.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.remains.CrackedTerminal.class);
+
 
 	}
 

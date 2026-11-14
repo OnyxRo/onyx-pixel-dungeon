@@ -659,6 +659,7 @@ public abstract class Char extends Actor {
 				effectiveDamage = com.shatteredpixel.shatteredpixeldungeon.PolishedPD.brittleTaken(enemy, effectiveDamage); //polished, Brittle
 
 				effectiveDamage = attackProc(enemy, effectiveDamage);
+				effectiveDamage = com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.allyHit(this, enemy, effectiveDamage); //ringed, Botnet
 				com.shatteredpixel.shatteredpixeldungeon.TooCruel.afterHit(this, enemy, effectiveDamage); //toocruel
 			}
 			if (visibleFight) {
@@ -853,6 +854,7 @@ public abstract class Char extends Actor {
 		if (attacker.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Gotted.class) != null) acuRoll *= 0.9f;
 		if (attacker.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ketchup.class) != null) acuRoll *= 1.5f;
 		if (attacker.buff(Cursed.class) != null) acuRoll *= 0.9f;
+		acuRoll *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.accuracy(attacker); //ringed, Overclock
 		acuRoll *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drunk.factor(attacker); //powered
 		acuRoll *= com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.rollFactor(attacker); //expanded, purple shaman blessing
 		for (ChampionEnemy buff : attacker.buffs(ChampionEnemy.class)){

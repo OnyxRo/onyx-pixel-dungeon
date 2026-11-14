@@ -391,3 +391,10 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - **A mod system that touches Shattered's own wands and terrain** (Ringed's elements) runs every hook through one gate (`ElementBuff.applyIfOn`, on only while the hero uses the mod's subclass or item), so other runs play as in Shattered.
 - **Effects in a headless test.** Give sprites a parent (`root.add(sprite)`) and passive mobs, then count a crash whose top frame is in `noosa`, `scenes`, `sprites` or `effects` as a screen limit, as `TravelerTest` does.
 - **port-strings.py on Talent or HeroSubClass** pulls every key the mod added under those prefixes, including other heroes'. Prune afterwards.
+
+## Added after Ringed PD batch 3, the Hacker (2026-11-14)
+- A hero class port goes fastest as one helper class (`HackerHero`, like `RemixedHeroes`) with the kit and one static method per talent hook, then one line edit spec for every touchpoint in the lessons list above. Add the enum values (HeroClass, HeroSubClass, Talent, Badges) before running the copier, or the copier sees only missing enum errors.
+- `MobArenaTest.level()` makes a fresh plain hero. A hero test that needs the class kit calls `HeroClass.X.initHero( Dungeon.hero )` after it, and sets `Dungeon.challenges` after `Dungeon.init()` (init reads the settings).
+- Tests that need sight fill `hero.fieldOfView` and `Dungeon.level.heroFOV` with true, the headless floor computes no field of view.
+- A mod ring the earlier batch left out on purpose can come back through the copier when a kit names it (Ringed's ring of agility). Such classes go in `port-skip.txt` the batch they are left out.
+- When `scripts/check.sh` holds someone else's uncommitted edit, commit your own lines without it. Apply the same insertion to `git show HEAD:scripts/check.sh > tmp`, then `git update-index --cacheinfo 100644,$(git hash-object -w tmp),scripts/check.sh`.

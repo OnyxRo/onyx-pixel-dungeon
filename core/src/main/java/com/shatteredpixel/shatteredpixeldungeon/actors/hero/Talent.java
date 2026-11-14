@@ -1247,7 +1247,14 @@ public enum Talent {
 	RUNE_IMBUEMENT(60009, 3), FORCE_CONVERSION(60010, 3),
 	EXTERNAL_CATALYST(60014, 3),
 	//ringed, Ringed PD's Traveler T3, icons from 70000 come from its own sheet
-	ELEMENTAL_TRANSMUTATION(70043, 3), ELEMENTAL_MASTERY(70044, 3), ELEMENTAL_RECHARGE(70045, 3);
+	ELEMENTAL_TRANSMUTATION(70043, 3), ELEMENTAL_MASTERY(70044, 3), ELEMENTAL_RECHARGE(70045, 3),
+	//ringed, the Hacker. T1, T2, T3, Trojan Master, Architect and Broadcast Storm
+	DEVICE_DISCOVERY(70224), RUNESTONE_CONFUSION(70225), ARMOR_PIERCE(70226), REVERSE_PROXY(70227),
+	HOLO_RATIONS(70228), LIQUID_COOLING(70229), BFS_SEARCH(70230), PRIVILEGE_ESCALATION(70231), OVERCLOCKING(70232),
+	ZERO_DAY(70233, 3), BOTNET(70234, 3),
+	KERNEL_BREACH(70235, 3), FANCY_INVASION(70236, 3), SUBNET_BROADCAST(70237, 3),
+	STABLE_MAPPING(70238, 3), MEMORY_RECYCLING(70240, 3),
+	LONG_LASTING(70241, 4), FULL_OPTIC_FIBER(70242, 4), SIGNAL_AMPLIFICATION(70243, 4);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -3008,6 +3015,7 @@ public enum Talent {
 	}
 
 	public static int onAttackProc( Hero hero, Char enemy, int dmg ){
+		dmg = HackerHero.attackProc(hero, enemy, dmg); //ringed, the Hacker's co-op hacks
 		dmg = ElementalTalents.onAttackProc(hero, enemy, dmg); //elemental
 		dmg = BATalents.onAttackProc(hero, enemy, dmg); //bluearchive
 		dmg = RBATalents.onAttackProc(hero, enemy, dmg); //rebluearchive
@@ -3344,6 +3352,9 @@ public enum Talent {
 			case DUELIST:
 				Collections.addAll(tierTalents, STRENGTHENING_MEAL, ADVENTURERS_INTUITION, PATIENT_STRIKE, AGGRESSIVE_BARRIER);
 				break;
+			case HACKER: //ringed
+				Collections.addAll(tierTalents, DEVICE_DISCOVERY, RUNESTONE_CONFUSION, ARMOR_PIERCE, REVERSE_PROXY);
+				break;
 			case CLERIC:
 				Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 				break;
@@ -3450,6 +3461,9 @@ public enum Talent {
 			case ELF: //reremixed
 			case HUNTRESS:
 				Collections.addAll(tierTalents, INVIGORATING_MEAL, LIQUID_NATURE, REJUVENATING_STEPS, HEIGHTENED_SENSES, DURABLE_PROJECTILES);
+				break;
+			case HACKER: //ringed
+				Collections.addAll(tierTalents, HOLO_RATIONS, LIQUID_COOLING, BFS_SEARCH, PRIVILEGE_ESCALATION, OVERCLOCKING);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, FOCUSED_MEAL, LIQUID_AGILITY, WEAPON_RECHARGING, LETHAL_HASTE, SWIFT_EQUIP);
@@ -3558,6 +3572,9 @@ public enum Talent {
 			case ELF: //reremixed
 			case HUNTRESS:
 				Collections.addAll(tierTalents, POINT_BLANK, SEER_SHOT);
+				break;
+			case HACKER: //ringed
+				Collections.addAll(tierTalents, ZERO_DAY, BOTNET);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, PRECISE_ASSAULT, DEADLY_FOLLOWUP);
@@ -3702,6 +3719,12 @@ public enum Talent {
 				break;
 			case TRAVELER: //ringed
 				Collections.addAll(tierTalents, ELEMENTAL_TRANSMUTATION, ELEMENTAL_MASTERY, ELEMENTAL_RECHARGE);
+				break;
+			case TROJAN_MASTER: //ringed
+				Collections.addAll(tierTalents, KERNEL_BREACH, FANCY_INVASION, SUBNET_BROADCAST);
+				break;
+			case ARCHITECT: //ringed
+				Collections.addAll(tierTalents, STABLE_MAPPING, MEMORY_RECYCLING); //Dynamic Typing turned ring slots into misc slots, this game has plenty of both
 				break;
 			case RR_SHADOWMASTER: //reremixed
 			case ASSASSIN:

@@ -69,6 +69,7 @@ public class Gold extends Item {
 			Dungeon.hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Greed.class).onGoldCollected();
 		}
 
+		quantity = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AliceThresholdBuff.scaleGold(quantity); //ringed, the Threshold Line challenge
 		Dungeon.gold += quantity;
 		Statistics.goldCollected += quantity;
 		Badges.validateGoldCollected();

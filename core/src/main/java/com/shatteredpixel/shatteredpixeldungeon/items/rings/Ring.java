@@ -134,6 +134,41 @@ public class Ring extends KindofMisc {
 		buff.attachTo( ch );
 	}
 
+	//ringed, the Architect maps rings in the backpack. A mapped ring works as if worn, capped at the
+	//Stable Mapping level. Not saved, ArchitectMapping maps them again every turn
+	private int mappedLevelCap = -1;
+
+	public int mappedLevelCap(){
+		return mappedLevelCap;
+	}
+
+	public boolean isMapped(){
+		return mappedLevelCap >= 0;
+	}
+
+	public void mapTo( Hero hero, int levelCap ){
+		mappedLevelCap = levelCap;
+		activate(hero);
+	}
+
+	public void unmap(){
+		mappedLevelCap = -1;
+		if (buff != null){
+			buff.detach();
+			buff = null;
+		}
+	}
+
+	@Override
+	public boolean doEquip( Hero hero ){
+		if (isMapped()) unmap(); //ringed, a worn ring is not mapped
+		return super.doEquip(hero);
+	}
+
+	private int mapCap( int bonus ){
+		return mappedLevelCap >= 0 ? Math.min(bonus, mappedLevelCap + 1) : bonus;
+	}
+
 	@Override
 	public boolean doUnequip( Hero hero, boolean collect, boolean single ) {
 		if (super.doUnequip( hero, collect, single )) {
@@ -538,12 +573,16 @@ public class Ring extends KindofMisc {
 
 		public int level(){
 			if (ringSource != null) return ringSource.soloBonus();
-			return Ring.this.soloBonus();
+			return mapCap(Ring.this.soloBonus()); //ringed, mapped rings are capped
 		}
 
 		public int buffedLvl(){
 			if (ringSource != null) return ringSource.soloBuffedBonus();
-			return Ring.this.soloBuffedBonus();
+			return mapCap(Ring.this.soloBuffedBonus());
+		}
+
+		public Ring getRing(){
+			return Ring.this;
 		}
 
 	}

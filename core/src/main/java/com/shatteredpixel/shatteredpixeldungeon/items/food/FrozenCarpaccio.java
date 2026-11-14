@@ -45,6 +45,7 @@ public class FrozenCarpaccio extends Food {
 	protected void satisfy(Hero hero) {
 		super.satisfy(hero);
 		effect(hero);
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.onFrozenFood(hero); //ringed, cools the Hacker's terminal
 	}
 	
 	public int value() {
