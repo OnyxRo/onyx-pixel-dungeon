@@ -1201,6 +1201,7 @@ public class Hero extends Char {
 		dr += BAHero.drBonus(this); //bluearchive
 		dr += RBAHero.bonusDR(this); //rebluearchive
 		dr += ScorchedHeretic.drBonus(this); //scorched, Malevolent Armor
+		dr += ScorchedTroll.drBonus(this); //scorched, Armored Troll
 
 		dr = TransformationTalents.armor(this, dr); //Transformation PD talent catalog
 		dr = com.shatteredpixel.shatteredpixeldungeon.Playstyles.armor(dr); //radar
@@ -1337,6 +1338,7 @@ public class Hero extends Char {
 		speed *= RemixedHeroes.speedFactor(this); //reremixed
 		speed = com.shatteredpixel.shatteredpixeldungeon.Playstyles.moveSpeed(speed); //radar
 		speed = ScorchedHeretic.speed(this, speed); //scorched, Rush of Blood
+		speed = ScorchedTroll.speed(this, speed); //scorched, the Troll squeezes through doors
 
 		return speed;
 		
@@ -1536,6 +1538,7 @@ public class Hero extends Char {
 
 		TransformationBossTalents.onHeroTurn(this); //transformation, Aquatic Recover
 		ScorchedHeretic.onHeroTurn(this); //scorched, Blood Knight and Sublimation
+		ScorchedTroll.onHeroTurn(this); //scorched, the Geomancer
 		com.shatteredpixel.shatteredpixeldungeon.LoreGoo.onHeroTurn(this); //lore, water soaks into the Goo
 
 		//Shittened PD, now and then a friend request pops up
@@ -2552,6 +2555,7 @@ public class Hero extends Char {
 		damage = RBAHero.defenseProc(this, enemy, damage); //rebluearchive
 		XunTalents.interruptMeal(this); //xun, Toilsome Meal
 
+		damage = ScorchedTroll.defenseProc(this, enemy, damage); //scorched, the Warsmith's anvil
 		return super.defenseProc( enemy, damage );
 	}
 
@@ -2590,6 +2594,7 @@ public class Hero extends Char {
 		dmg = com.shatteredpixel.shatteredpixeldungeon.TrapDungeon.damageTaken( this, dmg, src ); //trap dungeon armor
 		dmg = com.shatteredpixel.shatteredpixeldungeon.DeisticPD.damageTaken( this, dmg, src ); //deistic races
 		dmg = ScorchedHeretic.damageTaken( this, dmg, src ); //scorched
+		dmg = ScorchedTroll.damageTaken( this, dmg, src ); //scorched, the Troll
 		if (Dungeon.godMode()) {
 			return;
 		}
@@ -2704,6 +2709,7 @@ public class Hero extends Char {
 		int preHP = HP + shielding();
 		if (src instanceof Hunger) preHP -= shielding();
 		super.damage( dmg, src );
+		ScorchedTroll.afterDamage(this, dmg, src); //scorched, stone skin and Boulder is Coming
 		if (isAlive() && HP <= HT / 5f) Badges.validateXunUnlock(Badges.Badge.UNLOCK_WRAITH); //xun
 		int postHP = HP + shielding();
 		if (src instanceof Hunger) postHP -= shielding();
@@ -2955,6 +2961,7 @@ public class Hero extends Char {
 			if (BAHero.onMove(this)) spend( -delay / speed() ); //bluearchive
 			RearrangedRework.afterStep(this, delay / speed()); //rearranged, Quick Step
 			justMoved = true; //rearranged
+			ScorchedTroll.onStep(this, step); //scorched, the Geomancer
 			
 			search(false);
 
@@ -3779,6 +3786,7 @@ public class Hero extends Char {
 	@Override
 	public boolean isImmune(Class effect) {
 		if (RemixedHeroes.isImmune(this, effect)) return true; //reremixed, the Elf
+		if (ScorchedTroll.isImmune(this, effect)) return true; //scorched, Crucible
 		if (ElementalTalents.isImmune(this, effect)) return true; //elemental, the Elementalist
 		if (XunTalents.isImmune(this, effect)) return true; //xun, the Plague God
 		//Dragonic PD, an Icebreaker does not feel the cold and a Dragon Knight does not burn

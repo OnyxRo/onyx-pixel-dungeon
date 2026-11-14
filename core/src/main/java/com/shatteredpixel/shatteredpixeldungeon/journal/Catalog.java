@@ -1707,6 +1707,7 @@ public enum Catalog {
 		//items ported from scorched
 		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.BoneBlade.class);
 		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.BlindPowder.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ForgeHammer.class); //scorched, the Troll
 
 
 

@@ -654,6 +654,7 @@ public class Armor extends EquipableItem {
 	
 	public Item upgrade( boolean inscribe ) {
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.keepsCurse(hasCurseGlyph())) return super.upgrade(); //scorched, the Heretic keeps his curses
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.upgradeMastery(this)) return super.upgrade(); //scorched, Upgrade Mastery
 
 		if (glyph != null && com.shatteredpixel.shatteredpixeldungeon.RBAHooks.keepsEnchant()) inscribe = true; //rebluearchive, Aris
 		if (inscribe){

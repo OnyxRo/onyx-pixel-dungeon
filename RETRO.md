@@ -259,3 +259,6 @@ About 75 tool calls, one batch. The mod's Bow clashed with two bows here, so it 
 
 ## 2026-11-14 Scorched PD, batch 1 (the Heretic)
 About 120 tool calls, cut once by a network outage. Adding the enum values before port-item kept the copier to one quick round. Reading the mod's 20 or so hook sites by hand took the most time. port-strings pulled in 190 strings of the other three heroes, pruned by a one off script that is now `scripts/prune-strings.py`.
+
+## 2026-11-14 Scorched PD, batch 2 (the Troll)
+About 90 tool calls. Following the Heretic's edit spec made the 50 touchpoint edits one file and one run, and the first compile had five errors. Two full fastjavac runs of five minutes each were the slowest part, one of them for a one line fix. fastjavac.sh now takes file names and recompiles only those. A test failed because setting hero.subClass does not add tier 3 talents, now in lessons.

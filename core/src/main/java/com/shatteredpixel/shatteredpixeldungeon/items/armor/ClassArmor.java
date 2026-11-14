@@ -195,6 +195,9 @@ abstract public class ClassArmor extends Armor {
 			case HERETIC: //scorched
 				classArmor = new HereticArmor();
 				break;
+			case TROLL: //scorched
+				classArmor = new TrollArmor();
+				break;
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				classArmor = com.shatteredpixel.shatteredpixeldungeon.actors.hero.RemixedHeroes.classArmor( owner.heroClass );
 				break;

@@ -109,7 +109,7 @@ abstract public class KindOfWeapon extends EquipableItem {
 	private static boolean isSwiftEquipping = false;
 
 	protected float timeToEquip( Hero hero ) {
-		return isSwiftEquipping ? 0f : com.shatteredpixel.shatteredpixeldungeon.MusicImplant.equipTime(this, super.timeToEquip(hero)); //musicimplant, quick draw and slowpoke
+		return isSwiftEquipping ? 0f : com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.equipTime(hero, com.shatteredpixel.shatteredpixeldungeon.MusicImplant.equipTime(this, super.timeToEquip(hero))); //musicimplant, quick draw and slowpoke. scorched, Industrious Hands
 	}
 	
 	@Override
@@ -262,7 +262,7 @@ abstract public class KindOfWeapon extends EquipableItem {
 
 	public int damageRoll( Char owner ) {
 		if (owner instanceof Hero){
-			return Hero.heroDamageIntRange(min(), max());
+			return Hero.heroDamageIntRange(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.minDamage(owner, this, min()), max()); //scorched, the Warsmith's hammer
 		} else {
 			return Random.NormalIntRange(min(), max());
 		}

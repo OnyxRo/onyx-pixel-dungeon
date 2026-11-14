@@ -184,7 +184,10 @@ public enum HeroSubClass {
 	ARCHITECT(HeroIcon.RINGED + 11),
 	//scorched, the Heretic's two subclasses on the closest Shattered icons
 	SUMMONER(HeroIcon.CONJURER),
-	BLOODKNIGHT(HeroIcon.BERSERKER);
+	BLOODKNIGHT(HeroIcon.BERSERKER),
+	//scorched, the Troll's two subclasses
+	WARSMITH(HeroIcon.GLADIATOR),
+	GEOMANCER(HeroIcon.WARDEN);
 
 	//Transformation PD asks this of subclasses. DERanged PD's King counts as every subclass he has the talent for
 	public boolean is(HeroSubClass sub) {

@@ -137,7 +137,7 @@ public abstract class EquipableItem extends Item {
 	}
 
 	protected float timeToEquip( Hero hero ) {
-		return 1f;
+		return com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.equipTime(hero, 1f); //scorched, Industrious Hands
 	}
 
 	public abstract boolean doEquip( Hero hero );

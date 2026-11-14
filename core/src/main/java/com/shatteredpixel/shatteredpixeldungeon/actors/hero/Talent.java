@@ -1263,7 +1263,16 @@ public enum Talent {
 	FIEND_WARP(80142, 3), PACT_OF_KNOT(80143, 3), CURSED_CLAW(80144, 3),
 	CARNAGE(80145, 4), RIPPING_CLAW(80146, 4), CRIPPLING_STING(80147, 4),
 	HELLISH_RESISTANCE(80148, 4), AGONIZING_GAZE(80149, 4), SERIAL_GAZER(80150, 4),
-	EATER_OF_CONFLICT(80151, 4), END_OF_CONFLICT(80152, 4), CENTER_OF_CONFLICT(80153, 4);
+	EATER_OF_CONFLICT(80151, 4), END_OF_CONFLICT(80152, 4), CENTER_OF_CONFLICT(80153, 4),
+	//scorched, the Troll. SC_ where the name was taken
+	ENCOURAGING_MEAL(80224), ARTISANS_INTUITION(80225), TESTED_STAMINA(80226), ARMORED_TROLL(80227),
+	SC_CLEANSING_MEAL(80228), REGENERATION(80229), INDUSTRIOUS_HANDS(80230), BOULDER_IS_COMING(80231), MARKSTROLL(80232),
+	UPGRADE_MASTERY(80233, 3), MINT_MASTER(80234, 3),
+	ARCANESMITH(80235, 3), CRUCIBLE(80236, 3), WANDTROLL(80237, 3),
+	SC_HARMONY(80238, 3), AVALANCHE(80239, 3), LANDSLIDER(80240, 3),
+	EMERGENCY_STAIR(80241, 4), LOCKSMITH(80242, 4), TRAP_DISPOSAL(80243, 4),
+	SHARP_THORNS(80244, 4), CAPE_OF_VICTORIOUS(80245, 4), CAPE_OF_ARCANE(80246, 4),
+	SHOT_PUT(80247, 4), DAZING_COLLIDE(80248, 4), GREAT_COMMUNICATOR(80249, 4);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -2514,6 +2523,7 @@ public enum Talent {
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
 		ElementalTalents.onTalentUpgraded(hero, talent); //elemental
 		ScorchedHeretic.onTalentUpgraded(hero, talent); //scorched
+		ScorchedTroll.onTalentUpgraded(hero, talent); //scorched, the Troll
 		BATalents.onTalentUpgraded(hero, talent); //bluearchive
 		TravelerTalents.onTalentUpgraded(hero, talent); //ringed
 		RBATalents.onTalentUpgraded(hero, talent); //rebluearchive
@@ -2633,6 +2643,7 @@ public enum Talent {
 	public static class NatureBerriesDropped extends CounterBuff{{revivePersists = true;}};
 
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
+		ScorchedTroll.onFoodEaten(hero); //scorched, the Troll's meals
 		ElementalTalents.onFoodEaten(hero); //elemental
 		ClairvoyantHero.onFoodEaten(hero, foodVal); //clairvoyant
 		BATalents.onFoodEaten(hero); //bluearchive
@@ -3029,6 +3040,7 @@ public enum Talent {
 	public static int onAttackProc( Hero hero, Char enemy, int dmg ){
 		dmg = HackerHero.attackProc(hero, enemy, dmg); //ringed, the Hacker's co-op hacks
 		dmg = ScorchedHeretic.attackProc(hero, enemy, dmg); //scorched
+		dmg = ScorchedTroll.attackProc(hero, enemy, dmg); //scorched, the Troll
 		dmg = ElementalTalents.onAttackProc(hero, enemy, dmg); //elemental
 		dmg = BATalents.onAttackProc(hero, enemy, dmg); //bluearchive
 		dmg = RBATalents.onAttackProc(hero, enemy, dmg); //rebluearchive
@@ -3371,6 +3383,9 @@ public enum Talent {
 			case HERETIC: //scorched
 				Collections.addAll(tierTalents, BUTCHERY, ACCURSEDS_INTUITION, KNOWLEDGE_IS_POWER, MALEVOLENT_ARMOR);
 				break;
+			case TROLL: //scorched
+				Collections.addAll(tierTalents, ENCOURAGING_MEAL, ARTISANS_INTUITION, TESTED_STAMINA, ARMORED_TROLL);
+				break;
 			case CLERIC:
 				Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 				break;
@@ -3483,6 +3498,9 @@ public enum Talent {
 				break;
 			case HERETIC: //scorched
 				Collections.addAll(tierTalents, ASCETIC, SUBLIMATION, CHAOS_ADEPT, OVERWHELM, RUNE_OF_CURSE);
+				break;
+			case TROLL: //scorched
+				Collections.addAll(tierTalents, SC_CLEANSING_MEAL, REGENERATION, INDUSTRIOUS_HANDS, BOULDER_IS_COMING, MARKSTROLL);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, FOCUSED_MEAL, LIQUID_AGILITY, WEAPON_RECHARGING, LETHAL_HASTE, SWIFT_EQUIP);
@@ -3597,6 +3615,9 @@ public enum Talent {
 				break;
 			case HERETIC: //scorched
 				Collections.addAll(tierTalents, ENHANCED_CURSE, TRANSFER_HARM);
+				break;
+			case TROLL: //scorched
+				Collections.addAll(tierTalents, UPGRADE_MASTERY, MINT_MASTER);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, PRECISE_ASSAULT, DEADLY_FOLLOWUP);
@@ -3888,6 +3909,12 @@ public enum Talent {
 				break;
 			case SUMMONER: //scorched
 				Collections.addAll(tierTalents, FIEND_WARP, PACT_OF_KNOT, CURSED_CLAW);
+				break;
+			case WARSMITH: //scorched
+				Collections.addAll(tierTalents, ARCANESMITH, CRUCIBLE, WANDTROLL);
+				break;
+			case GEOMANCER: //scorched
+				Collections.addAll(tierTalents, SC_HARMONY, AVALANCHE, LANDSLIDER);
 				break;
 			case GRENADIER:
 				Collections.addAll(tierTalents, EXPLOSION_PROOF, XUN_SHOCKWAVE, ADDED_POWDER, MAGICAL_EXPLOSION, BALLISTICA_CALC);

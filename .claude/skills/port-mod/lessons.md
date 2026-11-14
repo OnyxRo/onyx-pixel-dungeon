@@ -411,3 +411,11 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - Check the mod's helper methods before porting their callers. Scorched's `Weapon.hereticProc` returned at its first line, so a whole set of curse effects never ran in the mod and was left out.
 - A block the mod wrote inline in `Char.damage` (the Summoner's fiends) can be lifted into the helper with a short script (`build/scorched/extract.py`). Replace bare `buff(` with `ch.buff(` and `this.` with `ch.`.
 - Enum names collide across mods (Scorched's ALCHEMIST and ELEMENTALIST already exist here). Grep HeroClass and HeroSubClass for every new name before planning.
+
+## Added after Scorched PD batch 2, the Troll (2026-11-14)
+- `scripts/fastjavac.sh File.java ...` recompiles just those files into build/fast in seconds. Use it for a one line fix before `FAST=1 scripts/test-one.sh`, instead of a five minute full fastjavac.
+- A test that sets `hero.subClass` directly must call `Talent.initSubclassTalents(hero)`, or `upgradeTalent` on tier 3 talents does nothing.
+- `Camera.main` is null headless. Guard camera shakes in helper code the tests call.
+- A talent effect the mod pasted into many monster classes (Scorched's Boulder is Coming) can be one hook in `Hero.damage`. Find the attacker from `src`, a Char itself, or the monster class a bolt is nested in (`src.getClass().getEnclosingClass()`).
+- `ActionIndicator.Action` in 4.0.2 wants actionName(), indicatorColor() and primaryVisual(), old mods give getIcon().
+- A FlavourBuff given with `Buff.affect` and no time runs out on its first act. Mods that used one as a flag (Upgrade Mastery) never kept it, use a plain Buff.

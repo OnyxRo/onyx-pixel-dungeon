@@ -98,6 +98,7 @@ public class Badges {
 		MASTERY_ELF, MASTERY_NECROMANCER, MASTERY_GNOLL, //reremixed
 		MASTERY_HACKER, //ringed
 		MASTERY_HERETIC, //scorched
+		MASTERY_TROLL, //scorched
 		MASTERY_TOWERPRIEST, //tower
 		//bluearchive
 		MASTERY_BA_ARIS, MASTERY_BA_NONOMI, MASTERY_BA_MIYAKO, MASTERY_BA_HOSHINO, MASTERY_BA_SHIROKO,
@@ -219,6 +220,7 @@ public class Badges {
 		BOSS_SLAIN_1_ELF, BOSS_SLAIN_1_NECROMANCER, BOSS_SLAIN_1_GNOLL, //reremixed
 		BOSS_SLAIN_1_HACKER, //ringed
 		BOSS_SLAIN_1_HERETIC, //scorched
+		BOSS_SLAIN_1_TROLL, //scorched
 		BOSS_SLAIN_1_VIKING,
 		BOSS_SLAIN_1_DRAGONKNIGHT,
 		BOSS_SLAIN_1_ALL_CLASSES    ( 54, BadgeType.GLOBAL ),
@@ -298,6 +300,7 @@ public class Badges {
 		VICTORY_ELF, VICTORY_NECROMANCER, VICTORY_GNOLL, //reremixed
 		VICTORY_HACKER, //ringed
 		VICTORY_HERETIC, //scorched
+		VICTORY_TROLL, //scorched
 		VICTORY_VIKING,
 		VICTORY_DRAGONKNIGHT,
 		VICTORY_ALL_CLASSES         ( 103, BadgeType.GLOBAL ),
@@ -1037,6 +1040,7 @@ public class Badges {
 		firstBossClassBadges.put(HeroClass.GNOLL, Badge.BOSS_SLAIN_1_GNOLL);
 		firstBossClassBadges.put(HeroClass.HACKER, Badge.BOSS_SLAIN_1_HACKER); //ringed
 		firstBossClassBadges.put(HeroClass.HERETIC, Badge.BOSS_SLAIN_1_HERETIC); //scorched
+		firstBossClassBadges.put(HeroClass.TROLL, Badge.BOSS_SLAIN_1_TROLL); //scorched
 		firstBossClassBadges.put(HeroClass.VIKING, Badge.BOSS_SLAIN_1_VIKING);
 		firstBossClassBadges.put(HeroClass.DRAGONKNIGHT, Badge.BOSS_SLAIN_1_DRAGONKNIGHT);
 		//rearranged
@@ -1080,6 +1084,7 @@ public class Badges {
 		victoryClassBadges.put(HeroClass.GNOLL, Badge.VICTORY_GNOLL);
 		victoryClassBadges.put(HeroClass.HACKER, Badge.VICTORY_HACKER); //ringed
 		victoryClassBadges.put(HeroClass.HERETIC, Badge.VICTORY_HERETIC); //scorched
+		victoryClassBadges.put(HeroClass.TROLL, Badge.VICTORY_TROLL); //scorched
 		victoryClassBadges.put(HeroClass.VIKING, Badge.VICTORY_VIKING);
 		victoryClassBadges.put(HeroClass.DRAGONKNIGHT, Badge.VICTORY_DRAGONKNIGHT);
 		//rearranged
@@ -1303,6 +1308,9 @@ public class Badges {
 				break;
 			case HERETIC: //scorched
 				badge = Badge.MASTERY_HERETIC;
+				break;
+			case TROLL: //scorched
+				badge = Badge.MASTERY_TROLL;
 				break;
 			case TOWERPRIEST:
 				badge = Badge.MASTERY_TOWERPRIEST;

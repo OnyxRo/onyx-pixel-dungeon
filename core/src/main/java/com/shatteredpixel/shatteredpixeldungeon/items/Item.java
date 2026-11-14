@@ -133,6 +133,7 @@ public class Item implements Bundlable {
 			actions.add( AC_INSPECT );
 		}
 		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) SkinPaint.addActions(this, actions); //Shittened PD, paint a new skin
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.addActions(this, hero, actions); //scorched, Upgrade Mastery
 		return actions;
 	}
 
@@ -190,6 +191,7 @@ public class Item implements Bundlable {
 		curUser = hero;
 		curItem = this;
 		if (com.shatteredpixel.shatteredpixeldungeon.TooCruel.actionBanned(this, action)) return; //toocruel, Curse Magnet
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.doAction(this, hero, action)) return; //scorched, Upgrade Mastery
 
 		if (action.equals( AC_DROP )) {
 			
@@ -473,6 +475,7 @@ public class Item implements Bundlable {
 	public Item upgrade() {
 		
 		this.level++;
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.onUpgrade(this); //scorched, Artisan's Intuition
 
 		updateQuickslot();
 		
@@ -548,6 +551,7 @@ public class Item implements Bundlable {
 			if (!isIdentified()) com.shatteredpixel.shatteredpixeldungeon.actors.hero.BATalents.onItemIdentified(Dungeon.hero); //bluearchive
 			if (!isIdentified()) com.shatteredpixel.shatteredpixeldungeon.actors.hero.ClairvoyantHero.onItemIdentified(Dungeon.hero, this); //clairvoyant
 			if (!isIdentified()) com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onItemIdentified(Dungeon.hero); //scorched, Knowledge is Power
+			if (!isIdentified()) com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.onItemIdentified(Dungeon.hero); //scorched, Tested Stamina
 		}
 
 		levelKnown = true;
@@ -872,7 +876,7 @@ public class Item implements Bundlable {
 	}
 
 	public float pickupDelay(){
-		return com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.pickupDelay(TIME_TO_PICK_UP); //transformation, Auto Pick
+		return com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.pickupDelay(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.pickupDelay(TIME_TO_PICK_UP)); //transformation, Auto Pick. scorched, Industrious Hands
 	}
 	
 	protected static Hero curUser = null;

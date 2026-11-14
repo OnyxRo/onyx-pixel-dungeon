@@ -473,6 +473,7 @@ public abstract class Wand extends Item {
 			if (charger.target.buff(ScrollEmpower.class) != null){
 				lvl += 2;
 			}
+			lvl += com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.wandBonus(charger.target); //scorched, Wand-Troll
 
 			if (curCharges == 1 && charger.target instanceof Hero && ((Hero)charger.target).hasTalent(Talent.DESPERATE_POWER)){
 				lvl += ((Hero)charger.target).pointsInTalent(Talent.DESPERATE_POWER);
@@ -552,6 +553,7 @@ public abstract class Wand extends Item {
 	}
 
 	public void wandUsed() {
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.onWandUsed(curUser); //scorched, Wand-Troll
 		if (modify != null) decreaseModDurability(); //xun
 		if (!isIdentified()) {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );

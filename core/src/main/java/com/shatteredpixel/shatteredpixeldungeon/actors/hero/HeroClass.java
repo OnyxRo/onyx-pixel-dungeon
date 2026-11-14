@@ -159,7 +159,9 @@ public enum HeroClass {
 	//ringed, Ringed PD's Hacker, see HackerHero
 	HACKER( HeroSubClass.TROJAN_MASTER, HeroSubClass.ARCHITECT ),
 	//scorched, Scorched PD's Heretic, see ScorchedHeretic
-	HERETIC( HeroSubClass.SUMMONER, HeroSubClass.BLOODKNIGHT );
+	HERETIC( HeroSubClass.SUMMONER, HeroSubClass.BLOODKNIGHT ),
+	//scorched, Scorched PD's Troll, see ScorchedTroll
+	TROLL( HeroSubClass.WARSMITH, HeroSubClass.GEOMANCER );
 
 	//deranged, the Rat King counts as the classes he shares, everyone else only as themselves
 	public boolean is( HeroClass cls ){
@@ -301,6 +303,9 @@ public enum HeroClass {
 				break;
 			case HERETIC: //scorched
 				ScorchedHeretic.init( hero );
+				break;
+			case TROLL: //scorched
+				ScorchedTroll.init( hero );
 				break;
 			case TOWERPRIEST:
 				initTowerPriest( hero );
@@ -449,6 +454,8 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_HACKER;
 			case HERETIC: //scorched
 				return Badges.Badge.MASTERY_HERETIC;
+			case TROLL: //scorched
+				return Badges.Badge.MASTERY_TROLL;
 			case TOWERPRIEST:
 				return Badges.Badge.MASTERY_TOWERPRIEST;
 			//deranged
@@ -924,6 +931,8 @@ public enum HeroClass {
 				return new ArmorAbility[]{new Endure(), new Shockwave(), new HeroicLeap()};
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return RemixedHeroes.armorAbilities( this );
+			case TROLL: //scorched
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.trollhero.Sapper(), new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.trollhero.CapeAbility(), new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.trollhero.GreatThrowingWeapon()};
 			case HERETIC: //scorched
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.heretic.Metamorphosis(), new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.heretic.DeathGazeAbility(), new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.heretic.Conflict()};
 			case HACKER: //ringed, the mod gives it only the one
@@ -1017,6 +1026,8 @@ public enum HeroClass {
 				return Assets.Sprites.RINGED_HACKER;
 			case HERETIC: //scorched
 				return Assets.Sprites.SCORCHED_HERETIC;
+			case TROLL: //scorched
+				return Assets.Sprites.SCORCHED_TROLL;
 			case TOWERPRIEST:
 				return Assets.Sprites.PRIEST;
 			//deranged
@@ -1110,6 +1121,8 @@ public enum HeroClass {
 				return Assets.Splashes.RINGED_HACKER;
 			case HERETIC: //scorched
 				return Assets.Splashes.SCORCHED_HERETIC;
+			case TROLL: //scorched
+				return Assets.Splashes.SCORCHED_TROLL;
 			case TOWERPRIEST:
 				return Assets.Splashes.CLERIC;
 			//deranged
@@ -1203,6 +1216,7 @@ public enum HeroClass {
 			case HACKER: //ringed, open from the start as in the mod
 				return true;
 			case HERETIC: //scorched, open from the start like the other ported heroes
+			case TROLL: //scorched
 				return true;
 			case APPRENTICE: //clairvoyant, always open in the mod
 				return true;

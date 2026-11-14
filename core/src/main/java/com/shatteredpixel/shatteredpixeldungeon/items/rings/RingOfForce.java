@@ -93,6 +93,7 @@ public class RingOfForce extends Ring {
 			int level = getBuffedBonus(hero, Force.class);
 			float tier = tier(hero.STR());
 			int dmg = Hero.heroDamageIntRange(min(level, tier), max(level, tier));
+			dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.forceDamage(hero, dmg, min(level, tier), max(level, tier)); //scorched, the Warsmith's hammer
 			if (hero.buff(BrawlersStance.class) != null
 				&& hero.buff(BrawlersStance.class).active){
 				// 3+tier base dmg, roughly +60%->45% dmg at T1->5

@@ -484,6 +484,7 @@ abstract public class Weapon extends KindOfWeapon {
 	
 	public Item upgrade(boolean enchant ) {
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.keepsCurse(hasCurseEnchant())) return super.upgrade(); //scorched, the Heretic keeps his curses
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.upgradeMastery(this)) return super.upgrade(); //scorched, Upgrade Mastery
 
 		if (enchantment != null && com.shatteredpixel.shatteredpixeldungeon.RBAHooks.keepsEnchant()) enchant = true; //rebluearchive, Aris
 		if (enchant){
@@ -814,6 +815,7 @@ abstract public class Weapon extends KindOfWeapon {
 				multi += 0.2f;
 			}
 
+			multi = com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.procChance(attacker, multi); //scorched, Arcanesmith
 			return multi;
 		}
 
