@@ -106,6 +106,13 @@ public class ItemSpriteTest {
 					failures++;
 					System.out.println( "FAIL: " + cls.getName() + " journal text with no hero, " + t );
 				}
+				//the journal catalog also asks each item for its glow (crash 2c77a2c1)
+				try {
+					item.glowing();
+				} catch (Throwable t) {
+					failures++;
+					System.out.println( "FAIL: " + cls.getName() + " glowing with no hero, " + t );
+				}
 				if (item instanceof Ring) ((Ring) item).anonymize();
 				else if (item instanceof Potion) ((Potion) item).anonymize();
 				else if (item instanceof Scroll) ((Scroll) item).anonymize();

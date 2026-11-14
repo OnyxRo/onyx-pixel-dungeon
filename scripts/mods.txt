@@ -59,3 +59,29 @@ oldspeedrun|https://github.com/QuasiStellar/Old-Speedrun-Pixel-Dungeon|Old Speed
 lore|https://github.com/ReallyBasicGames/Shattered-Pixel-Lore|Shattered Pixel Lore, lore mini games|1.0.3
 trap|https://github.com/CoralCOasa/shattered-trap-dungeon|Shattered Trap Dungeon|0.7.3
 reremixed|https://github.com/QuasiStellar/Re-Remixed_Dungeon|Re-Remixed Dungeon|0.7.4b
+powered|https://github.com/Smujb/powered-pixel-dungeon|Powered PD|0.4.13
+toocruelold|https://github.com/juh9870/TooCruelPixelDungeon|Too Cruel PD, the original before Trials|1.1.0
+chancel|https://github.com/Noodlemire/ChancelPixelDungeon|Chancel PD|2025.1.0
+arknights|https://github.com/1015561267/ArknightsPixelDungeon|Arknights PD, franchise|0.0.1
+expanded|https://github.com/ArmandosLP/expanded-shattered-pixel-dungeon|Expanded SPD|1.5.0
+ringed|https://github.com/yantianyv/ringed-pixel-dungeon|Ringed PD|3.2.0
+torment|https://github.com/TrashboxBobylev/torment-pixel-dungeon|Torment PD|
+scorched|https://github.com/dreamdream2020/scorched-pixel-dungeon|Scorched PD|0.9.3c
+survival|https://github.com/CuteLunaMoon/Survival-Pixel-Dungeon|Survival PD|
+satori|https://github.com/BBleae/satori-pixel-dungeon|Satori PD, Touhou|1.7.4
+clover|https://github.com/sethoscope/clover-pixel-dungeon|Clover PD|3.3.1
+serenity|https://github.com/mikkehj/SerenityPixelDungeon|Serenity PD|0.0.12b
+ech|https://github.com/TrashboxBobylev/Ech-Pixel-Dungeon|Ech PD|0.2.3
+warped|https://github.com/GabriWar/warpedpd|Warped PD, not started|
+touhou|https://github.com/tpd0618/touhou-pixel-dungeon-reloaded|Touhou PD Reloaded, not started|1.3.0
+overgrown|https://github.com/AnonymousPD/OvergrownPD|Overgrown PD, not started (older repo AnonymousPD/OvergrownPixelDungeon)|
+extendedexp|https://github.com/jjbali/Extended-Experienced-PD|Extended Experienced PD, not started|
+darkest|https://github.com/egoal/darkest-pixel-dungeon|Darkest PD, not started, part Kotlin|0.8.0b
+gfreborn|https://github.com/Cat-Zs/GirlsFrontline-pixel-dungeon-reborn|Girls Frontline PD Reborn, franchise, not started|0.5.8
+infinite|https://github.com/DragonMaster14545/Infinite-Pixel-Dungeon|Infinite PD, on Experienced, not started|
+cursednew|https://github.com/Smujb/cursed-pixel-dungeon|Cursed PD (newer, not Legacy), not started|0.5.0
+arranged|https://github.com/Hoto-Mocha/ARranged-Pixel-Dungeon|ARranged PD, mostly covered by Re-ARranged, not started|2.2.1
+gensokyo|https://github.com/GrampHoang/Gensokyo-pixel-dungeon|Gensokyo PD, Touhou, not started|0.8.0
+radish|https://github.com/F-LTP/Radish_Pixel_Dungeon|Radish PD, not started|0.3.8
+fushigi|https://github.com/HappyAlfred/fushigi-no-pixel-dungeon|Fushigi no PD, not started|
+girlsfrontline|https://github.com/Sharku2011/GirlsFrontline-pixel-dungeon|Girls Frontline PD, older than Reborn, not started|

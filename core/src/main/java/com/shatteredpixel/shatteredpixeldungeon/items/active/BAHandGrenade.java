@@ -39,7 +39,7 @@ public class BAHandGrenade extends BAGrenade {
 
     @Override
     public ItemSprite.Glowing glowing() {
-        if (hero.buff(BAFlashGrenade.class) != null) {
+        if (hero != null && hero.buff(BAFlashGrenade.class) != null) {
             return WHITE;
         } else {
             return null;
@@ -60,7 +60,7 @@ public class BAHandGrenade extends BAGrenade {
         protected void activate(int cell) {
             explode(cell);
             ArrayList<Char> targets = new ArrayList<>();
-            if (hero.buff(BAFlashGrenade.class) != null) {
+            if (hero != null && hero.buff(BAFlashGrenade.class) != null) {
                 for (int i : PathFinder.NEIGHBOURS9) {
                     int c = cell + i;
                     Char ch = Actor.findChar(c);

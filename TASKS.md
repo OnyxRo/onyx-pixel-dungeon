@@ -150,3 +150,41 @@ The cloud routine does the first unchecked task and checks it off. Smallest firs
 - [x] Port Shattered Ice Dungeon as one sewers world, the Frozen Sewers, with its tiles, icy water and drifting snow (2026-11-13)
 - [x] Check PD-ice for anything Shattered Ice Dungeon did not already bring. Nothing new, its other region sheets are plain old Shattered art (2026-11-13)
 - [ ] Look at the Frozen Sewers world on screen. In the sandbox pick it for floor 2 or 3, check the walls, floor, water and doors look right and the snow drifts
+
+## Smaller Shattered mods, port one at a time (added 2026-11-13)
+
+Onyx's order. Finish one mod (port, check, commit) before starting the next, to keep usage down. Repos are in `scripts/mods.txt`.
+
+- [ ] Port Powered PD (key `powered`, about 9% the size of Shattered). Smujb's rework, elements and a custom game setup. Skip what newer Cursed PD would bring.
+- [ ] Port what the original Too Cruel PD has beyond Trials (key `toocruelold`, 9%). TriWands, Zealot mob, blackjack room, dance floor.
+- [ ] Port Chancel PD (key `chancel`, 9%). Bows, new scrolls, cloud and crab monsters.
+- [ ] Port Arknights PD (key `arknights`, 8%). Arknights operators with skill trees, sniper rifle, shotgun. Early and unfinished.
+- [ ] Port Expanded SPD (key `expanded`, 6%). Stronger versions of every regular monster, soul pact rooms.
+- [ ] Port Ringed PD (key `ringed`, 4%). New rings, elemental buffs, traveler spells.
+- [ ] Port Torment PD (key `torment`, 4%). Bows and arrows, venom wands, new swords.
+- [ ] Port Scorched PD (key `scorched`, 3%). Elemental spells, pistol, siege machine.
+- [ ] Port Survival PD (key `survival`, 3%). Yharnam level, mercenaries, second Caves boss.
+- [ ] Port Satori PD (key `satori`, 2%). Touhou theme, hallow level and boss.
+- [ ] Port Clover PD (key `clover`, under 1%). A few items.
+- [ ] Port Serenity PD (key `serenity`, under 1%). A few items.
+- [ ] Port Ech PD (key `ech`, under 1%). Huntress combo and the Abyssal Nightmare.
+
+## Bigger Shattered mods, to do later (added 2026-11-13)
+
+Not started. Sizes are added classes as a share of Shattered's. Each one needs batches.
+
+- [ ] Warped PD (key `warped`, 193%). Town and overworld, weather and seasons, temperature, growing plants, skill trees, guns, online co-op.
+- [ ] Touhou PD Reloaded (key `touhou`, 50%). Touhou heroes and bosses, spell cards, card shops.
+- [ ] Overgrown PD (key `overgrown`, 48%). Plant monsters and items, overworld, Ravine of Time. A few pieces already came in through Magic Ling.
+- [ ] Extended Experienced PD (key `extendedexp`, 33%). Black Mimic floor, item shops, custom weapons, much of it is Experienced.
+- [ ] Darkest PD (key `darkest`, 31%). Sanity style system, new artifacts and NPCs. Part Kotlin.
+- [ ] Girls Frontline PD Reborn (key `gfreborn`, 24%). Dolls as heroes, new bosses and levels.
+- [ ] Infinite PD (key `infinite`, 20%). Experienced continued, battle pass, Black Mimic floor.
+- [ ] Cursed PD, the newer one (key `cursednew`, 20%). Elements, chaos wands, new levels.
+- [ ] ARranged PD (key `arranged`, 19%). Mostly in Re-ARranged already, check for leftovers.
+- [ ] Gensokyo PD (key `gensokyo`, 18%). Touhou bosses and NPCs.
+- [ ] Radish PD (key `radish`, 16%). New monsters and a spell queue.
+- [ ] Fushigi no PD (key `fushigi`, 13%). Prison and Caves midboss floors, surface level, dragons.
+- [ ] Girls Frontline PD (key `girlsfrontline`, 11%). Older version of Reborn, check for leftovers after Reborn.
+
+- [ ] Fix four Transformation sandbox boss floors (Prison new boss, Huntress boss, city boss, halls boss) that build TransformationRunBossLevel instead of their own level. Found by BossCrawlTest on 2026-11-13.
