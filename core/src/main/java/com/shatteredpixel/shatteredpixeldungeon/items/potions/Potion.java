@@ -112,6 +112,11 @@ public class Potion extends Item {
 		}
 	};
 
+	//chancel, litmus paper reads this
+	public boolean chancelHarmful() {
+		return mustThrowPots.contains(getClass());
+	}
+
 	protected static final HashSet<Class<?extends Potion>> mustThrowPots = new HashSet<>();
 	static{
 		mustThrowPots.add(PotionOfToxicGas.class);

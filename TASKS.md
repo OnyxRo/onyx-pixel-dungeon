@@ -160,7 +160,8 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [x] Port what the original Too Cruel PD has beyond Trials (key `toocruelold`, 9%). Done 2026-11-13. Nature Wands (basis wand, thermal, fluid and cycling tri wands) and Mirror of Rage (Mirror Wraith) as game modes. Zealot turned out to be a weapon curse. Blackjack, Dance Dance and Dynasties left out, see PORTING.md
 - [ ] Try Nature Wands and Mirror of Rage. Turn on Nature Wands in Game modes, find a basis wand, put it in the alchemy pot with two seeds (for example Firebloom and Icecap) and zap the tri wand. Turn on Mirror of Rage and see the wraiths rise
 - [ ] Port the original Too Cruel PD's better curses (Ain't No Rest For the Wicked, key `toocruelold`, 17 weapon curses in `items/weapon/curses/challenged`, Zealot the biggest) as a game mode
-- [ ] Port Chancel PD (key `chancel`, 9%). Bows, new scrolls, cloud and crab monsters.
+- [x] Port Chancel PD (key `chancel`, 9%). Done 2026-11-14. Gear only, its crab and cloud were already here from Trap Dungeon and its bow is a Huntress rework. Pavise, knobkerry, kpinga, two darts, four stones, four scrolls, four potions, ring of aptitude and more, see `docs/game-notes.md`
+- [ ] Try Chancel PD's gear. In the sandbox item list pick the pavise, the scroll of supernova, the potion of thunderstorm and the stone of linkage, and check each one does what its description says
 - [ ] Port Arknights PD (key `arknights`, 8%). Arknights operators with skill trees, sniper rifle, shotgun. Early and unfinished.
 - [ ] Port Expanded SPD (key `expanded`, 6%). Stronger versions of every regular monster, soul pact rooms.
 - [ ] Port Ringed PD (key `ringed`, 4%). New rings, elemental buffs, traveler spells.

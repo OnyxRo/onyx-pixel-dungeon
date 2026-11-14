@@ -228,3 +228,6 @@ The item copier left every `com.shatteredpixel.yasd.general` import as it was, b
 
 ## 2026-11-13 Too Cruel PD, the original
 The wand pictures did not copy because the mod keeps its own items on a second sheet (`items_tcpd.png`, cells numbered after the first with `xy(TCPD, x, y)`). `port-itemsprites.py` now reads second sheets. `add-renames.py` puts rows in the SPS list by default, so two new rows did nothing until moved into `RENAMES`. The brief called Zealot a monster, it is a weapon curse, a grep of the mod would have shown that at once.
+
+## 2026-11-14 Chancel PD
+The copier followed `GasBlob` and the scrolls into the mod's geyser system (22 actors, a sprite sheet) and its game class, and pulled back classes I had already deleted (bracelet, preservation, cleansing). `port-skip.txt` now lists them. Chancel's scrolls carry `doShout` and `empoweredRead` overrides, `super.price()` and `HP()` calls, three rename rows fix those now. A one line Python rewrite that crashed half way left a copied file empty, so write helpers as files and check the result before moving on.

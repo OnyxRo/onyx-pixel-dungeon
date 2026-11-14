@@ -369,6 +369,8 @@ public enum Bestiary {
 				com.shatteredpixel.shatteredpixeldungeon.levels.traps.LooseItemsTrap.class,
 				com.shatteredpixel.shatteredpixeldungeon.levels.traps.UnstableTrap.class,
 				com.shatteredpixel.shatteredpixeldungeon.levels.traps.WarpwayTrap.class);
+		//Chancel PD's ninja trap, also a throwable item
+		TRAP.addEntities(com.shatteredpixel.shatteredpixeldungeon.levels.traps.NinjaTrap.class);
 		//Shattered Trap Dungeon
 		for (Class<?> t : com.shatteredpixel.shatteredpixeldungeon.levels.traps.TrapDungeonTraps.CLASSES) {
 			if (!TRAP.entities().contains(t)) TRAP.addEntities(t);

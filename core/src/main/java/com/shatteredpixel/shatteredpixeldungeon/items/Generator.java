@@ -874,6 +874,7 @@ public class Generator {
 
 			RearrangedLoot.apply(); //rearranged, Re-ARranged PD's weapons, trinkets and new categories
 			CommunityLoot.apply(); //Community PD's two tier 4 weapons, Necklace of Ice and Broken Treasure Box
+			ChancelLoot.apply(); //Chancel PD's pavise, knobkerry, kpinga and four runestones
 
 			for (Category cat : Category.values()){
 				if (cat.defaultProbs2 != null){

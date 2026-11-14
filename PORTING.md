@@ -570,6 +570,7 @@ Cloned into `~/mod-sources/<key>` (keys in `scripts/mods.txt`), each run through
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Half PD | half | 3.2.1 | GPL-3.0 | none | 0 | 0 | 0 | none | The dungeon cut to 15 floors plus balance changes. A game mode, nothing to port |
 | Too Cruel PD Trials | toocruel | 3.0.0 | GPL-3.0 | none | 0 | 0 | 0 | none | A large set of extra challenge modifiers. A game mode |
+| Chancel PD | chancel | 2025.1.0 | GPL-3.0 | none | 0 | 0 | 21 items | none | Gear only. Pavise, two thrown weapons, darts, stones, four scrolls, four potions, ring of aptitude |
 | Too Cruel PD (original) | toocruelold | 1.1.0-dev4 | GPL-3.0 | none | 1 | 0 | 4 wands | none | The first Too Cruel. Nature Wands and Mirror of Rage as game modes |
 | Even Shorter PD | evenshorter | 3.1.1 | GPL-3.0 | none | 0 | 0 | 2 buffs | none | A shorter dungeon. A game mode |
 | Custom PD | custom | 2.0.0 | GPL-3.0 | none | 0 | 0 | 0 | none | A loader for player made mods. Nothing to port |
@@ -1046,6 +1047,10 @@ Crashes b607a6fa and bfaed6d6. The Sandals of Nature crashed the inventory when 
 ## Powered PD (2026-11-13, key `powered`)
 
 Ported by hand, since nearly all of the mod is its own rework (see `docs/game-notes.md`). New files `PoweredPD` (game modes Easy, Hard, Impossible as group `powered_difficulty`, plus Powered Shops), `actors/mobs/JellyFish` (extends Piranha, sheet `sprites/powered/jellyfish.png`), `actors/mobs/ShopGuardian` (extends Statue), `actors/buffs/Drunk`, `items/alcohol/Alcohol`, `Beer`, `Whiskey`. Hooks marked `//powered` in Char.hit (accuracy and evasion), Char.move (stumble), Mob.onAdd (health), ShopRoom (a drink), Shopkeeper.flee (guardians), Piranha.random (one in ten fish from floor 4 when unlocked), Statue.dropsWeapon. Icon `interfaces/mods/powered.png`, mode grid entry in `WndModeGrid`, mod info `windows.wndmodinfo.poweredpixeldungeon`. No world, so no LOGOS entry or ModSpawns line. `renames.py` now rewrites the `com.shatteredpixel.yasd.general` package.
+
+## Chancel PD (2026-11-14, key `chancel`)
+
+Repo `~/mod-sources/chancel` (Noodlemire). Item only port, see `docs/game-notes.md` for what came over and what was left out. Loot in `items/ChancelLoot.java` (reuses `CommunityLoot.add`, now package visible). `Dungeon.playAt` is a shim for the mod's distance scaled sounds. Scrolls and potions outside the decks follow the ScrollOfWipeOut pattern (picture set in the initializer, `isKnown` returns true). `port-skip.txt` now lists the geyser system, `ChancelPixelDungeon` and the reworked item systems, so a later copy does not drag them back. Three rename rows added (`doShout` and `empoweredRead` lose `@Override`, `super.price()` to `super.value()`, `HP()` and `HT()` to fields).
 
 ## Goo's Story fixes (2026-11-13)
 

@@ -1613,6 +1613,33 @@ public enum Catalog {
 		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.FluidTriWand.class);
 		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.ThermalTriWand.class);
 
+		//items ported from chancel
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Pavise.class);
+		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.Knobkerry.class);
+		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.Kpinga.class);
+		TIPPED_DARTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.DemonDart.class);
+		TIPPED_DARTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.HeavyDart.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.GrassSeed.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.LitmusPaper.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.NinjaTrapItem.class);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAptitude.class);
+		STONES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfChallenge.class);
+		STONES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfHypnotism.class);
+		STONES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfIllusion.class);
+		STONES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfLinkage.class);
+
+		//items ported from chancel
+		SCROLLS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfCharm.class);
+		SCROLLS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfSunlight.class);
+		SCROLLS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfSupernova.class);
+		SCROLLS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTaunt.class);
+
+		//items ported from chancel
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfEnticement.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfOvergrowth.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfShockwave.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfThunderstorm.class);
+
 
 	}
 

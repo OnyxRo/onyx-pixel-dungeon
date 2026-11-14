@@ -3047,6 +3047,7 @@ public class Hero extends Char {
 	public void earnExp( int exp, Class source ) {
 		exp = com.shatteredpixel.shatteredpixeldungeon.TooCruel.earnExp(this, exp, source); //toocruel
 		exp = com.shatteredpixel.shatteredpixeldungeon.MusicImplant.expGain(exp, source); //musicimplant, quick learner
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) exp = Math.round(exp * com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAptitude.experienceMultiplier(this)); //chancel
 
 		//xp granted by ascension challenge is only for on-exp gain effects
 		if (source != AscensionChallenge.class) {

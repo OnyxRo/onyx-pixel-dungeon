@@ -28,7 +28,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.CommunityWaki
 //Broken Treasure Box a normal trinket. Called from Generator after the other mods' loot.
 public class CommunityLoot {
 
-	private static void add( Category cat, Class<?>[] classes, float[] probs ){
+	//also used by ChancelLoot
+	static void add( Category cat, Class<?>[] classes, float[] probs ){
 		int n = cat.classes == null ? 0 : cat.classes.length;
 		Class<?>[] c = new Class<?>[n + classes.length];
 		if (n > 0) System.arraycopy(cat.classes, 0, c, 0, n);

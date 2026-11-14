@@ -359,3 +359,9 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - `add-renames.py` inserts before the Magic Ling row, which sits in `SPS_RULES`. Those rows only run on SPS code. For a general rule pass `--before="('mod package name is not ours'"` so it lands in `RENAMES`.
 - Too Cruel's `com.watabou.utils.function` is `java.util.function`, and its `ListUtils` and `UnorderedPair` are in core `utils/`. Rename rows do both.
 - A recipe that changes an item in place (Too Cruel's tri wand augment) must return a copy here, the alchemy pot keeps inputs in slots and would hand back the same object twice.
+
+## Added after Chancel PD (2026-11-14)
+
+- Chancel PD (Noodlemire) has more potions and scrolls than labels, handled by its `ItemExistenceHandler`. Here they go outside the decks (picture in the initializer, `isKnown` true), and a harmful potion adds itself to `mustThrowPots` in its initializer so it is thrown by default. Its `isDangerKnown`, `setDangerKnown`, `harmful` and `AC_SHOUT` lines can simply be deleted.
+- Shattered Trap Dungeon was built on Chancel, so check it first. Skelecrabat and ThunderCloud were already here and mod-report showed no monsters for that reason.
+- `Dungeon.playAt(sound, cell)` exists now as a shim for mods that scale sound by distance.

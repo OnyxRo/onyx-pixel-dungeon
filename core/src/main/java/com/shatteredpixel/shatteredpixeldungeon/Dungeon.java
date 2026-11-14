@@ -1288,6 +1288,13 @@ public class Dungeon {
 		return isChallenged( Challenges.ENDLESS_CYCLES );
 	}
 
+	//Chancel PD, plays a sound quieter the further it is from the hero
+	public static void playAt( Object id, int pos ) {
+		if (level == null || hero == null) return;
+		float volume = 1 - level.trueDistance( pos, hero.pos ) / 15f;
+		if (volume > 0) com.watabou.noosa.audio.Sample.INSTANCE.play( id, volume );
+	}
+
 	public static void fail( Object cause ) {
 		if (WndResurrect.instance == null) {
 			updateLevelExplored();

@@ -235,3 +235,14 @@ YuanTaStoneScene
 AutoRandomBuff
 WndTextNumberInput
 ScrollOfTeleTation
+
+# Chancel PD, its geyser system (Level.geysers, 22 geyser actors), the game class, the Huntress bow,
+# and the item systems it reworked (binding, preservation, cleansing, stamina bracelet, Might buff on Char.HT())
+Geyser
+GeyserSprite
+ChancelPixelDungeon
+BraceletOfForce
+ScrollOfCleansing
+StoneOfPreservation
+StoneOfBinding
+ItemExistenceHandler

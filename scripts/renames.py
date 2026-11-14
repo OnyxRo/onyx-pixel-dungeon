@@ -37,6 +37,9 @@ RENAMES = [
     # Shattered before 0.8 kept every asset name flat in Assets
     ('old flat sound names moved to Assets.Sounds', r'\bAssets\.SND_(\w+)', r'Assets.Sounds.\1'),
     ('old flat sprite sheet names moved to Assets.Sprites', r'\bAssets\.(?!Sounds|Sprites|Music|Environment|Interfaces|Effects|Splashes|Messages|Fonts)([A-Z][A-Z0-9_]+)\b', r'Assets.Sprites.\1'),
+    ('Chancel scroll shout and old mage empowered read are not Shattered methods', r'@Override(\s+public void (?:doShout|empoweredRead)\s*\(\))', r'\1'),
+    ('Chancel Item.price() is value() in Shattered', r'\bsuper\.price\(\)', 'super.value()'),
+    ('Chancel Char HP() and HT() getters are fields here', r'\.(HP|HT)\(\)', r'.\1'),
     ('createLoot is public', r'protected(\s+Item\s+createLoot\s*\()', r'public\1'),
     # Char, Mob and Hero API
     ('attackDelay became public', r'protected(\s+float\s+attackDelay\s*\()', r'public\1'),
