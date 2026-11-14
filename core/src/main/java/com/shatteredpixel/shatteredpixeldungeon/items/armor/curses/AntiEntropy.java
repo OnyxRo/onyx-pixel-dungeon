@@ -52,6 +52,7 @@ public class AntiEntropy extends Glyph {
 				Buff.affect(defender, Burning.class).reignite(defender, 4);
 			}
 			defender.sprite.emitter().burst( FlameParticle.FACTORY, 5 );
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.glyphProc(this, armor, defender); //scorched
 
 		}
 		

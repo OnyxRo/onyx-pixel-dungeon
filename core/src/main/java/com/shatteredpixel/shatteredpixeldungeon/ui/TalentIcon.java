@@ -46,10 +46,18 @@ public class TalentIcon extends Image {
 	private static TextureFilm rbaFilm;
 	private static TextureFilm cvFilm; //clairvoyant
 	private static TextureFilm ringedFilm; //ringed
+	private static TextureFilm scorchedFilm; //scorched
 
 	public TalentIcon(int icon){
-		super( icon >= 70000 ? Assets.Interfaces.RINGED_TALENT_ICONS : icon >= 60000 ? Assets.Interfaces.CV_TALENT_ICONS : icon >= 50000 ? Assets.Interfaces.RBA_TALENT_ICONS : icon >= 40000 ? Assets.Interfaces.XUN_TALENT_ICONS : icon >= 30000 ? Assets.Interfaces.BA_TALENT_ICONS : icon >= 20000 ? Assets.Interfaces.DR_TALENT_ICONS : icon >= 10000 ? Assets.Interfaces.RA_TALENT_ICONS
+		super( icon >= 80000 ? Assets.Interfaces.SCORCHED_TALENT_ICONS : icon >= 70000 ? Assets.Interfaces.RINGED_TALENT_ICONS : icon >= 60000 ? Assets.Interfaces.CV_TALENT_ICONS : icon >= 50000 ? Assets.Interfaces.RBA_TALENT_ICONS : icon >= 40000 ? Assets.Interfaces.XUN_TALENT_ICONS : icon >= 30000 ? Assets.Interfaces.BA_TALENT_ICONS : icon >= 20000 ? Assets.Interfaces.DR_TALENT_ICONS : icon >= 10000 ? Assets.Interfaces.RA_TALENT_ICONS
 				: icon >= TRANSFORMATION_BASE ? Assets.Interfaces.TALENT_ICONS_TRANSFORMATION : Assets.Interfaces.TALENT_ICONS );
+
+		//scorched, icons of 80000 and up come from Scorched PD's sheet
+		if (icon >= 80000){
+			if (scorchedFilm == null) scorchedFilm = new TextureFilm(texture, SIZE, SIZE);
+			frame(scorchedFilm.get(icon - 80000));
+			return;
+		}
 
 		//ringed, icons of 70000 and up come from Ringed PD's sheet
 		if (icon >= 70000){

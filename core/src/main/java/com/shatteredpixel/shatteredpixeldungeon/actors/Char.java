@@ -300,6 +300,8 @@ public abstract class Char extends Actor {
 				&& !hasProp(this, Property.IMMOVABLE)
 				&& Dungeon.level.distance(pos, c.pos) <= 2*Dungeon.hero.pointsInTalent(Talent.ALLY_WARP)){
 			return true;
+		} else if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.fiendWarp(this, c)){ //scorched, Fiend Warp
+			return true;
 		} else {
 			return false;
 		}
@@ -331,7 +333,7 @@ public abstract class Char extends Actor {
 		}
 
 		//warp instantly with allies in this case
-		if (c == Dungeon.hero && Dungeon.hero.hasTalent(Talent.ALLY_WARP)){
+		if (c == Dungeon.hero && (Dungeon.hero.hasTalent(Talent.ALLY_WARP) || com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.fiendWarp(this, c))){ //scorched, Fiend Warp
 			PathFinder.buildDistanceMap(c.pos, BArray.or(Dungeon.level.passable, Dungeon.level.avoid, null));
 			if (PathFinder.distance[pos] == Integer.MAX_VALUE){
 				return true;
@@ -828,6 +830,7 @@ public abstract class Char extends Actor {
 		if (attacker.invisible > 0 && attacker.canSurpriseAttack()){
 			acuStat = INFINITE_ACCURACY;
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.hitsAnyway(attacker, defender)) acuStat = INFINITE_ACCURACY; //scorched, Overwhelm
 
 		if (defender.buff(MonkEnergy.MonkAbility.Focus.FocusBuff.class) != null){
 			defStat = INFINITE_EVASION;
@@ -1368,6 +1371,7 @@ public abstract class Char extends Actor {
 		if (!isAlive() && TowerChar.cheatDeath(this)) {
 			//tower, Undying
 		} else if (!isAlive()) {
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onCharDeath(this); //scorched, the Summoner's fiends
 			die( src );
 		} else if (HP == 0 && buff(DeathMark.DeathMarkTracker.class) != null){
 			DeathMark.processFearTheReaper(this);

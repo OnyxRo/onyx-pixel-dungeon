@@ -40,6 +40,7 @@ public class Stench extends Armor.Glyph {
 		if ( Random.Float() < procChance ) {
 
 			GameScene.add( Blob.seed( defender.pos, 250, ToxicGas.class ) );
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.glyphProc(this, armor, defender); //scorched
 
 		}
 

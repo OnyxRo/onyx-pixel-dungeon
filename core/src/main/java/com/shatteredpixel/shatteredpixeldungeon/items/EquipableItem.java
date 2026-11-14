@@ -59,6 +59,7 @@ public abstract class EquipableItem extends Item {
 	@Override
 	public ArrayList<String> actions(Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.addCurseAction(this, hero, actions); //scorched, the Heretic's curse
 		//Pixel Dungeon Reforged, the Cube challenge does not let weapons be equipped
 		if (!Dungeon.isChallenged(com.shatteredpixel.shatteredpixeldungeon.Challenges.CUBE) || !(this instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon)) {
 			actions.add( isEquipped( hero ) ? AC_UNEQUIP : AC_EQUIP );
@@ -86,6 +87,7 @@ public abstract class EquipableItem extends Item {
 
 		super.execute( hero, action );
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.smelt(this, hero, action)) return; //xun, Apart Anything
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.doCurse(this, hero, action)) return; //scorched
 
 		if (action.equals( AC_EQUIP )) {
 			if (Dungeon.isChallenged(com.shatteredpixel.shatteredpixeldungeon.Challenges.CUBE) && this instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon) {
@@ -144,6 +146,7 @@ public abstract class EquipableItem extends Item {
 
 		if (cursed
 				&& hero.buff(MagicImmune.class) == null
+				&& !com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.freeUnequip(hero) //scorched, Enhanced Curse
 				&& (!hero.belongings.lostInventory() || keptThroughLostInventory())) {
 			GLog.w(Messages.get(EquipableItem.class, "unequip_cursed"));
 			return false;

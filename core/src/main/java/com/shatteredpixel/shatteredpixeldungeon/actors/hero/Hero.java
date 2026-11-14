@@ -485,6 +485,7 @@ public class Hero extends Char {
 		}
 		strBonus += TransformationTalents.strBonus(this); //Transformation PD talent catalog
 		strBonus += RBAHero.strBonus(this, STR); //rebluearchive
+		strBonus += ScorchedHeretic.strBonus(this); //scorched, Ascetic
 		strBonus += com.shatteredpixel.shatteredpixeldungeon.MusicImplant.strBonus(this); //musicimplant
 
 		//Matt Edition, Sin of Envy
@@ -840,7 +841,7 @@ public class Hero extends Char {
 	public int tier() {
 		Armor armor = belongings.armor();
 		if (armor instanceof ClassArmor){
-			return 6;
+			return ScorchedHeretic.demonForm(this) ? 7 : 6; //scorched, Metamorphosis has its own row
 		} else if (armor != null){
 			//only picks the hero's look, the sheets have rows 0 to 6 and some mod armors go past tier 6
 			return Math.max( 0, Math.min( armor.tier, 6 ) );
@@ -1199,6 +1200,7 @@ public class Hero extends Char {
 		dr += RearrangedHero.bonusDR(this); //rearranged
 		dr += BAHero.drBonus(this); //bluearchive
 		dr += RBAHero.bonusDR(this); //rebluearchive
+		dr += ScorchedHeretic.drBonus(this); //scorched, Malevolent Armor
 
 		dr = TransformationTalents.armor(this, dr); //Transformation PD talent catalog
 		dr = com.shatteredpixel.shatteredpixeldungeon.Playstyles.armor(dr); //radar
@@ -1334,6 +1336,7 @@ public class Hero extends Char {
 		speed *= XunHeroes.speedFactor(this); //xun
 		speed *= RemixedHeroes.speedFactor(this); //reremixed
 		speed = com.shatteredpixel.shatteredpixeldungeon.Playstyles.moveSpeed(speed); //radar
+		speed = ScorchedHeretic.speed(this, speed); //scorched, Rush of Blood
 
 		return speed;
 		
@@ -1392,7 +1395,7 @@ public class Hero extends Char {
 	}
 	
 	public float attackDelay() {
-		return HackerHero.attackDelay(this, com.shatteredpixel.shatteredpixeldungeon.DeisticPD.attackDelay(this, attackDelayBase())); //deistic, mercenary. ringed, Overclock
+		return ScorchedHeretic.attackDelay(this, HackerHero.attackDelay(this, com.shatteredpixel.shatteredpixeldungeon.DeisticPD.attackDelay(this, attackDelayBase()))); //deistic, mercenary. ringed, Overclock. scorched, demon form
 	}
 
 	private float attackDelayBase() {
@@ -1532,6 +1535,7 @@ public class Hero extends Char {
 	public boolean act() {
 
 		TransformationBossTalents.onHeroTurn(this); //transformation, Aquatic Recover
+		ScorchedHeretic.onHeroTurn(this); //scorched, Blood Knight and Sublimation
 		com.shatteredpixel.shatteredpixeldungeon.LoreGoo.onHeroTurn(this); //lore, water soaks into the Goo
 
 		//Shittened PD, now and then a friend request pops up
@@ -2585,6 +2589,7 @@ public class Hero extends Char {
 	public void damage( int dmg, Object src ) {
 		dmg = com.shatteredpixel.shatteredpixeldungeon.TrapDungeon.damageTaken( this, dmg, src ); //trap dungeon armor
 		dmg = com.shatteredpixel.shatteredpixeldungeon.DeisticPD.damageTaken( this, dmg, src ); //deistic races
+		dmg = ScorchedHeretic.damageTaken( this, dmg, src ); //scorched
 		if (Dungeon.godMode()) {
 			return;
 		}
@@ -3276,6 +3281,7 @@ public class Hero extends Char {
 		if (RearrangedHero.preventsDeath(this, cause)) return; //rearranged
 		if (RemixedSkills.necroRevive(this)) return; //reremixed
 		RBAHero.onDie(this, cause); //rebluearchive
+		if (ScorchedHeretic.preventsDeath(this)) return; //scorched, Pact of Knot
 
 		curAction = null;
 

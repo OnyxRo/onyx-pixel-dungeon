@@ -103,6 +103,7 @@ public class Multiplicity extends Armor.Glyph {
 						m.pos = Random.element(spawnPoints);
 						GameScene.add(m);
 						ScrollOfTeleportation.appear(m, m.pos);
+						com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.multiplicityProc(armor, m); //scorched
 					}
 				}
 

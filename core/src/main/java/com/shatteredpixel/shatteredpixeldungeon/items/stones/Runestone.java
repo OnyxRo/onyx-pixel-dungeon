@@ -45,6 +45,20 @@ public abstract class Runestone extends Item {
 		anonymous = true;
 	}
 
+	//scorched, the Heretic's Rune of Curse
+	@Override
+	public java.util.ArrayList<String> actions( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero ) {
+		java.util.ArrayList<String> actions = super.actions( hero );
+		if (!anonymous) com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.addRuneAction(hero, actions);
+		return actions;
+	}
+
+	@Override
+	public void execute( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero, String action ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.doRune(this, hero, action)) return;
+		super.execute( hero, action );
+	}
+
 	@Override
 	protected void onThrow(int cell) {
 		///inventory stones are thrown like normal items, other stones don't trigger when thrown into pits

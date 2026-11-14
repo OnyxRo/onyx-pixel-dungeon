@@ -121,6 +121,7 @@ public abstract class Wand extends Item {
 		if (curCharges > 0 || !curChargeKnown) {
 			actions.add( AC_ZAP );
 		}
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.addCurseAction(this, hero, actions); //scorched
 		//Lovecraft PD, five knowledge buy a short burst of light and blessing
 		if (hero.knowledgeGated() && hero.knowl >= 5) {
 			actions.add( AC_LIGHT );
@@ -133,6 +134,7 @@ public abstract class Wand extends Item {
 	public void execute( Hero hero, String action ) {
 
 		super.execute( hero, action );
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.doCurse(this, hero, action)) return; //scorched
 
 		if (action.equals( AC_ZAP )) {
 			
@@ -457,7 +459,7 @@ public abstract class Wand extends Item {
 
 	@Override
 	public int buffedLvl() {
-		int lvl = super.buffedLvl();
+		int lvl = super.buffedLvl() + com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.curseBonus(cursed); //scorched, Enhanced Curse
 
 		if (charger != null && charger.target != null) {
 

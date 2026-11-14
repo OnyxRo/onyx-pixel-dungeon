@@ -1140,6 +1140,7 @@ public abstract class Mob extends Char {
 
 	@Override
 	public void damage( int dmg, Object src ) {
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onMobDamaged(this, dmg); //scorched, Eater of Conflict
 
 		if (!isInvulnerable(src.getClass())) {
 			if (state == SLEEPING && !com.shatteredpixel.shatteredpixeldungeon.actors.XunHooks.pacified(this)) { //xun, peaceful
@@ -1244,6 +1245,7 @@ public abstract class Mob extends Char {
 		if (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Necronomicon.resolveSoulBoundDeath(this, cause) == com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Necronomicon.SoulBoundDeathResult.INTERCEPTED_DEATH) return; //transformation, the Necronomicon
 
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.RemixedSkills.onMobDie(this, cause)) return; //reremixed, Plunder raises the dead
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onMobDie(this); //scorched, Carnage and End of Conflict
 
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.onMobDied(this, cause); //ringed, Device Discovery and Holo Rations
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AliceThresholdBuff.onMobDied(this); //ringed, the Threshold Line challenge
@@ -1387,6 +1389,7 @@ public abstract class Mob extends Char {
 	public void rollToDropLoot(){
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.liquidCollecting(this); //xun
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHero.questLoot(this); //bluearchive
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onMobLoot(this); //scorched, Butchery
 		//Cursed PD's lucky badge, extra loot from every kill while its buff lasts
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyBadgeBuff luckyBuff = Dungeon.hero == null ? null : Dungeon.hero.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyBadgeBuff.class );
 		if (luckyBuff != null) {

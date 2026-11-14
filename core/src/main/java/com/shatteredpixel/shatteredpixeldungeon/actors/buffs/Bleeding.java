@@ -106,7 +106,9 @@ public class Bleeding extends Buff implements Buff.DOTbuff {
 			int dmg = Math.round(level);
 			if (dmg > 0) {
 				
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onBleed(target, false); //scorched, Blood Knight and Serum
 				target.damage( dmg, this );
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onBleed(target, true);
 				if (target.sprite.visible) {
 					Splash.at( target.sprite.center(), -PointF.PI / 2, PointF.PI / 6,
 							target.sprite.blood(), Math.min( 10 * dmg / target.HT, 10 ) );

@@ -148,6 +148,7 @@ public class Food extends Item {
 	}
 
 	protected float eatingTime(){
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.quickMeal(this)) return 0; //scorched, Butchery
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.BATalents.fastMeal(Dungeon.hero)) return TIME_TO_EAT - 2; //bluearchive
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.quickMeal(Dungeon.hero)) return TIME_TO_EAT - 2; //ringed, Holo Rations
 		if (Dungeon.hero.hasTalent(Talent.IRON_STOMACH)

@@ -547,6 +547,7 @@ public class Item implements Bundlable {
 			Statistics.itemTypesDiscovered.add(getClass());
 			if (!isIdentified()) com.shatteredpixel.shatteredpixeldungeon.actors.hero.BATalents.onItemIdentified(Dungeon.hero); //bluearchive
 			if (!isIdentified()) com.shatteredpixel.shatteredpixeldungeon.actors.hero.ClairvoyantHero.onItemIdentified(Dungeon.hero, this); //clairvoyant
+			if (!isIdentified()) com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onItemIdentified(Dungeon.hero); //scorched, Knowledge is Power
 		}
 
 		levelKnown = true;

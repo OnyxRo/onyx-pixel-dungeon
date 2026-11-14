@@ -404,3 +404,10 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - A mod from about 2018 keeps its text in `core/src/main/resources/<package>/messages/`, and its new things may only have Russian text (`*_ru.properties`). port-strings finds nothing and writes placeholders. Grep the `_ru` file for the keys and translate.
 - A mod that kept ammunition as a number in `Dungeon` (Torment's `Dungeon.arrows`) ports cleaner as a stackable item in the backpack, so no core field or save key is needed.
 - items.properties has mixed line endings (old lines CRLF, appended ones LF). Split on LF and strip CR when editing it from Python.
+
+## Added after Scorched PD batch 1, the Heretic (2026-11-14)
+- A mod that adds several hero classes gets one batch per class. Each class's talents take icon numbers 80000 plus the mod's own number, all from one copied talent sheet (`TalentIcon` checks 80000 first).
+- `scripts/prune-strings.py <words>` drops the other heroes' strings port-strings pulled in. Run it right after the copier.
+- Check the mod's helper methods before porting their callers. Scorched's `Weapon.hereticProc` returned at its first line, so a whole set of curse effects never ran in the mod and was left out.
+- A block the mod wrote inline in `Char.damage` (the Summoner's fiends) can be lifted into the helper with a short script (`build/scorched/extract.py`). Replace bare `buff(` with `ch.buff(` and `this.` with `ch.`.
+- Enum names collide across mods (Scorched's ALCHEMIST and ELEMENTALIST already exist here). Grep HeroClass and HeroSubClass for every new name before planning.

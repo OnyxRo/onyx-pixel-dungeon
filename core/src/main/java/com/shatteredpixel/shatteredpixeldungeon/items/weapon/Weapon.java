@@ -473,7 +473,8 @@ abstract public class Weapon extends KindOfWeapon {
 	//rearranged, the Knight's Smithing Spell lends a held weapon extra levels
 	@Override
 	public int buffedLvl() {
-		return com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RearrangedWeapons.enhancedLevel(this, super.buffedLvl());
+		return com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RearrangedWeapons.enhancedLevel(this, super.buffedLvl())
+				+ com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.curseBonus(cursed || hasCurseEnchant()); //scorched, Enhanced Curse
 	}
 
 	@Override
@@ -482,6 +483,7 @@ abstract public class Weapon extends KindOfWeapon {
 	}
 	
 	public Item upgrade(boolean enchant ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.keepsCurse(hasCurseEnchant())) return super.upgrade(); //scorched, the Heretic keeps his curses
 
 		if (enchantment != null && com.shatteredpixel.shatteredpixeldungeon.RBAHooks.keepsEnchant()) enchant = true; //rebluearchive, Aris
 		if (enchant){

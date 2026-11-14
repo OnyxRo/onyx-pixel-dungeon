@@ -177,7 +177,10 @@ public class CursedWand {
 	}
 
 	public static CursedEffect randomValidEffect(Item origin, Char user, Ballistica bolt, boolean positiveOnly){
-		switch (Random.chances(EFFECT_CAT_CHANCES)){
+		positiveOnly = positiveOnly || (user == com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.chaosSafe()); //scorched, Chaos Adept
+		int cat = Random.chances(EFFECT_CAT_CHANCES);
+		if (cat == 3 && user == com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.noVeryRare()) cat = 2;
+		switch (cat){
 			case 0: default:
 				return randomValidCommonEffect(origin, user, bolt, positiveOnly);
 			case 1:

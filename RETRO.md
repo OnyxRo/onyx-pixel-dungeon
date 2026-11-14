@@ -256,3 +256,6 @@ About 110 tool calls. The copier ran for about 25 minutes because enum errors ke
 
 ## 2026-11-14 Torment PD
 About 75 tool calls, one batch. The mod's Bow clashed with two bows here, so it went through port-prefix.py first and the six bows copied after it still said "extends Bow", fixed by hand. port-item.py now points such a class at the one prefixed parent in its folder. port-item also copied the mod's old SeedPouch and WandHolster (Shattered's own bags under their 2018 names), now in port-skip.txt. A string script split items.properties on CRLF and missed the LF lines port-item had appended, split on LF and strip the CR instead.
+
+## 2026-11-14 Scorched PD, batch 1 (the Heretic)
+About 120 tool calls, cut once by a network outage. Adding the enum values before port-item kept the copier to one quick round. Reading the mod's 20 or so hook sites by hand took the most time. port-strings pulled in 190 strings of the other three heroes, pruned by a one off script that is now `scripts/prune-strings.py`.

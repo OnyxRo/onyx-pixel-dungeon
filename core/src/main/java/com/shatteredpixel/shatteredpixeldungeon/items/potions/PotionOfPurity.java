@@ -102,6 +102,7 @@ public class PotionOfPurity extends Potion {
 		Buff.prolong( hero, BlobImmunity.class, BlobImmunity.DURATION );
 		SpellSprite.show(hero, SpellSprite.PURITY);
 		identify();
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.sharePotion(hero, "purity"); //scorched, Pact of Knot
 	}
 	
 	@Override

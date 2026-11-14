@@ -43,6 +43,7 @@ public class PotionOfShielding extends ExoticPotion {
 	@Override
 	public void apply(Hero hero) {
 		identify();
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.sharePotion(hero, "shielding"); //scorched, Pact of Knot
 
 		if (Dungeon.isChallenged(Challenges.NO_HEALING)){
 			PotionOfHealing.pharmacophobiaProc(hero);

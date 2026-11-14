@@ -181,7 +181,10 @@ public enum HeroSubClass {
 	TRAVELER(HeroIcon.TRAVELER),
 	//ringed, the Hacker's two subclasses
 	TROJAN_MASTER(HeroIcon.RINGED + 10),
-	ARCHITECT(HeroIcon.RINGED + 11);
+	ARCHITECT(HeroIcon.RINGED + 11),
+	//scorched, the Heretic's two subclasses on the closest Shattered icons
+	SUMMONER(HeroIcon.CONJURER),
+	BLOODKNIGHT(HeroIcon.BERSERKER);
 
 	//Transformation PD asks this of subclasses. DERanged PD's King counts as every subclass he has the talent for
 	public boolean is(HeroSubClass sub) {

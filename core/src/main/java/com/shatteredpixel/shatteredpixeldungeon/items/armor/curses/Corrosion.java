@@ -46,6 +46,7 @@ public class Corrosion extends Armor.Glyph {
 				if (Actor.findChar(pos+i) != null)
 					Buff.affect(Actor.findChar(pos+i), Ooze.class).set( Ooze.DURATION/2 );
 			}
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.glyphProc(this, armor, defender); //scorched
 		}
 
 		return damage;

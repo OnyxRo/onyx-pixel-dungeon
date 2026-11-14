@@ -555,7 +555,7 @@ public class Armor extends EquipableItem {
 	//rearranged, the Knight's Smithing Spell and Craftman's Skills lend worn armor extra levels
 	@Override
 	public int buffedLvl() {
-		int lvl = super.buffedLvl();
+		int lvl = super.buffedLvl() + com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.curseBonus(cursed || hasCurseGlyph()); //scorched, Enhanced Curse
 		Hero hero = Dungeon.hero;
 		if (hero != null && isEquipped( hero )) {
 			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArmorEnhance armorEnhance = hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArmorEnhance.class);
@@ -653,6 +653,7 @@ public class Armor extends EquipableItem {
 	}
 	
 	public Item upgrade( boolean inscribe ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.keepsCurse(hasCurseGlyph())) return super.upgrade(); //scorched, the Heretic keeps his curses
 
 		if (glyph != null && com.shatteredpixel.shatteredpixeldungeon.RBAHooks.keepsEnchant()) inscribe = true; //rebluearchive, Aris
 		if (inscribe){

@@ -1254,7 +1254,16 @@ public enum Talent {
 	ZERO_DAY(70233, 3), BOTNET(70234, 3),
 	KERNEL_BREACH(70235, 3), FANCY_INVASION(70236, 3), SUBNET_BROADCAST(70237, 3),
 	STABLE_MAPPING(70238, 3), MEMORY_RECYCLING(70240, 3),
-	LONG_LASTING(70241, 4), FULL_OPTIC_FIBER(70242, 4), SIGNAL_AMPLIFICATION(70243, 4);
+	LONG_LASTING(70241, 4), FULL_OPTIC_FIBER(70242, 4), SIGNAL_AMPLIFICATION(70243, 4),
+	//scorched, the Heretic. Icons of 80000 and up come from Scorched PD's sheet
+	BUTCHERY(80128), ACCURSEDS_INTUITION(80129), KNOWLEDGE_IS_POWER(80130), MALEVOLENT_ARMOR(80131),
+	ASCETIC(80132), SUBLIMATION(80133), CHAOS_ADEPT(80134), OVERWHELM(80135), RUNE_OF_CURSE(80136),
+	ENHANCED_CURSE(80137, 3), TRANSFER_HARM(80138, 3),
+	PREDATOR(80139, 3), RUSH_OF_BLOOD(80140, 3), SERUM(80141, 3),
+	FIEND_WARP(80142, 3), PACT_OF_KNOT(80143, 3), CURSED_CLAW(80144, 3),
+	CARNAGE(80145, 4), RIPPING_CLAW(80146, 4), CRIPPLING_STING(80147, 4),
+	HELLISH_RESISTANCE(80148, 4), AGONIZING_GAZE(80149, 4), SERIAL_GAZER(80150, 4),
+	EATER_OF_CONFLICT(80151, 4), END_OF_CONFLICT(80152, 4), CENTER_OF_CONFLICT(80153, 4);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -2504,6 +2513,7 @@ public enum Talent {
 
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
 		ElementalTalents.onTalentUpgraded(hero, talent); //elemental
+		ScorchedHeretic.onTalentUpgraded(hero, talent); //scorched
 		BATalents.onTalentUpgraded(hero, talent); //bluearchive
 		TravelerTalents.onTalentUpgraded(hero, talent); //ringed
 		RBATalents.onTalentUpgraded(hero, talent); //rebluearchive
@@ -2972,6 +2982,7 @@ public enum Talent {
 
 	public static void onItemEquipped( Hero hero, Item item ){
 		BATalents.onItemEquipped(hero, item); //bluearchive
+		ScorchedHeretic.onItemEquipped(hero, item); //scorched
 		RearrangedTalents.onItemEquipped(hero, item); //rearranged
 		boolean identify = false;
 		if (hero.pointsInTalent(VETERANS_INTUITION) == 2 && item instanceof Armor){
@@ -3005,6 +3016,7 @@ public enum Talent {
 
 	public static void onItemCollected( Hero hero, Item item ){
 		ClairvoyantHero.onItemCollected(hero, item); //clairvoyant
+		ScorchedHeretic.onItemCollected(hero, item); //scorched
 		BATalents.onItemCollected(hero, item); //bluearchive
 		RBATalents.onItemCollected(hero, item); //rebluearchive
 		RearrangedTalents.onItemCollected(hero, item); //rearranged
@@ -3016,6 +3028,7 @@ public enum Talent {
 
 	public static int onAttackProc( Hero hero, Char enemy, int dmg ){
 		dmg = HackerHero.attackProc(hero, enemy, dmg); //ringed, the Hacker's co-op hacks
+		dmg = ScorchedHeretic.attackProc(hero, enemy, dmg); //scorched
 		dmg = ElementalTalents.onAttackProc(hero, enemy, dmg); //elemental
 		dmg = BATalents.onAttackProc(hero, enemy, dmg); //bluearchive
 		dmg = RBATalents.onAttackProc(hero, enemy, dmg); //rebluearchive
@@ -3355,6 +3368,9 @@ public enum Talent {
 			case HACKER: //ringed
 				Collections.addAll(tierTalents, DEVICE_DISCOVERY, RUNESTONE_CONFUSION, ARMOR_PIERCE, REVERSE_PROXY);
 				break;
+			case HERETIC: //scorched
+				Collections.addAll(tierTalents, BUTCHERY, ACCURSEDS_INTUITION, KNOWLEDGE_IS_POWER, MALEVOLENT_ARMOR);
+				break;
 			case CLERIC:
 				Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 				break;
@@ -3464,6 +3480,9 @@ public enum Talent {
 				break;
 			case HACKER: //ringed
 				Collections.addAll(tierTalents, HOLO_RATIONS, LIQUID_COOLING, BFS_SEARCH, PRIVILEGE_ESCALATION, OVERCLOCKING);
+				break;
+			case HERETIC: //scorched
+				Collections.addAll(tierTalents, ASCETIC, SUBLIMATION, CHAOS_ADEPT, OVERWHELM, RUNE_OF_CURSE);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, FOCUSED_MEAL, LIQUID_AGILITY, WEAPON_RECHARGING, LETHAL_HASTE, SWIFT_EQUIP);
@@ -3575,6 +3594,9 @@ public enum Talent {
 				break;
 			case HACKER: //ringed
 				Collections.addAll(tierTalents, ZERO_DAY, BOTNET);
+				break;
+			case HERETIC: //scorched
+				Collections.addAll(tierTalents, ENHANCED_CURSE, TRANSFER_HARM);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, PRECISE_ASSAULT, DEADLY_FOLLOWUP);
@@ -3860,6 +3882,12 @@ public enum Talent {
 				break;
 			case HACKER:
 				Collections.addAll(tierTalents, BACKFIRE, DIFFRACTION, ELECTRIC_CHARGE, DARK_MAGIC, CHARISMA);
+				break;
+			case BLOODKNIGHT: //scorched
+				Collections.addAll(tierTalents, PREDATOR, RUSH_OF_BLOOD, SERUM);
+				break;
+			case SUMMONER: //scorched
+				Collections.addAll(tierTalents, FIEND_WARP, PACT_OF_KNOT, CURSED_CLAW);
 				break;
 			case GRENADIER:
 				Collections.addAll(tierTalents, EXPLOSION_PROOF, XUN_SHOCKWAVE, ADDED_POWDER, MAGICAL_EXPLOSION, BALLISTICA_CALC);

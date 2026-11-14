@@ -55,6 +55,7 @@ public class PotionOfHealing extends Potion {
 		identify();
 		cure( hero );
 		heal( hero );
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.sharePotion(hero, "healing"); //scorched, Pact of Knot
 	}
 
 	public static void heal( Char ch ){
