@@ -59,6 +59,19 @@ public class WandOfLightning extends DamageWand {
 
 	private ArrayList<Lightning.Arc> arcs = new ArrayList<>();
 
+	//ringed, the Traveler's lightning skill changes these for one cast
+	public float dmgMulti = 1f;
+	public boolean hitAllies = false;
+	public float allyDmgMulti = 0.5f;
+	public float paralysisDuration = 0f;
+
+	public void resetTravelerModifiers() {
+		dmgMulti = 1f;
+		hitAllies = false;
+		allyDmgMulti = 0.5f;
+		paralysisDuration = 0f;
+	}
+
 	public int min(int lvl){
 		return 5+lvl;
 	}
@@ -88,6 +101,7 @@ public class WandOfLightning extends DamageWand {
 			ch.sprite.centerEmitter().burst( SparkParticle.FACTORY, 3 );
 			ch.sprite.flash();
 
+			float elementMulti = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.applyIfOn(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.Element.ELECTRO, curUser, ch, 1 + buffedLvl() * 0.5f); //ringed
 			wandProc(ch, chargesPerCast());
 			if (ch == curUser && com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.lightningHeals(ch, Math.round(damageRoll() * multiplier))) continue; //transformation, Wulei Zhengfa
 			if (ch == curUser && ch.isAlive()) {
@@ -98,7 +112,8 @@ public class WandOfLightning extends DamageWand {
 					GLog.n(Messages.get(this, "ondeath"));
 				}
 			} else {
-				ch.damage(Math.round(damageRoll() * multiplier), this);
+				ch.damage(Math.round(damageRoll() * multiplier * dmgMulti * elementMulti), this);
+				if (paralysisDuration > 0 && ch.isAlive()) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.prolong(ch, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis.class, paralysisDuration); //ringed
 			}
 		}
 	}

@@ -176,7 +176,9 @@ public enum HeroSubClass {
 	RR_LICH(HeroIcon.WARLOCK),
 	RR_SHADOWMASTER(HeroIcon.ASSASSIN),
 	RR_BRUTE(HeroIcon.BERSERKER),
-	RR_SHAMAN(HeroIcon.WARDEN);
+	RR_SHAMAN(HeroIcon.WARDEN),
+	//ringed, Ringed PD's third Mage subclass
+	TRAVELER(HeroIcon.TRAVELER);
 
 	//Transformation PD asks this of subclasses. DERanged PD's King counts as every subclass he has the talent for
 	public boolean is(HeroSubClass sub) {

@@ -119,6 +119,7 @@ public class MagesStaff extends MeleeWeapon {
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions( hero );
 		actions.add(AC_IMBUE);
+		if (TravelerStaff.actions(this, hero, actions)) return actions; //ringed
 		if (wand!= null && wand.curCharges > 0) {
 			actions.add( AC_ZAP );
 		}
@@ -127,6 +128,8 @@ public class MagesStaff extends MeleeWeapon {
 
 	@Override
 	public String defaultAction() {
+		String ringed = TravelerStaff.defaultAction(this); //ringed
+		if (ringed != null) return ringed;
 		return AC_ZAP;
 	}
 
@@ -155,12 +158,13 @@ public class MagesStaff extends MeleeWeapon {
 			curUser = hero;
 			GameScene.selectItem(itemSelector);
 
-		} else if (action.equals(AC_ZAP)){
+		} else if (action.equals(AC_ZAP) || action.equals(TravelerStaff.AC_ELEMENTAL_SKILL)){
 
 			if (wand == null) {
 				GameScene.show(new WndUseItem(null, this));
 				return;
 			}
+			if (TravelerStaff.execute(this, hero, action)) return; //ringed
 
 			if (cursed || hasCurseEnchant()) wand.cursed = true;
 			else                             wand.cursed = false;
@@ -346,7 +350,9 @@ public class MagesStaff extends MeleeWeapon {
 	@Override
 	public String status() {
 		if (wand == null) return super.status();
-		else return wand.status();
+		String ringed = TravelerStaff.status(this); //ringed
+		if (ringed != null) return ringed;
+		return wand.status();
 	}
 
 	@Override

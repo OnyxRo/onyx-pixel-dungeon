@@ -383,3 +383,11 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - **A mod that rebuilt the Ring class** (Ringed PD added efficiency, sockets and a per ring tick). Do not copy its rings as they are. Write them on `items/rings/RingedRing.java`, which gives efficiency, a fixed picture through `ringImage()`, always known, and a `RingedBuff` whose `act` calls `tick`. Rings that are Shattered rings merged in pairs (agility, kung fu and the like) duplicate what we have, leave them out.
 - **Ring pictures in 8 pixel half cells** (`half_xy` in the mod's ItemSpriteSheet). `port-itemsprites.py` reads them now. A `xy(` inside `half_xy(` used to be parsed as a normal cell.
 - **port-item drags in whole systems through one item.** A thrown weapon called `ElementBuff.apply` and pulled in the element system. Grep each class for mod only helpers before the copy, or delete the dragged files after.
+
+
+## Added after Ringed PD batch 2 (2026-11-14)
+
+- **A subclass added to a Shattered hero** goes through `HeroClass.subClasses()`, appended after Re-ARranged's third subclass (see `ElementBuff.withTraveler`), gated on `ModsUnlock.locked()`. Do not add it to the enum constructor, `RearrangedRework.subClasses` only adds its third when the base has exactly two.
+- **A mod system that touches Shattered's own wands and terrain** (Ringed's elements) runs every hook through one gate (`ElementBuff.applyIfOn`, on only while the hero uses the mod's subclass or item), so other runs play as in Shattered.
+- **Effects in a headless test.** Give sprites a parent (`root.add(sprite)`) and passive mobs, then count a crash whose top frame is in `noosa`, `scenes`, `sprites` or `effects` as a screen limit, as `TravelerTest` does.
+- **port-strings.py on Talent or HeroSubClass** pulls every key the mod added under those prefixes, including other heroes'. Prune afterwards.

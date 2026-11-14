@@ -33,7 +33,7 @@ import com.watabou.utils.Bundle;
 
 public class Corrosion extends Buff implements Hero.Doom, Buff.DOTbuff {
 
-	private float damage = 1;
+	protected float damage = 1; //ringed
 	protected float left;
 	public float duration(){ return left; } //xun, read by the Wraith's transfusion
 	public float damage(){ return damage; }

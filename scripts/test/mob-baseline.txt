@@ -83,3 +83,4 @@ RatKing crashed during its own turns
 TempleEbonyMimic has no health (HP 0, HT 0)
 StrongEye crashed the test
 StrongStatue crashed the test
+EarthGuardian has no health (HP 0, HT 0)

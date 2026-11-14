@@ -83,7 +83,8 @@ public class WandOfTransfusion extends DamageWand {
 		if (ch instanceof Mob){
 			
 			wandProc(ch, chargesPerCast());
-			
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.applyIfOn(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.Element.HYDRO, this, ch, 1 + level()); //ringed
+
 			//this wand does different things depending on the target.
 			
 			//heals/shields an ally or a charmed enemy while damaging self

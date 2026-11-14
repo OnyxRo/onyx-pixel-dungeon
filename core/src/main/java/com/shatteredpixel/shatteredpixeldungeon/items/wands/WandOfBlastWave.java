@@ -74,6 +74,8 @@ public class WandOfBlastWave extends DamageWand {
 	public void onZap(Ballistica bolt) {
 		Sample.INSTANCE.play( Assets.Sounds.BLAST );
 		BlastWave.blast(bolt.collisionPos);
+		Char ringedTarget = Actor.findChar(bolt.collisionPos); //ringed, wind element
+		if (ringedTarget != null) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.applyIfOn(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.Element.ANEMO, curUser, ringedTarget, 1 + buffedLvl() * 0.5f);
 
 		//presses all tiles in the AOE first, with the exception of tengu dart traps
 		for (int i : PathFinder.NEIGHBOURS9){

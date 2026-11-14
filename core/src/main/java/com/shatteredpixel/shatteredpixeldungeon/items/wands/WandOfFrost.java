@@ -95,6 +95,7 @@ public class WandOfFrost extends DamageWand {
 			}
 
 			wandProc(ch, chargesPerCast());
+			damage = (int)(damage * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.applyIfOn(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.Element.CRYO, ch, ch, 2f + 1f * level())); //ringed
 			ch.damage(damage, this);
 			Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1, 1.1f * Random.Float(0.87f, 1.15f) );
 

@@ -26,6 +26,13 @@ import java.util.LinkedHashSet;
  */
 public class RearrangedReworkTest {
 
+	//Ringed PD's Traveler is another mod's extra Mage subclass, not part of this option
+	static HeroSubClass[] rearrangedSubs( com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass cls ) {
+		ArrayList<HeroSubClass> out = new ArrayList<>();
+		for (HeroSubClass s : cls.subClasses()) if (s != HeroSubClass.TRAVELER) out.add( s );
+		return out.toArray( new HeroSubClass[0] );
+	}
+
 	static int failures = 0, checks = 0;
 
 	static void check( boolean ok, String what ) {
@@ -82,7 +89,7 @@ public class RearrangedReworkTest {
 				newRun( cls, false );
 				Hero off = Dungeon.hero;
 				check( !RearrangedRework.on(), n + " option is off" );
-				check( cls.subClasses().length == 2, n + " has two subclasses with the option off" );
+				check( rearrangedSubs( cls ).length == 2, n + " has two subclasses with the option off" );
 				check( off.talents.get( 0 ).size() == 4, n + " has Shattered's four tier 1 talents, found " + off.talents.get( 0 ).size() );
 				check( off.talents.get( 1 ).size() == 5, n + " has Shattered's five tier 2 talents, found " + off.talents.get( 1 ).size() );
 				LinkedHashSet<Talent> offTree = tree( off );
@@ -95,7 +102,7 @@ public class RearrangedReworkTest {
 				newRun( cls, true );
 				Hero hero = Dungeon.hero;
 				check( RearrangedRework.on(), n + " option is on" );
-				check( cls.subClasses().length == 3 && cls.subClasses()[2] == RearrangedRework.thirdSubclass( cls ), n + " has its third subclass" );
+				check( rearrangedSubs( cls ).length == 3 && rearrangedSubs( cls )[2] == RearrangedRework.thirdSubclass( cls ), n + " has its third subclass" );
 				check( hero.talents.get( 0 ).size() == 5, n + " has five tier 1 talents, found " + hero.talents.get( 0 ).size() );
 				check( hero.talents.get( 1 ).size() == 6, n + " has six tier 2 talents, found " + hero.talents.get( 1 ).size() );
 				LinkedHashSet<Talent> onTree = tree( hero );
@@ -105,7 +112,7 @@ public class RearrangedReworkTest {
 					check( hasText( t.title() ) && hasText( t.desc() ), n + " new talent " + t + " text" );
 					check( t.icon() >= 10000, n + " new talent " + t + " icon " + t.icon() );
 				}
-				for (HeroSubClass sub : cls.subClasses()) {
+				for (HeroSubClass sub : rearrangedSubs( cls )) {
 					check( hasText( sub.title() ) && hasText( sub.shortDesc() ) && (sub == HeroSubClass.BATTLEMAGE || hasText( sub.desc() )), n + " subclass " + sub + " text" ); //the Battlemage desc needs a scene
 					check( sub.icon() >= 0, n + " subclass " + sub + " icon" );
 					ArrayList<LinkedHashMap<Talent, Integer>> lists = new ArrayList<>();

@@ -1105,6 +1105,7 @@ public class Armor extends EquipableItem {
 
 		public static float genericProcChanceMultiplier( Char defender ){
 			float multi = RingOfArcana.enchantPowerMultiplier(defender);
+			multi *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfNahida.enchantPowerMultiplier(defender); //ringed
 
 			if (Dungeon.hero.alignment == defender.alignment
 					&& Dungeon.hero.buff(AuraOfProtection.AuraBuff.class) != null

@@ -73,6 +73,32 @@ public class WandOfRegrowth extends Wand {
 	ConeAOE cone;
 	int target;
 
+	//ringed, the Traveler's skill, a fixed two charge cone that does not count towards the charge limit
+	public void castTravelerSkill(Hero hero, int target, com.watabou.utils.Callback callback) {
+		curUser = hero;
+		curItem = this;
+		this.target = target;
+		Ballistica bolt = new Ballistica(hero.pos, target, collisionProperties);
+		int chrgUsed = 2;
+		cone = new ConeAOE(bolt, 2 + 2 * chrgUsed, 20 + 10 * chrgUsed,
+				Ballistica.STOP_SOLID | Ballistica.STOP_TARGET);
+		final int oldTot = totChrgUsed;
+		final int oldOver = chargesOverLimit;
+		fx(bolt, new com.watabou.utils.Callback() {
+			@Override
+			public void call() {
+				onZap(bolt);
+				totChrgUsed = oldTot;
+				chargesOverLimit = oldOver;
+				callback.call();
+			}
+		});
+	}
+
+	public ConeAOE getCone() {
+		return cone;
+	}
+
 	@Override
 	public boolean tryToZap(Hero owner, int target) {
 		if (super.tryToZap(owner, target)){

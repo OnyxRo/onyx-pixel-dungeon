@@ -121,6 +121,7 @@ public abstract class Elemental extends Mob {
 	
 	@Override
 	protected boolean act() {
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.elementalAura(this); //ringed
 		if (state == HUNTING){
 			rangedCooldown--;
 			//Pixel Dungeon Reforged Randomizer, Ranged Mastery shoots whenever it is not in melee

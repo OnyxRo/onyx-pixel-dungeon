@@ -269,6 +269,10 @@ public class HeroIcon extends Image {
 
 	//rebluearchive, Re Blue Archive PD's icons, drawn from its own sheet (interfaces/rebluearchive/hero_icons.png)
 	public static final int RBA = 50000;
+	//ringed, Ringed PD's icons, 70000 plus the cell on interfaces/ringed/hero_icons.png
+	public static final int RINGED = 70000;
+	private static TextureFilm ringedFilm;
+	public static final int TRAVELER = RINGED + 2;
 	public static final int RBA_HERO_OF_LIGHT = RBA + 128;
 	public static final int RBA_BATTERY_CHARGE = RBA + 129;
 	public static final int RBA_SHOOT_ALL = RBA + 130;
@@ -449,7 +453,14 @@ public class HeroIcon extends Image {
 	}
 
 	private void pick( int icon ){
-		//rebluearchive, checked first as its numbers are the highest
+		//ringed, checked first as its numbers are the highest
+		if (icon >= RINGED){
+			texture( Assets.Interfaces.RINGED_HERO_ICONS );
+			if (ringedFilm == null) ringedFilm = new TextureFilm(texture, SIZE, SIZE);
+			safeFrame(ringedFilm.get(icon - RINGED));
+			return;
+		}
+		//rebluearchive
 		if (icon >= RBA){
 			texture( Assets.Interfaces.RBA_HERO_ICONS );
 			if (rbaFilm == null) rbaFilm = new TextureFilm(texture, SIZE, SIZE);

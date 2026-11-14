@@ -2594,8 +2594,12 @@ public class Hero extends Char {
 
 		//regular damage interrupt, triggers on any damage except specific mild DOT effects
 		// unless the player recently hit 'continue moving', in which case this is ignored
-		if (!(src instanceof Hunger || src instanceof Viscosity.DeferedDamage) && damageInterrupt) {
+		if (!(src instanceof Hunger || src instanceof Viscosity.DeferedDamage || src instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff) && damageInterrupt) {
 			interrupt();
+		}
+		//ringed, the ring of Nahida softens elemental reactions on the wearer
+		if (src instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff && buff(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfNahida.Nahida.class) != null) {
+			dmg = Math.round(dmg / com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfNahida.elementalMastery(this));
 		}
 
 		if (this.buff(Drowsy.class) != null){

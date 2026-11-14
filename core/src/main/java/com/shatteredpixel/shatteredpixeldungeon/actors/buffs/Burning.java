@@ -112,6 +112,7 @@ public class Burning extends Buff implements Hero.Doom, Buff.DOTbuff {
 				nextHit = Random.NormalIntRange( 1, 3 + Dungeon.scalingDepth()/4 );
 			}
 			int damage = Math.round( nextHit * Dungeon.fireDamage );
+			damage = Math.round(damage * ElementBuff.applyIfOn(ElementBuff.Element.PYRO, this, target, 1f)); //ringed
 			nextHit = Random.NormalIntRange( 1, 3 + Dungeon.scalingDepth()/4 );
 			Buff.detach( target, Chill.class);
 

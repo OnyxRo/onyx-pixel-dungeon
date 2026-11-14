@@ -74,6 +74,7 @@ public class WandOfLivingEarth extends DamageWand {
 		Char ch = Actor.findChar(bolt.collisionPos);
 		int damage = damageRoll();
 		int armorToAdd = damage;
+		if (ch != null) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.applyIfOn(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.Element.GEO, curUser, ch, 3 + buffedLvl()); //ringed
 
 		EarthGuardian guardian = null;
 		for (Mob m : Dungeon.level.mobs){

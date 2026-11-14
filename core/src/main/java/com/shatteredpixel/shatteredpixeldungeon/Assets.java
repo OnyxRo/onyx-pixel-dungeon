@@ -201,6 +201,8 @@ public class Assets {
 		//xun, Xun's PD icon sheets, drawn for icon numbers of 40000 and up
 		public static final String XUN_TALENT_ICONS = "interfaces/xun/talent_icons.png";
 		public static final String CV_TALENT_ICONS = "interfaces/clairvoyant/talent_icons.png"; //clairvoyant
+		public static final String RINGED_TALENT_ICONS = "interfaces/ringed/talent_icons.png"; //ringed
+		public static final String RINGED_HERO_ICONS   = "interfaces/ringed/hero_icons.png"; //ringed
 		public static final String XUN_HERO_ICONS   = "interfaces/xun/hero_icons.png";
 		public static final String XUN_BUFFS_SMALL  = "interfaces/xun/buffs.png";
 		public static final String XUN_BUFFS_LARGE  = "interfaces/xun/large_buffs.png";

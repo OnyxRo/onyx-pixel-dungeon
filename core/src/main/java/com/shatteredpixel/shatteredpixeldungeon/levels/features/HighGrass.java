@@ -81,6 +81,7 @@ public class HighGrass {
 			}
 			
 			com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.onGrassTrampled(pos, ch); //transformation
+			if (ch != null && ch.isAlive()) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.applyIfOn(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.Element.DENDRO, ch, ch, 3f); //ringed
 
 			int naturalismLevel = 0;
 			
@@ -161,6 +162,7 @@ public class HighGrass {
 
 				if (Random.Float() < lootChance) {
 					level.drop(new Dewdrop(), pos).sprite.drop();
+					if (ch != null) com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfNahida.onDewFound(); //ringed
 				}
 				com.shatteredpixel.shatteredpixeldungeon.SoftPD.grassLoot(level, pos); //soft, useful things in tall grass
 			}

@@ -246,3 +246,7 @@ About 45 tool calls. A rare room is hard to see in a normal test run, so `script
 
 ## 2026-11-14 Ringed PD, batch 1
 About 100 tool calls. port-itemsprites crashed on the mod's half width ring cells, fixed in the tool (`half_xy`). The mod rebuilt `Ring`, so copied rings would not compile against ours. `RingedRing` now holds the efficiency and outside the deck setup in one place, so batch 2 (ring of Nahida) only needs to extend it.
+
+
+## 2026-11-14 Ringed PD, batch 2
+About 75 tool calls. The rename table's Magic Ling "item quantity" rows turned `ElementBuff.quantity -= x` into `quantity() -= x`, they now skip any class that declares its own `quantity` field (`renames.py`). port-strings.py copied the whole Hacker hero's text along with the Traveler's because both live under `herosubclass` and `talent`, pruned by hand. The headless harness cannot draw effects, so `TravelerTest` counts screen limited casts apart from real failures instead of failing on them.

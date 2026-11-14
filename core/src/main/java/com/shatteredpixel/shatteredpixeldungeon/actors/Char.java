@@ -248,6 +248,7 @@ public abstract class Char extends Actor {
 		if (properties().contains(Property.IMMOVABLE)){
 			throwItems();
 		}
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.updateWaterAttachment(this); //ringed
 		return false;
 	}
 

@@ -117,6 +117,7 @@ public class TengusMask extends Item {
 		curUser.subClass = way;
 		com.shatteredpixel.shatteredpixeldungeon.TooCruel.subclassPicked(curUser); //toocruel, Multiclassing
 		Talent.initSubclassTalents(curUser);
+		com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GnosisEye.giveTraveler(curUser, way); //ringed
 
 		//summoning, each Conjurer subclass from Summoning PD brings five spells
 		com.shatteredpixel.shatteredpixeldungeon.items.magic.ConjurerSpell.giveSubclassSpells(curUser);

@@ -174,10 +174,10 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Try Talented Enemies. Turn it on in Game modes, start a run and read a few monster descriptions, each says its new ability at the end. Shamans should bless their friends and golems should seal doors
 - [ ] Port Ringed PD (key `ringed`, 4%). New rings, elemental buffs, traveler spells.
   - Batch 1 done 2026-11-14. Rings of healing, take out, time traveler and discount, the iron thimble, the wedding ring, the old ring, the shard of hunger, the viper and the slime with a ring
-  - Left, batch 2. The Traveler subclass for the Mage with its spells and elemental reactions (`TravelerSpells`, `ElementBuff` and the element buffs, `TravelerCorrosiveGas`, `ElementalSentry`), the ring of Nahida, the Nanbei green beans and the gnosis eye
+  - Batch 2 done 2026-11-14. The Traveler, a third subclass for the Mage (gnosis eye, elemental skills and bursts for all 13 wands, elemental reactions, three talents), the ring of Nahida and the Nanbei green beans
   - Left, batch 3. The Hacker hero class (`PortableTerminal`, `Hacked`, `Overclock`, `BroadcastStorm`, `ArchitectMapping`, `HackerArmor`, `HologramDagger`, `CrackedTerminal`) and the Alice threshold challenge
 - [ ] Try the Ringed PD rings. In the sandbox give yourself a ring of time traveler and a ring of take out and wear both. Walking should feel quicker, the time traveler ring's percent shows on its icon after you hit things, and a free meal message turns up now and then. Then visit the blacksmith with 1500 favor for the iron thimble
-- [ ] Port Torment PD (key `torment`, 4%). Bows and arrows, venom wands, new swords.
+- [ ] Try the Traveler. Start a Mage, beat Tengu (or use the sandbox) and pick the Traveler from the mask. You get a gnosis eye. Zap the staff at a monster, it now uses an elemental skill for 2 charges. Fire a wand of fire at something standing in water to see a reaction name pop up. When the eye shows 100, use its Elemental burst. The toggle action on the eye switches back to normal zaps- [ ] Port Torment PD (key `torment`, 4%). Bows and arrows, venom wands, new swords.
 - [ ] Port Scorched PD (key `scorched`, 3%). Elemental spells, pistol, siege machine.
 - [ ] Port Survival PD (key `survival`, 3%). Yharnam level, mercenaries, second Caves boss.
 - [ ] Port Satori PD (key `satori`, 2%). Touhou theme, hallow level and boss.

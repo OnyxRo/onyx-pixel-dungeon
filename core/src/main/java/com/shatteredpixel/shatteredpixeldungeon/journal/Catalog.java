@@ -1668,6 +1668,9 @@ public enum Catalog {
 		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.specialrings.WeddingRing.class);
 		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.OldRing.class);
 		TRINKETS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.trinkets.ShardOfHunger.class);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfNahida.class);
+		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GnosisEye.class);
+		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.NanBeiLvDou.class);
 
 
 	}

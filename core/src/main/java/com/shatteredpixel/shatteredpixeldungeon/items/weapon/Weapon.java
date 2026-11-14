@@ -777,6 +777,7 @@ abstract public class Weapon extends KindOfWeapon {
 
 		public static float genericProcChanceMultiplier( Char attacker ){
 			float multi = RingOfArcana.enchantPowerMultiplier(attacker);
+			multi *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfNahida.enchantPowerMultiplier(attacker); //ringed
 			Berserk rage = attacker.buff(Berserk.class);
 			if (rage != null) {
 				multi = rage.enchantFactor(multi);

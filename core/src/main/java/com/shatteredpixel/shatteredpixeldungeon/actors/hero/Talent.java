@@ -1245,7 +1245,9 @@ public enum Talent {
 	SNACK_SAVING(60000), APPRENTICES_INTUITION(60001), PHILOSOPHILE(60002), MAGIC_SHIELD(60003),
 	UNLEASHING_MEAL(60004), MATTER_DISSIPATION(60005), OPTIMIZED_TRANSMUTATION(60006), ARCANE_STABILIZATION(60008),
 	RUNE_IMBUEMENT(60009, 3), FORCE_CONVERSION(60010, 3),
-	EXTERNAL_CATALYST(60014, 3);
+	EXTERNAL_CATALYST(60014, 3),
+	//ringed, Ringed PD's Traveler T3, icons from 70000 come from its own sheet
+	ELEMENTAL_TRANSMUTATION(70043, 3), ELEMENTAL_MASTERY(70044, 3), ELEMENTAL_RECHARGE(70045, 3);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -2496,6 +2498,7 @@ public enum Talent {
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
 		ElementalTalents.onTalentUpgraded(hero, talent); //elemental
 		BATalents.onTalentUpgraded(hero, talent); //bluearchive
+		TravelerTalents.onTalentUpgraded(hero, talent); //ringed
 		RBATalents.onTalentUpgraded(hero, talent); //rebluearchive
 		RearrangedTalents.onTalentUpgraded(hero, talent); //rearranged
 		TransformationTalents.onTalentUpgraded(hero, talent);
@@ -3696,6 +3699,9 @@ public enum Talent {
 			case RR_LICH: //reremixed
 			case WARLOCK:
 				Collections.addAll(tierTalents, SOUL_EATER, SOUL_SIPHON, NECROMANCERS_MINIONS);
+				break;
+			case TRAVELER: //ringed
+				Collections.addAll(tierTalents, ELEMENTAL_TRANSMUTATION, ELEMENTAL_MASTERY, ELEMENTAL_RECHARGE);
 				break;
 			case RR_SHADOWMASTER: //reremixed
 			case ASSASSIN:

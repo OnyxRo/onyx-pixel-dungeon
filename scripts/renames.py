@@ -427,6 +427,9 @@ def apply(s, sps=False):
     if t != s: fired.append('long damage became int')
     # the Magic Ling rows sit in SPS_RULES but are for Magic Ling code, so they always run
     rules = SPS_RULES if (sps or 'com.hmdzl.spspd' in s) else [r for r in SPS_RULES if r[0].startswith('Magic Ling')]
+    # a class with its own quantity field (Ringed PD's ElementBuff) is not an Item, leave its quantity alone (2026-11-14)
+    if re.search(r'\b(?:float|int|double)\s+quantity\b', s):
+        rules = [r for r in rules if 'item quantity' not in r[0]]
     for why, pat, rep in rules + RENAMES:
         t2 = re.sub(pat, rep, t)
         if t2 != t: fired.append(why); t = t2

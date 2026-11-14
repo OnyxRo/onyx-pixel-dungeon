@@ -838,7 +838,8 @@ public enum HeroClass {
 	}
 
 	public HeroSubClass[] subClasses() {
-		return RearrangedRework.subClasses(this, subClasses); //rearranged
+		HeroSubClass[] subs = RearrangedRework.subClasses(this, subClasses); //rearranged
+		return com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.withTraveler(this, subs); //ringed
 	}
 
 	public ArmorAbility[] armorAbilities(){
