@@ -448,6 +448,7 @@ public class Hero extends Char {
 		if (buff(ElixirOfMight.HTBoost.class) != null){
 			HT += buff(ElixirOfMight.HTBoost.class).boost();
 		}
+		HT += com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.bonusHT(this); //expanded, food health boost
 
 		HT += vitalityBonus;
 		HT += (int) (bountyhunterbuff * 3);
@@ -1224,6 +1225,8 @@ public class Hero extends Char {
 				dmg = ((Weapon)belongings.attackingWeapon()).augment.damageFactor(dmg);
 			}
 		}
+
+		dmg = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.heroDamage(this, dmg); //expanded, hunter's sandwich
 
 		PhysicalEmpower emp = buff(PhysicalEmpower.class);
 		if (emp != null){
@@ -2539,6 +2542,7 @@ public class Hero extends Char {
 
 	@Override
 	public int glyphLevel(Class<? extends Armor.Glyph> cls) {
+		if (com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.bookCurse(this)) return -1; //expanded, cursed Spectronomicon
 		//Ryuse's PD, a glyph on armor worn in an extra slot counts too
 		for (Armor extra : belongings.extraArmorsWorn()) {
 			if (extra.hasGlyph(cls, this)) {

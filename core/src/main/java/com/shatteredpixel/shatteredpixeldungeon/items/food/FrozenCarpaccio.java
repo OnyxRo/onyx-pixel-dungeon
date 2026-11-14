@@ -77,6 +77,6 @@ public class FrozenCarpaccio extends Food {
 	public static Food cook( MysteryMeat ingredient ) {
 		FrozenCarpaccio result = new FrozenCarpaccio();
 		result.quantity = ingredient.quantity();
-		return result;
+		return com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.food(result); //expanded, wooden spoon foods
 	}
 }

@@ -672,6 +672,7 @@ public abstract class Char extends Actor {
 			}
 
 			enemy.damage( effectiveDamage, buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicInfuse.class) != null ? buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicInfuse.class) : this );
+			com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.afterHit(this, effectiveDamage); //expanded, vitality glyph
 			onAttackResolved( enemy, true, effectiveDamage );
 
 			//Matt Edition, Sin of Pride counts hits in a row
@@ -953,6 +954,7 @@ public abstract class Char extends Actor {
 			damage = armor.absorb( damage );
 		}
 		damage = CommunityHooks.necklaceBlock(this, damage); //Community PD, Necklace of Ice
+		damage = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.defense(this, damage); //expanded, brie tart and breads
 
 		ShieldOfLight.ShieldOfLightTracker shield = buff( ShieldOfLight.ShieldOfLightTracker.class);
 		if (shield != null && shield.object == enemy.id()){

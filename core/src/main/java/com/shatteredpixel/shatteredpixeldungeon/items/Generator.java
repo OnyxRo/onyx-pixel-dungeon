@@ -875,6 +875,7 @@ public class Generator {
 			RearrangedLoot.apply(); //rearranged, Re-ARranged PD's weapons, trinkets and new categories
 			CommunityLoot.apply(); //Community PD's two tier 4 weapons, Necklace of Ice and Broken Treasure Box
 			ChancelLoot.apply(); //Chancel PD's pavise, knobkerry, kpinga and four runestones
+			ExpandedLoot.apply(); //expanded, claymore, monkey fist, Spectronomicon and wooden spoon
 
 			for (Category cat : Category.values()){
 				if (cat.defaultProbs2 != null){
@@ -1055,6 +1056,7 @@ public class Generator {
 					Random.popGenerator();
 					cat.dropped++;
 				}
+				itemCls = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.foodVariant(itemCls); //expanded, wooden spoon foods
 
 				if (ExoticPotion.regToExo.containsKey(itemCls)){
 					if (Random.Float() < ExoticCrystals.consumableExoticChance()){
@@ -1090,7 +1092,7 @@ public class Generator {
 		} else if (cat.defaultProbsTotal != null){
 			return ((Item) Reflection.newInstance(cat.classes[Random.chances(cat.defaultProbsTotal)])).random();
 		} else {
-			Class<?> itemCls = cat.classes[Random.chances(cat.defaultProbs)];
+			Class<?> itemCls = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.foodVariant(cat.classes[Random.chances(cat.defaultProbs)]); //expanded, wooden spoon foods
 
 			if (ExoticPotion.regToExo.containsKey(itemCls)){
 				if (Random.Float() < ExoticCrystals.consumableExoticChance()){

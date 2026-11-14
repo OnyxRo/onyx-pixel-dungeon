@@ -237,3 +237,6 @@ The same empty file trap as Chancel. A helper that called `renames.apply` and go
 
 ## 2026-11-14 Expanded SPD, batch 1
 The mod keeps every new class under its own `expanded/` package, so mod-report.py filed 70 of 71 classes as "other" and listed none, and a per-file `find` loop to list them timed out. `mod-report.py` now sorts classes inside a mod's own top folder by the path below it. Listing new classes by basename with `join` on two sorted `find -printf "%f"` lists takes a second.
+
+## 2026-11-14 Expanded SPD, batch 2
+Quick batch, about 50 tool calls. The mod's foods all go through one map (`WoodenSpoon.foodToVariant`), so one `ExpandedPD.food` helper covered eleven core spots instead of eleven separate hooks. Time lost: the monkey fist compiled fine but has no text and a testing strength value, found only when checking strings. Before porting an item from a mod mod-report cannot read, grep the mod's properties for its name first, no name means unfinished.

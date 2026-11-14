@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.SaltCube;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -39,6 +40,18 @@ public class WellFed extends Buff {
 	}
 	
 	int left;
+
+	//expanded, hunter's sandwich and brie tart (set by the foods, zero otherwise)
+	public int hunterSandwichBuff;
+	public int tarteDeBryBuff;
+
+	public void specialBuff( Food food, int level ){
+		if (food instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.HuntersSandwich) {
+			hunterSandwichBuff = level;
+		} else if (food instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.TarteDeBry) {
+			tarteDeBryBuff = level;
+		}
+	}
 	
 	@Override
 	public boolean act() {
@@ -96,6 +109,13 @@ public class WellFed extends Buff {
 	@Override
 	public String desc() {
 		int visualLeft = (int)(left / SaltCube.hungerGainMultiplier());
+		if (hunterSandwichBuff > 0 && tarteDeBryBuff > 0){
+			return Messages.get(this, "combo_desc", hunterSandwichBuff, tarteDeBryBuff, visualLeft + 1);
+		} else if (hunterSandwichBuff > 0) {
+			return Messages.get(this, "hunter_sandwich_desc", hunterSandwichBuff, visualLeft + 1);
+		} else if (tarteDeBryBuff > 0) {
+			return Messages.get(this, "tarte_de_bry_desc", tarteDeBryBuff, visualLeft + 1);
+		}
 		return Messages.get(this, "desc", visualLeft + 1);
 	}
 	
@@ -105,11 +125,15 @@ public class WellFed extends Buff {
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(LEFT, left);
+		if (hunterSandwichBuff > 0) bundle.put("hunter_buff", hunterSandwichBuff);
+		if (tarteDeBryBuff > 0) bundle.put("bry_buff", tarteDeBryBuff);
 	}
 	
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		left = bundle.getInt(LEFT);
+		hunterSandwichBuff = bundle.getInt("hunter_buff");
+		tarteDeBryBuff = bundle.getInt("bry_buff");
 	}
 }

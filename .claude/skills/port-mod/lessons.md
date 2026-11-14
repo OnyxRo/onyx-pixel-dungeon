@@ -376,3 +376,4 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 ## Mods with their own package folder (2026-11-14, Expanded SPD)
 - When a mod keeps all its classes under one folder of its own (`shatteredpixeldungeon/expanded/...`), copy that folder straight across under the same package. No renames are needed and nothing clashes. Give its English text its own bundle (`messages/<key>/<key>.properties` plus a line in `Messages.prop_files`) instead of merging into actors.properties.
 - A mod "challenge" whose window says coming soon may never be wired to spawning (Expanded's talented enemies). Check where the classes are created before assuming a hook exists, and turn it into a game mode.
+- An item class with no name string in the mod is unfinished (Expanded's MonkeyFist, also a testing STRReq). Grep the properties for each class before copying, and leave such items out.

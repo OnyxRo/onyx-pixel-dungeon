@@ -39,6 +39,6 @@ public class ChargrilledMeat extends Food {
 	public static Food cook( int quantity ) {
 		ChargrilledMeat result = new ChargrilledMeat();
 		result.quantity = quantity;
-		return result;
+		return com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.food(result); //expanded, wooden spoon foods
 	}
 }

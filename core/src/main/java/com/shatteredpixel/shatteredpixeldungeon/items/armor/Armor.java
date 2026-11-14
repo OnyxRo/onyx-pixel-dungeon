@@ -714,7 +714,7 @@ public class Armor extends EquipableItem {
 			damage = special.proc(this, attacker, defender, damage);
 		}
 
-		if (defender.buff(MagicImmune.class) == null) {
+		if (defender.buff(MagicImmune.class) == null && !com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.bookCurse(defender)) { //expanded, cursed Spectronomicon
 			Glyph trinityGlyph = null;
 			//only when it's the hero or a char that uses the hero's armor
 			if (Dungeon.hero.buff(BodyForm.BodyFormBuff.class) != null
@@ -1072,7 +1072,9 @@ public class Armor extends EquipableItem {
 				//rearranged
 				com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Satisfying.class,
 				//xun, Xun's PD
-				com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Vengeance.class };
+				com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Vengeance.class,
+				//expanded
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.armor.glyphs.Vitality.class };
 
 		public static final float[] typeChances = new float[]{
 				50, //12.5% each

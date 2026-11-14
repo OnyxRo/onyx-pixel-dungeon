@@ -296,8 +296,8 @@ public class ShopRoom extends SpecialRoom {
 					Generator.randomUsingDefaults( Generator.Category.SCROLL ) );
 
 
-		itemsToSpawn.add( new SmallRation() );
-		itemsToSpawn.add( new SmallRation() );
+		itemsToSpawn.add( com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.food(new SmallRation()) ); //expanded, wooden spoon foods
+		itemsToSpawn.add( com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.food(new SmallRation()) );
 		//Transformation PD, the Friar's Tranquil Tincture
 		if (Dungeon.hero != null && Dungeon.hero.hasTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.TRANQUIL_TINCTURE)){
 			for (int i = 0; i < Dungeon.hero.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.TRANQUIL_TINCTURE) + 1; i++){

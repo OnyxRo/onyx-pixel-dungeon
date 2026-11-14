@@ -77,7 +77,7 @@ public class Frost extends FlavourBuff {
 					if (toFreeze instanceof Potion){
 						((Potion) toFreeze).shatter(hero.pos);
 					} else if (toFreeze instanceof MysteryMeat){
-						FrozenCarpaccio carpaccio = new FrozenCarpaccio();
+						com.shatteredpixel.shatteredpixeldungeon.items.food.Food carpaccio = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.food(new FrozenCarpaccio()); //expanded, dried meat
 						if (!carpaccio.collect( hero.belongings.backpack )) {
 							Dungeon.level.drop( carpaccio, target.pos ).sprite.drop();
 						}

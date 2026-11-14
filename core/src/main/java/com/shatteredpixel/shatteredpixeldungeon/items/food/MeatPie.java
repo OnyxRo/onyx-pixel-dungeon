@@ -60,7 +60,7 @@ public class MeatPie extends Food {
 				if (ingredient.quantity() > 0) {
 					if (ingredient instanceof Pasty || ingredient instanceof PhantomMeat) {
 						pasty = true;
-					} else if (ingredient.getClass() == Food.class) {
+					} else if (ingredient.getClass() == Food.class || com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.isBread(ingredient)) { //expanded, spoon breads
 						ration = true;
 					} else if (ingredient instanceof MysteryMeat
 							|| ingredient instanceof StewedMeat
@@ -87,8 +87,9 @@ public class MeatPie extends Food {
 			for (Item ingredient : ingredients){
 				ingredient.quantity(ingredient.quantity() - 1);
 			}
-			
-			return sampleOutput(null);
+
+			Item pie = sampleOutput(null);
+			return pie instanceof Food ? com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.food((Food) pie) : pie; //expanded, sandwich or brie tart
 		}
 		
 		@Override

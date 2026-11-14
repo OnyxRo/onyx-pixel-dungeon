@@ -1497,6 +1497,7 @@ public abstract class Mob extends Char {
 				}
 			}
 
+			loot = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.foodVariant((Class<?>)loot); //expanded, wooden spoon foods
 			item = Generator.random( (Class<? extends Item>)loot );
 
 		} else {

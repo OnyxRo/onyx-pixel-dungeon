@@ -167,8 +167,9 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Port Arknights PD's Sarkaz centurion, its floor 5 boss (`SarkazCenturion`, 394 lines, `SewerBossLevel` summons slugs and scouts), as a boss floor like the Devoted bosses
 - [ ] Port Expanded SPD (key `expanded`, 6%). Stronger versions of every regular monster, soul pact rooms.
   - Batch 1 done 2026-11-14. The 22 talented enemies as the Talented Enemies game mode, the golden skeleton as a rare prison skeleton, the energy slime in the sandbox
-  - Batch 2 left. Its foods, claymore, monkey fist, Spectronomicon, vitality glyph and wooden spoon, see `build/expanded/handoff.md` and PORTING.md
+  - Batch 2 done 2026-11-14. The wooden spoon trinket and its 13 foods, the claymore, the Spectronomicon artifact and the vitality glyph. The monkey fist is left out, the mod never finished it
   - Batch 3 left. Soul pact rooms with the wandering imp
+- [ ] Try the wooden spoon. In the sandbox give yourself the Wooden spoon trinket, then pick up food on the next floors. Rations, pasties, berries and cooked meat should turn into the mod's foods (bread, buns, honey, ribs, golden berries and more)
 - [ ] Try Talented Enemies. Turn it on in Game modes, start a run and read a few monster descriptions, each says its new ability at the end. Shamans should bless their friends and golems should seal doors
 - [ ] Port Ringed PD (key `ringed`, 4%). New rings, elemental buffs, traveler spells.
 - [ ] Port Torment PD (key `torment`, 4%). Bows and arrows, venom wands, new swords.

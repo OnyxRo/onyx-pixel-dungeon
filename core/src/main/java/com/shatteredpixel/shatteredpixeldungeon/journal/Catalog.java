@@ -1640,6 +1640,25 @@ public enum Catalog {
 		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfShockwave.class);
 		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfThunderstorm.class);
 
+		//items ported from expanded
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.expanded.items.weapon.melee.Claymore.class);
+		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.expanded.items.artifacts.Spectronomicon.class);
+		TRINKETS.addItems(com.shatteredpixel.shatteredpixeldungeon.expanded.items.trinkets.WoodenSpoon.class);
+		GLYPHS.addItems(com.shatteredpixel.shatteredpixeldungeon.expanded.items.armor.glyphs.Vitality.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.Ribs.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.DriedMeat.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.Bun.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.Honey.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.WheatBread.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.RyeBread.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.Pasta.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.Gruel.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.TarteDeBry.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.HuntersSandwich.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.GoldenBerry.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.food.SurvivalRation.class,
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.GoldenRation.class);
+
 
 	}
 

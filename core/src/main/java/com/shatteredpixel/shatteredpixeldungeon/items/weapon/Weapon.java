@@ -172,7 +172,7 @@ abstract public class Weapon extends KindOfWeapon {
 			damage = special.proc(this, attacker, defender, damage);
 		}
 
-		if (attacker.buff(MagicImmune.class) == null) {
+		if (attacker.buff(MagicImmune.class) == null && !com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.bookCurse(attacker)) { //expanded, cursed Spectronomicon
 			Enchantment trinityEnchant = null;
 			//only when it's the hero or a char that uses the hero's weapon
 			if (Dungeon.hero.buff(BodyForm.BodyFormBuff.class) != null && this instanceof MeleeWeapon

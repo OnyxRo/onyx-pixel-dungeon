@@ -656,7 +656,7 @@ public abstract class RegularLevel extends Level {
 							losBlocking[cell] = false;
 						}
 						//the Zealot's Demonic Intuition (Devoted PD) hides stones of intuition in the same rooms
-						if (Dungeon.hero.hasTalent(Talent.CACHED_RATIONS)) drop(new SupplyRation(), cell).type = Heap.Type.CHEST;
+						if (Dungeon.hero.hasTalent(Talent.CACHED_RATIONS)) drop(com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.food(new SupplyRation()), cell).type = Heap.Type.CHEST; //expanded, survival ration
 						else drop(new com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfIntuition(), cell).type = Heap.Type.SKELETON;
 						dropped.countUp(2);
 					}
