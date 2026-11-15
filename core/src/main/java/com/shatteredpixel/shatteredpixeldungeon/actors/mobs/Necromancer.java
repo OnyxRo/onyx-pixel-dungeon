@@ -199,6 +199,11 @@ public class Necromancer extends Mob {
 	}
 
 	public void summonMinion(){
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(this)) { //Clover PD, anti-magic interrupts the summon
+			summoning = false;
+			if (sprite instanceof NecromancerSprite) ((NecromancerSprite)sprite).finishSummoning();
+			return;
+		}
 		Char existing = Actor.findChar(summoningPos);
 		if ((existing != null && existing != mySkeleton) || !Dungeon.level.passable[summoningPos]) {
 
@@ -296,7 +301,8 @@ public class Necromancer extends Mob {
 			}
 			
 			//if enemy is seen, and enemy is within range, and we have no skeleton, summon a skeleton!
-			if (enemySeen && Dungeon.level.distance(pos, enemy.pos) <= 4 && mySkeleton == null){
+			if (enemySeen && Dungeon.level.distance(pos, enemy.pos) <= 4 && mySkeleton == null
+					&& !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(Necromancer.this)){
 				
 				summoningPos = -1;
 
@@ -363,7 +369,8 @@ public class Necromancer extends Mob {
 				if (teleporting){
 
 					//teleport them to the closest spot next to the enemy that can be seen
-					if (!Dungeon.level.adjacent(mySkeleton.pos, enemy.pos)){
+					if (!Dungeon.level.adjacent(mySkeleton.pos, enemy.pos)
+							&& !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(Necromancer.this)){
 						int telePos = -1;
 						for (int c : PathFinder.NEIGHBOURS8){
 							if (Actor.findChar(enemy.pos+c) == null

@@ -94,7 +94,8 @@ public class Succubus extends Mob {
 			if (Dungeon.level.heroFOV[pos]) {
 				Sample.INSTANCE.play( Assets.Sounds.CHARMS );
 			}
-		} else if (com.shatteredpixel.shatteredpixeldungeon.Randomizer.getCreatureBuff(Succubus.class) == 2 ? Random.Int( 3 ) <= 1 : (com.shatteredpixel.shatteredpixeldungeon.Randomizer.getCreatureNerf(Succubus.class) == 2 ? Random.Int( 10 ) == 0 : Random.Int( 3 ) == 0)) {
+		} else if (!com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(this) //Clover PD, drained succubi cannot charm
+				&& (com.shatteredpixel.shatteredpixeldungeon.Randomizer.getCreatureBuff(Succubus.class) == 2 ? Random.Int( 3 ) <= 1 : (com.shatteredpixel.shatteredpixeldungeon.Randomizer.getCreatureNerf(Succubus.class) == 2 ? Random.Int( 10 ) == 0 : Random.Int( 3 ) == 0))) {
 			Charm c = Buff.affect( enemy, Charm.class, Charm.DURATION/2f );
 			c.object = id();
 			c.ignoreNextHit = true; //so that the -5 duration from succubus hit is ignored
@@ -110,7 +111,8 @@ public class Succubus extends Mob {
 	@Override
 	protected boolean getCloser( int target ) {
 		//Pixel Dungeon Reforged Randomizer, Earthbound cannot blink
-		if (fieldOfView[target] && Dungeon.level.distance( pos, target ) > 2 && blinkCooldown <= 0 && !rooted && !(com.shatteredpixel.shatteredpixeldungeon.Randomizer.getCreatureNerf(Succubus.class) == 1)) {
+		if (fieldOfView[target] && Dungeon.level.distance( pos, target ) > 2 && blinkCooldown <= 0 && !rooted && !(com.shatteredpixel.shatteredpixeldungeon.Randomizer.getCreatureNerf(Succubus.class) == 1)
+				&& !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(this)) { //Clover PD, drained succubi cannot blink
 			
 			if (blink( target )) {
 				spend(-1 / speed());

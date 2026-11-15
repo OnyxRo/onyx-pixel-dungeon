@@ -1724,6 +1724,11 @@ public enum Catalog {
 		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfHumor.class);
 		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.ReagentOfPellouxite.class); //Flandre's quicklime
 
+		//items ported from Clover PD
+		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FlyingCarpet.class);
+		STONES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfDoubleEnchantment.class);
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfAntiMagic.class);
+
 
 
 	}

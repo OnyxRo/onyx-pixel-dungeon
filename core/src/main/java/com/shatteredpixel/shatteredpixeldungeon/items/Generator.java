@@ -881,6 +881,8 @@ public class Generator {
 			CommunityLoot.add(Category.WEP_T1, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FryingPan.class }, new float[]{ 1 }); //survival, frying pan
 			CommunityLoot.add(Category.WEP_T5, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ThreeDirectionsword.class }, new float[]{ 1 }); //satori, serpent blade
 			CommunityLoot.add(Category.WAND, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfHumor.class }, new float[]{ 3 }); //satori, peachwood sword
+			CommunityLoot.add(Category.WAND, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfAntiMagic.class }, new float[]{ 3 }); //clover, wand of anti-magic
+			CommunityLoot.add(Category.ARTIFACT, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FlyingCarpet.class }, new float[]{ 1 }); //clover, flying carpet
 
 			for (Category cat : Category.values()){
 				if (cat.defaultProbs2 != null){

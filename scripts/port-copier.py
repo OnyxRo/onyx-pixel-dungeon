@@ -94,6 +94,7 @@ def add_asset(const, section):
 
 copied_total = []
 skipped = []
+clashes = []
 # PORT_SKIP is a comma list of class names, set by port-item.py. Perks and the treasure bags are always skipped.
 SKIP = set(filter(None, os.environ.get('PORT_SKIP', '').split(','))) | {'Perks', 'TreasureBag', 'GambleBag'}
 # scripts/port-skip.txt lists classes that were dropped on purpose and must not be copied back in
@@ -136,8 +137,11 @@ for rnd in range(ROUNDS):
             if name not in skipped: skipped.append(name)
             continue
         if os.path.exists(B + rel): continue
-        # never shadow a class the project already has somewhere else
-        if glob.glob(B + '**/' + name + '.java', recursive=True): continue
+        # never shadow a class the project already has somewhere else, but say so, since the
+        # mod's class is still missing (Clover's buffs/AntiMagic beside armor/glyphs/AntiMagic, 2026-11-15)
+        if glob.glob(B + '**/' + name + '.java', recursive=True):
+            if name not in clashes: clashes.append(name + ' (mod ' + rel + ')')
+            continue
         os.makedirs(os.path.dirname(B + rel), exist_ok=True)
         shutil.copy(LP(cands[0]), B + rel)
         wr(B + rel, renames.apply(rd(B + rel))[0])
@@ -151,6 +155,7 @@ io.open(ROOT + '../porter_last.txt', 'w', encoding='utf-8').write(out) if False 
 print('COPIED:')
 for c in copied_total: print('  ' + c)
 if skipped: print('SKIPPED (mod only systems): ' + ', '.join(skipped))
+if clashes: print('NAME CLASH, not copied, copy by hand under a new name: ' + ', '.join(sorted(set(clashes))))
 print('REMAINING:')
 seen = set()
 for b in re.split(r'(?=^\S.*?: error: )', out, flags=re.M):

@@ -92,7 +92,7 @@ public class DemonSpawner extends Mob {
 		}
 
 		spawnCooldown--;
-		if (spawnCooldown <= 0){
+		if (spawnCooldown <= 0 && !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(this)){ //Clover PD, drained spawners pause
 
 			//we don't want spawners to store multiple ripper demons
 			if (spawnCooldown < -20){

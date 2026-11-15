@@ -102,6 +102,11 @@ public class SpectralNecromancer extends Necromancer {
 
 	@Override
 	public void summonMinion() {
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(this)) { //Clover PD, anti-magic interrupts the summon
+			summoning = false;
+			if (sprite instanceof SpectralNecromancerSprite) ((SpectralNecromancerSprite)sprite).cancelSummoning();
+			return;
+		}
 		if (Actor.findChar(summoningPos) != null) {
 
 			int pushPos = pos;

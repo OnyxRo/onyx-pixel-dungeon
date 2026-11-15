@@ -91,7 +91,8 @@ public class CrystalWisp extends Mob{
 	@Override
 	protected boolean canAttack( Char enemy ) {
 		return super.canAttack(enemy)
-				|| new Ballistica( pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+				|| (!com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(this) //Clover PD, drained wisps cannot zap
+				&& new Ballistica( pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos);
 	}
 
 	protected boolean doAttack(Char enemy ) {

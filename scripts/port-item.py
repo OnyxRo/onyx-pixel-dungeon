@@ -212,6 +212,8 @@ _sum = _log[_log.rfind('ERRORS BY TYPE:'):].splitlines()[1:] if 'ERRORS BY TYPE:
 for l in [x for x in _sum if x.startswith('  ')][:14]: print('  ', l.strip()[:160])
 if rem_lines: print('   full errors in build/compile-errors.log')
 if skipped: print('not copied, mod only systems:', skipped.group(1), '(code that uses them has to be edited out by hand)')
+clash = re.search(r'NAME CLASH, not copied, copy by hand under a new name: (.*)', tail)
+if clash: print('not copied, a class of the same name already exists elsewhere:', clash.group(1))
 for p in problems: print('could not port:', p)
 if '--no-check' not in opts and not rem_lines:
     rc = run(['bash', 'scripts/check.sh', '--quick'])

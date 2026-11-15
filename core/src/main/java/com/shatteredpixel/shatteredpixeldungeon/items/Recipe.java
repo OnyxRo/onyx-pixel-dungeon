@@ -277,6 +277,8 @@ public abstract class Recipe {
 		new ReclaimTrap.Recipe(),
 		new WildEnergy.Recipe(),
 		new StewedMeat.twoMeat(),
+		//Clover PD, two stones of enchantment make a stone of double enchantment
+		new com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfDoubleEnchantment.StoneRecipe(),
 		//Shittened PD
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.Omelet.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.Pancakes.Recipe(),
@@ -342,6 +344,8 @@ public abstract class Recipe {
 		new Potion.SeedToPotion(),
 		new StewedMeat.threeMeat(),
 		new MeatPie.Recipe(),
+		//Clover PD, carpet plus levitation plus haste upgrades the flying carpet
+		new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FlyingCarpet.Recipe(),
 		//rearranged
 		new com.shatteredpixel.shatteredpixeldungeon.items.changer.BluePrint.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.alchemy.Cross.Recipe(),

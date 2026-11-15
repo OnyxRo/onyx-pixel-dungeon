@@ -58,7 +58,8 @@ public class PhantomPiranha extends Piranha {
 		super.damage(dmg, src);
 
 		//Transformation PD, Fishing Time +2 keeps it from teleporting
-		if (isAlive() && !(src instanceof Corruption) && com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.fishingTime() < 2) {
+		if (isAlive() && !(src instanceof Corruption) && com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.fishingTime() < 2
+				&& !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(this)) { //Clover PD, drained piranhas cannot teleport
 			if (dmgSource != null) {
 				if (!Dungeon.level.adjacent(pos, dmgSource.pos)) {
 					ArrayList<Integer> candidates = new ArrayList<>();

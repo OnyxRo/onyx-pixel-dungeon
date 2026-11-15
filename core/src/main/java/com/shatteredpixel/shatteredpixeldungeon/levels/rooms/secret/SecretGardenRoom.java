@@ -51,7 +51,9 @@ public class SecretGardenRoom extends SecretRoom {
 		level.plant(new Starflower.Seed(), plantPos(level));
 		level.plant(new WandOfRegrowth.Seedpod.Seed(), plantPos( level ));
 		level.plant(new WandOfRegrowth.Dewcatcher.Seed(), plantPos( level ));
-		
+		//Clover PD, a four-leaf clover grows in secret gardens
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) level.plant(new com.shatteredpixel.shatteredpixeldungeon.plants.Clover.Seed(), plantPos( level ));
+
 		if (Random.Int(2) == 0){
 			level.plant(new WandOfRegrowth.Seedpod.Seed(), plantPos( level ));
 		} else {

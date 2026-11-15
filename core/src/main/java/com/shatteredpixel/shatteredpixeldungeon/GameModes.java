@@ -156,6 +156,7 @@ public class GameModes {
 		TooCruelOld.register(); //toocruelold
 		ExpandedPD.register(); //expanded
 		SurvivalPD.register(); //survival
+		CloverPD.register(); //clover, Forgetful
 	}
 
 	//other ports add their modes here, Too Cruel's modifiers among them

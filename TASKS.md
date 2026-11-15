@@ -198,7 +198,8 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
   - Batch 2 done 2026-11-14. The Hallow boss floor (`HallowBossLevel`, `MazeBalanca`, the Author NPC). It guards floor 25 after a Hallow world in place of Yog (sandbox only until Onyx plays it) and is under Special floors as "Author boss, the Hallow mazes". The Author gives a +3 wand of humor where the mod gave the Amulet.
   - Batch 3 done 2026-11-15. Flandre Scarlet as a new hero class (`SatoriFlandre`), open from the start and hidden in the locked friend copy. Laevatein (`MahoStaff`), mana, dissolving in water, the quicklime reagent, the Destroyer and Devil subclasses, Scarlet Night as her one armor ability, and 21 new talents made up to fit her kit.
 - [ ] Try Flandre Scarlet. Pick her on the hero select screen. Tap a wand or Laevatein and pick Charge to pay mana for a charge (her wands never recharge by themselves). Feed a spare wand to Laevatein with Imbue. Step in water to see her dissolve, and throw quicklime at a puddle to dry it
-- [ ] Port Clover PD (key `clover`, under 1%). A few items.
+- [x] Port Clover PD (key `clover`, under 1%). A few items. Done 2026-11-15, wand of anti-magic, flying carpet, stone of double enchantment, four-leaf clover and the Forgetful game mode.
+- [ ] Try Clover PD's things. In the sandbox item list find the wand of anti-magic and zap a shaman, warlock or golem (it drains their magic, then zap anything else to release the stored energy as damage). Equip the flying carpet and tap Fly. Put two stones of enchantment in the alchemy pot for a stone of double enchantment. Turn on Forgetful under Clover Pixel Dungeon in the Game modes window
 - [ ] Port Serenity PD (key `serenity`, under 1%). A few items.
 - [ ] Port Ech PD (key `ech`, under 1%). Huntress combo and the Abyssal Nightmare.
 

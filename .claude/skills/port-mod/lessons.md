@@ -443,3 +443,12 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - A mod system every hero had (Satori's mana) can live in a buff on just the ported hero, so Hero needs no new field or save key.
 - A mod staff that is the Mage's staff with a twist (Laevatein) ports as a MagesStaff subclass, so the many `instanceof MagesStaff` checks still work. Give it its own imbue selector and a separate feed method, leave `imbueWand` alone (transmutation calls it).
 - Hero tests. `Dungeon.sandbox = true` turns on god mode, set `Dungeon.sandboxGod = false` or the hero takes no damage. Hero.damage reaches GameScene before it takes health, so check the rule itself as well. Item.execute and Wand.execute call GameScene.cancel, call the helper method directly.
+
+
+## Added after Clover PD (2026-11-15)
+
+- A mod class with the same simple name as one of ours in another package (Clover's `actors/buffs/AntiMagic`, Shattered's `armor/glyphs/AntiMagic`) is never copied. The copier now prints NAME CLASH. Copy it by hand under a new name (`AntiMagicBuff`) and fix the imports.
+- When a mod adds a `Char.Property` and marks Shattered monsters with it, keep the list in a static helper (`AntiMagicBuff.isMagic`) instead of adding the enum value and touching every constructor.
+- A mod that adds a second field to Weapon (Clover's `enchantment2`) can usually be done as one wrapper enchantment (`DoubleEnchant`) plus a `hasEnchant` check, which keeps saves and the six info and name methods untouched.
+- Check for an existing similar buff before adding mob hooks. Community PD's `Silencing.Effect` already had checks in Eye, Shaman and Warlock, so a subclass of it got those for free.
+- Shattered 3.3.1 base for moddiff is cloned at `~/mod-sources/shattered-3.3.1`.

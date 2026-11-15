@@ -652,7 +652,9 @@ abstract public class Weapon extends KindOfWeapon {
 				&& ((Hero) owner).belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfKing.class).isEquipped((Hero) owner)){
 			return true;
 		} else if (enchantment != null) {
-			return enchantment.getClass() == type;
+			return enchantment.getClass() == type
+					|| (enchantment instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.DoubleEnchant
+						&& ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.DoubleEnchant) enchantment).has(type)); //Clover PD
 		} else {
 			return false;
 		}

@@ -281,3 +281,7 @@ The check run was killed for low memory, so the WorldShuffleTest change (HallowB
 
 ## 2026-11-15 Satori PD batch 3, Flandre
 About 85 tool calls. The mod's hero text sat in a GBK file that grep shows as junk, and `python -I` ignores PYTHONIOENCODING, so printing it took three tries. New `scripts/grep-mod-strings.py` decodes either encoding and prints UTF-8. The mod had no splash art, new `scripts/avatar-splash.py` makes one from the hero select avatar. The hero test lost time on two headless traps (sandbox god mode swallows hero damage, Wand.execute reaches GameScene.cancel), both written into lessons.
+
+
+## 2026-11-15 Clover PD
+About 85 tool calls. The copier silently skipped Clover's `actors/buffs/AntiMagic` because Shattered's armor glyph has the same simple name, so the wand showed "cannot find symbol AntiMagic" with no reason given. port-copier.py now lists such name clashes and port-item.py prints them. A `python -I -` heredoc turned a backslash n into a real line break in a Java string again, use the Write tool for any file with backslashes (already in CLAUDE.md, it still happened). moddiff needed a Shattered 3.3.1 clone, now in `~/mod-sources/shattered-3.3.1`.

@@ -1010,6 +1010,9 @@ public abstract class Char extends Actor {
 	
 	public float speed() {
 		float speed = baseSpeed;
+		//Clover PD, riding the flying carpet sets its own speed
+		com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FlyingCarpet.carpetFlying carpet = buff( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FlyingCarpet.carpetFlying.class );
+		if (carpet != null) return baseSpeed * carpet.speedFactor();
 		if ( buff( Cripple.class ) != null ) speed /= 2f;
 		speed *= com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.speedFactor(this); //expanded, sticky slime
 		if ( buff( Stamina.class ) != null) speed *= 1.5f;

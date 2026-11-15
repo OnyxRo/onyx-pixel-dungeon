@@ -184,6 +184,7 @@ public class Golem extends Mob {
 
 	protected boolean canTele(int target){ //expanded, protected for the talented golem
 		if (enemyTeleCooldown > 0) return false;
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(this)) return false; //Clover PD, drained golems cannot teleport
 		PathFinder.buildDistanceMap(target, BArray.not(Dungeon.level.solid, null), Dungeon.level.distance(pos, target)+1);
 		//zaps can go around blocking terrain, but not through it
 		if (PathFinder.distance[pos] == Integer.MAX_VALUE){
@@ -203,7 +204,8 @@ public class Golem extends Mob {
 			if (target != -1 && getCloser( target )) {
 				spend( 1 / speed() );
 				return moveSprite( oldPos, pos );
-			} else if (!Dungeon.bossLevel() && target != -1 && target != pos && selfTeleCooldown <= 0) {
+			} else if (!Dungeon.bossLevel() && target != -1 && target != pos && selfTeleCooldown <= 0
+					&& !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(Golem.this)) {
 				((GolemSprite)sprite).teleParticles(true);
 				teleporting = true;
 				spend( 2*TICK );

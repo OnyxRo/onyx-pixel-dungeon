@@ -54,11 +54,12 @@ public class Levitation extends FlavourBuff {
 	
 	@Override
 	public void detach() {
-		target.flying = false;
+		//Clover PD, still flying if the hero rides the flying carpet
+		if (target.buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FlyingCarpet.carpetFlying.class) == null) target.flying = false;
 		super.detach();
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.onLevitationEnd(target); //transformation, Hand On Ground
 		//only press tiles if we're current in the game screen
-		if (ShatteredPixelDungeon.scene() instanceof GameScene) {
+		if (!target.flying && ShatteredPixelDungeon.scene() instanceof GameScene) {
 			Dungeon.level.occupyCell(target );
 			if (fromSandstorm && !target.flying && target.isAlive()){
 				target.damage(com.watabou.utils.Random.NormalIntRange(25, 40), Dungeon.hero.armorAbility);
@@ -99,6 +100,6 @@ public class Levitation extends FlavourBuff {
 	@Override
 	public void fx(boolean on) {
 		if (on) target.sprite.add(CharSprite.State.LEVITATING);
-		else target.sprite.remove(CharSprite.State.LEVITATING);
+		else if (!target.flying) target.sprite.remove(CharSprite.State.LEVITATING);
 	}
 }

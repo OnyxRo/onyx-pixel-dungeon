@@ -476,6 +476,7 @@ public class Dungeon {
 		TrapDungeon.reset(); //trap dungeon, trap skill
 		ElementalPD.onStart( hero ); //elemental, dew vial and flasks
 		SurvivalPD.onStart( hero ); //survival, frying pan and tinder
+		CloverPD.onStart( hero ); //clover, Forgetful
 		RemixedLayout.onStart( hero ); //reremixed, the run starts in the town
 		TooCruel.postInit( hero ); //toocruel
 	}

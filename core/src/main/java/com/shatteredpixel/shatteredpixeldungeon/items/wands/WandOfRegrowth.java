@@ -190,7 +190,12 @@ public class WandOfRegrowth extends Wand {
 		if (!cells.isEmpty() && Random.Float() > furrowedChance &&
 				(Random.Int(6) < chrgUsed)){ // 16%/33%/50% chance to spawn a seed pod or dewcatcher
 			int cell = cells.remove(0);
-			Dungeon.level.plant( Random.Int(2) == 0 ? new Seedpod.Seed() : new Dewcatcher.Seed(), cell);
+			//Clover PD, a third of these special plants are four-leaf clovers
+			if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked() && Random.Int(3) == 0) {
+				Dungeon.level.plant( new com.shatteredpixel.shatteredpixeldungeon.plants.Clover.Seed(), cell);
+			} else {
+				Dungeon.level.plant( Random.Int(2) == 0 ? new Seedpod.Seed() : new Dewcatcher.Seed(), cell);
+			}
 		}
 
 		if (!cells.isEmpty() && Random.Float() > furrowedChance &&
