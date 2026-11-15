@@ -285,3 +285,6 @@ About 85 tool calls. The mod's hero text sat in a GBK file that grep shows as ju
 
 ## 2026-11-15 Clover PD
 About 85 tool calls. The copier silently skipped Clover's `actors/buffs/AntiMagic` because Shattered's armor glyph has the same simple name, so the wand showed "cannot find symbol AntiMagic" with no reason given. port-copier.py now lists such name clashes and port-item.py prints them. A `python -I -` heredoc turned a backslash n into a real line break in a Java string again, use the Write tool for any file with backslashes (already in CLAUDE.md, it still happened). moddiff needed a Shattered 3.3.1 clone, now in `~/mod-sources/shattered-3.3.1`.
+
+## 2026-11-15 Serenity PD
+About 95 tool calls. The task line said "a few items", but the mod is a whole hero class. Finding that took a hand written diff, because the mod keeps its code under android/src/main/java and its base sits between Shattered tags. `scripts/mod-mindiff.py` (new) picks the closest of four tags per file, which cut 900 changed files down to about 20 real ones. Next time check `HeroClass` and `Talent` for new values before trusting a task line's size. `port-itemsprites.py` now finds sheets in Android only mods (android/src/main/java and android/src/main/assets/sprites).

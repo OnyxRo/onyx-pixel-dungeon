@@ -157,6 +157,7 @@ public class GameModes {
 		ExpandedPD.register(); //expanded
 		SurvivalPD.register(); //survival
 		CloverPD.register(); //clover, Forgetful
+		SerenityPD.register(); //serenity, Hardier Heroes
 	}
 
 	//other ports add their modes here, Too Cruel's modifiers among them

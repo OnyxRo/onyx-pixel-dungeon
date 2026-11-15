@@ -452,3 +452,8 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - A mod that adds a second field to Weapon (Clover's `enchantment2`) can usually be done as one wrapper enchantment (`DoubleEnchant`) plus a `hasEnchant` check, which keeps saves and the six info and name methods untouched.
 - Check for an existing similar buff before adding mob hooks. Community PD's `Silencing.Effect` already had checks in Eye, Shaman and Warlock, so a subclass of it got those for free.
 - Shattered 3.3.1 base for moddiff is cloned at `~/mod-sources/shattered-3.3.1`.
+
+## Added after Serenity PD (2026-11-15)
+- A task line's size guess can be wrong. Serenity's "a few items" was a whole hero class. Grep the mod's `HeroClass` and `Talent` for new values before planning.
+- When the mod's base falls between Shattered tags (a 0.9.1 base with 0.9.2 talents), clone two or three nearby tags and run `python -I scripts/mod-mindiff.py <mod package folder> <mod package> <tag>...`. It keeps the closest tag per file, so only the mod's own changes are left.
+- A ported hero whose name Shattered already uses (Cleric, Priest, Monk) gets an `SR_` style prefix on the enum and a new display name.

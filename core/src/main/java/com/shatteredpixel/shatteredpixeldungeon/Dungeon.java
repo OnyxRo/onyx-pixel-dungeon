@@ -477,6 +477,7 @@ public class Dungeon {
 		ElementalPD.onStart( hero ); //elemental, dew vial and flasks
 		SurvivalPD.onStart( hero ); //survival, frying pan and tinder
 		CloverPD.onStart( hero ); //clover, Forgetful
+		SerenityPD.onStart( hero ); //serenity, Hardier Heroes
 		RemixedLayout.onStart( hero ); //reremixed, the run starts in the town
 		TooCruel.postInit( hero ); //toocruel
 	}

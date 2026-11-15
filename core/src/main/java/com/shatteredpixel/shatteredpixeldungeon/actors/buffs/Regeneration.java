@@ -129,7 +129,7 @@ public class Regeneration extends Buff {
 				//Matt Edition, the Sin of Gluttony slows regeneration by a quarter
 				if (Dungeon.isSinActive(com.shatteredpixel.shatteredpixeldungeon.Sins.GLUTTONY)) delay /= 0.75f;
 
-				partialRegen += com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfHeal.healMultiplier(target) / delay; //ringed, ring of healing
+				partialRegen += com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfHeal.healMultiplier(target) * com.shatteredpixel.shatteredpixeldungeon.actors.hero.SerenityCleric.regenFactor(target) / delay; //ringed, ring of healing. serenity, Blessing of Regeneration
 
 				if (partialRegen >= 1) {
 					target.HP += (int)partialRegen;
@@ -142,8 +142,10 @@ public class Regeneration extends Buff {
 
 			}
 
+			if (target instanceof Hero) com.shatteredpixel.shatteredpixeldungeon.actors.hero.SerenityCleric.protectionTick((Hero) target); //serenity, Blessing of Protection
+
 			spend( TICK );
-			
+
 		} else {
 			
 			diactivate();

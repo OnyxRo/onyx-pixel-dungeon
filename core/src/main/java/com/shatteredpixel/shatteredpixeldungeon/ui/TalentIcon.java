@@ -47,10 +47,18 @@ public class TalentIcon extends Image {
 	private static TextureFilm cvFilm; //clairvoyant
 	private static TextureFilm ringedFilm; //ringed
 	private static TextureFilm scorchedFilm; //scorched
+	private static TextureFilm serenityFilm; //serenity
 
 	public TalentIcon(int icon){
-		super( icon >= 80000 ? Assets.Interfaces.SCORCHED_TALENT_ICONS : icon >= 70000 ? Assets.Interfaces.RINGED_TALENT_ICONS : icon >= 60000 ? Assets.Interfaces.CV_TALENT_ICONS : icon >= 50000 ? Assets.Interfaces.RBA_TALENT_ICONS : icon >= 40000 ? Assets.Interfaces.XUN_TALENT_ICONS : icon >= 30000 ? Assets.Interfaces.BA_TALENT_ICONS : icon >= 20000 ? Assets.Interfaces.DR_TALENT_ICONS : icon >= 10000 ? Assets.Interfaces.RA_TALENT_ICONS
+		super( icon >= 90000 ? Assets.Interfaces.SERENITY_TALENT_ICONS : icon >= 80000 ? Assets.Interfaces.SCORCHED_TALENT_ICONS : icon >= 70000 ? Assets.Interfaces.RINGED_TALENT_ICONS : icon >= 60000 ? Assets.Interfaces.CV_TALENT_ICONS : icon >= 50000 ? Assets.Interfaces.RBA_TALENT_ICONS : icon >= 40000 ? Assets.Interfaces.XUN_TALENT_ICONS : icon >= 30000 ? Assets.Interfaces.BA_TALENT_ICONS : icon >= 20000 ? Assets.Interfaces.DR_TALENT_ICONS : icon >= 10000 ? Assets.Interfaces.RA_TALENT_ICONS
 				: icon >= TRANSFORMATION_BASE ? Assets.Interfaces.TALENT_ICONS_TRANSFORMATION : Assets.Interfaces.TALENT_ICONS );
+
+		//serenity, icons of 90000 and up come from Serenity PD's sheet
+		if (icon >= 90000){
+			if (serenityFilm == null) serenityFilm = new TextureFilm(texture, SIZE, SIZE);
+			frame(serenityFilm.get(icon - 90000));
+			return;
+		}
 
 		//scorched, icons of 80000 and up come from Scorched PD's sheet
 		if (icon >= 80000){

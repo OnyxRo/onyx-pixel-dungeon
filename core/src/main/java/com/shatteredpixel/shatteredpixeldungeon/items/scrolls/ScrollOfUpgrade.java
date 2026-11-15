@@ -79,6 +79,7 @@ public class ScrollOfUpgrade extends InventoryScroll {
 
 	public Item upgradeItem( Item item ){
 		upgrade( curUser );
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.SerenityCleric.onUpgradeScrollUsed( curUser ); //serenity, Rejuvenating Upgrade
 
 		Degrade.detach( curUser, Degrade.class );
 

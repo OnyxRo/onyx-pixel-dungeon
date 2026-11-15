@@ -1712,6 +1712,7 @@ public enum Catalog {
 
 		//items ported from Survival PD
 		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FryingPan.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Handwraps.class); //serenity, the Cleric
 		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.DeadRat.class);
 		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.GiantPuffball.class);
 		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.TailedCutlet.class);

@@ -124,7 +124,7 @@ public class Hunger extends Buff implements Hero.Doom {
 				hungerDelay *= com.shatteredpixel.shatteredpixeldungeon.items.helmets.Helmet.hungerDelay(target);
 
 				hungerDelay /= com.shatteredpixel.shatteredpixeldungeon.MusicImplant.hungerRate(); //musicimplant, on diet and big stomach
-				float newLevel = level + (1f/hungerDelay) * com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.hungerRate(hero); //transformation, Eater
+				float newLevel = level + (1f/hungerDelay) * com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.hungerRate(hero) * com.shatteredpixel.shatteredpixeldungeon.actors.hero.SerenityCleric.hungerRate(hero); //transformation, Eater. serenity, Mantra
 				//Shittened PD's Acceleration and Lavage make the stomach run
 				if (target.buff(Acceleration.class) != null) newLevel += 4f / hungerDelay;
 				if (target.buff(Lavage.class) != null) newLevel += 20f / hungerDelay;

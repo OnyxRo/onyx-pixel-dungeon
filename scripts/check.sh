@@ -216,6 +216,13 @@ if [ $QUICK -eq 0 ]; then
   run "FlandreTest" FlandreTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY flandre)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #serenity, Serenity PD's Cleric
+  run "SerenityHeroesTest" TransformationHeroesTest SR_CLERIC; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|LIMIT|SUMMARY Transformation)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  run "SerenityTest" SerenityTest; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY serenity)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #xun, the talents wired into shared code (debuffs, traps, bombs, food, sleep, wells)
   run "XunTalentsTest" XunTalentsTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY xun)" | tail -12 | sed 's/^/  /'

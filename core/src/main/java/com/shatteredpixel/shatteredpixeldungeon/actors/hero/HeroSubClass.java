@@ -196,7 +196,10 @@ public enum HeroSubClass {
 	SPELLWEAVER(HeroIcon.WARLOCK),
 	//satori, Flandre's two subclasses (the mod spelled the first DESTORYER)
 	DESTROYER(HeroIcon.BERSERKER),
-	DEVIL(HeroIcon.WARLOCK);
+	DEVIL(HeroIcon.WARLOCK),
+	//serenity, the Cleric's two subclasses, with Shattered's Priest and Monk icons
+	SR_PRIEST(HeroIcon.PRIEST),
+	SR_MONK(HeroIcon.MONK);
 
 	//Transformation PD asks this of subclasses. DERanged PD's King counts as every subclass he has the talent for
 	public boolean is(HeroSubClass sub) {

@@ -167,7 +167,9 @@ public enum HeroClass {
 	//scorched, Scorched PD's Elementalist, see ScorchedElementalist. SC_ because ELEMENTALIST was taken
 	SC_ELEMENTALIST( HeroSubClass.BINDER, HeroSubClass.SPELLWEAVER ),
 	//satori, Satori PD's Flandre Scarlet (the mod's MAHOU_SHOUJO), see SatoriFlandre
-	FLANDRE( HeroSubClass.DESTROYER, HeroSubClass.DEVIL );
+	FLANDRE( HeroSubClass.DESTROYER, HeroSubClass.DEVIL ),
+	//serenity, Serenity PD's Cleric, SR_ because Shattered has its own Cleric. See SerenityCleric
+	SR_CLERIC( HeroSubClass.SR_PRIEST, HeroSubClass.SR_MONK );
 
 	//deranged, the Rat King counts as the classes he shares, everyone else only as themselves
 	public boolean is( HeroClass cls ){
@@ -321,6 +323,9 @@ public enum HeroClass {
 				break;
 			case FLANDRE: //satori
 				SatoriFlandre.init( hero );
+				break;
+			case SR_CLERIC: //serenity
+				SerenityCleric.init( hero );
 				break;
 			case TOWERPRIEST:
 				initTowerPriest( hero );
@@ -477,6 +482,8 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_SC_ELEMENTALIST;
 			case FLANDRE: //satori
 				return Badges.Badge.MASTERY_FLANDRE;
+			case SR_CLERIC: //serenity
+				return Badges.Badge.MASTERY_SR_CLERIC;
 			case TOWERPRIEST:
 				return Badges.Badge.MASTERY_TOWERPRIEST;
 			//deranged
@@ -952,6 +959,8 @@ public enum HeroClass {
 				return new ArmorAbility[]{new Endure(), new Shockwave(), new HeroicLeap()};
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return RemixedHeroes.armorAbilities( this );
+			case SR_CLERIC: //serenity, the mod's class armor had only the one leap
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.serenity.HolyLeap()};
 			case FLANDRE: //satori, the mod's class armor had only the one special
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.flandre.ScarletNight()};
 			case SC_ELEMENTALIST: //scorched
@@ -1061,6 +1070,8 @@ public enum HeroClass {
 				return Assets.Sprites.SCORCHED_ELEMENTALIST;
 			case FLANDRE: //satori
 				return Assets.Sprites.SATORI_FLANDRE;
+			case SR_CLERIC: //serenity, the mod drew its Cleric with the Mage's sheet
+				return Assets.Sprites.MAGE;
 			case TOWERPRIEST:
 				return Assets.Sprites.PRIEST;
 			//deranged
@@ -1162,6 +1173,8 @@ public enum HeroClass {
 				return Assets.Splashes.SCORCHED_ELEMENTALIST;
 			case FLANDRE: //satori
 				return Assets.Splashes.SATORI_FLANDRE;
+			case SR_CLERIC: //serenity
+				return Assets.Splashes.SERENITY_CLERIC;
 			case TOWERPRIEST:
 				return Assets.Splashes.CLERIC;
 			//deranged
@@ -1258,6 +1271,7 @@ public enum HeroClass {
 			case TROLL: //scorched
 			case SC_ALCHEMIST: //scorched
 			case SC_ELEMENTALIST: //scorched
+			case SR_CLERIC: //serenity, open from the start like the other ported heroes
 			case FLANDRE: //satori, open from the start like the other ported heroes
 				return true;
 			case APPRENTICE: //clairvoyant, always open in the mod

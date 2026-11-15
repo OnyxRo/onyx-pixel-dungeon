@@ -200,7 +200,8 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Try Flandre Scarlet. Pick her on the hero select screen. Tap a wand or Laevatein and pick Charge to pay mana for a charge (her wands never recharge by themselves). Feed a spare wand to Laevatein with Imbue. Step in water to see her dissolve, and throw quicklime at a puddle to dry it
 - [x] Port Clover PD (key `clover`, under 1%). A few items. Done 2026-11-15, wand of anti-magic, flying carpet, stone of double enchantment, four-leaf clover and the Forgetful game mode.
 - [ ] Try Clover PD's things. In the sandbox item list find the wand of anti-magic and zap a shaman, warlock or golem (it drains their magic, then zap anything else to release the stored energy as damage). Equip the flying carpet and tap Fly. Put two stones of enchantment in the alchemy pot for a stone of double enchantment. Turn on Forgetful under Clover Pixel Dungeon in the Game modes window
-- [ ] Port Serenity PD (key `serenity`, under 1%). A few items.
+- [x] Port Serenity PD (key `serenity`, under 1%). A few items. Done 2026-11-15. It turned out to be a hero class, the Cleric, ported as the Serene Cleric with the Priest and Monk subclasses, 17 talents, handwraps and the Holy Leap, plus the Hardier Heroes game mode.
+- [ ] Try the Serene Cleric. Pick him on the hero select screen (he uses the Mage's look, as in the mod). Check the handwraps hit hard, take Blessing of Protection and stand at full health to see the barrier, and at level 10 or more with Blessing of Life let something kill you with no ankh to see him rise again two levels lower. Also try the Hardier Heroes game mode under Serenity PD in the Game modes window.
 - [ ] Port Ech PD (key `ech`, under 1%). Huntress combo and the Abyssal Nightmare.
 
 ## Bigger Shattered mods, to do later (added 2026-11-13)

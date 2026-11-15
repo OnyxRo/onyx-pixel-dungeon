@@ -432,6 +432,8 @@ public class Hero extends Char {
 			HT = 20 + 5*(lvl-1) + HTBoost;
 		}
 		HT = RemixedHeroes.baseHT(this, HT); //reremixed, the Elf is frail
+		HT += SerenityCleric.bonusHT(this); //serenity, Strong Faith
+		HT += com.shatteredpixel.shatteredpixeldungeon.SerenityPD.bonusHT(); //serenity, Hardier Heroes mode
 		HT += BAHero.bonusHT(this); //bluearchive
 		HT = com.shatteredpixel.shatteredpixeldungeon.RearrangedChallenges.baseHT(HT); //rearranged, Superman
 		HT = com.shatteredpixel.shatteredpixeldungeon.actors.DerangedChar.heroHT(this, HT); //deranged, No HP
@@ -1038,7 +1040,10 @@ public class Hero extends Char {
 			}
 		}
 
+		if (SerenityCleric.luckyDodge(this)) return INFINITE_EVASION; //serenity, Blessing of Luck
+
 		float evasion = defenseSkill;
+		evasion += SerenityCleric.dexterity(this); //serenity, Blessing of Dexterity
 
 		evasion *= RingOfEvasion.evasionMultiplier( this );
 		if (buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Satisfied.class) != null) evasion *= 1f + buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Satisfied.class).statBoost();
@@ -1207,6 +1212,7 @@ public class Hero extends Char {
 		dr += ScorchedTroll.drBonus(this); //scorched, Armored Troll
 		dr += ScorchedAlchemist.drBonus(this); //scorched, the exoskeleton
 		dr += ScorchedElementalist.drBonus(this); //scorched, the Binder's frost
+		dr += SerenityCleric.steelSkin(this); //serenity, Steel Skin
 
 		dr = TransformationTalents.armor(this, dr); //Transformation PD talent catalog
 		dr = com.shatteredpixel.shatteredpixeldungeon.Playstyles.armor(dr); //radar
@@ -1286,6 +1292,7 @@ public class Hero extends Char {
 		float speed = super.speed();
 
 		speed *= RingOfHaste.speedMultiplier(this);
+		speed *= SerenityCleric.speed(this); //serenity, Blessing of Wind
 		speed *= com.shatteredpixel.shatteredpixeldungeon.MusicImplant.speedFactor(this); //musicimplant
 		if (buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Overstuffed.class) != null) {
 			speed *= 0.8f;
@@ -3371,6 +3378,8 @@ public class Hero extends Char {
 			return;
 		}
 		
+		if (SerenityCleric.blessingOfLife(this)) return; //serenity, Blessing of Life
+
 		Actor.fixTime();
 		super.die( cause );
 		reallyDie( cause );

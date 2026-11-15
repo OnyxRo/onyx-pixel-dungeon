@@ -1202,6 +1202,7 @@ public abstract class Mob extends Char {
 				exp = com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHero.killExp(this, exp); //rebluearchive
 				exp = com.shatteredpixel.shatteredpixeldungeon.ButteredArena.killExp(this, exp); //buttered
 				exp = com.shatteredpixel.shatteredpixeldungeon.TormentPD.killExp(exp, EXP, maxLvl); //torment, experience belt
+				exp = com.shatteredpixel.shatteredpixeldungeon.actors.hero.SerenityCleric.killExp(exp); //serenity, Divine Touch
 
 				if (exp > 0) {
 					Dungeon.hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(exp), FloatingText.EXPERIENCE);
@@ -1390,6 +1391,7 @@ public abstract class Mob extends Char {
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.liquidCollecting(this); //xun
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHero.questLoot(this); //bluearchive
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onMobLoot(this); //scorched, Butchery
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.SerenityCleric.onMobLoot(this); //serenity, the Cleric's blessings
 		//Cursed PD's lucky badge, extra loot from every kill while its buff lasts
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyBadgeBuff luckyBuff = Dungeon.hero == null ? null : Dungeon.hero.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyBadgeBuff.class );
 		if (luckyBuff != null) {

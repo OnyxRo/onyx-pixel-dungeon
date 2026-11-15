@@ -573,6 +573,8 @@ public enum Icons {
 				return new ItemSprite(ItemSpriteSheet.SC_ELEMENT_FIRE);
 			case FLANDRE: //satori
 				return new ItemSprite(ItemSpriteSheet.MAGES_STAFF);
+			case SR_CLERIC: //serenity, the handwraps
+				return new ItemSprite(ItemSpriteSheet.GLOVES);
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return com.shatteredpixel.shatteredpixeldungeon.actors.hero.RemixedHeroes.icon( cl );
 			case TOWERPRIEST:

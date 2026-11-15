@@ -53,7 +53,7 @@ public class TransformationHeroesTest {
 				check( hasText( cls.title() ) && hasText( cls.desc() ) && hasText( cls.shortDesc() ), n + " class text" );
 				boolean xun = cls == HeroClass.EXPLORER || cls == HeroClass.WRAITH || cls == HeroClass.ENGINEER; //xun heroes have three subclasses of five talents
 				check( cls.subClasses().length == (xun ? 3 : 2), n + " has " + (xun ? 3 : 2) + " subclasses" );
-				int abilities = cls == HeroClass.HACKER || cls == HeroClass.FLANDRE ? 1 : 3; //ringed, the Hacker has only Broadcast Storm, as in the mod. satori, Flandre only Scarlet Night
+				int abilities = cls == HeroClass.HACKER || cls == HeroClass.FLANDRE || cls == HeroClass.SR_CLERIC ? 1 : 3; //ringed, the Hacker has only Broadcast Storm, as in the mod. satori, Flandre only Scarlet Night
 				check( cls.armorAbilities().length == abilities, n + " has " + abilities + " armor abilities" );
 				check( hero.HT > 0 && hero.HP == hero.HT, n + " health " + hero.HP + "/" + hero.HT );
 				check( cls.splashArt() != null && cls.spritesheet() != null, n + " art" );

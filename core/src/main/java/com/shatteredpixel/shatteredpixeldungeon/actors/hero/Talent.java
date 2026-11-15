@@ -1297,7 +1297,13 @@ public enum Talent {
 	FL_SCARLET_FLAMES(41, 3), FL_FOUR_OF_A_KIND(42, 3),
 	FL_STARBOW_BREAK(11, 3), FL_RAMPAGE(12, 3), FL_CATADIOPTRIC(13, 3),
 	FL_SCARLET_FEAST(46, 3), FL_VAMPIRE_FANGS(47, 3), FL_BLOOD_MANA(48, 3),
-	FL_DEEP_WOUNDS(49, 4), FL_NIGHT_TERROR(50, 4), FL_CRIMSON_FEAST(51, 4);
+	FL_DEEP_WOUNDS(49, 4), FL_NIGHT_TERROR(50, 4), FL_CRIMSON_FEAST(51, 4),
+	//serenity, the Cleric. SR_ because Shattered has a Healing Meal. Icons of 90000 and up come from Serenity PD's sheet
+	SR_HEALING_MEAL(90128), SR_STRONG_FAITH(90129), SR_DIVINE_TOUCH(90130), SR_MANTRA(90131),
+	SR_BLESSING_OF_DEXTERITY(90132), SR_BLESSING_OF_WIND(90133), SR_BLESSING_OF_LIFE(90134), SR_BLESSING_OF_LUCK(90135), SR_BLESSING_OF_WEALTH(90136),
+	SR_BLESSING_OF_REGENERATION(90137, 3), SR_BLESSING_OF_PROTECTION(90138, 3),
+	SR_BLESSING_OF_POWER(90139, 3), SR_REJUVENATING_UPGRADE(90140, 3), SR_BLESSING_OF_RESTORATION(90141, 3),
+	SR_BLESSING_OF_STRENGTH(90142, 3), SR_EMPOWER(90143, 3), SR_STEEL_SKIN(90144, 3);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -2671,6 +2677,7 @@ public enum Talent {
 	public static class NatureBerriesDropped extends CounterBuff{{revivePersists = true;}};
 
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
+		SerenityCleric.onFoodEaten(hero); //serenity, Healing Meal
 		ScorchedTroll.onFoodEaten(hero); //scorched, the Troll's meals
 		ScorchedAlchemist.onFoodEaten(hero); //scorched, Fresh Meal
 		ScorchedElementalist.onFoodEaten(hero); //scorched, the Elementalist's meals
@@ -3069,6 +3076,7 @@ public enum Talent {
 	}
 
 	public static int onAttackProc( Hero hero, Char enemy, int dmg ){
+		dmg = SerenityCleric.attackProc(hero, enemy, dmg); //serenity, Blessing of Power and Empower
 		dmg = HackerHero.attackProc(hero, enemy, dmg); //ringed, the Hacker's co-op hacks
 		dmg = ScorchedHeretic.attackProc(hero, enemy, dmg); //scorched
 		dmg = ScorchedTroll.attackProc(hero, enemy, dmg); //scorched, the Troll
@@ -3428,6 +3436,9 @@ public enum Talent {
 			case FLANDRE: //satori
 				Collections.addAll(tierTalents, FL_MIDNIGHT_SNACK, FL_QUICKLIME_STASH, FL_LAEVATEIN_HUNGER, FL_PARASOL);
 				break;
+			case SR_CLERIC: //serenity
+				Collections.addAll(tierTalents, SR_HEALING_MEAL, SR_STRONG_FAITH, SR_DIVINE_TOUCH, SR_MANTRA);
+				break;
 			case CLERIC:
 				Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 				break;
@@ -3552,6 +3563,9 @@ public enum Talent {
 				break;
 			case FLANDRE: //satori
 				Collections.addAll(tierTalents, FL_BLOOD_MEAL, FL_DEEP_MANA, FL_THRIFTY_CHARGE, FL_CAUSTIC_LIME, FL_NIGHT_OWL);
+				break;
+			case SR_CLERIC: //serenity
+				Collections.addAll(tierTalents, SR_BLESSING_OF_DEXTERITY, SR_BLESSING_OF_WIND, SR_BLESSING_OF_LIFE, SR_BLESSING_OF_LUCK, SR_BLESSING_OF_WEALTH);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, FOCUSED_MEAL, LIQUID_AGILITY, WEAPON_RECHARGING, LETHAL_HASTE, SWIFT_EQUIP);
@@ -3678,6 +3692,9 @@ public enum Talent {
 				break;
 			case FLANDRE: //satori
 				Collections.addAll(tierTalents, FL_SCARLET_FLAMES, FL_FOUR_OF_A_KIND);
+				break;
+			case SR_CLERIC: //serenity
+				Collections.addAll(tierTalents, SR_BLESSING_OF_REGENERATION, SR_BLESSING_OF_PROTECTION);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, PRECISE_ASSAULT, DEADLY_FOLLOWUP);
@@ -3993,6 +4010,12 @@ public enum Talent {
 				break;
 			case DEVIL: //satori
 				Collections.addAll(tierTalents, FL_SCARLET_FEAST, FL_VAMPIRE_FANGS, FL_BLOOD_MANA);
+				break;
+			case SR_PRIEST: //serenity
+				Collections.addAll(tierTalents, SR_BLESSING_OF_POWER, SR_REJUVENATING_UPGRADE, SR_BLESSING_OF_RESTORATION);
+				break;
+			case SR_MONK: //serenity
+				Collections.addAll(tierTalents, SR_BLESSING_OF_STRENGTH, SR_EMPOWER, SR_STEEL_SKIN);
 				break;
 			case GRENADIER:
 				Collections.addAll(tierTalents, EXPLOSION_PROOF, XUN_SHOCKWAVE, ADDED_POWDER, MAGICAL_EXPLOSION, BALLISTICA_CALC);
