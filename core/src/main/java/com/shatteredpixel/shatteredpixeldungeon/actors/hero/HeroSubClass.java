@@ -187,7 +187,10 @@ public enum HeroSubClass {
 	BLOODKNIGHT(HeroIcon.BERSERKER),
 	//scorched, the Troll's two subclasses
 	WARSMITH(HeroIcon.GLADIATOR),
-	GEOMANCER(HeroIcon.WARDEN);
+	GEOMANCER(HeroIcon.WARDEN),
+	//scorched, the Alchemist's two subclasses
+	TRAILBLAZER(HeroIcon.SNIPER),
+	INNOVATOR(HeroIcon.WARLOCK);
 
 	//Transformation PD asks this of subclasses. DERanged PD's King counts as every subclass he has the talent for
 	public boolean is(HeroSubClass sub) {

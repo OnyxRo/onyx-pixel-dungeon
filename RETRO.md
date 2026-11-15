@@ -262,3 +262,6 @@ About 120 tool calls, cut once by a network outage. Adding the enum values befor
 
 ## 2026-11-14 Scorched PD, batch 2 (the Troll)
 About 90 tool calls. Following the Heretic's edit spec made the 50 touchpoint edits one file and one run, and the first compile had five errors. Two full fastjavac runs of five minutes each were the slowest part, one of them for a one line fix. fastjavac.sh now takes file names and recompiles only those. A test failed because setting hero.subClass does not add tier 3 talents, now in lessons.
+
+## 2026-11-14 Scorched PD, batch 3 (the Alchemist)
+About 100 tool calls over two sessions (a usage limit paused it). Reusing the Troll's spec as a template made the enum and registration edits one run. Lost time to a plain `cp` that overwrote Elemental PD's AlchemistArmor, and to fastjavac printing nothing on success (an empty log looked like a failure). Change, the lessons entry on copying hero classes says to `test -e` targets first and to use port-prefix for clashing names, and the recipe trap is written down with its fix.

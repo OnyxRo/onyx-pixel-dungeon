@@ -329,6 +329,7 @@ public class Potion extends Item {
 		hero.spend( com.shatteredpixel.shatteredpixeldungeon.MusicImplant.actTime(this, com.shatteredpixel.shatteredpixeldungeon.actors.hero.ElementalTalents.drinkTime(hero, TIME_TO_DRINK), true) ); //musicimplant dexterous, elemental Swift Lobbing
 		hero.busy();
 		apply( hero );
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.afterDrink( hero, this ); //scorched, Elixir Formula and Inventor's Intuition
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ElementalTalents.onPotionDrunk( hero, this ); //elemental
 		com.shatteredpixel.shatteredpixeldungeon.ElementalPD.onPotionDrunk( hero ); //elemental, empty flasks
 		com.shatteredpixel.shatteredpixeldungeon.TooCruel.onDrink( this, hero ); //toocruel, Intoxication

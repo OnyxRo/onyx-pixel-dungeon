@@ -62,7 +62,7 @@ public class AlchemistsToolkit extends Artifact implements com.shatteredpixel.sh
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
-		if (isEquipped( hero ) && !curseActive() && hero.buff(MagicImmune.class) == null) {
+		if ((isEquipped( hero ) || com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.portableKit(hero)) && !curseActive() && hero.buff(MagicImmune.class) == null) { //scorched, Portable Kit
 			actions.add(AC_BREW);
 			if (level() < levelCap) {
 				actions.add(AC_ENERGIZE);
@@ -79,7 +79,7 @@ public class AlchemistsToolkit extends Artifact implements com.shatteredpixel.sh
 		if (hero.buff(MagicImmune.class) != null) return;
 
 		if (action.equals(AC_BREW)){
-			if (!isEquipped(hero))              GLog.i( Messages.get(this, "need_to_equip") );
+			if (!isEquipped(hero) && !com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.portableKit(hero))              GLog.i( Messages.get(this, "need_to_equip") ); //scorched, Portable Kit
 			else if (curseActive())                    GLog.w( Messages.get(this, "cursed") );
 			else if (warmUpDelay > 0)           GLog.w( Messages.get(this, "not_ready") );
 			else {

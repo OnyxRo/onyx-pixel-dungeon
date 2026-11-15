@@ -486,6 +486,7 @@ public class Hero extends Char {
 		strBonus += TransformationTalents.strBonus(this); //Transformation PD talent catalog
 		strBonus += RBAHero.strBonus(this, STR); //rebluearchive
 		strBonus += ScorchedHeretic.strBonus(this); //scorched, Ascetic
+		strBonus += ScorchedAlchemist.strBonus(this); //scorched, Hydraulic Piston
 		strBonus += com.shatteredpixel.shatteredpixeldungeon.MusicImplant.strBonus(this); //musicimplant
 
 		//Matt Edition, Sin of Envy
@@ -841,7 +842,7 @@ public class Hero extends Char {
 	public int tier() {
 		Armor armor = belongings.armor();
 		if (armor instanceof ClassArmor){
-			return ScorchedHeretic.demonForm(this) ? 7 : 6; //scorched, Metamorphosis has its own row
+			return ScorchedHeretic.demonForm(this) || ScorchedAlchemist.exoForm(this) ? 7 : 6; //scorched, Metamorphosis and the exoskeleton have their own row
 		} else if (armor != null){
 			//only picks the hero's look, the sheets have rows 0 to 6 and some mod armors go past tier 6
 			return Math.max( 0, Math.min( armor.tier, 6 ) );
@@ -925,6 +926,7 @@ public class Hero extends Char {
 		accuracy *= RingOfAccuracy.accuracyMultiplier( this );
 		accuracy *= com.shatteredpixel.shatteredpixeldungeon.TrapDungeon.accuracy( this ); //trap dungeon armor
 		accuracy *= com.shatteredpixel.shatteredpixeldungeon.items.helmets.Helmet.accuracy( this );
+		if (ScorchedAlchemist.ownAccuracy(wep)) return (int)(attackSkill * accuracy * ((MissileWeapon)wep).accuracyFactor(this, target)); //scorched, pistol shots
 		//Shittened PD, being well fed makes the hero a little better at everything
 		if (buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Satisfied.class) != null) {
 			accuracy *= 1f + buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Satisfied.class).statBoost();
@@ -1202,6 +1204,7 @@ public class Hero extends Char {
 		dr += RBAHero.bonusDR(this); //rebluearchive
 		dr += ScorchedHeretic.drBonus(this); //scorched, Malevolent Armor
 		dr += ScorchedTroll.drBonus(this); //scorched, Armored Troll
+		dr += ScorchedAlchemist.drBonus(this); //scorched, the exoskeleton
 
 		dr = TransformationTalents.armor(this, dr); //Transformation PD talent catalog
 		dr = com.shatteredpixel.shatteredpixeldungeon.Playstyles.armor(dr); //radar
@@ -1539,6 +1542,7 @@ public class Hero extends Char {
 		TransformationBossTalents.onHeroTurn(this); //transformation, Aquatic Recover
 		ScorchedHeretic.onHeroTurn(this); //scorched, Blood Knight and Sublimation
 		ScorchedTroll.onHeroTurn(this); //scorched, the Geomancer
+		ScorchedAlchemist.onHeroTurn(this); //scorched, Rebreather
 		com.shatteredpixel.shatteredpixeldungeon.LoreGoo.onHeroTurn(this); //lore, water soaks into the Goo
 
 		//Shittened PD, now and then a friend request pops up
@@ -2402,6 +2406,7 @@ public class Hero extends Char {
 		if (hasTalent(Talent.PATIENT_STRIKE)){
 			Buff.affect(Dungeon.hero, Talent.PatientStrikeTracker.class).pos = Dungeon.hero.pos;
 		}
+		if (!fullRest) ScorchedAlchemist.onRest(this); //scorched, Steady Aim
 		if (!fullRest) {
 			if (sprite != null && com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) {
 				sprite.showStatus(CharSprite.DEFAULT, Messages.get(this, "wait"));
@@ -3112,6 +3117,7 @@ public class Hero extends Char {
 		
 		AlchemistsToolkit.kitEnergy kit = buff(AlchemistsToolkit.kitEnergy.class);
 		if (kit != null) kit.gainCharge(percent);
+		ScorchedAlchemist.onExp(this, percent); //scorched, Portable Kit
 
 		MasterThievesArmband.Thievery armband = buff(MasterThievesArmband.Thievery.class);
 		if (armband != null) armband.gainCharge(percent);

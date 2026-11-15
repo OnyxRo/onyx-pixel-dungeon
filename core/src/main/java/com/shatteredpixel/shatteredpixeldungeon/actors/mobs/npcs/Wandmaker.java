@@ -184,6 +184,9 @@ public class Wandmaker extends NPC {
 				case HERETIC: //scorched
 					msg1 += Messages.get(this, "intro_heretic");
 					break;
+				case SC_ALCHEMIST: //scorched
+					msg1 += Messages.get(this, "intro_sc_alchemist");
+					break;
 				case TROLL: //scorched
 					msg1 += Messages.get(this, "intro_troll");
 					break;

@@ -64,6 +64,7 @@ public class AlchemicalCatalyst extends Potion {
 	
 	@Override
 	public void shatter(int cell) {
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.arcaneEngineer(cell)) return; //scorched, Arcane Engineer
 		Potion p = Reflection.newInstance(Random.chances(potionChances));
 		p.anonymize();
 		curItem = p;

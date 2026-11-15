@@ -498,6 +498,7 @@ public abstract class Char extends Actor {
 			int dr = Math.round(enemy.drRoll() * AscensionChallenge.statModifier(enemy));
 			dr = modifyEnemyArmor(enemy, dr);
 			if (attackIgnoresArmor(enemy)) dr = 0;
+			if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.reactionShot(this)) dr = 0; //scorched, the Trailblazer
 			
 			if (this instanceof Hero){
 				Hero h = (Hero)this;
@@ -642,6 +643,7 @@ public abstract class Char extends Actor {
 			dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHero.attackDamage(this, enemy, dmg); //rebluearchive
 
 			dmg = com.shatteredpixel.shatteredpixeldungeon.TooCruel.attackDamage(this, enemy, dmg); //toocruel
+			dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.trailblazerHit(this, enemy, dmg); //scorched, the Trailblazer
 			int effectiveDamage = enemy.defenseProc( this, Math.round(dmg) );
 			//do not trigger on-hit logic if defenseProc returned a negative value
 			if (effectiveDamage >= 0) {
@@ -675,6 +677,7 @@ public abstract class Char extends Actor {
 			if (!enemy.isAlive()){
 				return true;
 			}
+			if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.potionShotNoDamage(this, enemy, effectiveDamage)) return true; //scorched, infused rounds
 
 			enemy.damage( effectiveDamage, buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicInfuse.class) != null ? buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicInfuse.class) : this );
 			com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.afterHit(this, effectiveDamage); //expanded, vitality glyph

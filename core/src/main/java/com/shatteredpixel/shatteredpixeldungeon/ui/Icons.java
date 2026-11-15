@@ -567,6 +567,8 @@ public enum Icons {
 				return new ItemSprite(ItemSpriteSheet.BONE_BLADE);
 			case TROLL: //scorched
 				return new ItemSprite(ItemSpriteSheet.TROLL_HAMMER);
+			case SC_ALCHEMIST: //scorched
+				return new ItemSprite(ItemSpriteSheet.SC_PISTOL);
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return com.shatteredpixel.shatteredpixeldungeon.actors.hero.RemixedHeroes.icon( cl );
 			case TOWERPRIEST:

@@ -195,6 +195,9 @@ abstract public class ClassArmor extends Armor {
 			case HERETIC: //scorched
 				classArmor = new HereticArmor();
 				break;
+			case SC_ALCHEMIST: //scorched
+				classArmor = new ScorchedAlchemistArmor();
+				break;
 			case TROLL: //scorched
 				classArmor = new TrollArmor();
 				break;

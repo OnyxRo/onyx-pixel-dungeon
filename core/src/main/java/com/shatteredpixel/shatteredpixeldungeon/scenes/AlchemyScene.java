@@ -717,6 +717,7 @@ public class AlchemyScene extends PixelScene {
 			align(energyAdd);
 			
 			result = recipe.brew(ingredients);
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.afterBrew(result); //scorched, the Alchemist
 		}
 		
 		if (result != null){

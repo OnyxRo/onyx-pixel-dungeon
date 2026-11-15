@@ -143,6 +143,7 @@ public class ScrollOfUpgrade extends InventoryScroll {
 		item.recordUpgradeScrollUse();
 		Badges.validateItemLevelAquired( item );
 		Statistics.upgradesUsed++;
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.onUpgradeScrollUsed(curUser); //scorched, Reloading Upgrade
 		Badges.validateMageUnlock();
 
 		Catalog.countUse(item.getClass());

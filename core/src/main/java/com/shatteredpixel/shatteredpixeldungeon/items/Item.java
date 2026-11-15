@@ -87,6 +87,7 @@ public class Item implements Bundlable {
 	public boolean dropsDownHeap = false;
 	
 	private int level = 0;
+	public int scInnovation = 0, scInnovationLeft = 0; //scorched, the Innovator's spell, see ScorchedAlchemist
 
 	public boolean levelKnown = false;
 	//Deep PD, ghost shards raise this, a few Deep weapons read it
@@ -458,9 +459,9 @@ public class Item implements Bundlable {
 		//only the hero can be affected by Degradation
 		if (Dungeon.hero != null && Dungeon.hero.buff( Degrade.class ) != null
 			&& (isEquipped( Dungeon.hero ) || Dungeon.hero.belongings.contains( this ))) {
-			return Dungeon.hero.buff(Degrade.class).reduceLevelFor(level()) + com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.itemLevelBonus(this);
+			return Dungeon.hero.buff(Degrade.class).reduceLevelFor(level()) + com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.itemLevelBonus(this) + scInnovation;
 		} else {
-			return level() + com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.itemLevelBonus(this); //transformation, Protect Curse and Mal Curse
+			return level() + com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.itemLevelBonus(this) + scInnovation; //transformation, Protect Curse and Mal Curse, scorched innovation
 		}
 	}
 
@@ -618,9 +619,9 @@ public class Item implements Bundlable {
 			}
 		}
 
-		return desc();
+		return desc() + com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.innovationDesc(this); //scorched
 	}
-	
+
 	public String desc() {
 		if (isInfused) return Messages.get(this, "desc") + Messages.get(Item.class, "infusion_info", energyVal() > 0 ? energyVal() * 30 : 50);
 		return Messages.get(this, "desc");
@@ -689,6 +690,7 @@ public class Item implements Bundlable {
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		bundle.put( QUANTITY, quantity );
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.store(this, bundle); //scorched
 		bundle.put( LEVEL, level );
 		bundle.put( LEVEL_KNOWN, levelKnown );
 		bundle.put( CURSED, cursed );
@@ -707,6 +709,7 @@ public class Item implements Bundlable {
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		quantity	= bundle.getInt( QUANTITY );
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.restore(this, bundle); //scorched
 		levelKnown	= bundle.getBoolean( LEVEL_KNOWN );
 		cursedKnown	= bundle.getBoolean( CURSED_KNOWN );
 		upgradeScrollUses = bundle.contains( UPGRADE_SCROLL_USES ) ? bundle.getInt( UPGRADE_SCROLL_USES ) : 0;

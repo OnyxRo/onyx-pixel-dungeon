@@ -186,6 +186,7 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Port Scorched PD (key `scorched`, 3%). Elemental spells, pistol, siege machine.
   - Batch 1 done 2026-11-14, the Heretic hero class (two subclasses, 26 talents, three armor abilities, bone blade, blind powder, fiends). Left, one batch each. The Alchemist (Pistol clashes with Lovecraft's `guns/Pistol`, Siege Machine, Exoskeleton, Mount N Load, Anvil and WndAnvil, InnovationSpell). The Elementalist (ElementalSpell, SpellWeave and WndSpellWeave, ElementalArmor, ClothArmorVariant, Reaction, ElixirOfEmberBlood, Resonance, Aether Blink, Conduit). Handoff in `build/scorched/handoff.md`
   - Batch 2 done 2026-11-14, the Troll hero class (Warsmith and Geomancer, 26 talents, Sapper, Cape and Great Throwing Weapon, smith's hammer, reforge window).
+  - Batch 3 done 2026-11-14, the Alchemist hero class (Trailblazer and Innovator, 26 talents, Exoskeleton, Siege Machine and Mount N Load, the pistol you load with potions in the alchemy pot, the innovation spell). Left, the Elementalist.
 - [ ] Try the Heretic. Pick him on the hero select screen. Tap your bone blade or armor and choose curse, then upgrade it and see the curse stay. With cursed stench or overgrowth armor, getting hit freezes or roots the monsters you can see. As the Summoner, kill a burning or bleeding monster to raise a fiend
 - [ ] Port Survival PD (key `survival`, 3%). Yharnam level, mercenaries, second Caves boss.
 - [ ] Port Satori PD (key `satori`, 2%). Touhou theme, hallow level and boss.

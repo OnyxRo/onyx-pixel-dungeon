@@ -123,6 +123,7 @@ public class Dewdrop extends Item {
 			}
 
 		} else if (!force) {
+			if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.dewchemy(hero)) return true; //scorched, Dewchemy
 			GLog.i( Messages.get(Dewdrop.class, "already_full") );
 			return false;
 		}

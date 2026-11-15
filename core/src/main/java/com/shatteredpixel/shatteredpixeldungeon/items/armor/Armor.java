@@ -698,6 +698,7 @@ public class Armor extends EquipableItem {
 	}
 	
 	public int proc( Char attacker, Char defender, int damage ) {
+		if (defender == Dungeon.hero) com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.onItemUsed(this); //scorched, innovation wears off
 
 		//xun, the Engineer's armor modifications wear down as the hero is hit
 		if (modify == Modification.WEAKNESS_ENHANCE) damage = Math.max(0, damage - Math.round(DRMax() * 0.25f));
@@ -926,7 +927,7 @@ public class Armor extends EquipableItem {
 	}
 
 	public int STRReq(){
-		return STRReq(level());
+		return STRReq(level() + com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.innovationStr(this)); //scorched
 	}
 
 	public int STRReq(int lvl){

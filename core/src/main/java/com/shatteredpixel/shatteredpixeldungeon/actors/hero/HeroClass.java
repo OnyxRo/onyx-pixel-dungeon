@@ -161,7 +161,9 @@ public enum HeroClass {
 	//scorched, Scorched PD's Heretic, see ScorchedHeretic
 	HERETIC( HeroSubClass.SUMMONER, HeroSubClass.BLOODKNIGHT ),
 	//scorched, Scorched PD's Troll, see ScorchedTroll
-	TROLL( HeroSubClass.WARSMITH, HeroSubClass.GEOMANCER );
+	TROLL( HeroSubClass.WARSMITH, HeroSubClass.GEOMANCER ),
+	//scorched, Scorched PD's Alchemist, see ScorchedAlchemist. SC_ because ALCHEMIST was taken
+	SC_ALCHEMIST( HeroSubClass.TRAILBLAZER, HeroSubClass.INNOVATOR );
 
 	//deranged, the Rat King counts as the classes he shares, everyone else only as themselves
 	public boolean is( HeroClass cls ){
@@ -306,6 +308,9 @@ public enum HeroClass {
 				break;
 			case TROLL: //scorched
 				ScorchedTroll.init( hero );
+				break;
+			case SC_ALCHEMIST: //scorched
+				ScorchedAlchemist.init( hero );
 				break;
 			case TOWERPRIEST:
 				initTowerPriest( hero );
@@ -456,6 +461,8 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_HERETIC;
 			case TROLL: //scorched
 				return Badges.Badge.MASTERY_TROLL;
+			case SC_ALCHEMIST: //scorched
+				return Badges.Badge.MASTERY_SC_ALCHEMIST;
 			case TOWERPRIEST:
 				return Badges.Badge.MASTERY_TOWERPRIEST;
 			//deranged
@@ -931,6 +938,8 @@ public enum HeroClass {
 				return new ArmorAbility[]{new Endure(), new Shockwave(), new HeroicLeap()};
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return RemixedHeroes.armorAbilities( this );
+			case SC_ALCHEMIST: //scorched
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.alchemist.Exoskeleton(), new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.alchemist.SiegeMachine(), new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.alchemist.MountNLoad()};
 			case TROLL: //scorched
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.trollhero.Sapper(), new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.trollhero.CapeAbility(), new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.trollhero.GreatThrowingWeapon()};
 			case HERETIC: //scorched
@@ -1028,6 +1037,8 @@ public enum HeroClass {
 				return Assets.Sprites.SCORCHED_HERETIC;
 			case TROLL: //scorched
 				return Assets.Sprites.SCORCHED_TROLL;
+			case SC_ALCHEMIST: //scorched
+				return Assets.Sprites.SCORCHED_ALCHEMIST;
 			case TOWERPRIEST:
 				return Assets.Sprites.PRIEST;
 			//deranged
@@ -1123,6 +1134,8 @@ public enum HeroClass {
 				return Assets.Splashes.SCORCHED_HERETIC;
 			case TROLL: //scorched
 				return Assets.Splashes.SCORCHED_TROLL;
+			case SC_ALCHEMIST: //scorched
+				return Assets.Splashes.SCORCHED_ALCHEMIST;
 			case TOWERPRIEST:
 				return Assets.Splashes.CLERIC;
 			//deranged
@@ -1217,6 +1230,7 @@ public enum HeroClass {
 				return true;
 			case HERETIC: //scorched, open from the start like the other ported heroes
 			case TROLL: //scorched
+			case SC_ALCHEMIST: //scorched
 				return true;
 			case APPRENTICE: //clairvoyant, always open in the mod
 				return true;

@@ -154,6 +154,7 @@ abstract public class Weapon extends KindOfWeapon {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
+		if (attacker == Dungeon.hero && this instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon) com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.onItemUsed(this); //scorched, innovation wears off
 
 		//xun, the Engineer's weapon modifications
 		if (modify == Modification.BATTLE_MODULE){
@@ -451,7 +452,7 @@ abstract public class Weapon extends KindOfWeapon {
 	}
 
 	public int STRReq(){
-		return STRReq(level());
+		return STRReq(level() + com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.innovationStr(this)); //scorched
 	}
 
 	public abstract int STRReq(int lvl);
@@ -816,6 +817,7 @@ abstract public class Weapon extends KindOfWeapon {
 			}
 
 			multi = com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.procChance(attacker, multi); //scorched, Arcanesmith
+			multi = com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.procChance(attacker, multi); //scorched, Catalyst Mk2
 			return multi;
 		}
 

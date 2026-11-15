@@ -572,6 +572,7 @@ public class Assets {
 		public static final String RINGED_HACKER = "splashes/ringed/hacker.jpg"; //ringed
 		public static final String SCORCHED_HERETIC = "splashes/scorched/heretic.jpg"; //scorched
 		public static final String SCORCHED_TROLL = "splashes/scorched/troll.jpg"; //scorched
+		public static final String SCORCHED_ALCHEMIST = "splashes/scorched/alchemist.jpg"; //scorched
 		public static final String LENA = "splashes/magicling/Lena_portraits.png"; //ported, magicling
 		public static final String YXF = "splashes/magicling/huntress_portraits.png"; //ported, magicling
 		public static final String COON = "splashes/magicling/⑨.png"; //ported, magicling
@@ -1029,6 +1030,7 @@ public class Assets {
 		public static final String RINGED_HACKER = "sprites/ringed/hacker.png"; //ringed
 		public static final String SCORCHED_HERETIC = "sprites/scorched/heretic.png"; //scorched
 		public static final String SCORCHED_TROLL = "sprites/scorched/troll.png"; //scorched
+		public static final String SCORCHED_ALCHEMIST = "sprites/scorched/alchemist.png"; //scorched
 		public static final String RR_DEATHLING = "reremixed/deathling.png"; //reremixed
 		public static final String STABLE_ELEMENTAL = "sprites/clairvoyant/stable_elemental.png"; //clairvoyant
 		public static final String PRIEST = "sprites/tower/priest.png"; //ported, tower

@@ -1272,7 +1272,16 @@ public enum Talent {
 	SC_HARMONY(80238, 3), AVALANCHE(80239, 3), LANDSLIDER(80240, 3),
 	EMERGENCY_STAIR(80241, 4), LOCKSMITH(80242, 4), TRAP_DISPOSAL(80243, 4),
 	SHARP_THORNS(80244, 4), CAPE_OF_VICTORIOUS(80245, 4), CAPE_OF_ARCANE(80246, 4),
-	SHOT_PUT(80247, 4), DAZING_COLLIDE(80248, 4), GREAT_COMMUNICATOR(80249, 4);
+	SHOT_PUT(80247, 4), DAZING_COLLIDE(80248, 4), GREAT_COMMUNICATOR(80249, 4),
+	//scorched, the Alchemist
+	FOOD_ALCHEMY(80160), INVENTORS_INTUITION(80161), PREEMPTIVE_FIRE(80162), EXPERIMENTAL_BARRIER(80163),
+	FRESH_MEAL(80164), RELOADING_UPGRADE(80165), ELIXIR_FORMULA(80166), REBREATHER(80167), GASEOUS_WARFARE(80168),
+	ADVANCED_PISTOL(80169, 3), PORTABLE_KIT(80170, 3),
+	STEADY_AIM(80171, 3), INFUSED_GUNSMITH(80172, 3), DOUBLE_TAP(80173, 3),
+	DEWCHEMY(80174, 3), ARCANE_ENGINEER(80175, 3), CATALYST_MK2(80176, 3),
+	HYDRAULIC_PISTON(80177, 4), DEPLOY_BARRIER(80178, 4), KINETIC_CHARGER(80179, 4),
+	SHARED_ROUND(80180, 4), JUGGERNAUT(80181, 4), TRANSPORTER(80182, 4),
+	HAIL_OF_SHOTS(80183, 4), FMJ(80184, 4), TRENCH_WARFARE(80185, 4);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -2524,6 +2533,7 @@ public enum Talent {
 		ElementalTalents.onTalentUpgraded(hero, talent); //elemental
 		ScorchedHeretic.onTalentUpgraded(hero, talent); //scorched
 		ScorchedTroll.onTalentUpgraded(hero, talent); //scorched, the Troll
+		ScorchedAlchemist.onTalentUpgraded(hero, talent); //scorched, the Alchemist
 		BATalents.onTalentUpgraded(hero, talent); //bluearchive
 		TravelerTalents.onTalentUpgraded(hero, talent); //ringed
 		RBATalents.onTalentUpgraded(hero, talent); //rebluearchive
@@ -2644,6 +2654,7 @@ public enum Talent {
 
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
 		ScorchedTroll.onFoodEaten(hero); //scorched, the Troll's meals
+		ScorchedAlchemist.onFoodEaten(hero); //scorched, Fresh Meal
 		ElementalTalents.onFoodEaten(hero); //elemental
 		ClairvoyantHero.onFoodEaten(hero, foodVal); //clairvoyant
 		BATalents.onFoodEaten(hero); //bluearchive
@@ -3041,6 +3052,7 @@ public enum Talent {
 		dmg = HackerHero.attackProc(hero, enemy, dmg); //ringed, the Hacker's co-op hacks
 		dmg = ScorchedHeretic.attackProc(hero, enemy, dmg); //scorched
 		dmg = ScorchedTroll.attackProc(hero, enemy, dmg); //scorched, the Troll
+		dmg = ScorchedAlchemist.attackProc(hero, enemy, dmg); //scorched, the Alchemist
 		dmg = ElementalTalents.onAttackProc(hero, enemy, dmg); //elemental
 		dmg = BATalents.onAttackProc(hero, enemy, dmg); //bluearchive
 		dmg = RBATalents.onAttackProc(hero, enemy, dmg); //rebluearchive
@@ -3386,6 +3398,9 @@ public enum Talent {
 			case TROLL: //scorched
 				Collections.addAll(tierTalents, ENCOURAGING_MEAL, ARTISANS_INTUITION, TESTED_STAMINA, ARMORED_TROLL);
 				break;
+			case SC_ALCHEMIST: //scorched
+				Collections.addAll(tierTalents, FOOD_ALCHEMY, INVENTORS_INTUITION, PREEMPTIVE_FIRE, EXPERIMENTAL_BARRIER);
+				break;
 			case CLERIC:
 				Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 				break;
@@ -3501,6 +3516,9 @@ public enum Talent {
 				break;
 			case TROLL: //scorched
 				Collections.addAll(tierTalents, SC_CLEANSING_MEAL, REGENERATION, INDUSTRIOUS_HANDS, BOULDER_IS_COMING, MARKSTROLL);
+				break;
+			case SC_ALCHEMIST: //scorched
+				Collections.addAll(tierTalents, FRESH_MEAL, RELOADING_UPGRADE, ELIXIR_FORMULA, REBREATHER, GASEOUS_WARFARE);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, FOCUSED_MEAL, LIQUID_AGILITY, WEAPON_RECHARGING, LETHAL_HASTE, SWIFT_EQUIP);
@@ -3618,6 +3636,9 @@ public enum Talent {
 				break;
 			case TROLL: //scorched
 				Collections.addAll(tierTalents, UPGRADE_MASTERY, MINT_MASTER);
+				break;
+			case SC_ALCHEMIST: //scorched
+				Collections.addAll(tierTalents, ADVANCED_PISTOL, PORTABLE_KIT);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, PRECISE_ASSAULT, DEADLY_FOLLOWUP);
@@ -3915,6 +3936,12 @@ public enum Talent {
 				break;
 			case GEOMANCER: //scorched
 				Collections.addAll(tierTalents, SC_HARMONY, AVALANCHE, LANDSLIDER);
+				break;
+			case TRAILBLAZER: //scorched
+				Collections.addAll(tierTalents, STEADY_AIM, INFUSED_GUNSMITH, DOUBLE_TAP);
+				break;
+			case INNOVATOR: //scorched
+				Collections.addAll(tierTalents, DEWCHEMY, ARCANE_ENGINEER, CATALYST_MK2);
 				break;
 			case GRENADIER:
 				Collections.addAll(tierTalents, EXPLOSION_PROOF, XUN_SHOCKWAVE, ADDED_POWDER, MAGICAL_EXPLOSION, BALLISTICA_CALC);
