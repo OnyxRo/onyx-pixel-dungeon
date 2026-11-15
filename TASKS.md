@@ -208,22 +208,72 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Try the Ech Adventurer. Pick him on the hero select screen. He starts with the staff, seal, cloak, bow and all four bags but only 13 health. Kill Tengu and read the mask to become the All Rounder, then look at the 13 armor abilities when you make class armor
 - [ ] Try Ech PD's modes. In the Game modes window under Ech Pixel Dungeon turn on Champion Horde and Possessed Monsters and start a run. Look for champions with new colours, and kill a darkened possessed monster to see an abyssal nightmare climb out. Ech Rules makes everything much harder
 
-## Bigger Shattered mods, to do later (added 2026-11-13)
+## Play original mods (asked 2026-11-15)
 
-Not started. Sizes are added classes as a share of Shattered's. Each one needs batches.
+- [x] Play original mods, first part (2026-11-15). Mods list on the title screen, Play an original mod button, `WndOriginalMods`. The 40 mods that publish a desktop jar on GitHub are in `assets/original-mods.txt`. The first tap downloads the jar to %LOCALAPPDATA%\OnyxPixelDungeon\originals\(key), then it runs as its own program with user.home set to its own folder, so its saves stay apart. `make-exe.ps1` now keeps java.exe in the app's Java for this.
+- [ ] Try it. Title screen, Mods, Play an original mod, tap Ech Pixel Dungeon (24 MB). It should download and open in its own window.
+- [ ] Original mods with no desktop jar. Build each from its source once and host the jar on our GitHub release, then add a line to `original-mods.txt`. Only mods on Shattered 0.8 or later, the older ones are Android only.
 
-- [ ] Warped PD (key `warped`, 193%). Town and overworld, weather and seasons, temperature, growing plants, skill trees, guns, online co-op.
-- [ ] Touhou PD Reloaded (key `touhou`, 50%). Touhou heroes and bosses, spell cards, card shops.
-- [ ] Overgrown PD (key `overgrown`, 48%). Plant monsters and items, overworld, Ravine of Time. A few pieces already came in through Magic Ling.
-- [ ] Extended Experienced PD (key `extendedexp`, 33%). Black Mimic floor, item shops, custom weapons, much of it is Experienced.
-- [ ] Darkest PD (key `darkest`, 31%). Sanity style system, new artifacts and NPCs. Part Kotlin.
-- [ ] Girls Frontline PD Reborn (key `gfreborn`, 24%). Dolls as heroes, new bosses and levels.
-- [ ] Infinite PD (key `infinite`, 20%). Experienced continued, battle pass, Black Mimic floor.
-- [ ] Cursed PD, the newer one (key `cursednew`, 20%). Elements, chaos wands, new levels.
-- [ ] ARranged PD (key `arranged`, 19%). Mostly in Re-ARranged already, check for leftovers.
-- [ ] Gensokyo PD (key `gensokyo`, 18%). Touhou bosses and NPCs.
-- [ ] Radish PD (key `radish`, 16%). New monsters and a spell queue.
-- [ ] Fushigi no PD (key `fushigi`, 13%). Prison and Caves midboss floors, surface level, dragons.
-- [ ] Girls Frontline PD (key `girlsfrontline`, 11%). Older version of Reborn, check for leftovers after Reborn.
+## Final port queue (set 2026-11-15)
+
+Every Shattered mod left on Dominowood371's public mod list (github.com/Dominowood371/Pixel-Dungeon) that has code on GitHub, plus the leftovers of mods already in. Work top to bottom, one mod per fresh session (or one agent), commit, check it off, then the next. Sizes for the new ones are the bytes of Java files Shattered does not have, as a share of Shattered's core (this reads a little low, Chancel measured 5% this way and 9% the old way). Add each new key to scripts/mods.txt when the port starts.
+
+Leftovers of mods already in
 
 - [ ] Fix four Transformation sandbox boss floors (Prison new boss, Huntress boss, city boss, halls boss) that build TransformationRunBossLevel instead of their own level. Found by BossCrawlTest on 2026-11-13.
+- [ ] Port Torment PD's Archer hero (key `torment`). See the item above in the Torment section.
+- [ ] Port Arknights PD's Sarkaz centurion, the floor 5 boss (key `arknights`). See the item above in the Arknights section.
+- [ ] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.
+- [ ] Minecraft PD's retexture (key `minecraft`), the last piece of the 19 tiny mods task.
+
+New mods, smallest first
+
+- [ ] Shorter PD (trashboxbobylev/shorter-pixel-dungeon, 0%). Probably a game mode like Even Shorter.
+- [ ] SPDNet (saqfish/spdnet, 1%). Online multiplayer, port only what works offline.
+- [ ] Pixel Dungeon Rescue (bcasiello/pixel-dungeon-rescue, 1%)
+- [ ] Shutter PD (trashboxbobylev/shutter-pixel-dungeon, 1%)
+- [ ] Hexagonal PD (dimsfromdergachy/hexagonal-pixel-dungeon, 1%)
+- [ ] Pushpull PD (msler555/pushpull-pixel-dungeon-master, 1%)
+- [ ] Thief PD (hoto-mocha/thief-pixel-dungeon, 2%)
+- [ ] Prismatic PD (l-luna/prismatic-pixel-dungeon, 3%)
+- [ ] Smashed PD (lukasanda/smashedpixeldungeon, 3%)
+- [ ] Flashcard PD (andersenj/flashcard-pixel-dungeon, 4%)
+- [ ] Fellow PD (xuyy21/fantong-pixel-dungeon, 4%)
+- [ ] UNIST PD (mango-tree/unist-pixel-dungeon, 5%)
+- [ ] Moonshine PD (juh9870/moonshine, 5%)
+- [ ] Lustrous PD (zrp200/lustrous-pixel-dungeon, 5%)
+- [ ] Hollow Dungeon (quasistellar/hollowdungeon, 5%)
+- [ ] DaiDuo Dungeon (badcw/DaiduoDungeon, 5%). Not on the list's code column, found by search.
+- [ ] Added PD (addedpd-dev/added-pixel-dungeon, 6%)
+- [ ] Relic PD (0puny0/relicpixeldungeon, 8%)
+- [ ] Teller's PD (1015561267/pixel_dungeon_of_teller, 9%)
+- [ ] Pixel Dungeon Souls (smujb/pixel-dungeon-souls, 11%)
+- [ ] Star PD (invinciblestars/star-pixel-dungeon, 11%)
+- [ ] Greedy PD (borgfield/greedy-pixel-dungeon, 19%)
+- [ ] Custom PD 2 (gmax1010gh-create/custompixeldungeon2, 26%)
+- [ ] Legendary PD (AND-12/legendary-pixel-dungeon-Official-, 36%). Found by search, check it is the same mod first.
+- [ ] Tomorrows RogueNights (patriot-ball/ark_pd, 37%)
+
+Bigger mods planned on 2026-11-13, smallest first (sizes measured the old way)
+
+- [ ] Girls Frontline PD (key `girlsfrontline`, 11%). Older version of Reborn. Do it after Reborn and port only what Reborn lacks.
+- [ ] Fushigi no PD (key `fushigi`, 13%). Prison and Caves midboss floors, surface level, dragons.
+- [ ] Radish PD (key `radish`, 16%). New monsters and a spell queue.
+- [ ] Gensokyo PD (key `gensokyo`, 18%). Touhou bosses and NPCs.
+- [ ] ARranged PD (key `arranged`, 19%). Mostly in Re-ARranged already, check for leftovers.
+- [ ] Cursed PD, the newer one (key `cursednew`, 20%). Elements, chaos wands, new levels.
+- [ ] Infinite PD (key `infinite`, 20%). Experienced continued, battle pass, Black Mimic floor.
+- [ ] Girls Frontline PD Reborn (key `gfreborn`, 24%). Dolls as heroes, new bosses and levels.
+- [ ] Darkest PD (key `darkest`, 31%). Sanity style system, new artifacts and NPCs. Part Kotlin.
+- [ ] Extended Experienced PD (key `extendedexp`, 33%). Black Mimic floor, item shops, custom weapons, much of it is Experienced.
+- [ ] Overgrown PD (key `overgrown`, 48%). Plant monsters and items, overworld, Ravine of Time. A few pieces already came in through Magic Ling.
+- [ ] Touhou PD Reloaded (key `touhou`, 50%). Touhou heroes and bosses, spell cards, card shops.
+- [ ] Warped PD (key `warped`, 193%). Town and overworld, weather and seasons, temperature, growing plants, skill trees, guns. Online co-op left out.
+
+No license on GitHub. Onyx said on 2026-11-15 to include them if the queue goes ahead, last in line
+
+- [ ] Harder Sprouted PD (smujb/harder-sprouted-pd, 40%)
+- [ ] Jojo's Bizarre Dungeon (pjs9322/jojo_pixdun_easy, 5%)
+
+Cannot be ported. Source deleted from GitHub (Sprouted PD, Rivals PD, the older Touhou PD, Carbonized PD) or never published (Loot Dungeon Shattered, Plugin, Origins, Statistics, Frog, Raid, Embers, Whisky, Final, both Yoruitaru Touhou mods).
+

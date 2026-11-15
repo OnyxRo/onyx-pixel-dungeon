@@ -1,0 +1,41 @@
+# key|name|size in MB|download. Each mod's own desktop jar from its latest GitHub release, played untouched (WndOriginalMods).
+devoted|Devoted Pixel Dungeon|70|https://github.com/Arackulele/devoted-pixel-dungeon/releases/download/v1.0.0-BETA/desktop-beta-10.jar
+combusted|Combusted Pixel Dungeon|35|https://github.com/Inferno214221/combusted-pixel-dungeon/releases/download/v0.27.0/desktop-0.27.0.jar
+magicling|Magic Ling Pixel Dungeon|135|https://github.com/LingASDJ/Magic_Ling_Pixel_Dungeon/releases/download/0.9.7.2/V0.9.7.2.jar
+transformation|Transformation Pixel Dungeon|74|https://github.com/dongyusangyu/transformation-pixel-dungeon-master/releases/download/0.3.0fix2/transformation-pixel-dungeon-0.3.0fix2.jar
+reforged|Pixel Dungeon Reforged|46|https://github.com/nathanlink169/pixel-dungeon-reforged/releases/download/v0.3.4.0/pixel-dungeon-reforged-0-3-4-0.jar
+experienced|Experienced Pixel Dungeon|53|https://github.com/TrashboxBobylev/Experienced-Pixel-Dungeon-Redone/releases/download/ExpPD-2.19/desktop-ExpPD-2.19.0.jar
+tower|Tower Pixel Dungeon|71|https://github.com/FixAkaTheFix/Tower-Pixel-Dungeon/releases/download/TPDv120/desktop-1.2.0.jar
+ratking|Rat King Pixel Dungeon 2|49|https://github.com/Zrp200/rkpd2/releases/download/v3.0.0/rkpd2-3.0.1-INDEV.jar
+rearranged|Re-ARranged Pixel Dungeon|54|https://github.com/Hoto-Mocha/Re-ARranged-Pixel-Dungeon/releases/download/v3.2.0_based_v3.40.0-FINAL/v3.40.0-desktop.jar
+summoning|Summoning Pixel Dungeon Reincarnated|21|https://github.com/TrashboxBobylev/Summoning-Pixel-Dungeon/releases/download/latest_/desktop-1.2.5a-5ac5fcd.jar
+polished|Polished Pixel Dungeon|50|https://github.com/lordlen/polished-pixel-dungeon/releases/download/v1.5.10-Release/Polished.Pixel.Dungeon.jar
+half|Half Pixel Dungeon|50|https://github.com/lordlen/half-pixel-dungeon/releases/download/1.2.0/desktop-1.2.0-3.2.1.jar
+radar|Shattered Pixel Dungeon Radar|51|https://github.com/bjsp123/shattered-pixel-dungeon-radar/releases/download/spdr378/desktop-3.3.8.jar
+evenshorter|Even Shorter Pixel Dungeon|34|https://github.com/TrashboxBobylev/even-shorter-pixel-dungeon/releases/download/1.1.0/desktop-1.1.0.jar
+toocruel|Too Cruel Pixel Dungeon Trials|53|https://github.com/juh9870/TooCruelPixelDungeonTrials/releases/download/TCPD-0.17.3/desktop.jar
+xun|Xun's Pixel Dungeon|52|https://github.com/X-U-N-123/Xuns-Pixel-Dungeon/releases/download/xun2.1.1/desktop-2.1.1.jar
+community|Community Pixel Dungeon|49|https://github.com/TrashboxBobylev/Community-Pixel-Dungeon/releases/download/CommPD-2.0.1/desktop-CommPD-2.0.1.jar
+elektro|Elektrocheckers Pixel Dungeon|46|https://github.com/Elektrochecker/elektrocheckers-pixel-dungeon/releases/download/v2.3.2T4.2/desktop-2.3.2T4.2.jar
+sandboxpd|Sandbox Pixel Dungeon|63|https://github.com/AlphaDraxonis/SandboxPixelDungeon/releases/download/v1.4.1/Sandbox-Pixel-Dungeon-PC-1.4.1.jar
+custom|Custom Pixel Dungeon|44|https://github.com/QuasiStellar/custom-pixel-dungeon/releases/download/2.1.0-1.0/Custom-Pixel-Dungeon-2.1.0-1.0-PC.jar
+deranged|DERanged Pixel Dungeon|61|https://github.com/TrashboxBobylev/DERanged-Pixel-Dungeon/releases/download/1.2.0/desktop-1.2.0_based_on_3.39.0.jar
+estranged|Estranged Pixel Dungeon|55|https://github.com/ijulee/estranged-pixel-dungeon/releases/download/EPD-v0.0.9/v0.0.9-desktop-1006.jar
+bluearchive|Blue Archive Pixel Dungeon|46|https://github.com/Hoto-Mocha/Blue-Archive-Pixel-Dungeon/releases/download/v0.4.0/v0.4.0-desktop.jar
+rebluearchive|Re Blue Archive Pixel Dungeon|56|https://github.com/Hoto-Mocha/New-Blue-Archive-Pixel-Dungeon/releases/download/v4.0.2_based_v2.8.0/v2.8.0-desktop.jar
+zoidberg|3oiDburg Pixel Dungeon|12|https://github.com/3oiDburg/WuWuWu/releases/download/v1.0.0/3oiDburg.PD.jar
+modded|Modded Pixel Dungeon|31|https://github.com/Hoto-Mocha-sub/Modded-Pixel-Dungeon/releases/download/v0.0.1/desktop-1.2.3_based_0.0.1.jar
+speedrun|Speedrun Pixel Dungeon|29|https://github.com/QuasiStellar/Speedrun-Pixel-Dungeon/releases/download/v1.1.0_1.1.1/SpeedrunPD_1.1.0_1.1.1.jar
+powered|Powered Pixel Dungeon|22|https://github.com/Smujb/powered-pixel-dungeon/releases/download/V0.3.6b/desktop-0.3.6.jar
+toocruelold|Too Cruel Pixel Dungeon|25|https://github.com/juh9870/TooCruelPixelDungeon/releases/download/v1.0.4/TCPD.1.0.4.jar
+expanded|Expanded Shattered Pixel Dungeon|52|https://github.com/ArmandosLP/expanded-shattered-pixel-dungeon/releases/download/Beta1.5.0/SPD-Expanded-beta1.5.0.jar
+ringed|Ringed Pixel Dungeon|51|https://github.com/yantianyv/ringed-pixel-dungeon/releases/download/v0.1.7/RingedPixelDungeon_v0.1.7.jar
+clover|Clover Pixel Dungeon|51|https://github.com/sethoscope/clover-pixel-dungeon/releases/download/v3.3.1.1/CloverPD-v3.3.1.1-Java.jar
+ech|Ech Pixel Dungeon|24|https://github.com/TrashboxBobylev/Ech-Pixel-Dungeon/releases/download/0.2.3/desktop-0.2.3.jar
+warped|Warped Pixel Dungeon|69|https://github.com/GabriWar/warpedpd/releases/download/v24.3.9-build11226/warped-pd-24.3.9-build11226-3aa7f4a64.jar
+touhou|Touhou Pixel Dungeon Reloaded|162|https://github.com/tpd0618/touhou-pixel-dungeon-reloaded/releases/download/thpdreloaded126/desktop-1.2.6.jar
+darkest|Darkest Pixel Dungeon|33|https://github.com/egoal/darkest-pixel-dungeon/releases/download/v0.8.0/darkest-pixel-dungeon-0.8.0c.jar
+infinite|Infinite Pixel Dungeon|54|https://github.com/DragonMaster14545/Infinite-Pixel-Dungeon/releases/download/v0.2.0e/desktop-InfPD-0.2.0e.jar
+cursednew|Cursed Pixel Dungeon|31|https://github.com/Smujb/cursed-pixel-dungeon/releases/download/v0.4.7-Public/desktop-0.4.7a.jar
+arranged|ARranged Pixel Dungeon|49|https://github.com/Hoto-Mocha/ARranged-Pixel-Dungeon/releases/download/v2.67.0/v2.67.0-desktop.jar
+radish|Radish Pixel Dungeon|34|https://github.com/F-LTP/Radish_Pixel_Dungeon/releases/download/Release/desktop-0.1.0based1.4.3.jar

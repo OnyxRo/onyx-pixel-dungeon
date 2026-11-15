@@ -32,7 +32,9 @@ try {
     & $jpackage --type app-image --name $name --input $stage --main-jar $jar.Name `
         --icon desktop\src\main\assets\icons\windows.ico --dest $dest `
         --java-options '-XX:+IgnoreUnrecognizedVMOptions' `
-        --java-options '-Donyx.dev=true'
+        --java-options '-Donyx.dev=true' `
+        --jlink-options '--strip-debug --no-man-pages --no-header-files'
+    # The jlink options leave out --strip-native-commands, so runtime\bin\java.exe stays. WndOriginalMods runs each original mod with it.
     # onyx.dev keeps every mod and the testing tools open in Onyx's copy, a GitHub copy starts as plain Shattered (ModsUnlock)
     if ($LASTEXITCODE -ne 0) { throw 'jpackage failed' }
 

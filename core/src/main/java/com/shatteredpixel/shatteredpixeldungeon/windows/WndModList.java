@@ -21,7 +21,9 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.WorldShuffle;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
@@ -59,7 +61,16 @@ public class WndModList extends Window {
 		desc.setPos( 0, title.bottom() + GAP );
 		add( desc );
 
-		float top = desc.bottom() + 2 * GAP;
+		RedButton originals = new RedButton( Messages.get( this, "originals" ) ){
+			@Override
+			protected void onClick() {
+				ShatteredPixelDungeon.scene().addToFront( new WndOriginalMods() );
+			}
+		};
+		originals.setRect( 0, desc.bottom() + 2 * GAP, WIDTH, 16 );
+		add( originals );
+
+		float top = originals.bottom() + 2 * GAP;
 
 		//the window has to be at its final size before the list is placed, or the list draws off centre
 		resize( WIDTH, height );

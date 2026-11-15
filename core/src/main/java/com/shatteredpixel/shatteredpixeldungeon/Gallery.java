@@ -418,6 +418,8 @@ public class Gallery {
 			case 16: uiWindow = new WndAddToPlaylist( WndSongs.byPath().get( SongPlayer.nowPlaying() ) ); break;
 			case 17: uiWindow = new WndSongs(); break;
 			case 18: uiWindow = new com.shatteredpixel.shatteredpixeldungeon.windows.WndModeGrid(); break; //title screen Game Modes grid
+			case 19: uiWindow = new com.shatteredpixel.shatteredpixeldungeon.windows.WndModList(); break;
+			case 20: uiWindow = new com.shatteredpixel.shatteredpixeldungeon.windows.WndOriginalMods(); break;
 			default:
 				Gdx.app.exit();
 				return;

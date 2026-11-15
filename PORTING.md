@@ -1154,3 +1154,7 @@ Repo `~/mod-sources/ech` (TrashboxBobylev, 0.2.3, one commit). The base is Shatt
 - Tests. `EchAdventurerTest` (kit, health, abilities, text, borrow table, subclass, each Dominance power) and `TransformationHeroesTest ECH_ADVENTURER`, both in `check.sh`.
 - Tests. `scripts/test/EchTest.java` (modes, text, each champion kind hit and killed, stone and splintering numbers, possession, roll rates, Ech Rules, the nightmare splitting and saving), in `check.sh`.
 - Mod icon `interfaces/mods/ech.png` from `desktop/src/main/assets/icons/icon_256.png` at 32x32, WndModeGrid entry, `windows.wndmodinfo.echpixeldungeon`.
+
+## Original mods (2026-11-15)
+
+Mods list on the title screen has a Play an original mod button that opens `WndOriginalMods`. It lists `assets/original-mods.txt` (key, name, size in MB, download link), the 40 mods whose latest GitHub release has a desktop jar. A tap downloads the jar to %LOCALAPPDATA%\OnyxPixelDungeon\originals\(key)\mod.jar and starts it with the game's own java and `-Duser.home` set to that folder's `home`, so each mod saves there and never in .onyxrothman or another mod's folder (tested with Ech PD, it saved to home\AppData\Roaming\.shatteredpixel\Ech Pixel Dungeon). Output goes to log.txt beside the jar. The app's Java had java.exe stripped by jpackage, `make-exe.ps1` now passes its own `--jlink-options` without `--strip-native-commands`. It sits inside WndModList, which friends only see after the unlock. To add a mod, add a line to the txt. Mods on Shattered older than 0.8 have no desktop version.
