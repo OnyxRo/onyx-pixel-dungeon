@@ -93,7 +93,8 @@ public class WndOriginalMods extends Window {
 			this.size = size;
 			this.url = url;
 			if (icon.height > 0) icon.scale.set( 14f / icon.height );
-			status = new File( folder( key ), "mod.jar" ).exists()
+			File jar = new File( folder( key ), "mod.jar" );
+			status = jar.exists() && String.valueOf( jar.length() / 1048576 ).equals( size )
 					? Messages.get( WndOriginalMods.class, "ready" )
 					: Messages.get( WndOriginalMods.class, "download", size );
 			//two lines from the start, so the list makes the row tall enough before any status change
@@ -136,11 +137,16 @@ public class WndOriginalMods extends Window {
 			try {
 				File dir = folder( key );
 				File jar = new File( dir, "mod.jar" );
+				//a file that was replaced upstream (a different size) is downloaded again
+				if (jar.exists() && !String.valueOf( jar.length() / 1048576 ).equals( size )) jar.delete();
 				if (!jar.exists()) {
 					download( dir, jar );
 				}
-				launch( dir, jar );
-				status = Messages.get( WndOriginalMods.class, "started" );
+				Process p = launch( dir, jar );
+				status = Messages.get( WndOriginalMods.class, "starting" );
+				//a mod that closes at once has crashed, say so instead of claiming it started
+				Thread.sleep( 5000 );
+				status = Messages.get( WndOriginalMods.class, p.isAlive() ? "started" : "closed" );
 			} catch (Exception e) {
 				status = Messages.get( WndOriginalMods.class, "failed" );
 				Gdx.app.error( "WndOriginalMods", "could not play " + key, e );
@@ -173,7 +179,7 @@ public class WndOriginalMods extends Window {
 			if (!part.renameTo( jar )) throw new Exception( "rename failed" );
 		}
 
-		private void launch( File dir, File jar ) throws Exception {
+		private Process launch( File dir, File jar ) throws Exception {
 			File home = new File( dir, "home" );
 			home.mkdirs();
 			File java = new File( System.getProperty( "java.home" ), "bin" + File.separator + "java.exe" );
@@ -183,7 +189,7 @@ public class WndOriginalMods extends Window {
 			pb.directory( dir );
 			pb.redirectErrorStream( true );
 			pb.redirectOutput( new File( dir, "log.txt" ) );
-			pb.start();
+			return pb.start();
 		}
 	}
 }

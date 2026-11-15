@@ -1,6 +1,6 @@
 # key|name|size in MB|download. Each mod's own desktop jar from its latest GitHub release, played untouched (WndOriginalMods).
 zoidberg|3oiDburg Pixel Dungeon|12|https://github.com/3oiDburg/WuWuWu/releases/download/v1.0.0/3oiDburg.PD.jar
-abyssalnite|Abyssalnite Pixel Dungeon|23|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/abyssalnite.jar
+abyssalnite|Abyssalnite Pixel Dungeon|31|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/abyssalnite.jar
 arknights|Arknights Pixel Dungeon|29|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/arknights.jar
 arranged|ARranged Pixel Dungeon|49|https://github.com/Hoto-Mocha/ARranged-Pixel-Dungeon/releases/download/v2.67.0/v2.67.0-desktop.jar
 bluearchive|Blue Archive Pixel Dungeon|46|https://github.com/Hoto-Mocha/Blue-Archive-Pixel-Dungeon/releases/download/v0.4.0/v0.4.0-desktop.jar
@@ -27,7 +27,7 @@ gensokyo|Gensokyo Pixel Dungeon|33|https://github.com/OnyxRo/onyx-pixel-dungeon/
 greedy|Greedy Pixel Dungeon|48|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/greedy.jar
 half|Half Pixel Dungeon|50|https://github.com/lordlen/half-pixel-dungeon/releases/download/1.2.0/desktop-1.2.0-3.2.1.jar
 hexagonal|Hexagonal Pixel Dungeon|51|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/hexagonal.jar
-hollow|Hollow Dungeon|14|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/hollow.jar
+hollow|Hollow Dungeon|23|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/hollow.jar
 infinite|Infinite Pixel Dungeon|54|https://github.com/DragonMaster14545/Infinite-Pixel-Dungeon/releases/download/v0.2.0e/desktop-InfPD-0.2.0e.jar
 legendary|Legendary Pixel Dungeon|54|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/legendary.jar
 magicling|Magic Ling Pixel Dungeon|135|https://github.com/LingASDJ/Magic_Ling_Pixel_Dungeon/releases/download/0.9.7.2/V0.9.7.2.jar
@@ -47,7 +47,7 @@ rerearranged|Re-ReARranged Pixel Dungeon|61|https://github.com/OnyxRo/onyx-pixel
 relic|Relic Pixel Dungeon|35|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/relic.jar
 ringed|Ringed Pixel Dungeon|51|https://github.com/yantianyv/ringed-pixel-dungeon/releases/download/v0.1.7/RingedPixelDungeon_v0.1.7.jar
 sandboxpd|Sandbox Pixel Dungeon|63|https://github.com/AlphaDraxonis/SandboxPixelDungeon/releases/download/v1.4.1/Sandbox-Pixel-Dungeon-PC-1.4.1.jar
-satori|Satori's Pixel Dungeon|22|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/satori.jar
+satori|Satori's Pixel Dungeon|33|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/satori.jar
 scorched|Scorched Pixel Dungeon|22|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/scorched.jar
 mattedition|Shattered Pixel Dungeon Matt Edition|55|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/mattedition.jar
 radar|Shattered Pixel Dungeon Radar|51|https://github.com/bjsp123/shattered-pixel-dungeon-radar/releases/download/spdr378/desktop-3.3.8.jar
