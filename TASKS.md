@@ -193,10 +193,11 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [x] Port Survival PD (key `survival`, 3%). Yharnam level, mercenaries, second Caves boss.
   - Done 2026-11-14 in one batch. Frying pan, tinder, five foods and two game modes. The Yharnam level, mercenaries and second Caves boss were never in the mod's game, only unfinished drafts in its repo root, so they were left out
 - [ ] Try Survival PD. In the Game modes window turn on Cooking Kit and Foraging and start a run. Kill a rat, pick up the dead rat, then tap the frying pan and pick the rat to fry it into a tailed cutlet. Walk through tall grass to find berries and puffballs
-- [ ] Port Satori PD (key `satori`, 2%). Touhou theme, hallow level and boss.
+- [x] Port Satori PD (key `satori`, 2%). Touhou theme, hallow level and boss.
   - Batch 1 done 2026-11-14. The Hallow world, the unknown presence, the serpent blade and the peachwood sword of lightning.
   - Batch 2 done 2026-11-14. The Hallow boss floor (`HallowBossLevel`, `MazeBalanca`, the Author NPC). It guards floor 25 after a Hallow world in place of Yog (sandbox only until Onyx plays it) and is under Special floors as "Author boss, the Hallow mazes". The Author gives a +3 wand of humor where the mod gave the Amulet.
-  - Batch 3 left. Flandre Scarlet, the fifth hero class (`MahoStaff`, `MahoArmor`, `Mana`, `Dissolve`, `ReagentOfPellouxite`, Destroyer and Devil subclasses, talents to be made up).
+  - Batch 3 done 2026-11-15. Flandre Scarlet as a new hero class (`SatoriFlandre`), open from the start and hidden in the locked friend copy. Laevatein (`MahoStaff`), mana, dissolving in water, the quicklime reagent, the Destroyer and Devil subclasses, Scarlet Night as her one armor ability, and 21 new talents made up to fit her kit.
+- [ ] Try Flandre Scarlet. Pick her on the hero select screen. Tap a wand or Laevatein and pick Charge to pay mana for a charge (her wands never recharge by themselves). Feed a spare wand to Laevatein with Imbue. Step in water to see her dissolve, and throw quicklime at a puddle to dry it
 - [ ] Port Clover PD (key `clover`, under 1%). A few items.
 - [ ] Port Serenity PD (key `serenity`, under 1%). A few items.
 - [ ] Port Ech PD (key `ech`, under 1%). Huntress combo and the Abyssal Nightmare.

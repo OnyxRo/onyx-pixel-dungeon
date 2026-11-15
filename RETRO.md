@@ -275,3 +275,9 @@ About 60 tool calls. The TASKS line promised a Yharnam level, mercenaries and a 
 
 ## 2026-11-14 Satori PD batch 1
 About 75 tool calls. The copier left the mod's `studio.baka` package in place and copied GBK strings as question marks, which cost a redo of the first port-mob run. Both are fixed in the tools (`renames.py` rows, GBK reading in `port-strings.py`), as is the asset folder of 0.7 era mods (`port-copier.py`). The Hallow sheet sat on the 0.7 layout, `scripts/satori-tiles.py` rebuilds it from ours by colour swap.
+
+## 2026-11-14 Satori PD batch 2 (written in batch 3, batch 2 skipped it)
+The check run was killed for low memory, so the WorldShuffleTest change (HallowBossLevel exempt from "entrance on the exit", no exit until the fight ends) went in unchecked. Batch 3 ran `FAST=1 scripts/test-one.sh WorldShuffleTest` and `BossArenaTest` first, both passed. The copier also brought the mod's raw tile sheet a second time. Change, run single tests with `FAST=1 scripts/test-one.sh` instead of a full check.sh when memory is low (now in lessons).
+
+## 2026-11-15 Satori PD batch 3, Flandre
+About 85 tool calls. The mod's hero text sat in a GBK file that grep shows as junk, and `python -I` ignores PYTHONIOENCODING, so printing it took three tries. New `scripts/grep-mod-strings.py` decodes either encoding and prints UTF-8. The mod had no splash art, new `scripts/avatar-splash.py` makes one from the hero select avatar. The hero test lost time on two headless traps (sandbox god mode swallows hero damage, Wand.execute reaches GameScene.cancel), both written into lessons.

@@ -105,6 +105,7 @@ public class Regeneration extends Buff {
 
 				delay = com.shatteredpixel.shatteredpixeldungeon.actors.hero.SummoningHooks.soulRegenDelay(target, delay); //summoning
 				delay = com.shatteredpixel.shatteredpixeldungeon.MusicImplant.regenDelay(target, delay); //musicimplant, satiation
+				delay = com.shatteredpixel.shatteredpixeldungeon.actors.hero.SatoriFlandre.regenDelay(target, delay); //satori, Flandre heals faster
 				//Ryuse's PD helmets
 				delay *= com.shatteredpixel.shatteredpixeldungeon.items.helmets.Helmet.regenDelay(target);
 				//transformation, Strengthen Chalice and Weaken Chalice

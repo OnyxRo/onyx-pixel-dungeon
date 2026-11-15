@@ -433,3 +433,13 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - Old mods (Shattered 0.7) keep their assets flat in `android/src/main/assets`. `port-copier.py` now looks there when `core/src/main/assets` is missing.
 - Some Chinese mods save their base `.properties` in GBK, which came through as question marks. `port-strings.py` now reads GBK when the file is not UTF-8.
 - A 256x256 tile sheet on Shattered 0.7's layout that only recolours a stage sheet can be rebuilt from our own sheet by a colour swap map, see `scripts/satori-tiles.py`. Compare cells with RGB data lists, `ImageChops.difference(...).getbbox()` on RGBA only looks at alpha and says every cell matches.
+
+## Added after Satori PD batches 2 and 3 (2026-11-15)
+- A boss floor with no exit until the fight ends (HallowBossLevel, DragonBossLevel) needs an exemption in WorldShuffleTest's "entrance on the exit" check.
+- When the computer runs low on memory, skip the full check.sh and run the tests that matter one at a time with `FAST=1 scripts/test-one.sh <Test>` after `scripts/fastjavac.sh`.
+- `python -I scripts/grep-mod-strings.py <key> <words>` finds a mod's strings in UTF-8 or GBK files and prints them readably. Plain grep shows GBK as junk.
+- A hero from a mod with no splash art gets one from its avatar, `python -I scripts/avatar-splash.py <avatars.png> x0 y0 x1 y1 <out.jpg>`. Find the avatar's columns first, old sheets are not evenly spaced.
+- A mod hero that predates talents gets new ones. Borrow Shattered's icon numbers (Mage 32 to 51, Berserker 11 to 13, Warlock 46 to 48) and say in each talent's text that it is new.
+- A mod system every hero had (Satori's mana) can live in a buff on just the ported hero, so Hero needs no new field or save key.
+- A mod staff that is the Mage's staff with a twist (Laevatein) ports as a MagesStaff subclass, so the many `instanceof MagesStaff` checks still work. Give it its own imbue selector and a separate feed method, leave `imbueWand` alone (transmutation calls it).
+- Hero tests. `Dungeon.sandbox = true` turns on god mode, set `Dungeon.sandboxGod = false` or the hero takes no damage. Hero.damage reaches GameScene before it takes health, so check the rule itself as well. Item.execute and Wand.execute call GameScene.cancel, call the helper method directly.

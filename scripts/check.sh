@@ -209,6 +209,13 @@ if [ $QUICK -eq 0 ]; then
   run "ElementalistTest" ElementalistTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY elementalist)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #satori, Satori PD's Flandre Scarlet
+  run "FlandreHeroesTest" TransformationHeroesTest FLANDRE; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|LIMIT|SUMMARY Transformation)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  run "FlandreTest" FlandreTest; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY flandre)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #xun, the talents wired into shared code (debuffs, traps, bombs, food, sleep, wells)
   run "XunTalentsTest" XunTalentsTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY xun)" | tail -12 | sed 's/^/  /'

@@ -165,7 +165,9 @@ public enum HeroClass {
 	//scorched, Scorched PD's Alchemist, see ScorchedAlchemist. SC_ because ALCHEMIST was taken
 	SC_ALCHEMIST( HeroSubClass.TRAILBLAZER, HeroSubClass.INNOVATOR ),
 	//scorched, Scorched PD's Elementalist, see ScorchedElementalist. SC_ because ELEMENTALIST was taken
-	SC_ELEMENTALIST( HeroSubClass.BINDER, HeroSubClass.SPELLWEAVER );
+	SC_ELEMENTALIST( HeroSubClass.BINDER, HeroSubClass.SPELLWEAVER ),
+	//satori, Satori PD's Flandre Scarlet (the mod's MAHOU_SHOUJO), see SatoriFlandre
+	FLANDRE( HeroSubClass.DESTROYER, HeroSubClass.DEVIL );
 
 	//deranged, the Rat King counts as the classes he shares, everyone else only as themselves
 	public boolean is( HeroClass cls ){
@@ -316,6 +318,9 @@ public enum HeroClass {
 				break;
 			case SC_ELEMENTALIST: //scorched
 				ScorchedElementalist.init( hero );
+				break;
+			case FLANDRE: //satori
+				SatoriFlandre.init( hero );
 				break;
 			case TOWERPRIEST:
 				initTowerPriest( hero );
@@ -470,6 +475,8 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_SC_ALCHEMIST;
 			case SC_ELEMENTALIST: //scorched
 				return Badges.Badge.MASTERY_SC_ELEMENTALIST;
+			case FLANDRE: //satori
+				return Badges.Badge.MASTERY_FLANDRE;
 			case TOWERPRIEST:
 				return Badges.Badge.MASTERY_TOWERPRIEST;
 			//deranged
@@ -945,6 +952,8 @@ public enum HeroClass {
 				return new ArmorAbility[]{new Endure(), new Shockwave(), new HeroicLeap()};
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return RemixedHeroes.armorAbilities( this );
+			case FLANDRE: //satori, the mod's class armor had only the one special
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.flandre.ScarletNight()};
 			case SC_ELEMENTALIST: //scorched
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.Resonance(), new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.AetherBlink(), new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.Conduit()};
 			case SC_ALCHEMIST: //scorched
@@ -1050,6 +1059,8 @@ public enum HeroClass {
 				return Assets.Sprites.SCORCHED_ALCHEMIST;
 			case SC_ELEMENTALIST: //scorched
 				return Assets.Sprites.SCORCHED_ELEMENTALIST;
+			case FLANDRE: //satori
+				return Assets.Sprites.SATORI_FLANDRE;
 			case TOWERPRIEST:
 				return Assets.Sprites.PRIEST;
 			//deranged
@@ -1149,6 +1160,8 @@ public enum HeroClass {
 				return Assets.Splashes.SCORCHED_ALCHEMIST;
 			case SC_ELEMENTALIST: //scorched
 				return Assets.Splashes.SCORCHED_ELEMENTALIST;
+			case FLANDRE: //satori
+				return Assets.Splashes.SATORI_FLANDRE;
 			case TOWERPRIEST:
 				return Assets.Splashes.CLERIC;
 			//deranged
@@ -1245,6 +1258,7 @@ public enum HeroClass {
 			case TROLL: //scorched
 			case SC_ALCHEMIST: //scorched
 			case SC_ELEMENTALIST: //scorched
+			case FLANDRE: //satori, open from the start like the other ported heroes
 				return true;
 			case APPRENTICE: //clairvoyant, always open in the mod
 				return true;

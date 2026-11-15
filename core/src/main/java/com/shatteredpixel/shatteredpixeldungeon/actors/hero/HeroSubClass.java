@@ -193,7 +193,10 @@ public enum HeroSubClass {
 	INNOVATOR(HeroIcon.WARLOCK),
 	//scorched, the Elementalist's two subclasses
 	BINDER(HeroIcon.BATTLEMAGE),
-	SPELLWEAVER(HeroIcon.WARLOCK);
+	SPELLWEAVER(HeroIcon.WARLOCK),
+	//satori, Flandre's two subclasses (the mod spelled the first DESTORYER)
+	DESTROYER(HeroIcon.BERSERKER),
+	DEVIL(HeroIcon.WARLOCK);
 
 	//Transformation PD asks this of subclasses. DERanged PD's King counts as every subclass he has the talent for
 	public boolean is(HeroSubClass sub) {

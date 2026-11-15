@@ -1290,7 +1290,14 @@ public enum Talent {
 	DEVASTATOR(80206, 3), SC_TRAVELER(80207, 3), CLAIRVOYANT(80208, 3),
 	ECHOING_RESONANCE(80209, 4), REACTIVE_RESONANCE(80210, 4), DOUBLE_RESONANCE(80211, 4),
 	AFTERSHOCK(80212, 4), AETHER_VISION(80213, 4), AETHER_TETHER(80214, 4),
-	CONDUIT_RELAY(80215, 4), STABILIZED_CONDUIT(80216, 4), ELEMENTAL_AMPLIFIER(80217, 4);
+	CONDUIT_RELAY(80215, 4), STABILIZED_CONDUIT(80216, 4), ELEMENTAL_AMPLIFIER(80217, 4),
+	//satori, Flandre. The mod had no talents, these are new and borrow Shattered's icons
+	FL_MIDNIGHT_SNACK(32), FL_QUICKLIME_STASH(33), FL_LAEVATEIN_HUNGER(34), FL_PARASOL(35),
+	FL_BLOOD_MEAL(36), FL_DEEP_MANA(37), FL_THRIFTY_CHARGE(38), FL_CAUSTIC_LIME(39), FL_NIGHT_OWL(40),
+	FL_SCARLET_FLAMES(41, 3), FL_FOUR_OF_A_KIND(42, 3),
+	FL_STARBOW_BREAK(11, 3), FL_RAMPAGE(12, 3), FL_CATADIOPTRIC(13, 3),
+	FL_SCARLET_FEAST(46, 3), FL_VAMPIRE_FANGS(47, 3), FL_BLOOD_MANA(48, 3),
+	FL_DEEP_WOUNDS(49, 4), FL_NIGHT_TERROR(50, 4), FL_CRIMSON_FEAST(51, 4);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -2544,6 +2551,7 @@ public enum Talent {
 		ScorchedTroll.onTalentUpgraded(hero, talent); //scorched, the Troll
 		ScorchedAlchemist.onTalentUpgraded(hero, talent); //scorched, the Alchemist
 		ScorchedElementalist.onTalentUpgraded(hero, talent); //scorched, the Elementalist
+		SatoriFlandre.onTalentUpgraded(hero, talent); //satori, Flandre
 		BATalents.onTalentUpgraded(hero, talent); //bluearchive
 		TravelerTalents.onTalentUpgraded(hero, talent); //ringed
 		RBATalents.onTalentUpgraded(hero, talent); //rebluearchive
@@ -2666,6 +2674,7 @@ public enum Talent {
 		ScorchedTroll.onFoodEaten(hero); //scorched, the Troll's meals
 		ScorchedAlchemist.onFoodEaten(hero); //scorched, Fresh Meal
 		ScorchedElementalist.onFoodEaten(hero); //scorched, the Elementalist's meals
+		SatoriFlandre.onFoodEaten(hero); //satori, Flandre's meals
 		ElementalTalents.onFoodEaten(hero); //elemental
 		ClairvoyantHero.onFoodEaten(hero, foodVal); //clairvoyant
 		BATalents.onFoodEaten(hero); //bluearchive
@@ -3064,6 +3073,7 @@ public enum Talent {
 		dmg = ScorchedHeretic.attackProc(hero, enemy, dmg); //scorched
 		dmg = ScorchedTroll.attackProc(hero, enemy, dmg); //scorched, the Troll
 		dmg = ScorchedAlchemist.attackProc(hero, enemy, dmg); //scorched, the Alchemist
+		dmg = SatoriFlandre.attackProc(hero, enemy, dmg); //satori, Flandre and her subclasses
 		dmg = ElementalTalents.onAttackProc(hero, enemy, dmg); //elemental
 		dmg = BATalents.onAttackProc(hero, enemy, dmg); //bluearchive
 		dmg = RBATalents.onAttackProc(hero, enemy, dmg); //rebluearchive
@@ -3415,6 +3425,9 @@ public enum Talent {
 			case SC_ELEMENTALIST: //scorched
 				Collections.addAll(tierTalents, SHIELDING_MEAL, PYTHONESS_INTUITION, EXTENDED_FOCUS, ELEMENTAL_SHIELD);
 				break;
+			case FLANDRE: //satori
+				Collections.addAll(tierTalents, FL_MIDNIGHT_SNACK, FL_QUICKLIME_STASH, FL_LAEVATEIN_HUNGER, FL_PARASOL);
+				break;
 			case CLERIC:
 				Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 				break;
@@ -3536,6 +3549,9 @@ public enum Talent {
 				break;
 			case SC_ELEMENTALIST: //scorched
 				Collections.addAll(tierTalents, PENETRATING_MEAL, HYDROMANCER, ICEMAIL, CHAIN_LIGHTNING, WILDFIRE);
+				break;
+			case FLANDRE: //satori
+				Collections.addAll(tierTalents, FL_BLOOD_MEAL, FL_DEEP_MANA, FL_THRIFTY_CHARGE, FL_CAUSTIC_LIME, FL_NIGHT_OWL);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, FOCUSED_MEAL, LIQUID_AGILITY, WEAPON_RECHARGING, LETHAL_HASTE, SWIFT_EQUIP);
@@ -3659,6 +3675,9 @@ public enum Talent {
 				break;
 			case SC_ELEMENTALIST: //scorched
 				Collections.addAll(tierTalents, ELEMENTAL_MASTER, ELEMENT_OF_CHAOS);
+				break;
+			case FLANDRE: //satori
+				Collections.addAll(tierTalents, FL_SCARLET_FLAMES, FL_FOUR_OF_A_KIND);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, PRECISE_ASSAULT, DEADLY_FOLLOWUP);
@@ -3968,6 +3987,12 @@ public enum Talent {
 				break;
 			case SPELLWEAVER: //scorched
 				Collections.addAll(tierTalents, DEVASTATOR, SC_TRAVELER, CLAIRVOYANT);
+				break;
+			case DESTROYER: //satori
+				Collections.addAll(tierTalents, FL_STARBOW_BREAK, FL_RAMPAGE, FL_CATADIOPTRIC);
+				break;
+			case DEVIL: //satori
+				Collections.addAll(tierTalents, FL_SCARLET_FEAST, FL_VAMPIRE_FANGS, FL_BLOOD_MANA);
 				break;
 			case GRENADIER:
 				Collections.addAll(tierTalents, EXPLOSION_PROOF, XUN_SHOCKWAVE, ADDED_POWDER, MAGICAL_EXPLOSION, BALLISTICA_CALC);

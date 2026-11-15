@@ -201,6 +201,9 @@ abstract public class ClassArmor extends Armor {
 			case SC_ELEMENTALIST: //scorched
 				classArmor = new ScorchedElementalistArmor();
 				break;
+			case FLANDRE: //satori
+				classArmor = new MahoArmor();
+				break;
 			case TROLL: //scorched
 				classArmor = new TrollArmor();
 				break;

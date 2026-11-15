@@ -122,6 +122,7 @@ public abstract class Wand extends Item {
 			actions.add( AC_ZAP );
 		}
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.addCurseAction(this, hero, actions); //scorched
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.SatoriFlandre.addChargeAction(this, hero, actions); //satori, Flandre pays mana for charges
 		//Lovecraft PD, five knowledge buy a short burst of light and blessing
 		if (hero.knowledgeGated() && hero.knowl >= 5) {
 			actions.add( AC_LIGHT );
@@ -135,6 +136,7 @@ public abstract class Wand extends Item {
 
 		super.execute( hero, action );
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.doCurse(this, hero, action)) return; //scorched
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.SatoriFlandre.doCharge(this, hero, action)) return; //satori
 
 		if (action.equals( AC_ZAP )) {
 			
@@ -945,7 +947,8 @@ public abstract class Wand extends Item {
 		@Override
 		public boolean act() {
 			if (curCharges < maxCharges && target.buff(MagicImmune.class) == null
-					&& com.shatteredpixel.shatteredpixeldungeon.actors.hero.SummoningHooks.wandCanRecharge(target)) //summoning
+					&& com.shatteredpixel.shatteredpixeldungeon.actors.hero.SummoningHooks.wandCanRecharge(target) //summoning
+					&& com.shatteredpixel.shatteredpixeldungeon.actors.hero.SatoriFlandre.wandRecharges(target)) //satori, Flandre's wands only charge with mana
 				recharge();
 			
 			while (partialCharge >= 1 && curCharges < maxCharges) {

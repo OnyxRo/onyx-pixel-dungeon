@@ -1722,6 +1722,7 @@ public enum Catalog {
 		//items ported from Satori PD
 		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ThreeDirectionsword.class);
 		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfHumor.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.ReagentOfPellouxite.class); //Flandre's quicklime
 
 
 
