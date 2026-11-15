@@ -25,7 +25,12 @@ def keep(k):
         return any(w in m.group(1) for w in words)
     return any(w in k.lower() for w in words)
 
-drop = {k for k in added if not keep(k)}
+# never drop a key the last commit already had. A committed value with raw line breaks made git diff
+# show the next key as added, and it was dropped (2026-11-14, Scorched Elementalist lost food_alchemy.title)
+rel = os.path.relpath(P, ROOT).replace(os.sep, '/')
+head = subprocess.run(['git', 'show', 'HEAD:' + rel], cwd=ROOT, capture_output=True, text=True, encoding='utf-8').stdout
+committed = set(l.split('=')[0].strip('\r').strip() for l in head.split('\n') if '=' in l)
+drop = {k for k in added if not keep(k) and k not in committed}
 if opts.get('--dry'):
     for k in sorted(drop): print('drop', k)
 else:

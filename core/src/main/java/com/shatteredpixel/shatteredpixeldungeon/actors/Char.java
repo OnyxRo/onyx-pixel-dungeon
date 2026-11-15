@@ -431,6 +431,7 @@ public abstract class Char extends Actor {
 	}
 
 	final public boolean attack( Char enemy ){
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedElementalist.binderAttack(this, enemy); //scorched, the Binder's fire blade
 		//rearranged, the Samurai's Awake ability makes every hit in a fight with her harder
 		Hero h = Dungeon.hero;
 		if (h != null && h.buff(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.samurai.Awake.awakeTracker.class) != null
@@ -834,6 +835,7 @@ public abstract class Char extends Actor {
 			acuStat = INFINITE_ACCURACY;
 		}
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.hitsAnyway(attacker, defender)) acuStat = INFINITE_ACCURACY; //scorched, Overwhelm
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedElementalist.clairvoyantDodge(defender)) return false; //scorched, Clairvoyance
 
 		if (defender.buff(MonkEnergy.MonkAbility.Focus.FocusBuff.class) != null){
 			defStat = INFINITE_EVASION;
@@ -1930,14 +1932,17 @@ public abstract class Char extends Actor {
 		DEMONIC,
 		INORGANIC ( new HashSet<Class>(),
 				new HashSet<Class>( Arrays.asList(Bleeding.class, ToxicGas.class, Poison.class) )),
-		FIERY ( new HashSet<Class>( Arrays.asList(WandOfFireblast.class, Elemental.FireElemental.class)),
+		FIERY ( new HashSet<Class>( Arrays.asList(WandOfFireblast.class, Elemental.FireElemental.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.spells.ElementalSpell.ElementalSpellFire.class, com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.Conduit.ConduitNPC.ConduitFire.class)), //scorched
 				new HashSet<Class>( Arrays.asList(Burning.class, Blazing.class))),
-		ICY ( new HashSet<Class>( Arrays.asList(WandOfFrost.class, Elemental.FrostElemental.class)),
+		ICY ( new HashSet<Class>( Arrays.asList(WandOfFrost.class, Elemental.FrostElemental.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.spells.ElementalSpell.ElementalSpellIce.class, com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.Conduit.ConduitNPC.ConduitIce.class)), //scorched
 				new HashSet<Class>( Arrays.asList(Frost.class, Chill.class))),
 		ACIDIC ( new HashSet<Class>( Arrays.asList(Corrosion.class)),
 				new HashSet<Class>( Arrays.asList(Ooze.class))),
 		ELECTRIC ( new HashSet<Class>( Arrays.asList(WandOfLightning.class, Shocking.class, Potential.class,
-										Electricity.class, ShockingDart.class, Elemental.ShockElemental.class )),
+										Electricity.class, ShockingDart.class, Elemental.ShockElemental.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.spells.ElementalSpell.ElementalSpellElec.class, com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.Conduit.ConduitNPC.ConduitElec.class )), //scorched
 				new HashSet<Class>()),
 		LARGE,
 		KISEKI, //Abyssalnite's septium pillar fight marks the monsters that belong to it

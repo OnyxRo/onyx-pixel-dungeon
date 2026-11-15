@@ -895,6 +895,7 @@ public class Item implements Bundlable {
 		@Override
 		public void onSelect( Integer target ) {
 			if (target != null) {
+				if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedElementalist.throwElec(curItem, target)) return; //scorched, the Binder's lightning
 				curItem.cast( curUser, target );
 			}
 		}

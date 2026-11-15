@@ -1281,7 +1281,16 @@ public enum Talent {
 	DEWCHEMY(80174, 3), ARCANE_ENGINEER(80175, 3), CATALYST_MK2(80176, 3),
 	HYDRAULIC_PISTON(80177, 4), DEPLOY_BARRIER(80178, 4), KINETIC_CHARGER(80179, 4),
 	SHARED_ROUND(80180, 4), JUGGERNAUT(80181, 4), TRANSPORTER(80182, 4),
-	HAIL_OF_SHOTS(80183, 4), FMJ(80184, 4), TRENCH_WARFARE(80185, 4);
+	HAIL_OF_SHOTS(80183, 4), FMJ(80184, 4), TRENCH_WARFARE(80185, 4),
+	//scorched, the Elementalist
+	SHIELDING_MEAL(80192), PYTHONESS_INTUITION(80193), EXTENDED_FOCUS(80194), ELEMENTAL_SHIELD(80195),
+	PENETRATING_MEAL(80196), HYDROMANCER(80197), ICEMAIL(80198), CHAIN_LIGHTNING(80199), WILDFIRE(80200),
+	ELEMENTAL_MASTER(80201, 3), ELEMENT_OF_CHAOS(80202, 3),
+	ARDENT_BLADE(80203, 3), WALKING_GLACIER(80204, 3), MIGHTY_THUNDER(80205, 3),
+	DEVASTATOR(80206, 3), SC_TRAVELER(80207, 3), CLAIRVOYANT(80208, 3),
+	ECHOING_RESONANCE(80209, 4), REACTIVE_RESONANCE(80210, 4), DOUBLE_RESONANCE(80211, 4),
+	AFTERSHOCK(80212, 4), AETHER_VISION(80213, 4), AETHER_TETHER(80214, 4),
+	CONDUIT_RELAY(80215, 4), STABILIZED_CONDUIT(80216, 4), ELEMENTAL_AMPLIFIER(80217, 4);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -2534,6 +2543,7 @@ public enum Talent {
 		ScorchedHeretic.onTalentUpgraded(hero, talent); //scorched
 		ScorchedTroll.onTalentUpgraded(hero, talent); //scorched, the Troll
 		ScorchedAlchemist.onTalentUpgraded(hero, talent); //scorched, the Alchemist
+		ScorchedElementalist.onTalentUpgraded(hero, talent); //scorched, the Elementalist
 		BATalents.onTalentUpgraded(hero, talent); //bluearchive
 		TravelerTalents.onTalentUpgraded(hero, talent); //ringed
 		RBATalents.onTalentUpgraded(hero, talent); //rebluearchive
@@ -2655,6 +2665,7 @@ public enum Talent {
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
 		ScorchedTroll.onFoodEaten(hero); //scorched, the Troll's meals
 		ScorchedAlchemist.onFoodEaten(hero); //scorched, Fresh Meal
+		ScorchedElementalist.onFoodEaten(hero); //scorched, the Elementalist's meals
 		ElementalTalents.onFoodEaten(hero); //elemental
 		ClairvoyantHero.onFoodEaten(hero, foodVal); //clairvoyant
 		BATalents.onFoodEaten(hero); //bluearchive
@@ -3401,6 +3412,9 @@ public enum Talent {
 			case SC_ALCHEMIST: //scorched
 				Collections.addAll(tierTalents, FOOD_ALCHEMY, INVENTORS_INTUITION, PREEMPTIVE_FIRE, EXPERIMENTAL_BARRIER);
 				break;
+			case SC_ELEMENTALIST: //scorched
+				Collections.addAll(tierTalents, SHIELDING_MEAL, PYTHONESS_INTUITION, EXTENDED_FOCUS, ELEMENTAL_SHIELD);
+				break;
 			case CLERIC:
 				Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 				break;
@@ -3519,6 +3533,9 @@ public enum Talent {
 				break;
 			case SC_ALCHEMIST: //scorched
 				Collections.addAll(tierTalents, FRESH_MEAL, RELOADING_UPGRADE, ELIXIR_FORMULA, REBREATHER, GASEOUS_WARFARE);
+				break;
+			case SC_ELEMENTALIST: //scorched
+				Collections.addAll(tierTalents, PENETRATING_MEAL, HYDROMANCER, ICEMAIL, CHAIN_LIGHTNING, WILDFIRE);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, FOCUSED_MEAL, LIQUID_AGILITY, WEAPON_RECHARGING, LETHAL_HASTE, SWIFT_EQUIP);
@@ -3639,6 +3656,9 @@ public enum Talent {
 				break;
 			case SC_ALCHEMIST: //scorched
 				Collections.addAll(tierTalents, ADVANCED_PISTOL, PORTABLE_KIT);
+				break;
+			case SC_ELEMENTALIST: //scorched
+				Collections.addAll(tierTalents, ELEMENTAL_MASTER, ELEMENT_OF_CHAOS);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, PRECISE_ASSAULT, DEADLY_FOLLOWUP);
@@ -3942,6 +3962,12 @@ public enum Talent {
 				break;
 			case INNOVATOR: //scorched
 				Collections.addAll(tierTalents, DEWCHEMY, ARCANE_ENGINEER, CATALYST_MK2);
+				break;
+			case BINDER: //scorched
+				Collections.addAll(tierTalents, ARDENT_BLADE, WALKING_GLACIER, MIGHTY_THUNDER);
+				break;
+			case SPELLWEAVER: //scorched
+				Collections.addAll(tierTalents, DEVASTATOR, SC_TRAVELER, CLAIRVOYANT);
 				break;
 			case GRENADIER:
 				Collections.addAll(tierTalents, EXPLOSION_PROOF, XUN_SHOCKWAVE, ADDED_POWDER, MAGICAL_EXPLOSION, BALLISTICA_CALC);

@@ -34,6 +34,10 @@ RENAMES = [
     ('Too Cruel PD watabou function package', r'\bcom\.watabou\.utils\.function\.', 'java.util.function.'),
     ('Too Cruel PD ListUtils lives in core utils', r'\bcom\.watabou\.utils\.(ListUtils|UnorderedPair)\b', r'com.shatteredpixel.shatteredpixeldungeon.utils.\1'),
         ('Arknights damageRoll with target and magic flag', r'\bint\s+damageRoll\s*\(\s*Char\s+\w+\s*,\s*boolean\s+\w+\s*\)', 'int damageRoll()'),
+    ('Scorched magic particle UP', r'\bMagicParticle\.UP\b', 'MagicParticle.FACTORY'),
+    ('Scorched steam blast speck', r'\bSpeck\.STEAM_BLAST\b', 'Speck.STEAM'),
+    ('Scorched energy particle BURST', r'\bEnergyParticle\.BURST\b', 'EnergyParticle.FACTORY'),
+    ('Scorched rainbow particle ATTRACTING', r'\bRainbowParticle\.ATTRACTING\b', 'RainbowParticle.BURST'),
 ('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
     # Shattered before 0.8 kept every asset name flat in Assets
     ('old flat sound names moved to Assets.Sounds', r'\bAssets\.SND_(\w+)', r'Assets.Sounds.\1'),

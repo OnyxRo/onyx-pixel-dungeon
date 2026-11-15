@@ -487,6 +487,7 @@ public class Hero extends Char {
 		strBonus += RBAHero.strBonus(this, STR); //rebluearchive
 		strBonus += ScorchedHeretic.strBonus(this); //scorched, Ascetic
 		strBonus += ScorchedAlchemist.strBonus(this); //scorched, Hydraulic Piston
+		strBonus += ScorchedElementalist.strBonus(this); //scorched, Ember Blood
 		strBonus += com.shatteredpixel.shatteredpixeldungeon.MusicImplant.strBonus(this); //musicimplant
 
 		//Matt Edition, Sin of Envy
@@ -1205,6 +1206,7 @@ public class Hero extends Char {
 		dr += ScorchedHeretic.drBonus(this); //scorched, Malevolent Armor
 		dr += ScorchedTroll.drBonus(this); //scorched, Armored Troll
 		dr += ScorchedAlchemist.drBonus(this); //scorched, the exoskeleton
+		dr += ScorchedElementalist.drBonus(this); //scorched, the Binder's frost
 
 		dr = TransformationTalents.armor(this, dr); //Transformation PD talent catalog
 		dr = com.shatteredpixel.shatteredpixeldungeon.Playstyles.armor(dr); //radar
@@ -2600,6 +2602,7 @@ public class Hero extends Char {
 		dmg = com.shatteredpixel.shatteredpixeldungeon.DeisticPD.damageTaken( this, dmg, src ); //deistic races
 		dmg = ScorchedHeretic.damageTaken( this, dmg, src ); //scorched
 		dmg = ScorchedTroll.damageTaken( this, dmg, src ); //scorched, the Troll
+		dmg = ScorchedElementalist.damageTaken( this, dmg, src ); //scorched, the Elementalist
 		if (Dungeon.godMode()) {
 			return;
 		}
@@ -3641,6 +3644,7 @@ public class Hero extends Char {
 
 		RearrangedHero.afterAttack(this, attackTarget); //rearranged
 		RBAHero.onAttackComplete(this); //rebluearchive
+		ScorchedElementalist.afterAttack(this); //scorched, the Binder's fire blade
 
 		curAction = null;
 		attackTarget = null;
@@ -3793,6 +3797,7 @@ public class Hero extends Char {
 	public boolean isImmune(Class effect) {
 		if (RemixedHeroes.isImmune(this, effect)) return true; //reremixed, the Elf
 		if (ScorchedTroll.isImmune(this, effect)) return true; //scorched, Crucible
+		if (ScorchedElementalist.isImmune(this, effect)) return true; //scorched, Ardent Blade
 		if (ElementalTalents.isImmune(this, effect)) return true; //elemental, the Elementalist
 		if (XunTalents.isImmune(this, effect)) return true; //xun, the Plague God
 		//Dragonic PD, an Icebreaker does not feel the cold and a Dragon Knight does not burn

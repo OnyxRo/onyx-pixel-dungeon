@@ -158,6 +158,7 @@ public class Burning extends Buff implements Hero.Doom, Buff.DOTbuff {
 				
 			} else {
 				target.damage( damage, this );
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedElementalist.onBurnDamage(target); //scorched, Wildfire
 			}
 
 			if (target instanceof Thief && ((Thief) target).item != null) {

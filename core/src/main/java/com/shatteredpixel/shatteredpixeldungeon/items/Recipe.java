@@ -328,6 +328,7 @@ public abstract class Recipe {
 		new com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfOverdraft.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfCrashCourse.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfAmnesia.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfEmberBlood.Recipe(), //scorched
 		new com.shatteredpixel.shatteredpixeldungeon.items.spells.CorruptionSpell.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.spells.MagicalTran.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.spells.SummonWraith.Recipe(),

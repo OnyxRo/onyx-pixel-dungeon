@@ -265,3 +265,6 @@ About 90 tool calls. Following the Heretic's edit spec made the 50 touchpoint ed
 
 ## 2026-11-14 Scorched PD, batch 3 (the Alchemist)
 About 100 tool calls over two sessions (a usage limit paused it). Reusing the Troll's spec as a template made the enum and registration edits one run. Lost time to a plain `cp` that overwrote Elemental PD's AlchemistArmor, and to fastjavac printing nothing on success (an empty log looked like a failure). Change, the lessons entry on copying hero classes says to `test -e` targets first and to use port-prefix for clashing names, and the recipe trap is written down with its fix.
+
+## 2026-11-14 Scorched PD, batch 4 (the Elementalist)
+About 75 tool calls. Copying the Alchemist spec made the enums and registration one run, and the first compile had six errors, all renamed particle constants, now four rows in renames.py. prune-strings.py dropped a committed key (food_alchemy.title) because the Troll stone skin text had raw line breaks and git diff showed the next line as added. prune-strings now never drops a key the last commit had, and the stone skin text is one line again. Calling a spell's execute in a headless test dies in GameScene.cancel, the Elementalist test calls onCast through reflection with curUser set.

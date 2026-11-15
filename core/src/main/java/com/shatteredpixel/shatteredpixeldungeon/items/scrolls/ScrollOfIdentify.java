@@ -52,6 +52,7 @@ public class ScrollOfIdentify extends InventoryScroll {
 		curUser.sprite.parent.add( new Identification( curUser.sprite.center().offset( 0, -16 ) ) );
 
 		IDItem(item);
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedElementalist.pythoness(curUser); //scorched, Pythoness Intuition
 	}
 
 	public static void IDItem( Item item ){

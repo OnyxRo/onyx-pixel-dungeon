@@ -1311,7 +1311,8 @@ public abstract class Level implements Bundlable {
 
 	public Heap drop( Item item, int cell ) {
 
-		if (item == null || Challenges.isItemBlocked(item)){
+		if (item == null || Challenges.isItemBlocked(item)
+				|| com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedElementalist.elecLands(item, cell)){ //scorched, the Binder's lightning never lies on the floor
 
 			//create a dummy heap, give it a dummy sprite, don't add it to the game, and return it.
 			//effectively nullifies whatever the logic calling this wants to do, including dropping items.
@@ -1730,6 +1731,7 @@ public abstract class Level implements Bundlable {
 				sense = Math.max( MagicalSight.DISTANCE, sense );
 			}
 			sense = com.shatteredpixel.shatteredpixeldungeon.RBAHooks.senseRange(c, sense); //rebluearchive, Mari
+			sense = com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedElementalist.clairvoyantSense(c, sense); //scorched, Clairvoyant
 		}
 		
 		//uses rounding

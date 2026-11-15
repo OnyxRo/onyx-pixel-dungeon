@@ -533,7 +533,8 @@ abstract public class MissileWeapon extends Weapon {
 	protected void rangedHit( Char enemy, int cell ){
 		if (com.shatteredpixel.shatteredpixeldungeon.TooCruel.rerollMissile(this, cell)) return; //toocruel, Pandemonium
 		decrementDurability();
-		if (durability > 0 && !spawnedForEffect){
+		if (durability > 0 && !spawnedForEffect
+				&& !com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedElementalist.isBinderElec(this)){ //scorched
 			//ALL projectiles stick to the vault boss elemental, as it has custom logic for it
 			boolean doesStick = sticky || enemy instanceof VaultBossElemental
 					|| enemy instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongElemental.StrongFrostElemental; //expanded

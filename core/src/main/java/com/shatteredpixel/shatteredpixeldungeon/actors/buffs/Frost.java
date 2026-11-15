@@ -110,6 +110,7 @@ public class Frost extends FlavourBuff {
 			target.paralysed--;
 		if (Dungeon.level.water[target.pos])
 			Buff.prolong(target, Chill.class, Chill.DURATION/2f);
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedElementalist.onFrostEnds(target); //scorched, Walking Glacier
 	}
 	
 	@Override
