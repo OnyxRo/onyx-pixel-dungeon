@@ -16,6 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 
 import java.io.File;
@@ -31,8 +32,23 @@ import java.net.URL;
  * %LOCALAPPDATA%\OnyxPixelDungeon\originals\(key), later taps just start it. Each mod runs as
  * its own program with user.home pointed at its own folder, so its saves stay beside its jar
  * and can never touch this game's saves or another mod's.
+ *
+ * On the desktop a mod plays inside this game's own window (desktop OriginalModRunner, set as
+ * inWindow). A mod that cannot share the window, or that crashed in it, gets the file
+ * "own-window" in its folder and opens as its own program from then on.
  */
 public class WndOriginalMods extends Window {
+
+	public interface InWindow {
+		void play( File jar, File home, Done onDone ) throws Exception;
+	}
+
+	public interface Done {
+		void done( Throwable error );
+	}
+
+	/** Set by the desktop launcher. */
+	public static InWindow inWindow;
 
 	private static final int WIDTH = 160;
 	private static final int GAP   = 2;
@@ -134,6 +150,7 @@ public class WndOriginalMods extends Window {
 		}
 
 		private void run(){
+			boolean handedOff = false;
 			try {
 				File dir = folder( key );
 				File jar = new File( dir, "mod.jar" );
@@ -141,6 +158,13 @@ public class WndOriginalMods extends Window {
 				if (jar.exists() && !String.valueOf( jar.length() / 1048576 ).equals( size )) jar.delete();
 				if (!jar.exists()) {
 					download( dir, jar );
+				}
+				File own = new File( dir, "own-window" );
+				if (inWindow != null && !own.exists()) {
+					status = Messages.get( WndOriginalMods.class, "starting" );
+					handedOff = true;
+					Game.runOnRenderThread( () -> playInWindow( dir, jar, own ) );
+					return;
 				}
 				Process p = launch( dir, jar );
 				status = Messages.get( WndOriginalMods.class, "starting" );
@@ -151,8 +175,35 @@ public class WndOriginalMods extends Window {
 				status = Messages.get( WndOriginalMods.class, "failed" );
 				Gdx.app.error( "WndOriginalMods", "could not play " + key, e );
 			} finally {
-				busy = false;
+				if (!handedOff) busy = false;
 			}
+		}
+
+		private void playInWindow( File dir, File jar, File own ){
+			File home = new File( dir, "home" );
+			try {
+				inWindow.play( jar, home, error -> {
+					if (error == null) {
+						status = Messages.get( WndOriginalMods.class, "ready" );
+					} else {
+						markOwnWindow( own );
+						status = Messages.get( WndOriginalMods.class, "crashed" );
+					}
+					busy = false;
+				} );
+			} catch (Exception e) {
+				//this mod cannot share the window, open it as its own program instead
+				Gdx.app.log( "WndOriginalMods", key + " plays in its own window: " + e );
+				markOwnWindow( own );
+				busy = true;
+				Thread t = new Thread( this::run, "original-" + key );
+				t.setDaemon( true );
+				t.start();
+			}
+		}
+
+		private static void markOwnWindow( File own ){
+			try { own.createNewFile(); } catch (Exception ignored) { }
 		}
 
 		private void download( File dir, File jar ) throws Exception {

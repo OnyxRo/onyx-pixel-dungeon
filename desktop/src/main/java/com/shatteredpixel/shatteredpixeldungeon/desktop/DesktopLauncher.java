@@ -193,6 +193,12 @@ public class DesktopLauncher {
 
 		config.setMaximized(SPDSettings.windowMaximized());
 
+		//test runs of the original mods player stay out of sight and silent
+		if (Boolean.getBoolean("onyx.hidden")) {
+			config.setInitialVisible(false);
+			config.disableAudio(true);
+		}
+
 		//going fullscreen on launch is a bit buggy
 		// so game always starts windowed and then switches in DesktopPlatformSupport.updateSystemUI
 		//config.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
@@ -204,7 +210,11 @@ public class DesktopLauncher {
 		config.setWindowIcon("icons/icon_16.png", "icons/icon_32.png", "icons/icon_48.png",
 				"icons/icon_64.png", "icons/icon_128.png", "icons/icon_256.png");
 
-		new Lwjgl3Application(new ShatteredPixelDungeon(new DesktopPlatformSupport()), config){
+		//original mods play inside this window, see OriginalModRunner
+		OriginalModRunner.sw = new OriginalModRunner.Switch(new ShatteredPixelDungeon(new DesktopPlatformSupport()));
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndOriginalMods.inWindow = (jar, home, onDone) ->
+				OriginalModRunner.play(jar, home, onDone::done);
+		new Lwjgl3Application(OriginalModRunner.sw, config){
 			//a music streaming error stops the song instead of closing the game, see SafeAudio
 			@Override
 			public com.badlogic.gdx.backends.lwjgl3.audio.Lwjgl3Audio createAudio( Lwjgl3ApplicationConfiguration config ) {

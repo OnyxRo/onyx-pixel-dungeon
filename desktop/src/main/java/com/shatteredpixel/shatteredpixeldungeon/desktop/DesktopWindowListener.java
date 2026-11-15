@@ -47,7 +47,7 @@ public class DesktopWindowListener implements Lwjgl3WindowListener {
 		}
 	}
 	public void focusGained () {
-		if (!SPDSettings.playMusicInBackground()){
+		if (!SPDSettings.playMusicInBackground() && !OriginalModRunner.active()){
 			Music.INSTANCE.resume();
 		}
 	}

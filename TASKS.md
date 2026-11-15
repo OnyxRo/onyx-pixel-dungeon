@@ -211,7 +211,8 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 ## Play original mods (asked 2026-11-15)
 
 - [x] Play original mods, first part (2026-11-15). Mods list on the title screen, Play an original mod button, `WndOriginalMods`. The 40 mods that publish a desktop jar on GitHub are in `assets/original-mods.txt`. The first tap downloads the jar to %LOCALAPPDATA%\OnyxPixelDungeon\originals\(key), then it runs as its own program with user.home set to its own folder, so its saves stay apart. `make-exe.ps1` now keeps java.exe in the app's Java for this.
-- [ ] Try it. Title screen, Mods, Play an original mod, tap Ech Pixel Dungeon (24 MB). It should download and open in its own window.
+- [x] Play original mods inside the Onyx window instead of a pop up (2026-11-15, `OriginalModRunner`). Old engine mods still open in their own window.
+- [ ] Try it. Title screen, Mods, Play an original mod, tap Ech Pixel Dungeon (24 MB). It should download and play right in the Onyx window. Esc on its title screen comes back.
 - [x] Original mods with no desktop jar (2026-11-15). 28 built from their own source and uploaded to the `original-mods` pre-release on GitHub, now in `original-mods.txt` (68 mods in all). Only build fixes were made (Android modules dropped, newer Gradle, deleted library test versions swapped for releases, two dead imports).
 - [ ] Four original mods that did not build. Clairvoyant (100 compile errors, folders differ only by case), Girls Frontline PD Reborn (13 errors in its own code), Music Implant (its desktop module is out of date with its core) and Ryuse's PD (javac crashes). Each needs a small code fix before it builds.
 

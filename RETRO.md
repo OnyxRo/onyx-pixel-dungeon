@@ -294,3 +294,6 @@ About 25 tool calls. The previous agent had done nearly all of it and stalled wi
 
 ## 2026-11-15 Ech PD batch 1
 About 80 tool calls. mod-mindiff.py against 0.9.3c, 1.0.3 and 1.1.1 found the base at once, and the mod's own changelog (`add_Ech_Changes`) listed every rule change, so no file by file reading was needed. One test failed for a silly reason, `buff(ChampionEnemy.class)` is always null in 4.0.2 because `buff` matches the exact class. Added to lessons.md. The Adventurer hero class is left for batch 2 with a handoff.
+
+## 2026-11-15 Original mods inside the Onyx window
+About 45 tool calls. Testing without a visible window was the key, so DesktopLauncher now takes `-Donyx.hidden=true` (hidden window, no audio) and OriginalModRunner has a test driver that plays a list of jars and prints `[ORIG]` lines. Reading the libGDX bytecode with javap first (which Gdx statics are reset every frame) saved guessing.
