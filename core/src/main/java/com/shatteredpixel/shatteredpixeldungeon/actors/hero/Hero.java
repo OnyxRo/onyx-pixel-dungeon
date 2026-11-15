@@ -432,6 +432,7 @@ public class Hero extends Char {
 			HT = 20 + 5*(lvl-1) + HTBoost;
 		}
 		HT = RemixedHeroes.baseHT(this, HT); //reremixed, the Elf is frail
+		HT = EchAdventurer.baseHT(this, HT); //ech, 13 health and 4.5 a level
 		HT += SerenityCleric.bonusHT(this); //serenity, Strong Faith
 		HT += com.shatteredpixel.shatteredpixeldungeon.SerenityPD.bonusHT(); //serenity, Hardier Heroes mode
 		HT += BAHero.bonusHT(this); //bluearchive
@@ -692,6 +693,7 @@ public class Hero extends Char {
 		}
 		//deranged, the Rat King's talents stand for other heroes' talents
 		if (heroClass == HeroClass.RAT_KING) return DerangedKing.borrowedPoints(this, talent);
+		if (heroClass == HeroClass.ECH_ADVENTURER) return EchAdventurer.borrowedPoints(this, talent); //ech
 		return 0;
 	}
 
@@ -703,6 +705,7 @@ public class Hero extends Char {
 		}
 		Talent.onTalentUpgraded(this, talent);
 		DerangedKing.onTalentUpgraded(this, talent); //deranged
+		EchAdventurer.onTalentUpgraded(this, talent); //ech
 	}
 
 	public int talentPointsSpent(int tier){
@@ -2487,6 +2490,7 @@ public class Hero extends Char {
 		
 		switch (subClass) {
 		case SNIPER:
+		case ECH_ALLROUNDER: //ech, also a Sniper
 			if (wep instanceof MissileWeapon && !(wep instanceof SpiritBow.SpiritArrow) && enemy != this) {
 				Actor.add(new Actor() {
 					
@@ -3847,6 +3851,7 @@ public class Hero extends Char {
 		int distance = heroClass.is(HeroClass.ROGUE) ? 2 : 1;
 		if (hasTalent(Talent.WIDE_SEARCH)) distance++;
 		distance += BAHero.searchBonus(this); //bluearchive
+		distance += EchAdventurer.searchBonus(this); //ech, searches like the Rogue
 		if (pointsInTalent(Talent.BA_WIDER_SEARCH) == 1) circular = true; //bluearchive
 		distance += RBAHero.searchDistance(this); //rebluearchive, Noa
 		distance += com.shatteredpixel.shatteredpixeldungeon.SoftPD.searchBonus(); //soft

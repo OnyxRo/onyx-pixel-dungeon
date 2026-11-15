@@ -429,7 +429,8 @@ public class WndHeroInfo extends WndTabbed {
 			abilityInfos = new IconButton[abilities.length];
 
 			for (int i = 0; i < abilities.length; i++){
-				abilityDescs[i] = PixelScene.renderTextBlock(abilities[i].shortDesc(), 6);
+				//ech, a hero with many abilities lists their names, the info buttons have the rest
+				abilityDescs[i] = PixelScene.renderTextBlock(abilities.length > 6 ? Messages.titleCase(abilities[i].name()) : abilities[i].shortDesc(), 6);
 				int finalI = i;
 				abilityInfos[i] = new IconButton( Icons.get(Icons.INFO) ){
 					@Override
@@ -459,7 +460,7 @@ public class WndHeroInfo extends WndTabbed {
 
 				abilityInfos[i].setRect(width-20, abilityDescs[i].top() + (abilityDescs[i].height()-20)/2, 20, 20);
 
-				pos = abilityDescs[i].bottom() + 4*MARGIN;
+				pos = abilityDescs[i].bottom() + (abilityDescs.length > 6 ? 3 : 4)*MARGIN + (abilityDescs.length > 6 ? 6 : 0); //ech, room for the info buttons
 			}
 
 			height = Math.max(height, pos - 4*MARGIN);

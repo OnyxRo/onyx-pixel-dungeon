@@ -169,7 +169,9 @@ public enum HeroClass {
 	//satori, Satori PD's Flandre Scarlet (the mod's MAHOU_SHOUJO), see SatoriFlandre
 	FLANDRE( HeroSubClass.DESTROYER, HeroSubClass.DEVIL ),
 	//serenity, Serenity PD's Cleric, SR_ because Shattered has its own Cleric. See SerenityCleric
-	SR_CLERIC( HeroSubClass.SR_PRIEST, HeroSubClass.SR_MONK );
+	SR_CLERIC( HeroSubClass.SR_PRIEST, HeroSubClass.SR_MONK ),
+	//ech, Ech PD's Adventurer, ECH_ because Re-ARranged has an Adventurer. See EchAdventurer
+	ECH_ADVENTURER( HeroSubClass.ECH_ALLROUNDER );
 
 	//deranged, the Rat King counts as the classes he shares, everyone else only as themselves
 	public boolean is( HeroClass cls ){
@@ -326,6 +328,9 @@ public enum HeroClass {
 				break;
 			case SR_CLERIC: //serenity
 				SerenityCleric.init( hero );
+				break;
+			case ECH_ADVENTURER: //ech
+				EchAdventurer.init( hero );
 				break;
 			case TOWERPRIEST:
 				initTowerPriest( hero );
@@ -484,6 +489,8 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_FLANDRE;
 			case SR_CLERIC: //serenity
 				return Badges.Badge.MASTERY_SR_CLERIC;
+			case ECH_ADVENTURER: //ech
+				return Badges.Badge.MASTERY_ECH_ADVENTURER;
 			case TOWERPRIEST:
 				return Badges.Badge.MASTERY_TOWERPRIEST;
 			//deranged
@@ -959,6 +966,8 @@ public enum HeroClass {
 				return new ArmorAbility[]{new Endure(), new Shockwave(), new HeroicLeap()};
 			case ELF: case NECROMANCER: case GNOLL: //reremixed
 				return RemixedHeroes.armorAbilities( this );
+			case ECH_ADVENTURER: //ech, every ability of the mod's four classes and Ratmogrify
+				return EchAdventurer.armorAbilities();
 			case SR_CLERIC: //serenity, the mod's class armor had only the one leap
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.serenity.HolyLeap()};
 			case FLANDRE: //satori, the mod's class armor had only the one special
@@ -1072,6 +1081,8 @@ public enum HeroClass {
 				return Assets.Sprites.SATORI_FLANDRE;
 			case SR_CLERIC: //serenity, the mod drew its Cleric with the Mage's sheet
 				return Assets.Sprites.MAGE;
+			case ECH_ADVENTURER: //ech
+				return Assets.Sprites.ECH_ADVENTURER;
 			case TOWERPRIEST:
 				return Assets.Sprites.PRIEST;
 			//deranged
@@ -1175,6 +1186,8 @@ public enum HeroClass {
 				return Assets.Splashes.SATORI_FLANDRE;
 			case SR_CLERIC: //serenity
 				return Assets.Splashes.SERENITY_CLERIC;
+			case ECH_ADVENTURER: //ech
+				return Assets.Splashes.ECH_ADVENTURER;
 			case TOWERPRIEST:
 				return Assets.Splashes.CLERIC;
 			//deranged
@@ -1272,6 +1285,7 @@ public enum HeroClass {
 			case SC_ALCHEMIST: //scorched
 			case SC_ELEMENTALIST: //scorched
 			case SR_CLERIC: //serenity, open from the start like the other ported heroes
+			case ECH_ADVENTURER: //ech, open from the start like the other ported heroes
 			case FLANDRE: //satori, open from the start like the other ported heroes
 				return true;
 			case APPRENTICE: //clairvoyant, always open in the mod

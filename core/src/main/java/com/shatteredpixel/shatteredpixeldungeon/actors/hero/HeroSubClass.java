@@ -199,11 +199,14 @@ public enum HeroSubClass {
 	DEVIL(HeroIcon.WARLOCK),
 	//serenity, the Cleric's two subclasses, with Shattered's Priest and Monk icons
 	SR_PRIEST(HeroIcon.PRIEST),
-	SR_MONK(HeroIcon.MONK);
+	SR_MONK(HeroIcon.MONK),
+	//ech, the Adventurer's one subclass, which counts as all eight of the mod's subclasses
+	ECH_ALLROUNDER(HeroIcon.GLADIATOR);
 
 	//Transformation PD asks this of subclasses. DERanged PD's King counts as every subclass he has the talent for
 	public boolean is(HeroSubClass sub) {
-		return this == sub || (this == KING && DerangedKing.sharesSubclass(sub));
+		return this == sub || (this == KING && DerangedKing.sharesSubclass(sub))
+				|| (this == ECH_ALLROUNDER && EchAdventurer.sharesSubclass(sub)); //ech
 	}
 
 	int icon;

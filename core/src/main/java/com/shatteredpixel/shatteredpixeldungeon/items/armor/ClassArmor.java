@@ -207,6 +207,9 @@ abstract public class ClassArmor extends Armor {
 			case SR_CLERIC: //serenity
 				classArmor = new SerenityClericArmor();
 				break;
+			case ECH_ADVENTURER: //ech, the mod gave him the Rogue's armor
+				classArmor = new RogueArmor();
+				break;
 			case TROLL: //scorched
 				classArmor = new TrollArmor();
 				break;

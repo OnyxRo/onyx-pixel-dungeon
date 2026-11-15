@@ -428,6 +428,7 @@ abstract public class Weapon extends KindOfWeapon {
 
 	@Override
 	public int reachFactor(Char owner) {
+		if (this instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon && com.shatteredpixel.shatteredpixeldungeon.actors.hero.EchAdventurer.anyRange(owner)) return 100; //ech, Dominance (Barbarian)
 		int reach = RCH + (prefix == com.shatteredpixel.shatteredpixeldungeon.mechanics.Prefix.LONG ? 1 : 0) + com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.reachBonus(owner, this);
 		if (augment == Augment.MAGIC) {
 			reach += magicReachBonus(RCH);

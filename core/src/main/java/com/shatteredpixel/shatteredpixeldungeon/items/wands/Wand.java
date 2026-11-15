@@ -556,6 +556,7 @@ public abstract class Wand extends Item {
 
 	public void wandUsed() {
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.onWandUsed(curUser); //scorched, Wand-Troll
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.EchAdventurer.onWandUsed(this); //ech, Dominance (Magic Proficiency)
 		if (modify != null) decreaseModDurability(); //xun
 		if (!isIdentified()) {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );

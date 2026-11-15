@@ -316,6 +316,7 @@ public class SpiritBow extends Weapon {
 	public SpiritArrow knockArrow(){
 		SpiritArrow arrow = new SpiritArrow();
 		com.shatteredpixel.shatteredpixeldungeon.items.SkinPaint.knockArrow(this, arrow); //Shittened PD, a painted bow shoots its own arrows
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.EchAdventurer.knockArrow(arrow); //ech, Dominance (Spirit Javelins)
 		return arrow;
 	}
 	
@@ -370,8 +371,10 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		public int damageRoll(Char owner) {
-			return SpiritBow.this.damageRoll(owner);
+			return com.shatteredpixel.shatteredpixeldungeon.actors.hero.EchAdventurer.javelinDamage(this, SpiritBow.this.damageRoll(owner)); //ech
 		}
+
+		public boolean echJavelin; //ech, a Spirit Javelin from Dominance
 		
 		@Override
 		public boolean hasEnchant(Class<? extends Enchantment> type, Char owner) {
@@ -380,6 +383,7 @@ public class SpiritBow extends Weapon {
 		
 		@Override
 		public int proc(Char attacker, Char defender, int damage) {
+			damage = com.shatteredpixel.shatteredpixeldungeon.actors.hero.EchAdventurer.javelinProc(this, attacker, defender, damage); //ech
 			return SpiritBow.this.proc(attacker, defender, damage);
 		}
 		

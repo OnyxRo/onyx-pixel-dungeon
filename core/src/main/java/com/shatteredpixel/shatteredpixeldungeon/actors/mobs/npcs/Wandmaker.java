@@ -196,6 +196,9 @@ public class Wandmaker extends NPC {
 				case SR_CLERIC: //serenity
 					msg1 += Messages.get(this, "intro_sr_cleric");
 					break;
+				case ECH_ADVENTURER: //ech
+					msg1 += Messages.get(this, "intro_ech_adventurer");
+					break;
 				case TROLL: //scorched
 					msg1 += Messages.get(this, "intro_troll");
 					break;

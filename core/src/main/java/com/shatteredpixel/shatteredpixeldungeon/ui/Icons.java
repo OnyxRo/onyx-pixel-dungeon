@@ -573,6 +573,8 @@ public enum Icons {
 				return new ItemSprite(ItemSpriteSheet.SC_ELEMENT_FIRE);
 			case FLANDRE: //satori
 				return new ItemSprite(ItemSpriteSheet.MAGES_STAFF);
+			case ECH_ADVENTURER: //ech, the spirit bow
+				return new ItemSprite(ItemSpriteSheet.SPIRIT_BOW);
 			case SR_CLERIC: //serenity, the handwraps
 				return new ItemSprite(ItemSpriteSheet.GLOVES);
 			case ELF: case NECROMANCER: case GNOLL: //reremixed

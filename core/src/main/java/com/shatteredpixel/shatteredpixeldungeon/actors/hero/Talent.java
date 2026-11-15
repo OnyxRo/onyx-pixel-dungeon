@@ -1303,7 +1303,13 @@ public enum Talent {
 	SR_BLESSING_OF_DEXTERITY(90132), SR_BLESSING_OF_WIND(90133), SR_BLESSING_OF_LIFE(90134), SR_BLESSING_OF_LUCK(90135), SR_BLESSING_OF_WEALTH(90136),
 	SR_BLESSING_OF_REGENERATION(90137, 3), SR_BLESSING_OF_PROTECTION(90138, 3),
 	SR_BLESSING_OF_POWER(90139, 3), SR_REJUVENATING_UPGRADE(90140, 3), SR_BLESSING_OF_RESTORATION(90141, 3),
-	SR_BLESSING_OF_STRENGTH(90142, 3), SR_EMPOWER(90143, 3), SR_STEEL_SKIN(90144, 3);
+	SR_BLESSING_OF_STRENGTH(90142, 3), SR_EMPOWER(90143, 3), SR_STEEL_SKIN(90144, 3),
+	//ech, the Adventurer. Each stands for a talent of each of the four first classes, see EchAdventurer.BORROWED.
+	//Icons of 100000 and up come from Ech PD's sheet
+	ECH_SMORGASBORD(100128), ECH_DOMINANCE(100129), ECH_POWER_TRIP(100130), ECH_BLOCKADE(100131),
+	ECH_SMORGASBORD_2(100132), ECH_RENEW(100133), ECH_PRAGMATISM(100134), ECH_CONTROL(100135), ECH_DIVINE_SIGHT(100136),
+	ECH_POWER_TRIP_2(100137, 3), ECH_OMNISTRENGTH(100138, 3),
+	ECH_ENDURANCE(100139, 3), ECH_REACTION(100140, 3), ECH_DIVERSITY(100141, 3);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -3439,6 +3445,9 @@ public enum Talent {
 			case SR_CLERIC: //serenity
 				Collections.addAll(tierTalents, SR_HEALING_MEAL, SR_STRONG_FAITH, SR_DIVINE_TOUCH, SR_MANTRA);
 				break;
+			case ECH_ADVENTURER: //ech
+				Collections.addAll(tierTalents, ECH_SMORGASBORD, ECH_DOMINANCE, ECH_POWER_TRIP, ECH_BLOCKADE);
+				break;
 			case CLERIC:
 				Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 				break;
@@ -3566,6 +3575,9 @@ public enum Talent {
 				break;
 			case SR_CLERIC: //serenity
 				Collections.addAll(tierTalents, SR_BLESSING_OF_DEXTERITY, SR_BLESSING_OF_WIND, SR_BLESSING_OF_LIFE, SR_BLESSING_OF_LUCK, SR_BLESSING_OF_WEALTH);
+				break;
+			case ECH_ADVENTURER: //ech
+				Collections.addAll(tierTalents, ECH_SMORGASBORD_2, ECH_RENEW, ECH_PRAGMATISM, ECH_CONTROL, ECH_DIVINE_SIGHT);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, FOCUSED_MEAL, LIQUID_AGILITY, WEAPON_RECHARGING, LETHAL_HASTE, SWIFT_EQUIP);
@@ -3695,6 +3707,9 @@ public enum Talent {
 				break;
 			case SR_CLERIC: //serenity
 				Collections.addAll(tierTalents, SR_BLESSING_OF_REGENERATION, SR_BLESSING_OF_PROTECTION);
+				break;
+			case ECH_ADVENTURER: //ech
+				Collections.addAll(tierTalents, ECH_POWER_TRIP_2, ECH_OMNISTRENGTH);
 				break;
 			case DUELIST:
 				Collections.addAll(tierTalents, PRECISE_ASSAULT, DEADLY_FOLLOWUP);
@@ -4016,6 +4031,9 @@ public enum Talent {
 				break;
 			case SR_MONK: //serenity
 				Collections.addAll(tierTalents, SR_BLESSING_OF_STRENGTH, SR_EMPOWER, SR_STEEL_SKIN);
+				break;
+			case ECH_ALLROUNDER: //ech
+				Collections.addAll(tierTalents, ECH_ENDURANCE, ECH_REACTION, ECH_DIVERSITY);
 				break;
 			case GRENADIER:
 				Collections.addAll(tierTalents, EXPLOSION_PROOF, XUN_SHOCKWAVE, ADDED_POWDER, MAGICAL_EXPLOSION, BALLISTICA_CALC);

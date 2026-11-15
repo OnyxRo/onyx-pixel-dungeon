@@ -44,6 +44,7 @@ public class WndChooseAbility extends Window {
 
 	private static final int WIDTH		= 130;
 	private static final float GAP		= 2;
+	private float lastBottom; //ech
 
 	public WndChooseAbility(final KingsCrown crown, final Armor armor, final Hero hero){
 
@@ -104,9 +105,12 @@ public class WndChooseAbility extends Window {
 		add( body );
 
 		float pos = body.bottom() + 3*GAP;
+		//ech, a hero with many abilities (Ech PD's Adventurer has 13) gets two columns of names, the info button has the rest
+		boolean compact = hero.heroClass.armorAbilities().length > 6;
+		int col = 0;
 		for (ArmorAbility ability : hero.heroClass.armorAbilities()) {
 
-			RedButton abilityButton = new RedButton(ability.shortDesc(), 6){
+			RedButton abilityButton = new RedButton(compact ? Messages.titleCase(ability.name()) : ability.shortDesc(), 6){
 				@Override
 				protected void onClick() {
 					GameScene.show(new WndOptions( new HeroIcon( ability ),
@@ -132,9 +136,11 @@ public class WndChooseAbility extends Window {
 				}
 			};
 			abilityButton.leftJustify = true;
-			abilityButton.multiline = true;
-			abilityButton.setSize(WIDTH-20, abilityButton.reqHeight()+2);
-			abilityButton.setRect(0, pos, WIDTH-20, abilityButton.reqHeight()+2);
+			abilityButton.multiline = !compact;
+			float bw = compact ? WIDTH/2f - 16 : WIDTH-20;
+			float bx = compact && col == 1 ? WIDTH/2f + 1 : 0;
+			abilityButton.setSize(bw, compact ? 16 : abilityButton.reqHeight()+2);
+			abilityButton.setRect(bx, pos, bw, compact ? 16 : abilityButton.reqHeight()+2);
 			add(abilityButton);
 
 			IconButton abilityInfo = new IconButton(Icons.get(Icons.INFO)){
@@ -143,11 +149,14 @@ public class WndChooseAbility extends Window {
 					GameScene.show(new WndInfoArmorAbility(Dungeon.hero.heroClass, ability));
 				}
 			};
-			abilityInfo.setRect(WIDTH-20, abilityButton.top() + (abilityButton.height()-20)/2, 20, 20);
+			abilityInfo.setRect(bx + bw, abilityButton.top() + (abilityButton.height()-20)/2, compact ? 15 : 20, 20);
 			add(abilityInfo);
 
-			pos = abilityButton.bottom() + GAP;
+			if (!compact || col == 1) pos = abilityButton.bottom() + GAP;
+			else lastBottom = abilityButton.bottom() + GAP;
+			if (compact) col = 1 - col;
 		}
+		if (compact && col == 1) pos = lastBottom;
 
 		RedButton cancelButton = new RedButton(Messages.get(this, "cancel")){
 			@Override

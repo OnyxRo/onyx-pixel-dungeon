@@ -61,7 +61,7 @@ public class HighGrass {
 		
 		if (level.map[pos] == Terrain.FURROWED_GRASS){
 			if (ch instanceof Hero && (((Hero) ch).heroClass.is(HeroClass.HUNTRESS)
-					|| ((Hero) ch).heroClass.is(HeroClass.ADVENTURER) || ((Hero) ch).heroClass == HeroClass.BA_MIYU || ((Hero) ch).heroClass == HeroClass.RBA_MIYU || ((Hero) ch).subClass.is(com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.SPECIALIST))){
+					|| ((Hero) ch).heroClass.is(HeroClass.ADVENTURER) || ((Hero) ch).heroClass == HeroClass.ECH_ADVENTURER || ((Hero) ch).heroClass == HeroClass.BA_MIYU || ((Hero) ch).heroClass == HeroClass.RBA_MIYU || ((Hero) ch).subClass.is(com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.SPECIALIST))){
 				//Do nothing
 				freezeTrample = true;
 			} else if (!(ch instanceof com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.stronger.StrongSnake)) { //expanded, talented snakes leave the grass standing
@@ -70,7 +70,7 @@ public class HighGrass {
 			
 		} else {
 			if (ch instanceof Hero && (((Hero) ch).heroClass.is(HeroClass.HUNTRESS)
-					|| ((Hero) ch).heroClass.is(HeroClass.ADVENTURER) || ((Hero) ch).heroClass == HeroClass.BA_MIYU || ((Hero) ch).heroClass == HeroClass.RBA_MIYU || ((Hero) ch).subClass.is(com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.SPECIALIST))){
+					|| ((Hero) ch).heroClass.is(HeroClass.ADVENTURER) || ((Hero) ch).heroClass == HeroClass.ECH_ADVENTURER || ((Hero) ch).heroClass == HeroClass.BA_MIYU || ((Hero) ch).heroClass == HeroClass.RBA_MIYU || ((Hero) ch).subClass.is(com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.SPECIALIST))){
 				if(((Hero) ch).hasTalent(Talent.BARKSKIN)){
 					Barkskin.conditionallyAppend(ch, (((Hero) ch).lvl* ((Hero) ch).pointsInTalent(Talent.BARKSKIN))/3, 1 );
 				}

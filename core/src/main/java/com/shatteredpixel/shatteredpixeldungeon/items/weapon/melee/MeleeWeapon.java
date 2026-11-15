@@ -80,6 +80,12 @@ public class MeleeWeapon extends Weapon {
 	//reremixed, Re-Remixed Dungeon's mystical skull, set into a weapon by the Necromancer
 	public com.shatteredpixel.shatteredpixeldungeon.items.MysticalSkull skull = null;
 
+	//ech, Dominance (Barbarian), the Adventurer throws melee weapons like thrown weapons
+	@Override
+	protected void onThrow( int cell ) {
+		if (!com.shatteredpixel.shatteredpixeldungeon.actors.hero.EchAdventurer.barbarianThrow(this, curUser, cell)) super.onThrow(cell);
+	}
+
 	@Override
 	public void storeInBundle( com.watabou.utils.Bundle bundle ) {
 		super.storeInBundle(bundle);

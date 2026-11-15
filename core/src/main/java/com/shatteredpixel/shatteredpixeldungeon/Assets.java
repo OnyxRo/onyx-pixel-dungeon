@@ -204,6 +204,7 @@ public class Assets {
 		public static final String RINGED_TALENT_ICONS = "interfaces/ringed/talent_icons.png"; //ringed
 		public static final String SCORCHED_TALENT_ICONS = "interfaces/scorched/talent_icons.png"; //scorched
 		public static final String SERENITY_TALENT_ICONS = "interfaces/serenity/talent_icons.png"; //serenity
+		public static final String ECH_TALENT_ICONS = "interfaces/ech/talent_icons.png"; //ech
 		public static final String RINGED_HERO_ICONS   = "interfaces/ringed/hero_icons.png"; //ringed
 		public static final String XUN_HERO_ICONS   = "interfaces/xun/hero_icons.png";
 		public static final String XUN_BUFFS_SMALL  = "interfaces/xun/buffs.png";
@@ -577,6 +578,7 @@ public class Assets {
 		public static final String SCORCHED_ELEMENTALIST = "splashes/scorched/elementalist.jpg"; //scorched
 		public static final String SATORI_FLANDRE = "splashes/satori/flandre.jpg"; //satori, made from the mod's avatar
 		public static final String SERENITY_CLERIC = "splashes/serenity/cleric.jpg"; //serenity, the mod's second picture on a dark backdrop (its own splash was blank)
+		public static final String ECH_ADVENTURER = "splashes/ech/adventurer.jpg"; //ech
 		public static final String LENA = "splashes/magicling/Lena_portraits.png"; //ported, magicling
 		public static final String YXF = "splashes/magicling/huntress_portraits.png"; //ported, magicling
 		public static final String COON = "splashes/magicling/⑨.png"; //ported, magicling
@@ -1039,6 +1041,7 @@ public class Assets {
 		public static final String SCORCHED_ALCHEMIST = "sprites/scorched/alchemist.png"; //scorched
 		public static final String SCORCHED_ELEMENTALIST = "sprites/scorched/elementalist.png"; //scorched
 		public static final String SATORI_FLANDRE = "sprites/satori/flandre.png"; //satori
+		public static final String ECH_ADVENTURER = "sprites/ech/adventurer.png"; //ech
 		public static final String SCORCHED_CONDUIT = "sprites/scorched/conduit.png"; //scorched
 		public static final String RR_DEATHLING = "reremixed/deathling.png"; //reremixed
 		public static final String STABLE_ELEMENTAL = "sprites/clairvoyant/stable_elemental.png"; //clairvoyant

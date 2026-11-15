@@ -103,6 +103,7 @@ public class Badges {
 		MASTERY_SC_ELEMENTALIST, //scorched
 		MASTERY_FLANDRE, //satori
 		MASTERY_SR_CLERIC, //serenity
+		MASTERY_ECH_ADVENTURER, //ech
 		MASTERY_TOWERPRIEST, //tower
 		//bluearchive
 		MASTERY_BA_ARIS, MASTERY_BA_NONOMI, MASTERY_BA_MIYAKO, MASTERY_BA_HOSHINO, MASTERY_BA_SHIROKO,
@@ -229,6 +230,7 @@ public class Badges {
 		BOSS_SLAIN_1_SC_ELEMENTALIST, //scorched
 		BOSS_SLAIN_1_FLANDRE, //satori
 		BOSS_SLAIN_1_SR_CLERIC, //serenity
+		BOSS_SLAIN_1_ECH_ADVENTURER, //ech
 		BOSS_SLAIN_1_VIKING,
 		BOSS_SLAIN_1_DRAGONKNIGHT,
 		BOSS_SLAIN_1_ALL_CLASSES    ( 54, BadgeType.GLOBAL ),
@@ -313,6 +315,7 @@ public class Badges {
 		VICTORY_SC_ELEMENTALIST, //scorched
 		VICTORY_FLANDRE, //satori
 		VICTORY_SR_CLERIC, //serenity
+		VICTORY_ECH_ADVENTURER, //ech
 		VICTORY_VIKING,
 		VICTORY_DRAGONKNIGHT,
 		VICTORY_ALL_CLASSES         ( 103, BadgeType.GLOBAL ),
@@ -1057,6 +1060,7 @@ public class Badges {
 		firstBossClassBadges.put(HeroClass.SC_ELEMENTALIST, Badge.BOSS_SLAIN_1_SC_ELEMENTALIST); //scorched
 		firstBossClassBadges.put(HeroClass.FLANDRE, Badge.BOSS_SLAIN_1_FLANDRE); //satori
 		firstBossClassBadges.put(HeroClass.SR_CLERIC, Badge.BOSS_SLAIN_1_SR_CLERIC); //serenity
+		firstBossClassBadges.put(HeroClass.ECH_ADVENTURER, Badge.BOSS_SLAIN_1_ECH_ADVENTURER); //ech
 		firstBossClassBadges.put(HeroClass.VIKING, Badge.BOSS_SLAIN_1_VIKING);
 		firstBossClassBadges.put(HeroClass.DRAGONKNIGHT, Badge.BOSS_SLAIN_1_DRAGONKNIGHT);
 		//rearranged
@@ -1105,6 +1109,7 @@ public class Badges {
 		victoryClassBadges.put(HeroClass.SC_ELEMENTALIST, Badge.VICTORY_SC_ELEMENTALIST); //scorched
 		victoryClassBadges.put(HeroClass.FLANDRE, Badge.VICTORY_FLANDRE); //satori
 		victoryClassBadges.put(HeroClass.SR_CLERIC, Badge.VICTORY_SR_CLERIC); //serenity
+		victoryClassBadges.put(HeroClass.ECH_ADVENTURER, Badge.VICTORY_ECH_ADVENTURER); //ech
 		victoryClassBadges.put(HeroClass.VIKING, Badge.VICTORY_VIKING);
 		victoryClassBadges.put(HeroClass.DRAGONKNIGHT, Badge.VICTORY_DRAGONKNIGHT);
 		//rearranged
@@ -1343,6 +1348,9 @@ public class Badges {
 				break;
 			case SR_CLERIC: //serenity
 				badge = Badge.MASTERY_SR_CLERIC;
+				break;
+			case ECH_ADVENTURER: //ech
+				badge = Badge.MASTERY_ECH_ADVENTURER;
 				break;
 			case TOWERPRIEST:
 				badge = Badge.MASTERY_TOWERPRIEST;

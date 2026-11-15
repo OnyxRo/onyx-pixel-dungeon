@@ -1829,6 +1829,8 @@ public abstract class Mob extends Char {
 				sprite.showLost();
 				state = WANDERING;
 				target = ((Mob.Wandering)WANDERING).randomDestination();
+				//ech, Dominance (Trickery), losing sight of the Adventurer makes it flee or fall asleep
+				switch (com.shatteredpixel.shatteredpixeldungeon.actors.hero.EchAdventurer.trickery(Mob.this)){ case 2: state = SLEEPING; target = -1; enemy = null; break; case 1: state = FLEEING; target = Dungeon.level.randomDestination(Mob.this); enemy = Dungeon.hero; break; }
 			}
 			return true;
 		}

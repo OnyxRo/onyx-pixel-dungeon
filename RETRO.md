@@ -289,5 +289,8 @@ About 85 tool calls. The copier silently skipped Clover's `actors/buffs/AntiMagi
 ## 2026-11-15 Serenity PD
 About 95 tool calls. The task line said "a few items", but the mod is a whole hero class. Finding that took a hand written diff, because the mod keeps its code under android/src/main/java and its base sits between Shattered tags. `scripts/mod-mindiff.py` (new) picks the closest of four tags per file, which cut 900 changed files down to about 20 real ones. Next time check `HeroClass` and `Talent` for new values before trusting a task line's size. `port-itemsprites.py` now finds sheets in Android only mods (android/src/main/java and android/src/main/assets/sprites).
 
+## 2026-11-15 Ech PD batch 2, the Adventurer
+About 25 tool calls. The previous agent had done nearly all of it and stalled without committing. Running `fastjavac.sh` and the two hero tests with `FAST=1 scripts/test-one.sh` before reading its code showed it was sound in minutes, so only the docs were left. New lessons.md note, "Picking up a stalled batch", says to test first and read second.
+
 ## 2026-11-15 Ech PD batch 1
 About 80 tool calls. mod-mindiff.py against 0.9.3c, 1.0.3 and 1.1.1 found the base at once, and the mod's own changelog (`add_Ech_Changes`) listed every rule change, so no file by file reading was needed. One test failed for a silly reason, `buff(ChampionEnemy.class)` is always null in 4.0.2 because `buff` matches the exact class. Added to lessons.md. The Adventurer hero class is left for batch 2 with a handoff.
