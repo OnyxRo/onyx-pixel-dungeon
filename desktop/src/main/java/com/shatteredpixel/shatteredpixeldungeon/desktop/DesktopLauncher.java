@@ -83,6 +83,11 @@ public class DesktopLauncher {
 		Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
 			@Override
 			public void uncaughtException(Thread thread, Throwable throwable) {
+				//an original mod playing in this window that crashes goes back to this game instead of closing it
+				if (OriginalModRunner.crashed(throwable)) {
+					CrashLog.record(throwable, Game.version, "original mod " + thread.getName());
+					return;
+				}
 				Game.reportException(throwable);
 				CrashLog.record(throwable, Game.version, thread.getName());
 				StringWriter sw = new StringWriter();

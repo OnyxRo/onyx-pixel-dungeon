@@ -159,6 +159,21 @@ public class OriginalModRunner {
 				testIndex++;
 				testFrame = 119;
 			}
+		} else if (step == 300 && sw.session != null && System.getProperty( "onyx.original.probe" ) != null) {
+			//loads a class of the mod on a background thread, the way its level loading thread does
+			final ClassLoader l = sw.session.loader;
+			Thread t = new Thread( () -> {
+				try {
+					//saves name their classes, the mod must get its own class back, not this game's
+					Class<?> c = (Class<?>) l.loadClass( "com.watabou.utils.Reflection" )
+							.getMethod( "forName", String.class ).invoke( null, System.getProperty( "onyx.original.probe" ) );
+					System.out.println( "[ORIG] probe " + (c != null && c.getClassLoader() == l ? "ok, the mod's own class" : "WRONG, got " + (c == null ? "null" : c.getClassLoader())) );
+				} catch (Throwable e) {
+					System.out.println( "[ORIG] probe failed " + e );
+					e.printStackTrace( System.out );
+				}
+			} );
+			t.start();
 		} else if (step == 470 && sw.session != null && System.getProperty( "onyx.original.shots" ) != null) {
 			try {
 				com.badlogic.gdx.graphics.Pixmap pm = com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixmap(
@@ -178,11 +193,25 @@ public class OriginalModRunner {
 			sw.session.exitRequested = true;
 		} else if (step == 540) {
 			System.out.println( "[ORIG] " + jar.getName() + " ours " + Game.scene().getClass().getSimpleName() );
+			//after coming back, this game must still read its own pictures
+			Thread t = new Thread( () -> {
+				com.badlogic.gdx.graphics.Pixmap pm = TextureCache.getBitmap( "sprites/prefix_icons.png" );
+				System.out.println( "[ORIG] ours picture " + (pm == null ? "FAILED" : "ok") + " files " + Gdx.files.getClass().getSimpleName() );
+			} );
+			t.start();
 			testIndex++;
 		}
 	}
 
 	static Switch sw;
+
+	/** A crash on another thread while a mod plays ends the mod, returns true if it did. */
+	public static boolean crashed( Throwable t ){
+		Switch s = sw;
+		if (s == null || s.session == null) return false;
+		s.session.fail( t );
+		return true;
+	}
 
 	public static boolean active(){
 		return sw != null && sw.session != null;
@@ -434,6 +463,9 @@ public class OriginalModRunner {
 	static class ModLoader extends URLClassLoader {
 		private static final String[] SHARED = { "java.", "javax.", "jdk.", "sun.", "com.sun.",
 				"com.badlogic.", "org.lwjgl.", "com.studiohartman.", "uk.co.electronstudio." };
+		//libGDX's reflection finds classes by name with its own class loader, a shared copy would hand
+		//the mod this game's classes when it loads a save (crash 7ea5042b), so each mod gets its own copy
+		private static final String[] OWN = { "com.badlogic.gdx.utils.reflect." };
 
 		ModLoader( File jar, ClassLoader parent ) throws IOException {
 			super( new URL[]{ jar.toURI().toURL() }, parent );
@@ -442,12 +474,16 @@ public class OriginalModRunner {
 		@Override
 		protected Class<?> loadClass( String name, boolean resolve ) throws ClassNotFoundException {
 			synchronized (getClassLoadingLock( name )) {
-				for (String s : SHARED) if (name.startsWith( s )) return super.loadClass( name, resolve );
+				boolean own = false;
+				for (String s : OWN) if (name.startsWith( s )) own = true;
+				if (!own) for (String s : SHARED) if (name.startsWith( s )) return super.loadClass( name, resolve );
 				Class<?> c = findLoadedClass( name );
 				if (c == null) {
 					try {
 						c = findClass( name );
 					} catch (ClassNotFoundException e) {
+						//a game class the mod does not have must not be borrowed from this game
+						if (name.startsWith( "com.shatteredpixel." ) || name.startsWith( "com.watabou." )) throw e;
 						return super.loadClass( name, resolve );
 					}
 				}

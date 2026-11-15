@@ -297,3 +297,6 @@ About 80 tool calls. mod-mindiff.py against 0.9.3c, 1.0.3 and 1.1.1 found the ba
 
 ## 2026-11-15 Original mods inside the Onyx window
 About 45 tool calls. Testing without a visible window was the key, so DesktopLauncher now takes `-Donyx.hidden=true` (hidden window, no audio) and OriginalModRunner has a test driver that plays a list of jars and prints `[ORIG]` lines. Reading the libGDX bytecode with javap first (which Gdx statics are reset every frame) saved guessing.
+
+## 2026-11-15 Original mods save crash
+About 25 tool calls. The first test only reached title screens, so it missed what happens when a mod loads a save. A test that only opens menus is not enough for a loader change, the probe now checks class lookup the way save loading does.
