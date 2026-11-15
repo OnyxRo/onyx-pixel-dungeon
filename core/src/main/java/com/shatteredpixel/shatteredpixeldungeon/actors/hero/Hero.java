@@ -2610,6 +2610,7 @@ public class Hero extends Char {
 		dmg = ScorchedHeretic.damageTaken( this, dmg, src ); //scorched
 		dmg = ScorchedTroll.damageTaken( this, dmg, src ); //scorched, the Troll
 		dmg = ScorchedElementalist.damageTaken( this, dmg, src ); //scorched, the Elementalist
+		dmg = com.shatteredpixel.shatteredpixeldungeon.EchPD.heroDamage( this, dmg, src ); //ech, Ech Rules
 		if (Dungeon.godMode()) {
 			return;
 		}

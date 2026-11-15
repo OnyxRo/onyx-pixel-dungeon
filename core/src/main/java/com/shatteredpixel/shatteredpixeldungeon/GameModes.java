@@ -158,6 +158,7 @@ public class GameModes {
 		SurvivalPD.register(); //survival
 		CloverPD.register(); //clover, Forgetful
 		SerenityPD.register(); //serenity, Hardier Heroes
+		EchPD.register(); //ech, Champion Horde, Possessed Monsters, Ech Rules
 	}
 
 	//other ports add their modes here, Too Cruel's modifiers among them

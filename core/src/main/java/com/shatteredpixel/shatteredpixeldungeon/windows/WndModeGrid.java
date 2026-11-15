@@ -69,6 +69,7 @@ public class WndModeGrid extends Window {
 		ICONS.put("Survival Pixel Dungeon", "survival");
 		ICONS.put("Clover Pixel Dungeon", "clover");
 		ICONS.put("Serenity Pixel Dungeon", "serenity");
+		ICONS.put("Ech Pixel Dungeon", "ech");
 		ICONS.put("Too Cruel Pixel Dungeon", "toocruel");
 		ICONS.put(TOWER, "tower");
 	}

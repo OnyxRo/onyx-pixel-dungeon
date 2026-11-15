@@ -203,6 +203,9 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [x] Port Serenity PD (key `serenity`, under 1%). A few items. Done 2026-11-15. It turned out to be a hero class, the Cleric, ported as the Serene Cleric with the Priest and Monk subclasses, 17 talents, handwraps and the Holy Leap, plus the Hardier Heroes game mode.
 - [ ] Try the Serene Cleric. Pick him on the hero select screen (he uses the Mage's look, as in the mod). Check the handwraps hit hard, take Blessing of Protection and stand at full health to see the barrier, and at level 10 or more with Blessing of Life let something kill you with no ankh to see him rise again two levels lower. Also try the Hardier Heroes game mode under Serenity PD in the Game modes window.
 - [ ] Port Ech PD (key `ech`, under 1%). Huntress combo and the Abyssal Nightmare.
+  - Batch 1 done 2026-11-15. Champion Horde, Possessed Monsters and Ech Rules game modes, six new champion kinds, the abyssal nightmare.
+  - Batch 2 left, the Adventurer hero class (handoff in `build/ech/handoff.md`).
+- [ ] Try Ech PD's modes. In the Game modes window under Ech Pixel Dungeon turn on Champion Horde and Possessed Monsters and start a run. Look for champions with new colours, and kill a darkened possessed monster to see an abyssal nightmare climb out. Ech Rules makes everything much harder
 
 ## Bigger Shattered mods, to do later (added 2026-11-13)
 

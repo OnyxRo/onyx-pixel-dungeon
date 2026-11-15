@@ -223,6 +223,10 @@ if [ $QUICK -eq 0 ]; then
   run "SerenityTest" SerenityTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY serenity)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #ech, Ech PD's game modes, champion kinds and abyssal nightmare
+  run "EchTest" EchTest; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY ech)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #xun, the talents wired into shared code (debuffs, traps, bombs, food, sleep, wells)
   run "XunTalentsTest" XunTalentsTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY xun)" | tail -12 | sed 's/^/  /'

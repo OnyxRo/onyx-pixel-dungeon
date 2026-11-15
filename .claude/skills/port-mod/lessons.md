@@ -457,3 +457,5 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - A task line's size guess can be wrong. Serenity's "a few items" was a whole hero class. Grep the mod's `HeroClass` and `Talent` for new values before planning.
 - When the mod's base falls between Shattered tags (a 0.9.1 base with 0.9.2 talents), clone two or three nearby tags and run `python -I scripts/mod-mindiff.py <mod package folder> <mod package> <tag>...`. It keeps the closest tag per file, so only the mod's own changes are left.
 - A ported hero whose name Shattered already uses (Cleric, Priest, Monk) gets an `SR_` style prefix on the enum and a new display name.
+- `Char.buff(Class)` matches the exact class in 4.0.2, so `buff(ChampionEnemy.class)` or any abstract parent is always null. Use `buffs(Parent.class)` (Ech PD, 2026-11-15).
+- A mod built from edits inside Shattered's classes often has a changelog of its own in `ui/changelist`. Grep the mod's name there first, it lists every rule change faster than reading the mindiff (Ech PD, 2026-11-15).

@@ -1141,6 +1141,7 @@ public abstract class Mob extends Char {
 	@Override
 	public void damage( int dmg, Object src ) {
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onMobDamaged(this, dmg); //scorched, Eater of Conflict
+		dmg = com.shatteredpixel.shatteredpixeldungeon.EchPD.mobDamage(this, dmg, src); //ech, Ech Rules surprise attacks
 
 		if (!isInvulnerable(src.getClass())) {
 			if (state == SLEEPING && !com.shatteredpixel.shatteredpixeldungeon.actors.XunHooks.pacified(this)) { //xun, peaceful
@@ -1253,6 +1254,7 @@ public abstract class Mob extends Char {
 
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.RearrangedChar.onMobDeath(this, cause); //rearranged
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ElementalTalents.onMobDeath(this, cause); //elemental, Possessive Poison
+		com.shatteredpixel.shatteredpixeldungeon.EchPD.onMobDie(this); //ech, Possessed Monsters
 		if (alignment == Alignment.ENEMY) Badges.validateGunKill(cause);
 
 		//Dragonic PD, a Devorandum eats a little of what it kills
@@ -1392,6 +1394,7 @@ public abstract class Mob extends Char {
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHero.questLoot(this); //bluearchive
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onMobLoot(this); //scorched, Butchery
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.SerenityCleric.onMobLoot(this); //serenity, the Cleric's blessings
+		com.shatteredpixel.shatteredpixeldungeon.EchPD.extraLoot(this); //ech, Ech Rules
 		//Cursed PD's lucky badge, extra loot from every kill while its buff lasts
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyBadgeBuff luckyBuff = Dungeon.hero == null ? null : Dungeon.hero.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyBadgeBuff.class );
 		if (luckyBuff != null) {

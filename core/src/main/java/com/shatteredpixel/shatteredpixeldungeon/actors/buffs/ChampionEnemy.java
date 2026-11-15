@@ -102,6 +102,7 @@ public abstract class ChampionEnemy extends Buff {
 
 	public static void rollForChampion(Mob m){
 		com.shatteredpixel.shatteredpixeldungeon.actors.DerangedChar.rollWarp(m); //deranged
+		if (com.shatteredpixel.shatteredpixeldungeon.EchPD.rollForChampion(m)) return; //ech, Champion Horde, Possessed Monsters, Ech Rules
 		Dungeon.mobsToChampion--;
 
 		//we roll for a champion enemy even if we aren't spawning one to ensure that

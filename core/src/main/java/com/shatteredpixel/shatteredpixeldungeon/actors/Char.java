@@ -569,6 +569,7 @@ public abstract class Char extends Actor {
 			}
 
 			dmg = com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.attackDamage(this, enemy, dmg); //expanded, talented enemies' buffs
+			dmg = com.shatteredpixel.shatteredpixeldungeon.EchPD.attackDamage(this, enemy, dmg); //ech, Ech Rules
 
 			Berserk berserk = buff(Berserk.class);
 			if (berserk != null) dmg = berserk.damageFactor(dmg);
@@ -1015,6 +1016,7 @@ public abstract class Char extends Actor {
 		if (carpet != null) return baseSpeed * carpet.speedFactor();
 		if ( buff( Cripple.class ) != null ) speed /= 2f;
 		speed *= com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.speedFactor(this); //expanded, sticky slime
+		speed *= com.shatteredpixel.shatteredpixeldungeon.EchPD.speedFactor(this); //ech, flowing champions
 		if ( buff( Stamina.class ) != null) speed *= 1.5f;
 		speed *= com.shatteredpixel.shatteredpixeldungeon.LoreGoo.speed(this); //lore, Slippery Slime
 		if ( buff( Adrenaline.class ) != null) speed *= 2f;
