@@ -268,3 +268,7 @@ About 100 tool calls over two sessions (a usage limit paused it). Reusing the Tr
 
 ## 2026-11-14 Scorched PD, batch 4 (the Elementalist)
 About 75 tool calls. Copying the Alchemist spec made the enums and registration one run, and the first compile had six errors, all renamed particle constants, now four rows in renames.py. prune-strings.py dropped a committed key (food_alchemy.title) because the Troll stone skin text had raw line breaks and git diff showed the next line as added. prune-strings now never drops a key the last commit had, and the stone skin text is one line again. Calling a spell's execute in a headless test dies in GameScene.cancel, the Elementalist test calls onCast through reflection with curUser set.
+
+
+## 2026-11-14 Survival PD
+About 60 tool calls. The TASKS line promised a Yharnam level, mercenaries and a second Caves boss, but those were 36 draft .java files loose in the repo root that never compiled, and mod-report only reads the source tree, so it took several reads to see that. mod-report.py now prints a note listing loose .java files outside the tree. port-item.py wrote 'from shattered-pixel-dungeon-master-2' into placeholder text and the Catalog comment because the repo wraps the game in a folder, it now uses the mod's title from mods.txt.

@@ -475,6 +475,7 @@ public class Dungeon {
 		LoreGoo.initHero( hero ); //lore, the hero becomes the Goo
 		TrapDungeon.reset(); //trap dungeon, trap skill
 		ElementalPD.onStart( hero ); //elemental, dew vial and flasks
+		SurvivalPD.onStart( hero ); //survival, frying pan and tinder
 		RemixedLayout.onStart( hero ); //reremixed, the run starts in the town
 		TooCruel.postInit( hero ); //toocruel
 	}

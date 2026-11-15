@@ -1710,6 +1710,15 @@ public enum Catalog {
 		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.BlindPowder.class);
 		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ForgeHammer.class); //scorched, the Troll
 
+		//items ported from Survival PD
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FryingPan.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.DeadRat.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.GiantPuffball.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.TailedCutlet.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.Truffle.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.WildBerries.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.quest.Tinder.class);
+
 
 
 	}

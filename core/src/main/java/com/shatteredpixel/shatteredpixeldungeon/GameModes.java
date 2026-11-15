@@ -155,6 +155,7 @@ public class GameModes {
 		PoweredPD.register(); //powered
 		TooCruelOld.register(); //toocruelold
 		ExpandedPD.register(); //expanded
+		SurvivalPD.register(); //survival
 	}
 
 	//other ports add their modes here, Too Cruel's modifiers among them

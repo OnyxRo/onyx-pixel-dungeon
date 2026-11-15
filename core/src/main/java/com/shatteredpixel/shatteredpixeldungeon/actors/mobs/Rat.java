@@ -140,6 +140,7 @@ public class Rat extends Mob {
 	public void rollToDropLoot() {
 		super.rollToDropLoot();
 		if (Dungeon.hero.lvl > maxLvl + 2) return;
+		com.shatteredpixel.shatteredpixeldungeon.SurvivalPD.ratLoot(this); //survival, dead rats
 		if (com.shatteredpixel.shatteredpixeldungeon.Randomizer.getCreatureNerf(Rat.class) == 1 && Random.Float() > 0.5f) {
 			Dungeon.level.drop(new com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat(), pos).sprite.drop();
 		}

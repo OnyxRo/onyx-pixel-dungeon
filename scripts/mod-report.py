@@ -278,6 +278,12 @@ path = ROOT + '/build/mod-report-' + os.path.basename(MOD.rstrip('/\\')) + '.md'
 io.open(path, 'w', encoding='utf-8').write(text + '\n')
 
 print('mod:', os.path.basename(MOD), ' new classes:', len(new), ' ', dict(counts))
+#Survival PD kept 36 unfinished .java drafts loose in the repo root, outside the game's source tree (2026-11-14).
+#They never compiled, so the report skips them. Say so, so nobody hunts for the classes the README or TASKS name.
+_top = os.path.dirname(MOD) if os.path.basename(os.path.dirname(MOD)) != 'mod-sources' else MOD
+_loose = sorted(f for f in os.listdir(_top) if f.endswith('.java'))
+if _loose:
+    print('note:', len(_loose), '.java files sit loose in', _top, '(outside the source tree, likely drafts that never compiled):', ' '.join(f[:-5] for f in _loose[:12]), '...' if len(_loose) > 12 else '')
 print('monsters:', len(mob_rows), ' easy', tiers['easy'], 'medium', tiers['medium'], 'hard', tiers['hard'],
       ' stats in a table' if stat_table else '')
 for r in sorted(mob_rows, key=lambda r: (order[tier(r)], r['closure']))[:12]:

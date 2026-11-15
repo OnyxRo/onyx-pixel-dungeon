@@ -190,7 +190,9 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
   - Batch 4 done 2026-11-14, the Elementalist hero class (Binder and Spellweaver, 26 talents, Resonance, Aether Blink and Conduit, the fire, frost, lightning and chaos spells, the spell weave window, elixir of ember blood).
 - [ ] Try the Elementalist. Pick her on the hero select screen. Tap the fire spell once to focus it, then again and pick a monster to burn it. Frost and lightning work the same way. As a Binder, focus fire and hit something next to you. As a Spellweaver, cast a few spells and tap the weave button on the right.
 - [ ] Try the Heretic. Pick him on the hero select screen. Tap your bone blade or armor and choose curse, then upgrade it and see the curse stay. With cursed stench or overgrowth armor, getting hit freezes or roots the monsters you can see. As the Summoner, kill a burning or bleeding monster to raise a fiend
-- [ ] Port Survival PD (key `survival`, 3%). Yharnam level, mercenaries, second Caves boss.
+- [x] Port Survival PD (key `survival`, 3%). Yharnam level, mercenaries, second Caves boss.
+  - Done 2026-11-14 in one batch. Frying pan, tinder, five foods and two game modes. The Yharnam level, mercenaries and second Caves boss were never in the mod's game, only unfinished drafts in its repo root, so they were left out
+- [ ] Try Survival PD. In the Game modes window turn on Cooking Kit and Foraging and start a run. Kill a rat, pick up the dead rat, then tap the frying pan and pick the rat to fry it into a tailed cutlet. Walk through tall grass to find berries and puffballs
 - [ ] Port Satori PD (key `satori`, 2%). Touhou theme, hallow level and boss.
 - [ ] Port Clover PD (key `clover`, under 1%). A few items.
 - [ ] Port Serenity PD (key `serenity`, under 1%). A few items.

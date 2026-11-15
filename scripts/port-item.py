@@ -38,6 +38,16 @@ if os.path.isdir(MOD) and not os.path.isdir(os.path.join(MOD, "core")):
 if not os.path.isdir(MOD):
     print('no mod folder at', MOD, ' try scripts/get-mod.sh', mod_arg); sys.exit(1)
 MODNAME = os.path.basename(os.path.normpath(MOD))
+#the name written into placeholder text, catalog comments and string headers. A wrapper folder gave
+#'shattered-pixel-dungeon-master-2' for Survival PD (2026-11-14), so a key from mods.txt uses its title instead
+MODLABEL = MODNAME
+try:
+    for _l in open(os.path.join(ROOT, 'scripts', 'mods.txt'), encoding='utf-8'):
+        _f = _l.strip().split('|')
+        if len(_f) >= 3 and _f[0] == mod_arg and _f[2]:
+            MODLABEL = _f[2].split(',')[0].strip()
+except OSError:
+    pass
 PK = 'core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/'
 os.makedirs(ROOT + '/build', exist_ok=True)
 LOG = ROOT + '/build/port-item.log'
@@ -145,7 +155,7 @@ skipped = re.search(r'SKIPPED \(mod only systems\): (.*)', tail)
 rem = tail[tail.find('REMAINING:'):] if 'REMAINING:' in tail else ''
 rem_lines = [l for l in rem.split('\n')[1:] if l.strip()]
 
-run([sys.executable, '-I', 'scripts/port-strings.py', '.', MOD, MODNAME])
+run([sys.executable, '-I', 'scripts/port-strings.py', '.', MOD, MODLABEL])
 
 # placeholder text for items the mod never described
 props = ROOT + '/core/src/main/assets/messages/items/items.properties'
@@ -159,7 +169,7 @@ for rel in copied:
     src = ROOT + '/' + PK + rel
     if os.path.exists(LP(src)) and re.search(r'\babstract\s+class\b', rd(src)): continue  # never shown in game
     words = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', os.path.basename(rel)[:-5]).lower()
-    ptext += '\n%s.name=%s\n%s.desc=The %s, from %s. The mod gave it no description.' % (key, words, key, words, MODNAME)
+    ptext += '\n%s.name=%s\n%s.desc=The %s, from %s. The mod gave it no description.' % (key, words, key, words, MODLABEL)
     ph.append(os.path.basename(rel)[:-5])
 if ph:
     wr(props, ptext.rstrip('\n') + '\n'); print('no text in the mod for', ', '.join(ph), ', wrote placeholders')
@@ -191,7 +201,7 @@ for rel in copied:
     lines.append('\t\t%s.addItems(%s.class);' % (cat, fq)); regd.append(n)
 if lines:
     anchor = re.search(r'\r?\n\s*\}\r?\n\r?\n\tpublic static ArrayList<Catalog> equipmentCatalogs', cs)
-    block = nl + nl + '\t\t//items ported from ' + MODNAME + nl + nl.join(lines)
+    block = nl + nl + '\t\t//items ported from ' + MODLABEL + nl + nl.join(lines)
     cs = cs[:anchor.start()] + block + cs[anchor.start():]
     wr(cat_path, cs)
 print('added to the journal catalog:', len(regd))

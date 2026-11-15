@@ -165,6 +165,7 @@ public class HighGrass {
 					if (ch != null) com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfNahida.onDewFound(); //ringed
 				}
 				com.shatteredpixel.shatteredpixeldungeon.SoftPD.grassLoot(level, pos); //soft, useful things in tall grass
+				com.shatteredpixel.shatteredpixeldungeon.SurvivalPD.forage(level, pos, ch, naturalismLevel); //survival, berries, puffballs and tinder
 			}
 
 			if (ch != null) {

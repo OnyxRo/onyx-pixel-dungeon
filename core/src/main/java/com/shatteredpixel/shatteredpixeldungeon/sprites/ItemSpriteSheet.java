@@ -492,6 +492,13 @@ public class ItemSpriteSheet {
 	public static final int DOGSTICK = xy(4, 60);
 	public static final int FISHSKELETON = xy(5, 60);
 	public static final int WOODEN_BOOMERANG = MOD_ITEMS+1;
+	public static final int DEAD_RAT = xy(8, 79);
+	public static final int FRYING_PAN = xy(9, 79);
+	public static final int PUFFBALL = xy(10, 79);
+	public static final int TAILED_CUTLET = xy(11, 79);
+	public static final int TINDER = xy(12, 79);
+	public static final int TRUFFLE = xy(13, 79);
+	public static final int WILDBERRIES = xy(14, 79);
 	public static final int SC_ARMOR_ELEMENTALIST_BASIC = xy(16, 78);
 	public static final int SC_ARMOR_ELEMENTALIST = xy(1, 79);
 	public static final int SC_BINDER_ELEC = xy(2, 79);
@@ -1811,6 +1818,13 @@ public class ItemSpriteSheet {
 		assignItemRect(DOGSTICK, 11, 15);
 		assignItemRect(FISHSKELETON, 16, 16);
 		assignItemRect(WOODEN_BOOMERANG, 12, 12);
+		assignItemRect(DEAD_RAT, 13, 9);
+		assignItemRect(FRYING_PAN, 15, 14);
+		assignItemRect(PUFFBALL, 15, 12);
+		assignItemRect(TAILED_CUTLET, 14, 10);
+		assignItemRect(TINDER, 10, 11);
+		assignItemRect(TRUFFLE, 12, 10);
+		assignItemRect(WILDBERRIES, 13, 12);
 		assignItemRect(SC_ARMOR_ELEMENTALIST_BASIC, 13, 13);
 		assignItemRect(SC_ARMOR_ELEMENTALIST, 13, 13);
 		assignItemRect(SC_BINDER_ELEC, 15, 14);

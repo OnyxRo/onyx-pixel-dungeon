@@ -878,6 +878,7 @@ public class Generator {
 			ExpandedLoot.apply(); //expanded, claymore, monkey fist, Spectronomicon and wooden spoon
 			RingedLoot.apply(); //ringed, Shard of Hunger
 			TormentLoot.apply(); //torment, bows, tier 6 and 7 weapons, wand of plasma, experience belt
+			CommunityLoot.add(Category.WEP_T1, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FryingPan.class }, new float[]{ 1 }); //survival, frying pan
 
 			for (Category cat : Category.values()){
 				if (cat.defaultProbs2 != null){
