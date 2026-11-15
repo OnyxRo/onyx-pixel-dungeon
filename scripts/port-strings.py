@@ -17,7 +17,13 @@ MSG = 'core/src/main/assets/messages/'
 def LP(p):
     p = os.path.abspath(p)
     return p if p.startswith(chr(92) * 2) else chr(92) * 2 + '?' + chr(92) + p
-def rd(p): return io.open(LP(p), encoding='utf-8', errors='replace', newline='').read()
+def rd(p):
+    # Satori PD keeps its base strings in GBK, not UTF-8. Decode that properly so the Chinese can be translated (2026-11-14)
+    b = io.open(LP(p), 'rb').read()
+    try: return b.decode('utf-8')
+    except UnicodeDecodeError:
+        try: return b.decode('gbk')
+        except UnicodeDecodeError: return b.decode('utf-8', errors='replace')
 
 out = subprocess.run(['git', 'status', '--short', '--untracked-files=all'], cwd=ROOT, capture_output=True, text=True).stdout
 files = [l[3:].strip() for l in out.split('\n') if l.strip().endswith('.java') and PK in l]

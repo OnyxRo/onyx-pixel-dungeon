@@ -931,6 +931,8 @@ public class ModRoster {
 		add( "torment", Crabor.class, 0, 22, 26 );
 		add( "torment", CursedGnoll.class, 0, 18, 24 );
 		add( "torment", Ratinator.class, 0, 22, 26 );
+		//satori, Satori PD's sewer monster. CommunitySpawner puts it on Shattered's own floors 1 to 4.
+		add( "satori", Unknown.class, 0, 1, 4 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

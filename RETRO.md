@@ -272,3 +272,6 @@ About 75 tool calls. Copying the Alchemist spec made the enums and registration 
 
 ## 2026-11-14 Survival PD
 About 60 tool calls. The TASKS line promised a Yharnam level, mercenaries and a second Caves boss, but those were 36 draft .java files loose in the repo root that never compiled, and mod-report only reads the source tree, so it took several reads to see that. mod-report.py now prints a note listing loose .java files outside the tree. port-item.py wrote 'from shattered-pixel-dungeon-master-2' into placeholder text and the Catalog comment because the repo wraps the game in a folder, it now uses the mod's title from mods.txt.
+
+## 2026-11-14 Satori PD batch 1
+About 75 tool calls. The copier left the mod's `studio.baka` package in place and copied GBK strings as question marks, which cost a redo of the first port-mob run. Both are fixed in the tools (`renames.py` rows, GBK reading in `port-strings.py`), as is the asset folder of 0.7 era mods (`port-copier.py`). The Hallow sheet sat on the 0.7 layout, `scripts/satori-tiles.py` rebuilds it from ours by colour swap.

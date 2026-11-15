@@ -879,6 +879,8 @@ public class Generator {
 			RingedLoot.apply(); //ringed, Shard of Hunger
 			TormentLoot.apply(); //torment, bows, tier 6 and 7 weapons, wand of plasma, experience belt
 			CommunityLoot.add(Category.WEP_T1, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FryingPan.class }, new float[]{ 1 }); //survival, frying pan
+			CommunityLoot.add(Category.WEP_T5, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ThreeDirectionsword.class }, new float[]{ 1 }); //satori, serpent blade
+			CommunityLoot.add(Category.WAND, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfHumor.class }, new float[]{ 3 }); //satori, peachwood sword
 
 			for (Category cat : Category.values()){
 				if (cat.defaultProbs2 != null){

@@ -194,6 +194,9 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
   - Done 2026-11-14 in one batch. Frying pan, tinder, five foods and two game modes. The Yharnam level, mercenaries and second Caves boss were never in the mod's game, only unfinished drafts in its repo root, so they were left out
 - [ ] Try Survival PD. In the Game modes window turn on Cooking Kit and Foraging and start a run. Kill a rat, pick up the dead rat, then tap the frying pan and pick the rat to fry it into a tailed cutlet. Walk through tall grass to find berries and puffballs
 - [ ] Port Satori PD (key `satori`, 2%). Touhou theme, hallow level and boss.
+  - Batch 1 done 2026-11-14. The Hallow world, the unknown presence, the serpent blade and the peachwood sword of lightning.
+  - Batch 2 left. The Hallow boss floor (`HallowBossLevel`, `MazeBalanca`, the Author NPC), as a sandbox boss floor.
+  - Batch 3 left. Flandre Scarlet, the fifth hero class (`MahoStaff`, `MahoArmor`, `Mana`, `Dissolve`, `ReagentOfPellouxite`, Destroyer and Devil subclasses, talents to be made up).
 - [ ] Port Clover PD (key `clover`, under 1%). A few items.
 - [ ] Port Serenity PD (key `serenity`, under 1%). A few items.
 - [ ] Port Ech PD (key `ech`, under 1%). Huntress combo and the Abyssal Nightmare.

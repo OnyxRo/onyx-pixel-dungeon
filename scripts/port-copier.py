@@ -21,6 +21,8 @@ _spec = importlib.util.spec_from_file_location('renames', os.path.join(os.path.d
 renames = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(renames)
 MB = MOD + renames.mod_package_dir(MOD)
 MASSETS = MOD + ('core/src/main/assets/' if os.path.isdir(MOD + 'core') else 'src/main/assets/')
+# mods from before Shattered 0.8 (Satori PD) keep their assets flat in android/src/main/assets (2026-11-14)
+if not os.path.isdir(MASSETS) and os.path.isdir(MOD + 'android/src/main/assets/'): MASSETS = MOD + 'android/src/main/assets/'
 ASSETS = ROOT + 'core/src/main/assets/'
 
 def LP(p):

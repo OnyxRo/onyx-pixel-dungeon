@@ -425,3 +425,11 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - An old mod's TargetedSpell that is never used up (Scorched's ElementalSpell) needs its own targeter in 4.0.2, whose `affectTarget` ends the cast. See `ElementalSpell.onCast`.
 - In a headless test, `item.execute(hero, AC_CAST)` dies in `GameScene.cancel` before `curUser` is set. Set `Item.curUser` and `curItem` by reflection and call `onCast`, as `ElementalistTest` does.
 - A mod field added to a Shattered buff (TimeBubble.bend_time) can be a small marker FlavourBuff beside it.
+
+
+## Added after Satori PD batch 1 (2026-11-14)
+
+- A mod whose package does not start with `com` (Satori's `studio.baka.satoripixeldungeon`) slipped past the package rename row, so the first copy had dozens of missing symbol errors. It has its own rows in `renames.py` now. For the next one, add a row the same way before running the copier.
+- Old mods (Shattered 0.7) keep their assets flat in `android/src/main/assets`. `port-copier.py` now looks there when `core/src/main/assets` is missing.
+- Some Chinese mods save their base `.properties` in GBK, which came through as question marks. `port-strings.py` now reads GBK when the file is not UTF-8.
+- A 256x256 tile sheet on Shattered 0.7's layout that only recolours a stage sheet can be rebuilt from our own sheet by a colour swap map, see `scripts/satori-tiles.py`. Compare cells with RGB data lists, `ImageChops.difference(...).getbbox()` on RGBA only looks at alpha and says every cell matches.

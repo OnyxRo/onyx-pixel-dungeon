@@ -55,6 +55,13 @@ public class CommunitySpawner {
 			}
 		}
 
+		//satori, Satori PD's unknown presence lived in its sewers (floors 1 to 4) and the mod has no sewers world,
+		//so it joins Shattered's own sewer floors, one entry on floors 1 and 2 and two on 3 and 4 as in the mod
+		if (Dungeon.depth >= 1 && Dungeon.depth <= 4 && com.shatteredpixel.shatteredpixeldungeon.levels.WorldShuffle.modKey(level) == null) {
+			rotation.set(Random.index(rotation), Unknown.class);
+			if (Dungeon.depth >= 3) rotation.set(Random.index(rotation), Unknown.class);
+		}
+
 		Class<? extends Mob> cl = null;
 		if (level.feeling == Level.Feeling.WATER) {
 			cl = WaterStrider.class;

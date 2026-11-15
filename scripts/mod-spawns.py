@@ -30,7 +30,7 @@ MODS = OrderedDict([
     ("unleashed", ("unleashed", "Bestiary.java")), ("spacebase", ("spacebase", "Bestiary.java")),
     ("sps", ("sps", "Bestiary.java")), ("rkpd2", ("ratking", "MobSpawner.java")),
     ("bluearchive", ("bluearchive", "MobSpawner.java")), ("rebluearchive", ("rebluearchive", "MobSpawner.java")),
-    ("combusted", ("combusted", "MobSpawner.java")),
+    ("combusted", ("combusted", "MobSpawner.java")), ("satori", ("satori", "Bestiary.java")),
 ])
 
 def find_file(folder, name):

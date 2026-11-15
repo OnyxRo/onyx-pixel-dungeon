@@ -38,6 +38,10 @@ RENAMES = [
     ('Scorched steam blast speck', r'\bSpeck\.STEAM_BLAST\b', 'Speck.STEAM'),
     ('Scorched energy particle BURST', r'\bEnergyParticle\.BURST\b', 'EnergyParticle.FACTORY'),
     ('Scorched rainbow particle ATTRACTING', r'\bRainbowParticle\.ATTRACTING\b', 'RainbowParticle.BURST'),
+    # Satori PD lives in studio.baka.satoripixeldungeon, a package that does not start with com (2026-11-14)
+    ('mod package outside com', r'\bstudio\.baka\.satoripixeldungeon\.', PKG + '.'),
+    ('mod package outside com, package line', r'\bstudio\.baka\.satoripixeldungeon;', PKG + ';'),
+    ('Satori, SatoriPixelDungeon is the app class', r'\bSatoriPixelDungeon\b', 'ShatteredPixelDungeon'),
 ('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
     # Shattered before 0.8 kept every asset name flat in Assets
     ('old flat sound names moved to Assets.Sounds', r'\bAssets\.SND_(\w+)', r'Assets.Sounds.\1'),

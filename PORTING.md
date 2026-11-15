@@ -3,6 +3,7 @@
 Update this at the end of every task. Details live in CLAUDE.md.
 
 ## Done per mod
+- Satori PD, batch 1 (2026-11-14): the Hallow world, the unknown presence monster, the serpent blade and the peachwood sword of lightning. Batches left, the Hallow boss floor with the Author and the Flandre hero class, see `build/satori/handoff.md`.
 - Survival PD: frying pan, tinder, five foods, two game modes (2026-11-14). No monsters or worlds that ran in the mod. Done.
 - Scorched PD: the Heretic, Troll, Alchemist and Elementalist hero classes (2026-11-14). No monsters or worlds in the mod. Done.
 - Combusted PD: 3 worlds, 4 throwable weapons. No monsters exist. Since 2026-10-22 the throwables drop as loot (`thrown/CombustedLoot`, called from `Generator.random` for the missile category). One missile drop in 20 becomes one of them. Dagger, Dirk and Hand Axe hit like tier 2 missiles and come with tier 2 odds, the Spear hits like tier 4 and comes with tier 4 odds. `BlackSoul` now asks for `Generator.randomMissile()` because it cast the drop to a missile weapon.

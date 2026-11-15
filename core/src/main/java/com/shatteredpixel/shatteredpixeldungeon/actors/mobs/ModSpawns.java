@@ -56,6 +56,7 @@ public class ModSpawns {
 		sps();
 		rkpd2();
 		rebluearchive();
+		satori();
 		FrozenCavesLevel();
 		WaterChallengeLevel();
 		EarthChallengeLevel();
@@ -416,6 +417,28 @@ public class ModSpawns {
 		put( "rebluearchive", 22, false, "actors.mobs.Succubus", 1f, "actors.mobs.Eye", 1f );
 		put( "rebluearchive", 23, false, "actors.mobs.Succubus", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Scorpio", 1f );
 		put( "rebluearchive", 24, false, "actors.mobs.Succubus", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f );
+	}
+
+	private static void satori(){
+		put( "satori", 2, false, "actors.mobs.Rat", 1f, "actors.mobs.Rat", 1f, "actors.mobs.Rat", 1f, "actors.mobs.Rat", 1f, "actors.mobs.Snake", 1f, "actors.mobs.Unknown", 1f, "actors.mobs.Unknown", 1f, "actors.mobs.Gnoll", 1f, "actors.mobs.Gnoll", 1f );
+		put( "satori", 3, false, "actors.mobs.Rat", 1f, "actors.mobs.Snake", 1f, "actors.mobs.Unknown", 1f, "actors.mobs.Unknown", 1f, "actors.mobs.Gnoll", 1f, "actors.mobs.Gnoll", 1f, "actors.mobs.Gnoll", 1f, "actors.mobs.Swarm", 1f, "actors.mobs.Crab", 1f, "actors.mobs.Crab", 1f );
+		put( "satori", 4, false, "actors.mobs.Gnoll", 1f, "actors.mobs.Swarm", 1f, "actors.mobs.Unknown", 1f, "actors.mobs.Unknown", 1f, "actors.mobs.Unknown", 1f, "actors.mobs.Crab", 1f, "actors.mobs.Crab", 1f, "actors.mobs.Slime", 1f, "actors.mobs.Slime", 1f );
+		put( "satori", 6, false, "actors.mobs.Skeleton", 1f, "actors.mobs.Skeleton", 1f, "actors.mobs.Skeleton", 1f, "actors.mobs.Thief", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Guard", 1f );
+		put( "satori", 7, false, "actors.mobs.Skeleton", 1f, "actors.mobs.Skeleton", 1f, "actors.mobs.Skeleton", 1f, "actors.mobs.Thief", 1f, "actors.mobs.Thief", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Guard", 1f, "actors.mobs.Necromancer", 1f );
+		put( "satori", 8, false, "actors.mobs.Thief", 1f, "actors.mobs.Thief", 1f, "actors.mobs.Thief", 1f, "actors.mobs.Thief", 1f, "actors.mobs.Thief", 1f, "actors.mobs.Thief", 1f, "actors.mobs.Thief", 1f, "actors.mobs.Guard", 1f, "actors.mobs.Guard", 1f, "actors.mobs.Guard", 1f );
+		put( "satori", 9, false, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Guard", 1f, "actors.mobs.Guard", 1f );
+		put( "satori", 11, false, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f );
+		put( "satori", 12, false, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Spinner", 1f, "actors.mobs.Spinner", 1f, "actors.mobs.Spinner", 1f );
+		put( "satori", 13, false, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Spinner", 1f, "actors.mobs.Spinner", 1f, "actors.mobs.Guard", 1f, "actors.mobs.Guard", 1f );
+		put( "satori", 14, false, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Bat", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Brute", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Shaman.random", 1f, "actors.mobs.Spinner", 1f, "actors.mobs.Spinner", 1f, "actors.mobs.Spinner", 1f, "actors.mobs.Spinner", 1f, "actors.mobs.Guard", 1f, "actors.mobs.Guard", 1f, "actors.mobs.Guard", 1f, "actors.mobs.Necromancer", 1f, "actors.mobs.Necromancer", 1f, "actors.mobs.Necromancer", 1f );
+		put( "satori", 16, false, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Monk", 1f );
+		put( "satori", 17, false, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Monk", 1f );
+		put( "satori", 18, false, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Monk", 1f );
+		put( "satori", 19, false, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Elemental$FireElemental", 1f, "actors.mobs.Golem", 1f, "actors.mobs.Golem", 1f, "actors.mobs.Golem", 1f, "actors.mobs.Golem", 1f, "actors.mobs.Golem", 1f, "actors.mobs.Golem", 1f );
+		put( "satori", 21, false, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f );
+		put( "satori", 22, false, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f );
+		put( "satori", 23, false, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f );
+		put( "satori", 24, false, "actors.mobs.Succubus", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f );
 	}
 
 	private static void FrozenCavesLevel(){
