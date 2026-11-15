@@ -136,6 +136,7 @@ public class SpecialFloors {
 		add( "Elemental PD", "Great Fire Demon boss, the Infernal Bastion", com.shatteredpixel.shatteredpixeldungeon.levels.InfernalBastionBossLevel::new );
 		add( "Elemental PD", "Water DM-300 boss, the Endless Lakes", com.shatteredpixel.shatteredpixeldungeon.levels.WaterBossLevel::new );
 		add( "Elemental PD", "Earth Dwarf King boss, the Last Stand", com.shatteredpixel.shatteredpixeldungeon.levels.EarthBossLevel::new );
+		add( "Satori PD", "Author boss, the Hallow mazes", com.shatteredpixel.shatteredpixeldungeon.levels.HallowBossLevel::new );
 
 		//sps, SPS's side boss arenas, reached in the mod through its challenge books and keys
 		add( "SPecial Surprise PD", "Gnoll King boss, the field", FieldBossLevel::new );

@@ -670,6 +670,10 @@ public class WorldShuffle {
 			if (WORLDS[world] == com.shatteredpixel.shatteredpixeldungeon.levels.worlds.SpiderNestLevel.class) return depth == 20 ? new SpiderNestBossLevel() : null;
 		}
 		//rearranged, Re-ARranged PD's Rebel leader guards the labs, in place of Yog on floor 25 after a Labs world
+		//satori, Satori PD's Author waits at the end of the Hallow with his three mazes, in place of Yog on floor 25 after a Hallow world
+		if (world >= 0 && world < WORLDS.length && WORLDS[world] == com.shatteredpixel.shatteredpixeldungeon.levels.worlds.HallowLevel.class) {
+			return depth == 25 ? new HallowBossLevel() : null;
+		}
 		if (world >= 0 && world < WORLDS.length && WORLDS[world] == LabsLevel.class) {
 			return depth == 25 ? new LabsBossLevel() : null;
 		}

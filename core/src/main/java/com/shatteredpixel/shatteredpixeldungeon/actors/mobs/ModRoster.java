@@ -933,6 +933,8 @@ public class ModRoster {
 		add( "torment", Ratinator.class, 0, 22, 26 );
 		//satori, Satori PD's sewer monster. CommunitySpawner puts it on Shattered's own floors 1 to 4.
 		add( "satori", Unknown.class, 0, 1, 4 );
+		//the Author, who only appears on the Hallow boss floor (HallowBossLevel), listed for the bestiary and sandbox
+		add( "satori", com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Author.class, 0, 25, 25 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */
