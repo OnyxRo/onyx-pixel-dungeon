@@ -401,6 +401,7 @@ SPS_RULES = [
     ('SPS MagicMissile.coldLight', r'MagicMissile\.coldLight\(\s*([\w.]+)\s*,\s*curUser\.pos\s*,', r'MagicMissile.boltFromChar(\1, MagicMissile.FROST, curUser.sprite,'),
     ('SPS wand onZap is public', r'protected(\s+void\s+onZap\s*\(\s*Ballistica)', r'public\1'),
     ('SPS wand fx is public', r'protected(\s+void\s+fx\s*\(\s*Ballistica\s+\w+\s*,\s*Callback)', r'public\1'),
+    ('Imp quest process renamed', r'Imp\.Quest\.process\(', 'Imp.Quest.oldProcess('),
     ('Magic Ling blue potion icon', r'\bItemSpriteSheet\.Icons\.POTION_BLUE\b', 'ItemSpriteSheet.Icons.POTION_DRGBREATH'),
     # Goblins PD (Shattered 0.3 base), static Level arrays are instance fields now
     ('Goblins, Level.adjacent and distance are instance methods', r'\bLevel\.(adjacent|distance)\(', r'Dungeon.level.\1('),

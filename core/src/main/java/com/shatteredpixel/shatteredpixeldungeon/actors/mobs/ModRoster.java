@@ -1016,6 +1016,24 @@ public class ModRoster {
 		add( "fellow", StfNPC.class, 1, 1, 99 );
 		add( "fellow", Xuyy.class, 1, 1, 99 );
 		add( "fellow", Zako.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.GooMini.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.CrystalMimicForChallenge.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.GoldenMimicForChallenge.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.MimicForChallenge.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.cave.BatH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.cave.BruteH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.cave.ShamanH.ControlShaman.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.cave.ShamanH.ElementalShaman.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.cave.ShamanH.TrickShaman.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.cave.SpinnerH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.ElementalH.FreezingElemental.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.ElementalH.BlazingElemental.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.ElementalH.LightningElemental.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.ElementalH.UncertaintyElemental.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.GolemH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.MonkH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.SeniorMonkH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.WarlockH.class, 1, 1, 99 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

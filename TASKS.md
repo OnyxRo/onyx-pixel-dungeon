@@ -313,3 +313,7 @@ No license on GitHub. Onyx said on 2026-11-15 to include them if the queue goes 
 
 Cannot be ported. Source deleted from GitHub (Sprouted PD, Rivals PD, the older Touhou PD, Carbonized PD) or never published (Loot Dungeon Shattered, Plugin, Origins, Statistics, Frog, Raid, Embers, Whisky, Final, both Yoruitaru Touhou mods).
 
+- [ ] Port Greedy PD (key `greedy`, 43 monsters, 55 items, 1 hero, 6 levels). Batched.
+  - [x] Batch 1, the first 15 monsters (2026-11-16). 18 roster entries, see PORTING.md. GooHard and the mod's Boss base are skipped.
+  - [ ] Batches 2 and 3, the other 28 monsters
+  - [ ] Its items, the MultiWielding hero and its six levels

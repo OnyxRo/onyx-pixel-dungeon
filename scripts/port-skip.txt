@@ -292,3 +292,5 @@ fellow:WndMagicianAbilities
 fellow:Icecream
 fellow:ROIcecream
 fellow:ROSmallRation
+greedy:GooHard
+greedy:Boss
