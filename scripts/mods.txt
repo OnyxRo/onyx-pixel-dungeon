@@ -93,3 +93,20 @@ hexagonal|https://github.com/dimsfromdergachy/hexagonal-pixel-dungeon|Hexagonal 
 pushpull|https://github.com/msler555/pushpull-pixel-dungeon-master|Pushpull PD|
 thief|https://github.com/hoto-mocha/thief-pixel-dungeon|Thief PD|
 prismatic|https://github.com/l-luna/prismatic-pixel-dungeon|Prismatic PD|
+smashed|https://github.com/lukasanda/smashedpixeldungeon|Smashed PD|
+flashcard|https://github.com/andersenj/flashcard-pixel-dungeon|Flashcard PD|
+fellow|https://github.com/xuyy21/fantong-pixel-dungeon|Fellow PD (fantong)|
+unist|https://github.com/mango-tree/unist-pixel-dungeon|UNIST PD|
+moonshine|https://github.com/juh9870/moonshine|Moonshine PD|
+lustrous|https://github.com/zrp200/lustrous-pixel-dungeon|Lustrous PD|
+hollow|https://github.com/quasistellar/hollowdungeon|Hollow Dungeon|
+daiduo|https://github.com/badcw/DaiduoDungeon|DaiDuo Dungeon|
+added|https://github.com/addedpd-dev/added-pixel-dungeon|Added PD|
+relic|https://github.com/0puny0/relicpixeldungeon|Relic PD|
+teller|https://github.com/1015561267/pixel_dungeon_of_teller|Teller's PD|
+souls|https://github.com/smujb/pixel-dungeon-souls|Pixel Dungeon Souls|
+star|https://github.com/invinciblestars/star-pixel-dungeon|Star PD|
+greedy|https://github.com/borgfield/greedy-pixel-dungeon|Greedy PD|
+custompd2|https://github.com/gmax1010gh-create/custompixeldungeon2|Custom PD 2|
+legendary|https://github.com/AND-12/legendary-pixel-dungeon-Official-|Legendary PD, check it is the same mod|
+roguenights|https://github.com/patriot-ball/ark_pd|Tomorrows RogueNights|
