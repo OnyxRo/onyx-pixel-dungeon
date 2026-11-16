@@ -1333,6 +1333,7 @@ public abstract class Mob extends Char {
 
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHero.onMobDie(this, cause); //bluearchive
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.beforeMobDies(this); //xun, Corpse Decay and Soul Caging
+		com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.ChallengedCurse.deathProcs(this, cause); //toocruelold, No Rest's Destabilizing and Zealot
 		super.die( cause );
 
 		if (!(this instanceof Wraith)

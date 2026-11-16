@@ -159,7 +159,8 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Try Powered PD in play. Turn on Powered Shops in Game modes, rob a shop and see the four golden guardians rise. Drink a beer and check the stumbling feels fair. Look for jellyfish in piranha pools from floor 4
 - [x] Port what the original Too Cruel PD has beyond Trials (key `toocruelold`, 9%). Done 2026-11-13. Nature Wands (basis wand, thermal, fluid and cycling tri wands) and Mirror of Rage (Mirror Wraith) as game modes. Zealot turned out to be a weapon curse. Blackjack, Dance Dance and Dynasties left out, see PORTING.md
 - [ ] Try Nature Wands and Mirror of Rage. Turn on Nature Wands in Game modes, find a basis wand, put it in the alchemy pot with two seeds (for example Firebloom and Icecap) and zap the tri wand. Turn on Mirror of Rage and see the wraiths rise
-- [ ] Port the original Too Cruel PD's better curses (Ain't No Rest For the Wicked, key `toocruelold`, 17 weapon curses in `items/weapon/curses/challenged`, Zealot the biggest) as a game mode
+- [x] Port the original Too Cruel PD's better curses (Ain't No Rest For the Wicked, key `toocruelold`, 17 weapon curses in `items/weapon/curses/challenged`, Zealot the biggest) as a game mode. Done 2026-11-15, the No Rest for the Wicked mode, see PORTING.md
+- [ ] Try No Rest for the Wicked. Turn it on in Game modes under Too Cruel Pixel Dungeon, then wear a cursed weapon (about a third of the weapons you find are cursed). Try a zealot weapon, kill something and watch the hero take over
 - [x] Port Chancel PD (key `chancel`, 9%). Done 2026-11-14. Gear only, its crab and cloud were already here from Trap Dungeon and its bow is a Huntress rework. Pavise, knobkerry, kpinga, two darts, four stones, four scrolls, four potions, ring of aptitude and more, see `docs/game-notes.md`
 - [ ] Try Chancel PD's gear. In the sandbox item list pick the pavise, the scroll of supernova, the potion of thunderstorm and the stone of linkage, and check each one does what its description says
 - [x] Port Arknights PD (key `arknights`, 8%). Done 2026-11-14. Its sixteen monsters, in the sandbox and the bestiary. The heroes, the guns (Exusiai's skills) and the Frost Nova story stay out, see `docs/game-notes.md`
@@ -228,7 +229,7 @@ Leftovers of mods already in
 - [x] Fix four Transformation sandbox boss floors (Prison new boss, Huntress boss, city boss, halls boss) that build TransformationRunBossLevel instead of their own level. Found by BossCrawlTest on 2026-11-13. Fixed 2026-11-15, the chooser now honours the asked for variant, normal runs still get the tower boss.
 - [x] Port Torment PD's Archer hero (key `torment`). See the item above in the Torment section.
 - [x] Port Arknights PD's Sarkaz centurion, the floor 5 boss (key `arknights`). See the item above in the Arknights section.
-- [ ] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.
+- [x] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.
 - [ ] Minecraft PD's retexture (key `minecraft`), the last piece of the 19 tiny mods task.
 
 New mods, smallest first

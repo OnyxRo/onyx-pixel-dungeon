@@ -261,6 +261,12 @@ abstract public class KindOfWeapon extends EquipableItem {
 	abstract public int max(int lvl);
 
 	public int damageRoll( Char owner ) {
+		//toocruelold, No Rest's Zealot always hits as hard as it can
+		if (this instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon && owner != null
+				&& ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon) this).getEnchant() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.ChallengedCurse
+				&& ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon) this).hasEnchant(com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.Zealot.class, owner)) {
+			return max();
+		}
 		if (owner instanceof Hero){
 			return Hero.heroDamageIntRange(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.minDamage(owner, this, min()), max()); //scorched, the Warsmith's hammer
 		} else {

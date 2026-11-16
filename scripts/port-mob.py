@@ -56,7 +56,8 @@ def wr(p, s): io.open(LP(p), 'w', encoding='utf-8', newline='').write(s)
 def run(cmd):
     with open(LOG, 'a') as f:
         f.write('\n$ ' + ' '.join(cmd) + '\n'); f.flush()
-        return subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT).returncode
+        e = dict(os.environ); e.setdefault('FASTJAVAC', '1')  # javac, not Gradle, 2026-11-15
+        return subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env=e).returncode
 
 import importlib.util
 _spec = importlib.util.spec_from_file_location('renames', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'renames.py'))

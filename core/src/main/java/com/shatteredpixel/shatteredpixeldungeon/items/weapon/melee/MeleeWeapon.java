@@ -439,11 +439,13 @@ public class MeleeWeapon extends Weapon {
 	@Override
 	public int min(int lvl) {
 		//Shittened PD's prefix changes the low end
+		int tier = this.tier + com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.ChallengedCurse.tierBonus(enchantment); //toocruelold, No Rest's Legendary
 		return (int) Math.floor((tier + lvl) * (1f + prefix.min()));
 	}
 
 	@Override
 	public int max(int lvl) {
+		int tier = this.tier + com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.ChallengedCurse.tierBonus(enchantment); //toocruelold, No Rest's Legendary
 		int base = 5*(tier+1) +    //base
 				lvl*(tier+1);   //level scaling
 		int result = damageMultiplier == 1f ? base : Math.max(1, Math.round(base*damageMultiplier));

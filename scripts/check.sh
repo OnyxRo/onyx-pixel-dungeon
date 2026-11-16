@@ -106,6 +106,11 @@ run "TooCruelTest" TooCruelTest; rc=$?
 tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|INFO mode|SUMMARY toocruel)" | tail -14 | sed 's/^/  /'
 [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
 
+#toocruelold, No Rest for the Wicked, each of its 17 weapon curses rolled, swung at monsters, a kill, save and reload. Runs in --quick too
+run "NoRestCursesTest" NoRestCursesTest; rc=$?
+tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|INFO curse|SUMMARY norest)" | tail -12 | sed 's/^/  /'
+[ $rc -eq 0 ] && say "  passed" || { say "  FAILED"; FAIL=1; }
+
 #Shittened PD item skins, every skin's picture, strings and save, the paint rules and the journal. Runs in --quick too
 run "SkinPaintTest" SkinPaintTest; rc=$?
 tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|info skins|SUMMARY skins)" | tail -10 | sed 's/^/  /'

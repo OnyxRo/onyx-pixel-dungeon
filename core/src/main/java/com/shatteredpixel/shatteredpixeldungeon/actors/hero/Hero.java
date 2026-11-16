@@ -492,6 +492,7 @@ public class Hero extends Char {
 		strBonus += ScorchedAlchemist.strBonus(this); //scorched, Hydraulic Piston
 		strBonus += ScorchedElementalist.strBonus(this); //scorched, Ember Blood
 		strBonus += com.shatteredpixel.shatteredpixeldungeon.MusicImplant.strBonus(this); //musicimplant
+		strBonus += com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.strBonus(this); //toocruelold, No Rest's Legendary
 
 		//Matt Edition, Sin of Envy
 		if (Dungeon.isSinActive(com.shatteredpixel.shatteredpixeldungeon.Sins.ENVY) && belongings.totalItemsCount() <= 15) {
@@ -1606,6 +1607,9 @@ public class Hero extends Char {
 			return false;
 		}
 		
+		//toocruelold, No Rest's Possessed and Zealot choose actions for the hero
+		if (com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.heroAct(this)) return false;
+
 		boolean actResult;
 		if (curAction == null) {
 			
@@ -2325,7 +2329,7 @@ public class Hero extends Char {
 	
 	private boolean actAttack( HeroAction.Attack action ) {
 
-		attackTarget = action.target;
+		attackTarget = com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.switchEnemy(this, action.target); //toocruelold, No Rest's Erratic
 
 		//Pixel Dungeon Reforged Randomizer, with Partial Resistance a charmed hero can still strike the succubus
 		if (isCharmedBy(attackTarget) && !(attackTarget instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus
@@ -3006,6 +3010,7 @@ public class Hero extends Char {
 	}
 	
 	public boolean handle( int cell ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.outOfControl( this )) return false; //toocruelold, Zealot
 		cell = FinalLevel.aimAt( cell );
 		
 		if (cell == -1) {

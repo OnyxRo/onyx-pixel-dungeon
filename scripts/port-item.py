@@ -64,7 +64,7 @@ def wr(p, s): io.open(LP(p), 'w', encoding='utf-8', newline='').write(s)
 def run(cmd, env=None):
     with open(LOG, 'a') as f:
         f.write('\n$ ' + ' '.join(cmd) + '\n'); f.flush()
-        e = dict(os.environ); e.update(env or {})
+        e = dict(os.environ); e.setdefault('FASTJAVAC', '1'); e.update(env or {})  # javac, not Gradle, 2026-11-15
         return subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env=e).returncode
 
 import importlib.util

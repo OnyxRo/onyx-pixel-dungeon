@@ -269,6 +269,7 @@ abstract public class MissileWeapon extends Weapon {
 	
 	@Override
 	public int throwPos(Hero user, int dst) {
+		dst = com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.throwPos(this, user, dst); //toocruelold, No Rest's Erratic
 
 		int projecting = 0;
 		if (hasEnchant(Projecting.class, user)){

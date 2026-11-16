@@ -1646,6 +1646,7 @@ public abstract class Char extends Actor {
 			timeScale *= buff( Chill.class ).speedFactor();
 		}
 		timeScale *= com.shatteredpixel.shatteredpixeldungeon.ExpandedPD.timeFactor(this); //expanded, swarm poison fever
+		timeScale *= com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.timeScale(this); //toocruelold, No Rest's Timebending
 		if (buff( Speed.class ) != null) {
 			timeScale *= 2.0f;
 		}

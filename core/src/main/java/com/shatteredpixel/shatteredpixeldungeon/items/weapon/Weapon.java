@@ -385,6 +385,7 @@ abstract public class Weapon extends KindOfWeapon {
 		if (modify == Modification.PNEUMATICS) ACC *= 1.25f; //xun
 		if (owner == com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.toolWeaponMod(this, Modification.PNEUMATICS)) ACC *= 1.25f; //xun, Multi Modify
 		ACC *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.favoriteWork(owner, modify != null); //xun
+		if (com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.neverHits(this, owner)) return 0; //toocruelold, No Rest's Wayward
 		return encumbrance > 0 ? (float)(ACC / Math.pow( 1.5, encumbrance )) : ACC;
 	}
 	
@@ -392,7 +393,8 @@ abstract public class Weapon extends KindOfWeapon {
 	public float delayFactor( Char owner ) {
 		float xunMod = modify == Modification.BATTLE_MODULE ? 1.25f : modify == Modification.PNEUMATICS ? 0.625f : 1f; //xun
 		if (owner == com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.toolWeaponMod(this, Modification.PNEUMATICS)) xunMod *= 0.625f; //xun, Multi Modify
-		return xunMod * baseDelay(owner) * (1f/speedMultiplier(owner));
+		return xunMod * baseDelay(owner) * (1f/speedMultiplier(owner))
+				* com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.delayFactor(this, owner); //toocruelold, No Rest's Erratic
 	}
 
 	protected float baseDelay( Char owner ){
@@ -476,7 +478,8 @@ abstract public class Weapon extends KindOfWeapon {
 	@Override
 	public int buffedLvl() {
 		return com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RearrangedWeapons.enhancedLevel(this, super.buffedLvl())
-				+ com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.curseBonus(cursed || hasCurseEnchant()); //scorched, Enhanced Curse
+				+ com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.curseBonus(cursed || hasCurseEnchant()) //scorched, Enhanced Curse
+				+ com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.ChallengedCurse.levelBonus(enchantment); //toocruelold, No Rest's Universal
 	}
 
 	@Override
@@ -613,7 +616,11 @@ abstract public class Weapon extends KindOfWeapon {
 	
 	public Weapon enchant( Enchantment ench ) {
 		if (ench == null || !ench.curse()) curseInfusionBonus = false;
+		//toocruelold, No Rest curses that keep a buff on the hero swap it when the enchantment changes
+		boolean worn = Dungeon.hero != null && Dungeon.hero.belongings != null && isEquipped(Dungeon.hero);
+		if (worn && enchantment != ench) com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.deactivate(enchantment, Dungeon.hero);
 		enchantment = ench;
+		if (worn) com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.activate(enchantment, Dungeon.hero);
 		updateQuickslot();
 		if (ench != null && isIdentified() && Dungeon.hero != null
 				&& Dungeon.hero.isAlive() && Dungeon.hero.belongings.contains(this)){
@@ -652,6 +659,9 @@ abstract public class Weapon extends KindOfWeapon {
 				&& ((Hero) owner).belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfKing.class).enchantment.getClass() == type
 				&& ((Hero) owner).belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfKing.class).isEquipped((Hero) owner)){
 			return true;
+		} else if (enchantment instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.Universal
+				&& type != com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.Universal.class) {
+			return ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.Universal) enchantment).hasEnchant(type, owner); //toocruelold
 		} else if (enchantment != null) {
 			return enchantment.getClass() == type
 					|| (enchantment instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.DoubleEnchant
@@ -705,6 +715,24 @@ abstract public class Weapon extends KindOfWeapon {
 	//from Transformation PD
 	public Enchantment getEnchant(){
 		return enchantment;
+	}
+
+	//toocruelold, the enchantment of this type, also from inside No Rest's Universal
+	@SuppressWarnings("unchecked")
+	public <T extends Enchantment> T getEnchant( Class<? extends T> type ){
+		if (enchantment instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.Universal
+				&& type != com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.Universal.class) {
+			return ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged.Universal) enchantment).getEnchant(type);
+		}
+		if (enchantment != null && enchantment.getClass() == type) return (T) enchantment;
+		return null;
+	}
+
+	//toocruelold, the No Rest curses that keep a buff on whoever holds the weapon
+	@Override
+	public void activate( Char ch ) {
+		super.activate( ch );
+		com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.activate( enchantment, ch );
 	}
 
 	public static abstract class Enchantment implements Bundlable {
@@ -908,6 +936,8 @@ abstract public class Weapon extends KindOfWeapon {
 
 		@SuppressWarnings("unchecked")
 		public static Enchantment randomCurse( Class<? extends Enchantment> ... toIgnore ){
+			//toocruelold, Ain't No Rest For the Wicked
+			if (com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.noRest()) return com.shatteredpixel.shatteredpixeldungeon.TooCruelOld.randomCurse(Arrays.asList(toIgnore));
 			ArrayList<Class<?>> enchants = new ArrayList<>(Arrays.asList(curses));
 			enchants.removeAll(Arrays.asList(toIgnore));
 			if (com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) enchants.removeIf(c -> !com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.isOriginal(c)); //a copy from GitHub, see ModsUnlock
