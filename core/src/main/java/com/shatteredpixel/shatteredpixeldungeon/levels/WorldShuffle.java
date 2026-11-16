@@ -661,7 +661,9 @@ public class WorldShuffle {
 		}
 		if (world >= 0 && world < LOGOS.length && TRANSFORMATION.equals(LOGOS[world])) {
 			Level[] run = modBossVariants( world, depth );
-			return run.length == 0 ? null : run[0];
+			//normal runs get the tower boss, the boss crawl and the tour ask for the mod's own floor by variant
+			if (run.length == 0) return null;
+			return run[forcedVariant >= 0 ? forcedVariant % run.length : 0];
 		}
 		//reremixed, Re-Remixed Dungeon's boss arenas for the three alternate regions that Combusted's worlds come from
 		if (world >= 0 && world < WORLDS.length) {

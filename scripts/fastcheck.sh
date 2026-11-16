@@ -9,7 +9,7 @@ SEP=":"; W() { printf '%s' "$1"; }
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) SEP=";"; W() { cygpath -w "$1"; } ;; esac
 KIND="$1"; shift
 JARS=""
-while IFS= read -r j; do JARS="$JARS$(W "$j")${SEP}"; done < <(find ~/.gradle/caches/modules-2/files-2.1 -name '*.jar' ! -name '*sources*' 2>/dev/null | grep -v -F 1.9.10)
+while IFS= read -r j; do JARS="$JARS$(W "$j")${SEP}"; done < <(bash scripts/cache-jars.sh)
 CP="$(W "$ROOT/build/fast")${SEP}${JARS}"
 cpargs() { printf '%s\n' '-cp' "\"$(printf '%s' "$2" | sed 's/\\/\\\\/g')\"" > "$1"; }
 LOG="$ROOT/build/fastcheck.log"; : > "$LOG"

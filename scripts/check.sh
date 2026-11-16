@@ -41,7 +41,7 @@ if [ -n "${FAST:-}" ]; then
   bash scripts/fastjavac.sh > build/fast.log 2>&1
   grep -q "error:" build/fast.log && { say "compile FAILED, see build/fast.log"; grep -m8 "error:" -A2 build/fast.log; exit 1; }
   JARS=""
-  while IFS= read -r j; do JARS="$JARS$(W "$j")${SEP}"; done < <(find ~/.gradle/caches/modules-2/files-2.1 -name '*.jar' ! -name '*sources*' 2>/dev/null | grep -v -F 1.9.10)
+  while IFS= read -r j; do JARS="$JARS$(W "$j")${SEP}"; done < <(bash scripts/cache-jars.sh)
   CP="$(W "$ROOT/build/fast")${SEP}${JARS}"
   ASSETS="$ROOT/core/src/main/assets"
 elif [ -n "${SHATTERED_JAR:-}" ]; then
@@ -52,7 +52,7 @@ else
   ./gradlew.bat --console=plain -q core:compileJava >> "$LOG" 2>&1 || ./gradlew --console=plain -q core:compileJava >> "$LOG" 2>&1 \
     || { say "compile FAILED, see build/check.log"; grep -m8 "error:" -A2 "$LOG"; exit 1; }
   JARS=""
-  while IFS= read -r j; do JARS="$JARS$(W "$j")${SEP}"; done < <(find ~/.gradle/caches/modules-2/files-2.1 -name '*.jar' ! -name '*sources*' 2>/dev/null)
+  while IFS= read -r j; do JARS="$JARS$(W "$j")${SEP}"; done < <(bash scripts/cache-jars.sh)
   CP="$(W "$ROOT/core/build/classes/java/main")${SEP}$(W "$ROOT/SPD-classes/build/classes/java/main")${SEP}${JARS}"
   ASSETS="$ROOT/core/src/main/assets"
 fi

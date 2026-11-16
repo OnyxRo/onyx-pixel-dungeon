@@ -222,7 +222,7 @@ Every Shattered mod left on Dominowood371's public mod list (github.com/Dominowo
 
 Leftovers of mods already in
 
-- [ ] Fix four Transformation sandbox boss floors (Prison new boss, Huntress boss, city boss, halls boss) that build TransformationRunBossLevel instead of their own level. Found by BossCrawlTest on 2026-11-13.
+- [x] Fix four Transformation sandbox boss floors (Prison new boss, Huntress boss, city boss, halls boss) that build TransformationRunBossLevel instead of their own level. Found by BossCrawlTest on 2026-11-13. Fixed 2026-11-15, the chooser now honours the asked for variant, normal runs still get the tower boss.
 - [ ] Port Torment PD's Archer hero (key `torment`). See the item above in the Torment section.
 - [ ] Port Arknights PD's Sarkaz centurion, the floor 5 boss (key `arknights`). See the item above in the Arknights section.
 - [ ] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.

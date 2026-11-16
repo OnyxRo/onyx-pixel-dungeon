@@ -8,7 +8,7 @@ cd "$ROOT"
 SEP=":"; W() { printf '%s' "$1"; }
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) SEP=";"; W() { cygpath -w "$1"; } ;; esac
 JARS=""
-while IFS= read -r j; do JARS="$JARS$(W "$j")${SEP}"; done < <(find ~/.gradle/caches/modules-2/files-2.1 -name '*.jar' ! -name '*sources*' 2>/dev/null | grep -v -F 1.9.10)
+while IFS= read -r j; do JARS="$JARS$(W "$j")${SEP}"; done < <(bash scripts/cache-jars.sh)
 # scripts/fastjavac.sh File.java ...  recompiles only those files into build/fast against the last full build,
 # seconds instead of minutes, for a one line fix before FAST=1 scripts/test-one.sh (2026-11-14, Scorched Troll)
 if [ $# -gt 0 ] && [ -d build/fast ] && [ -f build/fast-cp.args ]; then
