@@ -508,6 +508,11 @@ public abstract class Char extends Actor {
 						&& !Dungeon.level.adjacent(h.pos, enemy.pos)){
 					dr = 0;
 				}
+				//shutter, phantastical arrows ignore armor a third of the time at range
+				if (h.belongings.attackingWeapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.PhantasticalBow.PhantasticalArrow
+						&& !Dungeon.level.adjacent(h.pos, enemy.pos) && Random.Float() <= 0.33f){
+					dr = 0;
+				}
 
 				if (h.buff(MonkEnergy.MonkAbility.UnarmedAbilityTracker.class) != null){
 					dr = 0;
@@ -777,6 +782,7 @@ public abstract class Char extends Actor {
 		} else if (!Char.hasProp(enemy, Property.OBJECT)) {
 
 			if (enemy instanceof Hero) com.shatteredpixel.shatteredpixeldungeon.actors.hero.RearrangedRework.onHeroDodged((Hero) enemy); //rearranged
+			Buff.detach(this, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.BurntPan.BurntPanTracker.class); //shutter, a miss ends the burnt pan streak
 			com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHero.onDodge(enemy); //bluearchive
 
 			if (enemy.sprite != null){

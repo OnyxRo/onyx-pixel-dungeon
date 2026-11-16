@@ -88,3 +88,4 @@ girlsfrontline|https://github.com/Sharku2011/GirlsFrontline-pixel-dungeon|Girls 
 shorter|https://github.com/trashboxbobylev/shorter-pixel-dungeon|Shorter PD, a game mode|3.2.2
 spdnet|https://github.com/saqfish/spdnet|SPDNet, online multiplayer, nothing offline to port|3.0.2
 rescue|https://github.com/bcasiello/pixel-dungeon-rescue|Pixel Dungeon Rescue|
+shutter|https://github.com/trashboxbobylev/shutter-pixel-dungeon|Shutter PD|

@@ -492,6 +492,11 @@ public class ItemSpriteSheet {
 	public static final int DOGSTICK = xy(4, 60);
 	public static final int FISHSKELETON = xy(5, 60);
 	public static final int WOODEN_BOOMERANG = MOD_ITEMS+1;
+	public static final int ADVRAPIER = xy(8, 80);
+	public static final int BETTER_PICKAXE = xy(9, 80);
+	public static final int PAN = xy(10, 80);
+	public static final int PHAN_ARROW = xy(11, 80);
+	public static final int PHAN_BOW = xy(12, 80);
 	public static final int ARMOR_SR_CLERIC = xy(6, 80);
 	public static final int ARMOR_TM_ARCHER = xy(7, 80); //torment
 	public static final int ARTIFACT_CARPET = xy(3, 80);
@@ -1827,6 +1832,11 @@ public class ItemSpriteSheet {
 		assignItemRect(DOGSTICK, 11, 15);
 		assignItemRect(FISHSKELETON, 16, 16);
 		assignItemRect(WOODEN_BOOMERANG, 12, 12);
+		assignItemRect(ADVRAPIER, 15, 16);
+		assignItemRect(BETTER_PICKAXE, 16, 16);
+		assignItemRect(PAN, 14, 14);
+		assignItemRect(PHAN_ARROW, 11, 11);
+		assignItemRect(PHAN_BOW, 16, 16);
 		assignItemRect(ARMOR_SR_CLERIC, 15, 15);
 		assignItemRect(ARMOR_TM_ARCHER, 14, 12);
 		assignItemRect(ARTIFACT_CARPET, 11, 14);

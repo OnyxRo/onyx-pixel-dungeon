@@ -239,7 +239,8 @@ New mods, smallest first
 - [x] SPDNet (saqfish/spdnet, 1%). Online multiplayer, port only what works offline. Nothing to port, every addition needs the server (2026-11-15, see PORTING.md).
 - [x] Pixel Dungeon Rescue (bcasiello/pixel-dungeon-rescue, 1%). A reskin of Shattered 1.1 for young children. Its two rule changes are game modes, Bashable Bookshelves and Rescue Supplies (2026-11-15, see PORTING.md).
 - [ ] Try the Rescue modes. On hero select open Game modes, pick Pixel Dungeon Rescue and switch on Bashable Bookshelves and Rescue Supplies. Tap a bookshelf next to the hero to knock it down. Tell Claude if the extra food and healing feel like too much.
-- [ ] Shutter PD (trashboxbobylev/shutter-pixel-dungeon, 1%)
+- [x] Shutter PD (trashboxbobylev/shutter-pixel-dungeon, 1%). Advanced rapier, burnt pan, phantastical bow, pickaxe+ and the blocking enchantment. Its rebalance rules and Knightresque hero were left out (2026-11-15, see PORTING.md).
+- [ ] Try the Shutter weapons. In the sandbox spawn an advanced rapier, a burnt pan and a phantastical bow and fight a few monsters. Hit four times in a row with the pan to see the damage build up. Tell Claude if any of them feel too strong.
 - [ ] Hexagonal PD (dimsfromdergachy/hexagonal-pixel-dungeon, 1%)
 - [ ] Pushpull PD (msler555/pushpull-pixel-dungeon-master, 1%)
 - [ ] Thief PD (hoto-mocha/thief-pixel-dungeon, 2%)

@@ -768,7 +768,9 @@ abstract public class Weapon extends KindOfWeapon {
 				//Elektrocheckers PD
 				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Corroding.class,
 				//xun, Xun's PD
-				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Alienating.class
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Alienating.class,
+				//shutter, Shutter PD
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.BetterBlocking.class
 		};
 
 		public static final float[] typeChances = new float[]{

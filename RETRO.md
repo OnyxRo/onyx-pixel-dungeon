@@ -318,3 +318,6 @@ About 40 tool calls. A grep -rn from the repo root ran for minutes (mod sources 
 
 ## 2026-11-15 Pixel Dungeon Rescue
 About 40 tool calls. mod-report found no content because the mod is a reskin, comparing file lists with the matching shattered-1.1.1 source and diffing a few core files (Level, Hero, Terrain, Generator) found its two rule changes in minutes. A grep over the whole repo for strings timed out again, search core/src/main only.
+
+## 2026-11-15 Shutter PD
+About 45 tool calls. A headless test of an enchantment failed because the test upgraded the weapon to +30 after enchanting it, and high upgrades can strip enchantments. Enchant after upgrading in tests. Noted in lessons.md.

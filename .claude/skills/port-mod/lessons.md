@@ -461,3 +461,9 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - `Char.buff(Class)` matches the exact class in 4.0.2, so `buff(ChampionEnemy.class)` or any abstract parent is always null. Use `buffs(Parent.class)` (Ech PD, 2026-11-15).
 - A mod built from edits inside Shattered's classes often has a changelog of its own in `ui/changelist`. Grep the mod's name there first, it lists every rule change faster than reading the mindiff (Ech PD, 2026-11-15).
 - Picking up a stalled batch (2026-11-15, Ech Adventurer). Run `scripts/fastjavac.sh` and `FAST=1 scripts/test-one.sh <its test>` on the uncommitted work before reading any of it. If both pass, review only the diff of hooks and the strings, then finish the docs and commit.
+
+## Added after Shutter PD (2026-11-15)
+
+- In a test, enchant a weapon after upgrading it. `upgrade(30)` on an enchanted weapon can strip the enchantment and the test then finds no effect.
+- An enchantment that calls `weapon.proc` for extra targets can call itself again. Guard it with a static flag (see `BetterBlocking.inRays`).
+- A mod whose commits are mostly rule tweaks still lists its new items in mod-report. `git log --author=<name>` on a full clone (`git fetch --unshallow`) gives the change list in one screen.

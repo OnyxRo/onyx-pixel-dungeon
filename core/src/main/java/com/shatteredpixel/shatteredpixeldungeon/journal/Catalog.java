@@ -1730,6 +1730,13 @@ public enum Catalog {
 		STONES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfDoubleEnchantment.class);
 		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfAntiMagic.class);
 
+		//items ported from Shutter PD
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AdvancedRapier.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.BurntPan.class);
+		MISC_EQUIPMENT.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.PhantasticalBow.class);
+		ENCHANTMENTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.BetterBlocking.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.quest.BetterPickaxe.class);
+
 
 
 	}

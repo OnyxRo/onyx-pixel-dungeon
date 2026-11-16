@@ -297,6 +297,7 @@ public class SpiritBow extends Weapon {
 
 	@Override
 	public int level() {
+		if (this instanceof PhantasticalBow) return super.level(); //shutter, upgraded by hand like other weapons
 		int level = Dungeon.hero == null ? 0 : Dungeon.hero.lvl/5;
 		if (curseInfusionBonus) level += 1 + level/6;
 		return level;

@@ -282,6 +282,18 @@ public class ShopRoom extends SpecialRoom {
 			itemsToSpawn.add(bag);
 		}
 
+		//shutter, a hero who kept the blacksmith's pickaxe can buy a better one
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()
+				&& Dungeon.hero.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.quest.Pickaxe.class) != null
+				&& !(Dungeon.hero.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.quest.Pickaxe.class) instanceof com.shatteredpixel.shatteredpixeldungeon.items.quest.BetterPickaxe)){
+			com.shatteredpixel.shatteredpixeldungeon.items.quest.BetterPickaxe pick = new com.shatteredpixel.shatteredpixeldungeon.items.quest.BetterPickaxe();
+			pick.enchant(null);
+			pick.cursed = false;
+			pick.level(0);
+			pick.identify(false);
+			itemsToSpawn.add(pick);
+		}
+
 		itemsToSpawn.add( new PotionOfHealing() );
 		itemsToSpawn.add( Generator.randomUsingDefaults( Generator.Category.POTION ) );
 		itemsToSpawn.add( Generator.randomUsingDefaults( Generator.Category.POTION ) );

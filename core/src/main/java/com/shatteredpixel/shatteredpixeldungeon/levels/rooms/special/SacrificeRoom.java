@@ -83,6 +83,17 @@ public class SacrificeRoom extends SpecialRoom {
 
 	public static Item prize( Level level ) {
 
+		//shutter, a third of the time the prize is one of Shutter PD's sacrifice weapons, uncursed and upgraded with the region
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked() && Random.Float() < 0.33f){
+			Weapon special = Random.Int(2) == 0
+					? new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.BurntPan()
+					: new com.shatteredpixel.shatteredpixeldungeon.items.weapon.PhantasticalBow();
+			if (!Challenges.isItemBlocked(special)){
+				special.upgrade(Dungeon.depth/5);
+				return special;
+			}
+		}
+
 		//1 floor set higher than normal
 		Weapon prize = Generator.randomWeapon( (Dungeon.depth / 5) + 1);
 
