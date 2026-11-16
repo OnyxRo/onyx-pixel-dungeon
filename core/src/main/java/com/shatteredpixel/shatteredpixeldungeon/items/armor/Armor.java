@@ -1080,7 +1080,9 @@ public class Armor extends EquipableItem {
 				//xun, Xun's PD
 				com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Vengeance.class,
 				//expanded
-				com.shatteredpixel.shatteredpixeldungeon.expanded.items.armor.glyphs.Vitality.class };
+				com.shatteredpixel.shatteredpixeldungeon.expanded.items.armor.glyphs.Vitality.class,
+				//lustrous, Lustrous PD
+				com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.HolyProvidence.class };
 
 		public static final float[] typeChances = new float[]{
 				50, //12.5% each
@@ -1095,7 +1097,9 @@ public class Armor extends EquipableItem {
 				//Lovecraft PD
 				com.shatteredpixel.shatteredpixeldungeon.items.armor.curses.Clumsy.class,
 				//xun, Xun's PD
-				com.shatteredpixel.shatteredpixeldungeon.items.armor.curses.Dizziness.class
+				com.shatteredpixel.shatteredpixeldungeon.items.armor.curses.Dizziness.class,
+				//lustrous, Lustrous PD
+				com.shatteredpixel.shatteredpixeldungeon.items.armor.curses.Volatility.class
 		};
 		
 		public abstract int proc( Armor armor, Char attacker, Char defender, int damage );

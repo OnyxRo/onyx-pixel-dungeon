@@ -498,9 +498,11 @@ public class Generator {
 					Cudgel.class,
 					Warpick.class, //from Devoted Pixel Dungeon,
 					//xun, Xun's PD
-					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Fork.class
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Fork.class,
+					//lustrous, Lustrous PD
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Cord.class
 			};
-			WEP_T1.defaultProbs = new float[]{ 2, 0, 2, 2, 2, 2, 2, 1 };
+			WEP_T1.defaultProbs = new float[]{ 2, 0, 2, 2, 2, 2, 2, 1, 1 };
 			WEP_T1.probs = WEP_T1.defaultProbs.clone();
 			
 			WEP_T2.classes = new Class<?>[]{
