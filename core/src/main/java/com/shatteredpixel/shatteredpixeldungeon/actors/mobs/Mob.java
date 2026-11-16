@@ -1468,6 +1468,13 @@ public abstract class Mob extends Char {
 		//rearranged, the pink gem trinket
 		com.shatteredpixel.shatteredpixeldungeon.items.trinkets.PinkGem.drop(this);
 
+		//Fellow PD, some of its monsters drop a food item as well as their usual loot
+		if (food != null && !com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()
+				&& Random.Float() < foodChance()) {
+			Item fellowFood = createFood();
+			if (fellowFood != null) Dungeon.level.drop(fellowFood, pos).sprite.drop();
+		}
+
 		//soul eater talent
 		if (buff(SoulMark.class) != null &&
 				Random.Int(10) < Dungeon.hero.pointsInTalent(Talent.SOUL_EATER)){
@@ -1476,6 +1483,25 @@ public abstract class Mob extends Char {
 
 	}
 	
+	//Fellow PD's food drops. The mod multiplied the chance by 20 for its chief hero, who is not
+	//ported, so the plain chance is what every hero sees.
+	protected Object food = null;
+	protected float foodChance = 0;
+
+	public float foodChance(){
+		return foodChance * 0.05f;
+	}
+
+	public Item createFood(){
+		if (food instanceof Generator.Category) {
+			return Generator.random( (Generator.Category)food );
+		} else if (food instanceof Item) {
+			return (Item)food;
+		} else {
+			return null;
+		}
+	}
+
 	protected Object loot = null;
 	//Sandbox PD, the gold digger trap takes a monster's gold
 	public Object sandboxPDLoot() { return loot; }

@@ -1368,3 +1368,39 @@ monsters came across, its own systems did not.
   quest trade window. All six are in `port-skip.txt` scoped to `hollow`.
 - **Not done.** The mod's six worlds. They need their own pass, and until one exists nothing adds
   Hollow's monsters to a floor's spawn table, so they are bestiary and sandbox only for now.
+
+## Fellow PD (2026-11-16, key `fellow`, batch 1 of several)
+
+Repo `~/mod-sources/fellow` (xuyy21, Shattered 2.5.4 base), a Chinese mod about food. Batch 1 took
+its monsters and the first handful of its items. The mod has 64 items in all, so most of the food
+is still to come.
+
+- **Monsters.** The armed skeleton, the hell chomper, the fungal man and the treant, all four in
+  `ModRoster` under the key `fellow`. The mod's Mandrake was dropped, Deep PD's Mandrake is already
+  in the game under the same class name.
+- **NPCs.** Momiji the food merchant, Old Doge, Ling, Small Leaf, Yanmu and the staff NPC. They are
+  the mod's authors and friends, standing in the dungeon with something to say.
+- **Items.** The paw with rings (an artifact that grants wishes for rings), the dungeon barbecue,
+  the bat corpse and the big eyeball, plus the food their recipes and the monsters need, which came
+  along as dependencies: fellow cola, the crystal heart, the big meat stick, the dungeon mushroom,
+  the pine cone, the dungeon salad, the small fry soup, the mystery bone and the pursuing spear.
+  The buffs potion addiction, food empowerment and pursued came with them.
+- **Its food drops.** The mod added `food` and `foodChance` to `Mob`, a second drop beside the
+  normal loot. Both are now in our `Mob`, gated with `ModsUnlock.locked()`. The mod multiplied the
+  chance by twenty for its chief hero, who is not ported, so every hero sees the plain chance.
+- **Its text is Chinese only.** The mod's English bundles hold nothing but Shattered's own strings,
+  everything it wrote is in `items_zh.properties` and `actors_zh.properties`. The new tool
+  `scripts/mod-lang-strings.py` pulls those lines under our keys and puts the translation back, and
+  all 105 lines were translated for this batch.
+- The mod's icon is in `assets/interfaces/mods/fellow.png`, from its Android launcher icon, and its
+  effects sheet is `assets/effects/fellow_effects.png` for the treant's vines.
+- **Left out.** Both of its hero classes, the chief and the magician, and with them the ability
+  `Feast`, the buff `Magic_mark`, the ally `MagicianImage` and `WndMagicianAbilities`, all four in
+  `port-skip.txt` scoped to `fellow`. Its `CRAZY_PLANT` challenge, so the chomper, the fungal man
+  and the treant behave as they do without it. Its talents, so the barbecue and salad recipes are
+  open to every hero instead of being locked behind the chief. Flashbang, shock bomb and berry cake
+  were already in the game from other mods.
+- **Not done.** The other 50 or so items (the cooking chain, the recipe books, the ring of skill,
+  the food bag, the goo stylus and the rest), its two hero classes, its challenge and its change
+  log screens. Nothing spawns Fellow's monsters in a normal run yet, they are bestiary and sandbox
+  only.

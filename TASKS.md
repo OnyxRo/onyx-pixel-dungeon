@@ -253,7 +253,12 @@ New mods, smallest first
 - [x] Smashed PD (lukasanda/smashedpixeldungeon, 3%). Done 2026-11-16 as the Smashed Souls game mode, the soul stone, the wallet that outlives a run and the soul shop with its four abilities. Four of its five items were things Shattered itself grew later and were left out (see PORTING.md).
 - [ ] Try Smashed Souls. On hero select open Game modes, pick Smashed Pixel Dungeon and switch on Smashed Souls, then open the Soul shop button. Souls drop from about one monster death in a hundred, so the shop is a long game. Tell Claude if that rate is too slow to bother with.
 - [ ] Flashcard PD (andersenj/flashcard-pixel-dungeon, 4%)
-- [ ] Fellow PD (xuyy21/fantong-pixel-dungeon, 4%)
+- [ ] Fellow PD (xuyy21/fantong-pixel-dungeon, 4%). Batch 1 done 2026-11-16, its four monsters
+  (armed skeleton, hell chomper, fungal man, treant), its six NPCs (Momiji, Old Doge, Ling, Small
+  Leaf, Yanmu, staff), the paw with rings, the dungeon barbecue, the bat corpse, the big eyeball
+  and the food that came with them, plus the buffs potion addiction, food empowerment and pursued.
+  Still to do, about 50 more items (cooking, recipe books, ring of skill, food bag, goo stylus),
+  its two hero classes and its challenge.
 - [ ] UNIST PD (mango-tree/unist-pixel-dungeon, 5%)
 - [x] Moonshine PD (juh9870/moonshine, 5%). Done 2026-11-16. Seven guns with bullets and attachments, three effect wands with their gases, the cast net, balls of steel and throwing club. Its test hero, its test level and its aiming rewrite were left out (see PORTING.md).
 - [ ] Decide whether Moonshine's guns should drop in normal runs. The mod never put them in a loot table, it only handed them to a test hero, so right now they are in the journal catalog and the sandbox only. Try a gun from the sandbox item list first (take a bullet stack too, and a barrel and a lock), then tell Claude which tiers they should drop at, or that they should stay sandbox only.

@@ -1786,6 +1786,12 @@ public enum Catalog {
 
 		//items ported from Hollow Dungeon
 
+		//items ported from Fellow PD (fantong)
+		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.PawWithRings.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.BBQ.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.BatBody.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.BigEye.class);
+
 
 
 

@@ -39,7 +39,9 @@ public class Effects {
 		GUNSHOT,
 		DARK_HOOK, //Transformation PD
 		//rearranged, drawn from Re-ARranged PD's own effects sheet
-		VINE_ROPE, THUNDERBOLT, GREEN_RAY, YELLOW_RAY, SUPERNOVA_RAY
+		VINE_ROPE, THUNDERBOLT, GREEN_RAY, YELLOW_RAY, SUPERNOVA_RAY,
+		//fellow, the treant's vines, drawn from Fellow PD's own effects sheet
+		VINES
 	}
 
 	public static Image get( Type type ) {
@@ -55,6 +57,10 @@ public class Effects {
 					case SUPERNOVA_RAY: default: ra.frame(ra.texture.uvRect(16, 62, 32, 70)); break;
 				}
 				return ra;
+			case VINES:
+				Image ft = new Image( Assets.Effects.FT_EFFECTS );
+				ft.frame(ft.texture.uvRect(11, 22, 16, 28));
+				return ft;
 			default:
 				break;
 		}

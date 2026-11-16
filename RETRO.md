@@ -444,3 +444,17 @@ tool does pay, but not in the way the bench measures.
   paths. Both now also look in `core/src` and `android/assets`. Writing seven gun descriptions by
   hand before noticing the mod had its own cost another 15 minutes. When a port lands with no text,
   find the mod's `items.properties` with `find` before writing a word.
+
+## 2026-11-16, Fellow PD batch 1
+
+- Fellow's English bundles hold only Shattered's own text, everything it wrote is in `_zh`. Both
+  `port-strings.py` and `auto-port.py` call that "no text in the mod" and write placeholders, so a
+  port lands looking finished with no description anywhere. Fixed: `scripts/mod-lang-strings.py
+  extract <key> zh out.txt <prefixes>` pulls the mod's own lines under our keys and `apply` puts
+  the translation back, replacing placeholders and appending what is missing. Use it for any mod
+  whose new text is in one language only.
+- `port-item.py` wrote `actors.*` placeholder keys into `items.properties`, where nothing reads
+  them, and they survived the real text landing in `actors.properties`. Worth a look next time a
+  buff keeps showing its placeholder.
+- `auto-port.py --limit N` takes the first N items and the first N mobs by kind, not the batches
+  the survey printed. Pass `--limit 12` for a 24 class batch, or name the classes yourself.
