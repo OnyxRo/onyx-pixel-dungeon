@@ -97,6 +97,7 @@ public class SerenityTest {
 		check( hasText( HeroClass.SR_CLERIC.title() ) && hasText( HeroClass.SR_CLERIC.desc() ), "the Cleric has no text" );
 		check( hasText( HeroSubClass.SR_PRIEST.desc() ) && hasText( HeroSubClass.SR_MONK.desc() ), "the subclasses have no text" );
 		Handwraps wraps = new Handwraps();
+		wraps.prefix = com.shatteredpixel.shatteredpixeldungeon.mechanics.Prefix.NONE; //Shittened's random prefix would change the numbers below
 		check( hasText( wraps.name() ) && hasText( wraps.desc() ) && !wraps.name().contains( "gloves" ), "the handwraps have no text of their own" );
 		check( wraps.max() == 10 && wraps.min() == 1, "handwraps are " + wraps.min() + " to " + wraps.max() + ", should be 1 to 10" );
 		for (int i = 0; i < 50; i++) {
