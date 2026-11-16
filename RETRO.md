@@ -348,3 +348,28 @@ diff. Version strings are worthless for finding the base (six of the open mods h
 0.0.1), so the base is picked by line agreement across eight core files and written back into
 `mods.txt`. Scored against the four hand ports of 2026-11-14 and 15 in `build/pipeline/bench-survey.md`,
 101 of 102 classes land under the right kind and 29 of 30 edited Shattered files are listed.
+
+## 2026-11-16, the old API shim layer
+
+Built the shims from `build/pipeline/old-api.md` bucket 1, 58 declarations plus 1377 generated `Assets`
+aliases across 19 files, and benched them on nine unported mods. What the measurement taught, which is
+worth more than the shims themselves.
+
+- Bench mods were picked by "nobody has ported it" rather than by base version, so four of them were on
+  0.7.4d to 2.5.4 and contained 5 uses of the old API in total. Three compile rounds measured nothing.
+  Fix, pick bench mods from the Base column of `build/survey/SUMMARY.md`, oldest first. Rerunning on five
+  0.6 era mods gave a real curve at once, raw 1734, shims alone 1534, renames alone 1384, both 1383.
+- Shims and rename rows overlap almost completely, because a rename row only exists where somebody
+  already hit the error. A shim is worth building for what it stops the *next* helper hitting, not for
+  the error count today. Say that in the plan instead of promising a halved count.
+- Two of the five remaining error kinds are the copier skipping a mod class whose simple name our tree
+  already owns (`Terrain`, `MagicBook`, 78 errors), which dangles every reference to it. That is the next
+  tool, bigger than any further shim.
+- 172 more bench errors came from the mod's own `Game` subclass (`PixelDungeonOfTeller`,
+  `UNISTPixelDungeon`), a file no port ever copies. Fix, teach the copier to skip `PixelDungeonOf*` and
+  the mod's main class.
+- Anchor based edits into 19 files would have been 19 reads plus 19 edits. Inserting each block before
+  the file's last top level `}` with one script needed no anchor and no read, and a marker comment made
+  it rerunnable. Worth reaching for whenever an edit is "add a member to a class".
+- Checking our own tree for a clash before writing a shim caught `FinalLevel`'s static `getWidth()`,
+  which would have broken the build. One grep for every name about to be added is cheap.
