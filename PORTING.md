@@ -1255,3 +1255,18 @@ All four hand made puzzle floors are in. `PuzzleLevel` holds the whole system, `
 - Mod icon `interfaces/mods/prismatic.png` (the mod kept Shattered's icon, so this one was drawn from the pad tile) and a `WndModInfo` summary. `PuzzleLevel` implements `ModWorld`, so entering one logs "You enter the Sewer Puzzle, a world from Prismatic Pixel Dungeon".
 - `PrismaticTest` builds every puzzle floor, pushes sheep, holds every stage down, checks the doors open, saves and reloads, fires both traps, and checks all four come up in 120 seeded normal runs.
 - Changed from the mod. The city floor's optional pad room was stage 1 but only stage 0 was counted, so its door never opened, here the room is stage 0. A reset only rebuilds the floor in the sandbox, in a normal run it sends the hero back to the entrance.
+
+## Surveying a mod before porting it (2026-11-16)
+
+`python -I scripts/survey.py <key>` does what used to be the first 8 to 15 tool calls of a port, and
+`--open` does every cloned unported mod in one run. It writes `build/survey/<key>.md`, which a porting
+helper reads in one call: the Shattered base it found and how sure it is, a verdict, every new class
+sorted into one kind with its dependency closure, string, sprite and tier, the heroes and challenges the
+mod adds inside Shattered's enums, the Shattered files it edits with what changed in each, what is not
+portable, and the ready `port-item.py` and `port-mob.py` commands. `build/survey/SUMMARY.md` is one row
+per mod, cheapest first, for picking what to port next.
+
+It compiles nothing and runs nothing from the mod. It reuses `moddiff.py` for the diff and loads
+`mod-report.py` for the closure and the tiers rather than repeating either. Each mod runs in its own
+process, so `--open` can be stopped and picked up again, and `--summarize` rebuilds the summary from
+whatever finished.

@@ -337,3 +337,14 @@ In our Statue the constructor no longer picks a weapon, so a ported statue subcl
 
 ## 2026-11-16 Prismatic PD batch 2, the puzzle floors
 About 60 tool calls, most of them waiting on one full check. The work itself was already compiling when the batch started, what was missing was a way for the floors to be reached in a normal run (`PuzzleFloors`). The cost was finding out at the end of a 40 minute check that `ReforgedChallengeTest` broke, because it builds floor 3 sixty times and a fifth of those now roll a puzzle floor with no rooms. Fix, a lesson in `lessons.md`. Any new level that replaces a shuffled floor has to be checked against the tests that build one fixed depth over and over (`ReforgedChallengeTest`, `BranchLevelTest`, the room tests), before the full check is started.
+
+## 2026-11-16 survey.py, phase 1 of a port done ahead of time
+About 35 tool calls. Three things cost time and are now fixed in the tool. Every mod differs from every
+base in its copyright year, so a raw file diff called Shutter 965 edited Shattered files when the real
+number is 661, and the count now ignores comment only changes. A hero is often not a new class at all,
+it is one entry in `HeroClass.java`, which is how Torment's Archer and Pushpull's Pusher came out of a
+first bench run looking like mods with no hero, so the survey reads Shattered's own enums out of the
+diff. Version strings are worthless for finding the base (six of the open mods have none, Greedy says
+0.0.1), so the base is picked by line agreement across eight core files and written back into
+`mods.txt`. Scored against the four hand ports of 2026-11-14 and 15 in `build/pipeline/bench-survey.md`,
+101 of 102 classes land under the right kind and 29 of 30 edited Shattered files are listed.

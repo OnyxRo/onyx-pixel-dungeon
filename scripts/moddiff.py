@@ -18,7 +18,9 @@ def walk(root):
 def norm_java_key(rel):
     # strip down to the part after java/<package dirs>
     m = re.search(r'/java/(.*)$', rel)
-    if not m: return None
+    #survey.py passes the package folder itself as the root (mods like Moonshine keep their sources at
+    #core/src with no java folder, and then nothing matched at all). Then the path is already the key.
+    if not m: return rel if not rel.startswith('com/') else None
     parts = m.group(1).split('/')
     # drop the first three package dirs when they are com/x/y
     if parts[0] in ('com',) and len(parts) > 3:

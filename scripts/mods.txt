@@ -65,7 +65,7 @@ chancel|https://github.com/Noodlemire/ChancelPixelDungeon|Chancel PD|2025.1.0
 arknights|https://github.com/1015561267/ArknightsPixelDungeon|Arknights PD, franchise|0.0.1
 expanded|https://github.com/ArmandosLP/expanded-shattered-pixel-dungeon|Expanded SPD|1.5.0
 ringed|https://github.com/yantianyv/ringed-pixel-dungeon|Ringed PD|3.2.0
-torment|https://github.com/TrashboxBobylev/torment-pixel-dungeon|Torment PD|
+torment|https://github.com/TrashboxBobylev/torment-pixel-dungeon|Torment PD|0.6.2e
 scorched|https://github.com/dreamdream2020/scorched-pixel-dungeon|Scorched PD|0.9.3c
 survival|https://github.com/CuteLunaMoon/Survival-Pixel-Dungeon|Survival PD|
 satori|https://github.com/BBleae/satori-pixel-dungeon|Satori PD, Touhou|1.7.4
@@ -88,20 +88,20 @@ girlsfrontline|https://github.com/Sharku2011/GirlsFrontline-pixel-dungeon|Girls 
 shorter|https://github.com/trashboxbobylev/shorter-pixel-dungeon|Shorter PD, a game mode|3.2.2
 spdnet|https://github.com/saqfish/spdnet|SPDNet, online multiplayer, nothing offline to port|3.0.2
 rescue|https://github.com/bcasiello/pixel-dungeon-rescue|Pixel Dungeon Rescue|
-shutter|https://github.com/trashboxbobylev/shutter-pixel-dungeon|Shutter PD|
+shutter|https://github.com/trashboxbobylev/shutter-pixel-dungeon|Shutter PD|2.5.4?
 hexagonal|https://github.com/dimsfromdergachy/hexagonal-pixel-dungeon|Hexagonal PD|
-pushpull|https://github.com/msler555/pushpull-pixel-dungeon-master|Pushpull PD|
-thief|https://github.com/hoto-mocha/thief-pixel-dungeon|Thief PD|
+pushpull|https://github.com/msler555/pushpull-pixel-dungeon-master|Pushpull PD|3.2.0
+thief|https://github.com/hoto-mocha/thief-pixel-dungeon|Thief PD|2.5.4
 prismatic|https://github.com/l-luna/prismatic-pixel-dungeon|Prismatic PD|
-smashed|https://github.com/lukasanda/smashedpixeldungeon|Smashed PD|
-flashcard|https://github.com/andersenj/flashcard-pixel-dungeon|Flashcard PD|
-fellow|https://github.com/xuyy21/fantong-pixel-dungeon|Fellow PD (fantong)|
-unist|https://github.com/mango-tree/unist-pixel-dungeon|UNIST PD|
-moonshine|https://github.com/juh9870/moonshine|Moonshine PD|
-lustrous|https://github.com/zrp200/lustrous-pixel-dungeon|Lustrous PD|
-hollow|https://github.com/quasistellar/hollowdungeon|Hollow Dungeon|
-daiduo|https://github.com/badcw/DaiduoDungeon|DaiDuo Dungeon|
-added|https://github.com/addedpd-dev/added-pixel-dungeon|Added PD|
+smashed|https://github.com/lukasanda/smashedpixeldungeon|Smashed PD|v0.6.5c
+flashcard|https://github.com/andersenj/flashcard-pixel-dungeon|Flashcard PD|0.7.4d?
+fellow|https://github.com/xuyy21/fantong-pixel-dungeon|Fellow PD (fantong)|2.5.4
+unist|https://github.com/mango-tree/unist-pixel-dungeon|UNIST PD|0.6.2e?
+moonshine|https://github.com/juh9870/moonshine|Moonshine PD|v0.6.5c
+lustrous|https://github.com/zrp200/lustrous-pixel-dungeon|Lustrous PD|0.7.4d?
+hollow|https://github.com/quasistellar/hollowdungeon|Hollow Dungeon|0.9.0b?
+daiduo|https://github.com/badcw/DaiduoDungeon|DaiDuo Dungeon|0.6.2e?
+added|https://github.com/addedpd-dev/added-pixel-dungeon|Added PD|0.9.0b
 relic|https://github.com/0puny0/relicpixeldungeon|Relic PD|
 teller|https://github.com/1015561267/pixel_dungeon_of_teller|Teller's PD|
 souls|https://github.com/smujb/pixel-dungeon-souls|Pixel Dungeon Souls|
