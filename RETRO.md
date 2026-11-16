@@ -307,6 +307,9 @@ About 45 tool calls. TransformationHeroesTest hard codes which classes have one 
 ## 2026-11-15 No Rest curses
 About 110 tool calls. port-item.py ran the copier through Gradle (over 15 minutes, killed). port-item.py and port-mob.py now set FASTJAVAC=1 for the copier by default. A bash heredoc mangled a Python fix script's backslashes again, edit.py specs only.
 
+## 2026-11-15 SPDNet
+About 20 tool calls. mod-report.py said 22 new classes but not that all of them sat in one `net` package. Listing the new classes by package first (and running moddiff.py against the base tag) settled it in two steps.
+
 ## 2026-11-15 Shorter PD
 About 45 tool calls. test-one.sh ran an edited test without recompiling it (only FAST=1 did), it now recompiles a test whose source is newer. A floor-by-floor exit check failed on floor 14, whose only way down is Matt's Ice Caves branch door (a REGULAR_EXIT to branch 2), so exit checks must filter on destBranch.
 

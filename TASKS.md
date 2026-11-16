@@ -236,7 +236,7 @@ New mods, smallest first
 
 - [x] Shorter PD (trashboxbobylev/shorter-pixel-dungeon). A game mode, Shorter Dungeon (2026-11-15, see PORTING.md).
 - [ ] Try the Shorter Dungeon mode. On hero select open Game modes, pick Shorter Pixel Dungeon, and play a few regions. Tell Claude if the levels, shop prices or armor ability charge feel off.
-- [ ] SPDNet (saqfish/spdnet, 1%). Online multiplayer, port only what works offline.
+- [x] SPDNet (saqfish/spdnet, 1%). Online multiplayer, port only what works offline. Nothing to port, every addition needs the server (2026-11-15, see PORTING.md).
 - [ ] Pixel Dungeon Rescue (bcasiello/pixel-dungeon-rescue, 1%)
 - [ ] Shutter PD (trashboxbobylev/shutter-pixel-dungeon, 1%)
 - [ ] Hexagonal PD (dimsfromdergachy/hexagonal-pixel-dungeon, 1%)

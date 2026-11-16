@@ -278,6 +278,9 @@ path = ROOT + '/build/mod-report-' + os.path.basename(MOD.rstrip('/\\')) + '.md'
 io.open(path, 'w', encoding='utf-8').write(text + '\n')
 
 print('mod:', os.path.basename(MOD), ' new classes:', len(new), ' ', dict(counts))
+#SPDNet's 22 new classes were all in one net/ package, which says "network only" at a glance (2026-11-15).
+_pk = collections.Counter(rel.rsplit('/', 1)[0] if '/' in rel else '.' for rel in new)
+print('by package:', ', '.join('%s %d' % kv for kv in _pk.most_common(8)))
 #Survival PD kept 36 unfinished .java drafts loose in the repo root, outside the game's source tree (2026-11-14).
 #They never compiled, so the report skips them. Say so, so nobody hunts for the classes the README or TASKS name.
 _top = os.path.dirname(MOD) if os.path.basename(os.path.dirname(MOD)) != 'mod-sources' else MOD
