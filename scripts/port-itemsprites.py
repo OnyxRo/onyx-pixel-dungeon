@@ -38,6 +38,10 @@ if not sheets:  # Android era mods (SPS) keep sources in <mod>/java
 if not sheets:  # 0.9 mods built only for Android keep every source under android/src/main/java (Serenity)
     for dirpath, dirs, files in os.walk(LP(MOD + 'android/src/main/java')):
         if 'ItemSpriteSheet.java' in files: sheets.append(os.path.join(dirpath, 'ItemSpriteSheet.java'))
+if not sheets:  # any other layout (Moonshine keeps code in core/src), walk the mod itself
+    for dirpath, dirs, files in os.walk(LP(MOD)):
+        dirs[:] = [d for d in dirs if d not in ('build', 'out', '.git', '.gradle')]
+        if 'ItemSpriteSheet.java' in files: sheets.append(os.path.join(dirpath, 'ItemSpriteSheet.java'))
 assert sheets, 'mod has no ItemSpriteSheet'
 ms = io.open(sheets[0], encoding='utf-8', errors='replace').read()
 # only the item part of the file, before the small icon sheet nested inside it
@@ -77,6 +81,7 @@ if not os.path.exists(sheet_path): sheet_path = LP(MOD + 'core/src/main/assets/s
 if not os.path.exists(sheet_path): sheet_path = LP(MOD + 'android/src/main/assets/items.png')   # 0.7 mods built for Android keep assets there (Re-Remixed)
 if not os.path.exists(sheet_path): sheet_path = LP(MOD + 'android/src/main/assets/sprites/items.png')   # 0.9 mods built only for Android (Serenity)
 if not os.path.exists(sheet_path): sheet_path = LP(MOD + 'assets/items.png')   # Android era mods with assets at the top (SPS)
+if not os.path.exists(sheet_path): sheet_path = LP(MOD + 'android/assets/items.png')   # libGDX era mods with a flat android module (Moonshine)
 src = Image.open(sheet_path).convert('RGBA')
 # second sheets, film_X = new TextureFilm( Assets.Sprites.ITEMS_X ...) with constant X the first cell (Too Cruel PD)
 EXTRA = []

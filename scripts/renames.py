@@ -48,6 +48,9 @@ RENAMES = [
     ('0.9 statue accuracyFactor one argument', r'accuracyFactor\(\s*this\s*\)', 'accuracyFactor(this, target)'),
     ('Bones.get null test, it returns a list now', r'Bones\.get\(\)\s*!=\s*null', '!Bones.get().isEmpty()'),
     ('Bones.get null test the other way round', r'Bones\.get\(\)\s*==\s*null', 'Bones.get().isEmpty()'),
+    ('Moonshine ballistica subpackage is our one Ballistica', r'\bmechanics\.ballistica\.(Default|Precise)?Ballistica\b', 'mechanics.Ballistica'),
+    ('Moonshine precise aim setting, our Ballistica has no such argument', r',\s*SPDSettings\.preciseAim\(\)', ''),
+    ('Moonshine engine helpers live in our utils', r'\bcom\.watabou\.utils\.(GameArrays|Storeable)\b', r'com.shatteredpixel.shatteredpixeldungeon.utils.\1'),
     ('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
     # Shattered before 0.8 kept every asset name flat in Assets
     ('old flat sound names moved to Assets.Sounds', r'\bAssets\.SND_(\w+)', r'Assets.Sounds.\1'),

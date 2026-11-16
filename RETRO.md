@@ -439,3 +439,8 @@ tool does pay, but not in the way the bench measures.
 - Reforged's `Gun` sat in `port-skip.txt` under its bare name, so it blocked Moonshine's guns too.
   Fixed: a skip line can now be scoped to one mod, `reforged:Gun`, in both `port-copier.py` and
   `auto-port.py`. Scope every new skip line unless it really is global.
+- Moonshine's text and pictures were missed the same way its code was. `port-itemsprites.py` only
+  knew three source layouts and three asset paths, and `port-strings.py` only knew four message
+  paths. Both now also look in `core/src` and `android/assets`. Writing seven gun descriptions by
+  hand before noticing the mod had its own cost another 15 minutes. When a port lands with no text,
+  find the mod's `items.properties` with `find` before writing a word.

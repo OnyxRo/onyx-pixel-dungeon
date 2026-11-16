@@ -81,6 +81,10 @@ for bundle, keys in prefixes.items():
         hits = glob.glob(LP(MOD + 'core/src/main/resources') + '/**/*messages/' + bundle + '/' + bundle + '.properties', recursive=True)
         # Android era mods (SPS) keep them under resources/ at the top
         hits = hits or glob.glob(LP(MOD + 'resources') + '/**/*messages/' + bundle + '/' + bundle + '.properties', recursive=True)
+        # libGDX era mods (Moonshine) keep them beside the code in core/src, with no assets folder
+        hits = hits or glob.glob(LP(MOD + 'core/src') + '/**/messages/' + bundle + '/' + bundle + '.properties', recursive=True)
+        # and some keep the whole assets tree under android/
+        hits = hits or glob.glob(LP(MOD + 'android/assets') + '/**/messages/' + bundle + '/' + bundle + '.properties', recursive=True)
         if hits: src = hits[0]
     if os.path.exists(LP(src)): copy_from(src, dst, keys, bundle)
 print('strings added', total)

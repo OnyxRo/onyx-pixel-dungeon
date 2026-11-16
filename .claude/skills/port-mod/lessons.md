@@ -500,3 +500,12 @@ first, the layout is the usual reason.
 
 `port-skip.txt` lines can be scoped, `reforged:Gun` binds only while Reforged is ported. A bare name
 blocks that class in every mod, which is almost never what a skip means. Scope new lines.
+
+## When a port lands with no text or no pictures, it is the layout (2026-11-16, Moonshine PD)
+
+Three tools look for the mod's files by path, and each one knew a different set of layouts:
+`renames.mod_package_dir` (code), `port-itemsprites.py` (ItemSpriteSheet and items.png) and
+`port-strings.py` (messages). All three now also know `core/src` and `android/assets`. If a port
+comes out with placeholder text or "EMPTY CELL" pictures, run `find <mod> -name items.properties`
+and `find <mod> -name items.png` first. Never write a description by hand before checking whether
+the mod wrote one.

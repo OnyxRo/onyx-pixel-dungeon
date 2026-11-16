@@ -1756,6 +1756,34 @@ public enum Catalog {
 		//items ported from Smashed PD
 		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.SoulStone.class);
 
+		//items ported from Moonshine PD
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.collectors.PowderHorn.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.ammo.Bullet.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.Attachment.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.barrels.BalancedBarrel.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.barrels.Barrel.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.barrels.LongBarrel.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.barrels.ShortBarrel.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.locks.FlintLock.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.locks.Fuse.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.locks.Lock.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.locks.WheelLock.class);
+
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.misc.Gunpowder.class);
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.tripple.CircularWand.class);
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.tripple.FluidWand.class);
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.tripple.ThermalWand.class);
+		//moonshine, its guns are weapons you wield, not consumables
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.Arquebus.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.Blunderbuss.class);
+
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.Fusil.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.GunslingerPistol.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.Mortair.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.guns.Pistol.class);
+		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.BallsOfSteel.class);
+		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.CastNet.class);
+
 
 
 

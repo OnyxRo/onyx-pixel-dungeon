@@ -255,7 +255,8 @@ New mods, smallest first
 - [ ] Flashcard PD (andersenj/flashcard-pixel-dungeon, 4%)
 - [ ] Fellow PD (xuyy21/fantong-pixel-dungeon, 4%)
 - [ ] UNIST PD (mango-tree/unist-pixel-dungeon, 5%)
-- [ ] Moonshine PD (juh9870/moonshine, 5%)
+- [x] Moonshine PD (juh9870/moonshine, 5%). Done 2026-11-16. Seven guns with bullets and attachments, three effect wands with their gases, the cast net, balls of steel and throwing club. Its test hero, its test level and its aiming rewrite were left out (see PORTING.md).
+- [ ] Decide whether Moonshine's guns should drop in normal runs. The mod never put them in a loot table, it only handed them to a test hero, so right now they are in the journal catalog and the sandbox only. Try a gun from the sandbox item list first (take a bullet stack too, and a barrel and a lock), then tell Claude which tiers they should drop at, or that they should stay sandbox only.
 - [ ] Lustrous PD (zrp200/lustrous-pixel-dungeon, 5%)
 - [ ] Hollow Dungeon (quasistellar/hollowdungeon, 5%)
 - [ ] DaiDuo Dungeon (badcw/DaiduoDungeon, 5%). Not on the list's code column, found by search.

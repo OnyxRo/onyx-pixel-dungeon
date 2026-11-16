@@ -1324,3 +1324,29 @@ Repo `~/mod-sources/added` (addedpd-dev, Shattered 0.9.0b base). Opened with
   Cudgel already existed here from an earlier mod. Two traits did not map onto 4.0.2 and are left
   out: electric shock hasting him instead of paralysing him (Shattered's `Electricity` no longer
   paralyses), and the hunger bar reading as fuel for him (six string branches in `Hunger`).
+
+## Moonshine PD (2026-11-16, key `moonshine`)
+
+Repo `~/mod-sources/moonshine` (juh9870, Shattered 0.6.5c base). A work in progress gun mod, ported
+with `auto-port.py` after two copier fixes (see RETRO). The mod keeps its code in `core/src`, with no
+`main/java`, and its engine fork `PD-classes` holds two helpers the game code uses.
+
+- **Seven guns** (`items/guns/`, Pistol, GunslingerPistol, Arquebus, Blunderbuss, Fusil, Mortair,
+  BulletGun) on the mod's own `Gun` base, which holds ammo, reloading, misloads, knockback and the
+  shot path. Guns take **attachments**, three barrels and three locks, and fire **bullets**. The
+  mod's own `tier` field moved onto `Gun`, since Shattered keeps tier on melee and missile weapons.
+- **Three wands** (`items/wands/tripple/`, Circular, Fluid, Thermal) on a `TrippleEffectWand` base
+  that fires one of three effects, with the mod's gases (DeadlyFluidGas, DewGas, StormGas).
+- **Thrown weapons.** Cast Net, which ties what it hits, Balls of Steel, which leave a slick where
+  they land, and the Throwing Club.
+- `GameArrays` and `Storeable` came from the mod's engine fork and live in our `utils` package.
+- **Changed on the way in.** The mod rewrote Shattered's aiming (a `Ballistica` interface with a
+  precise mode, a settings toggle, Toolbar and CellSelector changes). None of that came across, so
+  every ported shot uses our one `Ballistica`, and `SPDSettings.preciseAim()` is gone. The mod also
+  rewrote `MissileWeapon` with per weapon ammo counts, so the Cast Net and Balls of Steel are plain
+  Shattered thrown weapons here, a stack instead of a magazine.
+- **Left out.** `WeaponHolder`, the mod's test hero, who exists only to start with a pistol and 300
+  bullets. `TestLevel`. The mod's keymap and settings windows.
+- **Not in loot yet.** The mod never put its guns in a loot table, only in that test hero's kit, so
+  here they are in the journal catalog and the sandbox but nothing drops them. Onyx decides whether
+  guns, bullets and attachments should appear in normal runs, see TASKS.md.
