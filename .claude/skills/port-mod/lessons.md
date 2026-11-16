@@ -524,3 +524,12 @@ Shattered jar and its libs instead. A mod class that imports something only one 
 (Flashcard PD's `org.json`) compiles in the first and fails in the second. If `check.sh` fails at
 "compile" with "package X does not exist" right after a clean fastjavac, the import is the reason.
 Replace that use rather than adding a jar, a ported mod rarely needs it.
+
+## Two batches in parallel both grow items.png (2026-11-16, Flashcard and Lustrous)
+
+Agents in worktrees each call `port-itemsprites.py`, which appends to `sprites/items.png` and writes
+`ItemSpriteSheet` constants at the next free cell. Both pick the same cell, so the merge conflicts
+on a binary file and on the constant block. Resolve it like this: keep the branch you merged into
+for both `items.png` and `ItemSpriteSheet.java`, drop the incoming constants, then rerun
+`port-itemsprites.py . ~/mod-sources/<key> NAME NAME ...` for the incoming batch so its pictures land
+in fresh cells. Never hand merge the two constant lists, the numbers will not match the picture.

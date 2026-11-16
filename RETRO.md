@@ -444,3 +444,11 @@ tool does pay, but not in the way the bench measures.
   paths. Both now also look in `core/src` and `android/assets`. Writing seven gun descriptions by
   hand before noticing the mod had its own cost another 15 minutes. When a port lands with no text,
   find the mod's `items.properties` with `find` before writing a word.
+- 2026-11-16, Lustrous PD. Two things cost time. `survey.py` counts every new class as content, so
+  a rebalance mod that only slides base classes under Shattered's own (Lustrous: `Meat`,
+  `BlockingWeapon`, `RangeExclusiveMob`, `HeroImage`, `Noncombatant`) reads as 12 items and 3
+  monsters when it really has 7 items and no monsters. Checking "does anything in the mod extend
+  this, and is that subclass one of Shattered's own?" sorts a base class from content in one grep,
+  and it belongs in the survey. And `port-strings.py` drops a value written across continuation
+  lines, so `chaotic.desc` and `necromantic.desc` landed as a bare backslash and had to be joined
+  by hand. It should fold `\` continuations before it writes a line.

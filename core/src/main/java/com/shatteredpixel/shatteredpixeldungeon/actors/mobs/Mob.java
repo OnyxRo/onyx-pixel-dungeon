@@ -1257,6 +1257,10 @@ public abstract class Mob extends Char {
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.RearrangedChar.onMobDeath(this, cause); //rearranged
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ElementalTalents.onMobDeath(this, cause); //elemental, Possessive Poison
 		com.shatteredpixel.shatteredpixeldungeon.EchPD.onMobDie(this); //ech, Possessed Monsters
+
+		//lustrous, a kill with a necromantic weapon leaves a wraith behind
+		boolean lustrousWraith = !(this instanceof Wraith)
+				&& buff(com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Necromantic.Proc.class) != null;
 		if (alignment == Alignment.ENEMY) Badges.validateGunKill(cause);
 
 		//Dragonic PD, a Devorandum eats a little of what it kills
@@ -1349,6 +1353,11 @@ public abstract class Mob extends Char {
 					Sample.INSTANCE.play(Assets.Sounds.CURSED);
 				}
 			}
+		}
+		//lustrous, the necromantic curse
+		if (lustrousWraith) {
+			Wraith w = Wraith.spawnAt(pos);
+			if (w != null) Sample.INSTANCE.play(Assets.Sounds.CURSED);
 		}
 		com.shatteredpixel.shatteredpixeldungeon.RearrangedChallenges.onMobDied(this); //rearranged, Cursed Dungeon
 		com.shatteredpixel.shatteredpixeldungeon.actors.XunHooks.onMobDied(this); //xun, cursed coin and the barricade curse

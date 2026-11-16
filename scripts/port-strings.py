@@ -41,12 +41,29 @@ for f in sorted(set(files)):
 
 total = 0
 
+def fold(text):
+    # A .properties value may run over several lines, each but the last ending in a backslash.
+    # Join them before anything is copied, or the value lands here as a bare backslash and the
+    # item shows up with no description (Lustrous PD's chaotic and necromantic, 2026-11-16).
+    cont = chr(92)
+    out, buf = [], None
+    for line in text.replace('\r\n', '\n').split('\n'):
+        buf = line if buf is None else buf + line.strip()
+        if buf.endswith(cont) and not buf.endswith(cont + cont):
+            buf = buf[:-1]
+            continue
+        out.append(buf)
+        buf = None
+    if buf is not None: out.append(buf)
+    return out
+
+
 def copy_from(src, dst, keys, bundle):
     global total
     s = rd(dst); nl = '\r\n' if '\r\n' in s else '\n'
     have = set(re.findall(r'^([^#=\s][^=]*)=', s, flags=re.M))
     add = []
-    for line in rd(src).replace('\r\n', '\n').split('\n'):
+    for line in fold(rd(src)):
         m = re.match(r'([^#=\s][^=]*)=', line)
         if not m: continue
         k = m.group(1)

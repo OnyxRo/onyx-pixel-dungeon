@@ -1387,3 +1387,32 @@ quiz cards in the dungeon and asks you a question before it gives you anything.
 - **Left out.** The mod's reworked Tengu and its two prison boss levels, its figure eight level
   builder and its Tengu dart trap. Those are a later pass. Its deck editor scene and the temporary
   item flag it used for a conjured reward.
+## Lustrous PD (2026-11-16, key `lustrous`, items)
+
+Repo `~/mod-sources/lustrous` (zrp200, Shattered 0.7.4d base). Lustrous is a rebalance mod. Almost
+everything it does is an edit to a Shattered class we already have (721 files), so the pile of "new
+classes" the survey found is mostly base classes it slid under Shattered's own mobs, weapons and
+foods. Only seven of them hold content of their own.
+
+- **Weapon curses.** Chaotic, which imitates a different curse on every hit, including three of the
+  armour curses fired at whoever you hit, and Necromantic, which raises a wraith from anything it
+  kills. Both are in `Weapon.Enchantment.curses`, so a cursed weapon can roll them.
+- **Armour.** The glyph of holy providence (a chance of frost imbue, bless or adrenaline when you
+  are hit) and the curse of volatility (a one in twenty chance of a bomb going off at your feet and
+  your armour being destroyed). Both are in `Armor.Glyph`'s lists.
+- **Weapons.** The cord, a tier 1 whip, which drops like any other tier 1 weapon, and the obsidian
+  knife, a tier 4 throwing knife that hits like a tier 3 and turns up in bones. The mod never put
+  the knife in its own loot table either, so it is journal and sandbox only.
+- **Teleportation bomb.** In the journal and the sandbox. It is not in the bomb alchemy table
+  because the scroll of teleportation, its ingredient in the mod, already makes Xun's warp bomb.
+- **No monsters.** The survey's three "mobs" are `RangeExclusiveMob`, `HeroImage` and
+  `Noncombatant`, abstract bases the mod put under Shattered's own Scorpio, Gnoll Trickster, mirror
+  images and quest NPCs. On their own they hold nothing, so they were deleted and scoped out
+  instead of being registered in the bestiary. Lustrous has no mod icon and no `ModRoster` entry.
+- **Left out.** The boomerang, the mod's version of a weapon this game already has. The throwing
+  glaive, which rides on the mod's whole returning missile system (`MissileWeapon` is one of the
+  files it rewrote). `BlockingWeapon` and `Meat`, bases for Shattered's own weapons and foods. The
+  mod's `Gas` and `ActiveBuff` bases, its settings class, its app class and its changes window. All
+  are in `port-skip.txt` scoped to `lustrous`.
+- **Not done.** The mod's six trap levels and its four reworked hero classes, which live as entries
+  in `HeroClass.java` rather than as classes of their own. Both need their own pass.

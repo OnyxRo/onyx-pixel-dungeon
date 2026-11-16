@@ -789,7 +789,10 @@ abstract public class Weapon extends KindOfWeapon {
 				//Lovecraft PD
 				com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Menacing.class,
 				com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Blowback.class,
-				com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Cowardice.class
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Cowardice.class,
+				//lustrous, Lustrous PD
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Chaotic.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Necromantic.class
 		};
 			
 		public abstract int proc( Weapon weapon, Char attacker, Char defender, int damage );

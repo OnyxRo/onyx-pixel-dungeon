@@ -1788,6 +1788,14 @@ public enum Catalog {
 
 		//items ported from Flashcard PD
 		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.MysticalCard.class);
+		//items ported from Lustrous PD
+		GLYPHS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.armor.curses.Volatility.class);
+		GLYPHS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.HolyProvidence.class);
+		BOMBS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.bombs.TeleportationBomb.class);
+		ENCHANTMENTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Chaotic.class);
+		ENCHANTMENTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Necromantic.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Cord.class);
+		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ObsidianKnife.class);
 
 
 

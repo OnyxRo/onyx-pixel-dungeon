@@ -268,3 +268,19 @@ hollow:CityCrest
 hollow:HDSettings
 hollow:WndQuestTrade
 hollow:FalseknightLevel
+
+# Lustrous PD. Its app class, and the base classes it slid under Shattered's own mobs, weapons and
+# foods. On their own they hold no content, they only exist for the mod's reworks of Shattered
+# classes we already have. ThrowingGlaive needs the mod's whole returning missile system.
+lustrous:LustrousPixelDungeon
+lustrous:LustSettings
+lustrous:ItemChange
+lustrous:Gas
+lustrous:ActiveBuff
+lustrous:RangeExclusiveMob
+lustrous:HeroImage
+lustrous:Noncombatant
+lustrous:BlockingWeapon
+lustrous:Meat
+lustrous:ThrowingGlaive
+lustrous:Boomerang
