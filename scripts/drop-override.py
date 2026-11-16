@@ -6,6 +6,7 @@ Read the list it prints, a method that should have been wired into a core hook n
 import re, sys, io, os
 pat = re.compile(r'^(.*\.java):(\d+): error: method does not override or implement a method from a supertype')
 hits = {}
+ROOT = sys.argv[2] if len(sys.argv) > 2 else '.'
 for l in io.open(sys.argv[1], encoding='utf-8', errors='replace'):
     m = pat.match(l.strip())
     if m: hits.setdefault(m.group(1), set()).add(int(m.group(2)))

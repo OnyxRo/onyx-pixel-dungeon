@@ -19,6 +19,8 @@ B = ROOT + PK
 import importlib.util
 _spec = importlib.util.spec_from_file_location('renames', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'renames.py'))
 renames = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(renames)
+_spec2 = importlib.util.spec_from_file_location('copyrules', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'copyrules.py'))
+copyrules = importlib.util.module_from_spec(_spec2); _spec2.loader.exec_module(copyrules)
 MB = MOD + renames.mod_package_dir(MOD)
 MASSETS = MOD + ('core/src/main/assets/' if os.path.isdir(MOD + 'core') else 'src/main/assets/')
 # mods from before Shattered 0.8 (Satori PD) keep their assets flat in android/src/main/assets (2026-11-14)
@@ -137,14 +139,20 @@ for rnd in range(ROUNDS):
             if name not in skipped: skipped.append(name)
             continue
         if os.path.exists(B + rel): continue
-        # never shadow a class the project already has somewhere else, but say so, since the
-        # mod's class is still missing (Clover's buffs/AntiMagic beside armor/glyphs/AntiMagic, 2026-11-15)
-        if glob.glob(B + '**/' + name + '.java', recursive=True):
-            if name not in clashes: clashes.append(name + ' (mod ' + rel + ')')
+        # the mod's own Game subclass drags in Preferences and the whole app, and no port wants it
+        # (172 of 1734 errors across nine mods, 2026-11-16)
+        if copyrules.is_app_class(name, rd(cands[0])):
+            if name not in skipped: skipped.append(name + " (the mod's own app class)")
             continue
+        # Java keys a class by package plus name, so our levels/Terrain and the mod's
+        # levels/terrain/Terrain live together. Only the same path is a true clash, and skipping
+        # on the simple name alone left every reference dangling (souls Terrain 46 errors,
+        # teller MagicBook 32, 2026-11-16).
+        if glob.glob(B + '**/' + name + '.java', recursive=True):
+            if name not in clashes: clashes.append(name + ' (mod ' + rel + ', we have one too)')
         os.makedirs(os.path.dirname(B + rel), exist_ok=True)
         shutil.copy(LP(cands[0]), B + rel)
-        wr(B + rel, renames.apply(rd(B + rel))[0])
+        wr(B + rel, renames.apply(rd(B + rel), own=name)[0])
         copied_total.append(rel)
         changed = True
     n = out.count(': error: ')
@@ -155,7 +163,7 @@ io.open(ROOT + '../porter_last.txt', 'w', encoding='utf-8').write(out) if False 
 print('COPIED:')
 for c in copied_total: print('  ' + c)
 if skipped: print('SKIPPED (mod only systems): ' + ', '.join(skipped))
-if clashes: print('NAME CLASH, not copied, copy by hand under a new name: ' + ', '.join(sorted(set(clashes))))
+if clashes: print("SAME SIMPLE NAME AS ONE OF OURS, copied at the mod's own package: " + ', '.join(sorted(set(clashes))))
 print('REMAINING:')
 seen = set()
 for b in re.split(r'(?=^\S.*?: error: )', out, flags=re.M):

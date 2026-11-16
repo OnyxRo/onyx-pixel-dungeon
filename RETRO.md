@@ -373,3 +373,23 @@ worth more than the shims themselves.
   it rerunnable. Worth reaching for whenever an edit is "add a member to a class".
 - Checking our own tree for a clash before writing a shim caught `FinalLevel`'s static `getWidth()`,
   which would have broken the build. One grep for every name about to be added is cheap.
+
+## 2026-11-16, the three copier bugs, auto-port.py and bench.sh
+
+- The two name clash bugs cost 547 errors of 2346 across the nine bench mods, 23%, measured column by
+  column in `build/pipeline/copier-fixes.md`. The fix was one idea, not three: Java keys a class by
+  package plus name, so only the same relative path is a clash. Comparing simple names had been
+  throwing away the mod's file and leaving every reference to it dangling.
+- Copying those files immediately hit a second bug behind the first. Souls' `Terrain` is an enum with a
+  `SIGN` constant, and a rename row rewrote the constant's own declaration into `Terrain.EMPTY_DECO {`.
+  One syntax error makes javac stop before the attribute phase, so a run that should have printed 974
+  errors printed 1. A number that drops by 99% is a broken measurement, not a win. `renames.apply` now
+  takes `own=<class>` and skips rows that would qualify a name with the class being rewritten.
+- The largest error kind, 198 "does not override", was already fixable: `scripts/drop-override.py` has
+  existed for days and no port tool called it. One pass took set B from 1091 to 911 and removed the kind
+  entirely. Before writing a tool, grep `scripts/` for one that already does it.
+- `--root DIR` parsed as a bare flag and became `True`, which `os.path.abspath` rejected after the
+  worktree was already built, so a whole bench run was lost to an argument parser. Any script a shell
+  wrapper calls should take both `--opt X` and `--opt=X`.
+- Bash on Windows hands out `/c/Users/...` and Python cannot use it. `cygpath -w` at the one place a
+  path crosses from bash into python.

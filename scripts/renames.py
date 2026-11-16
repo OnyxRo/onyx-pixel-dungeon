@@ -432,8 +432,15 @@ def convert_long(s):
     s = re.sub(r'\bLong\b', 'Integer', s)
     return re.sub(r'(\d)L\b', r'\1', s)
 
-def apply(s, sps=False):
-    """Returns the fixed text and the list of reasons that fired."""
+def apply(s, sps=False, own=None):
+    """Returns the fixed text and the list of reasons that fired.
+
+    `own` is the simple name of the class this text declares. A row that qualifies a bare name
+    with `own.` must not run inside that class, or it rewrites the declaration itself: souls'
+    own `Terrain` enum has a `SIGN` constant, and the Magic Ling row turned the constant's
+    declaration into `Terrain.EMPTY_DECO {`, a syntax error that hid 1004 other errors from
+    javac (2026-11-16).
+    """
     fired = []
     t = convert_long(s)
     if t != s: fired.append('long damage became int')
@@ -443,6 +450,7 @@ def apply(s, sps=False):
     if re.search(r'\b(?:float|int|double)\s+quantity\b', s):
         rules = [r for r in rules if 'item quantity' not in r[0]]
     for why, pat, rep in rules + RENAMES:
+        if own and isinstance(rep, str) and rep.startswith(own + '.'): continue
         t2 = re.sub(pat, rep, t)
         if t2 != t: fired.append(why); t = t2
     # old style resistance and immunity sets (Pixel Spacebase) become the fields of this game's Char

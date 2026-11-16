@@ -16,6 +16,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 PKGREL = os.path.join('core', 'src', 'main', 'java', 'com', 'shatteredpixel', 'shatteredpixeldungeon')
 _spec = importlib.util.spec_from_file_location('renames', os.path.join(ROOT, 'scripts', 'renames.py'))
 renames = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(renames)
+_spec2 = importlib.util.spec_from_file_location('copyrules', os.path.join(ROOT, 'scripts', 'copyrules.py'))
+copyrules = importlib.util.module_from_spec(_spec2); _spec2.loader.exec_module(copyrules)
 
 
 def have_names(wt):
@@ -26,13 +28,14 @@ def have_names(wt):
     return names
 
 
-def copy(wt, keys, use_renames):
+def copy(wt, keys, use_renames, skip_app=False, path_clash=False):
     man = os.path.join(wt, 'build', 'shimbench-manifest.json')
     old = json.load(open(man, encoding='utf-8')) if os.path.exists(man) else {}
     for rel in old:                                   # start from a clean tree every run
         p = os.path.join(wt, rel)
         if os.path.exists(p): os.remove(p)
     have = have_names(wt)
+    have_rel = copyrules.tree_paths(os.path.join(wt, PKGREL)) if path_clash else set()
     new, counts, fired = {}, collections.Counter(), collections.Counter()
     for key in keys:
         d = json.load(open(os.path.join(ROOT, 'build', 'survey', key + '.json'), encoding='utf-8'))
@@ -42,21 +45,26 @@ def copy(wt, keys, use_renames):
         modpkg = p[p.index('/java/') + 6:].replace('/', '.') if '/java/' in p else 'com.shatteredpixel.shatteredpixeldungeon'
         for row in d['rows']:
             cls, rel = row['cls'], row['rel']
-            if cls in have: counts[key + ' skipped'] += 1; continue
+            if path_clash:
+                if copyrules.clash(have_rel, rel): counts[key + ' skipped'] += 1; continue
+            elif cls in have:
+                counts[key + ' skipped'] += 1; continue
             src = os.path.join(src_root, *rel.split('/'))
             if not os.path.exists(src): counts[key + ' missing'] += 1; continue
             t = open(src, encoding='utf-8', errors='replace').read()
+            if skip_app and copyrules.is_app_class(cls, t):
+                counts[key + ' app'] += 1; continue
             if modpkg != 'com.shatteredpixel.shatteredpixeldungeon':   # same package swap copyall.py does
                 t = t.replace(modpkg, 'com.shatteredpixel.shatteredpixeldungeon')
             if use_renames:
-                t, why = renames.apply(t)
+                t, why = renames.apply(t, own=cls)
                 for w in why: fired[w] += 1
             dstrel = os.path.join(PKGREL, *rel.split('/'))
             dst = os.path.join(wt, dstrel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, 'w', encoding='utf-8', newline='').write(t)
             new[dstrel.replace(os.sep, '/')] = key
-            have.add(cls); counts[key] += 1
+            have.add(cls); have_rel.add(rel.replace(os.sep, '/')); counts[key] += 1
     os.makedirs(os.path.dirname(man), exist_ok=True)
     json.dump(new, open(man, 'w', encoding='utf-8'), indent=0)
     print('copied', sum(v for k, v in counts.items() if ' ' not in k), 'files, renames', 'on' if use_renames else 'off')
@@ -97,7 +105,10 @@ def report(wt, log, label):
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     flags = [x for x in sys.argv[1:] if x.startswith('--')]
-    if a[0] == 'copy': copy(a[1], a[2:], '--renames' in flags)
+    if a[0] == 'copy':
+        copy(a[1], a[2:], '--renames' in flags,
+             skip_app='--skipapp' in flags or '--fixes' in flags,
+             path_clash='--pathclash' in flags or '--fixes' in flags)
     elif a[0] == 'report':
         lab = next((f.split('=', 1)[1] for f in flags if f.startswith('--label=')), 'run')
         report(a[1], a[2], lab)
