@@ -148,11 +148,34 @@ rost = ROOT + '/' + PK + 'actors/mobs/ModRoster.java'
 s = rd(rost)
 nl = '\r\n' if '\r\n' in s else '\n'
 added = []
+# where each copied class landed, so a roster line can name it in full and leave out what is not a monster
+placed = {}
+for dp, dn, fn in os.walk(ROOT + '/' + PK):
+    for f in fn:
+        if f.endswith('.java'): placed.setdefault(f[:-5], os.path.join(dp, f))
+skipped = []
 for n in names:
     if n in problems or any(p.startswith(n + ':') for p in problems): continue
-    if re.search(r'add\(\s*"%s",\s*%s\.class' % (re.escape(KEY), n), s): continue
-    line = '\t\tadd( "%s", %s.class, %s, %s, %s );' % (KEY, n, opts.get('--weight', 1), opts.get('--min', 1), opts.get('--max', 99))
+    if re.search(r'add\(\s*"%s",\s*(\w+\.)*%s\.class' % (re.escape(KEY), n), s): continue
+    nm = n
+    p = placed.get(n)
+    if p:
+        body = rd(p)
+        d = re.search(r'\n\s*public\s+(abstract\s+)?(final\s+)?class\s+%s\b([^{]*)' % re.escape(n), body)
+        if d and d.group(1):
+            # an abstract base cannot be spawned, its concrete kinds go on the roster instead
+            inner = re.findall(r'\n\s*public\s+static\s+class\s+(\w+)\s+extends\s+%s\b' % re.escape(n), body)
+            skipped.append(n + ' is abstract' + (', its kinds are ' + ', '.join(n + '.' + i for i in inner) if inner else ''))
+            continue
+        if d and re.search(r'extends\s+(Char|Actor|Buff|Blob|Item)\b', d.group(3) or ''):
+            skipped.append(n + ' is not a Mob')
+            continue
+        pkg = os.path.relpath(os.path.dirname(p), ROOT + '/core/src/main/java').replace(os.sep, '.').replace('/', '.')
+        # a class outside actors gets its full name, the import loop below only covers actors subpackages
+        if not pkg.startswith('com.shatteredpixel.shatteredpixeldungeon.actors'): nm = pkg + '.' + n
+    line = '\t\tadd( "%s", %s.class, %s, %s, %s );' % (KEY, nm, opts.get('--weight', 1), opts.get('--min', 1), opts.get('--max', 99))
     added.append(line)
+for w in skipped: print('not registered:', w)
 if added:
     #find the end of the roster list whatever the line endings are (a hand edit can leave them mixed)
     m = re.search(r'\r?\n\t\}\r?\n\r?\n\t/\*\* Every monster on the roster', s)

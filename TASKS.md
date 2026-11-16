@@ -141,3 +141,7 @@ The cloud routine does the first unchecked task and checks it off. Smallest firs
 - [x] Finish Blue Archive PD and Re Blue Archive PD (2026-11-02). Students Only game modes for both, Sora, Cherino and Akira as the shop, forge and Imp NPCs, the students' badges, the punching bag on floor 26 and Re Blue Archive's small visual extras. See PORTING.md.
 - [ ] Try the Students Only modes. On hero select open Game modes, Blue Archive PD, turn on Students Only and close the window. Only the nine students should be left on hero select. Do the same with Re Blue Archive PD (eleven students). In a sandbox run with either mode on, skip to floor 6 and check the shopkeeper is Sora (a girl, no coin), floors 11 to 14 for Cherino at the forge, and with Re Blue Archive's mode floors 16 to 19 for Akira as the Imp. Then skip to floor 26 and hit the punching bag above the Amulet.
 - [ ] Play Noa (Re Blue Archive) to Tengu, pick Double Barrel and equip a second handgun, it should ask which hand. Look at a gun in the upgrade window (bullet damage line), and with 2000 favor at the blacksmith check the Engrave button. As Mari, the miracle damage numbers should carry a small new icon.
+- [ ] Port Greedy PD (key `greedy`, 43 monsters, 55 items, 1 hero, 6 levels). Batched.
+  - [x] Batch 1, the first 15 monsters (2026-11-16). 18 roster entries, see PORTING.md. GooHard and the mod's Boss base are skipped.
+  - [ ] Batches 2 and 3, the other 28 monsters
+  - [ ] Its items, the MultiWielding hero and its six levels

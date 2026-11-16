@@ -59,3 +59,4 @@ oldspeedrun|https://github.com/QuasiStellar/Old-Speedrun-Pixel-Dungeon|Old Speed
 lore|https://github.com/ReallyBasicGames/Shattered-Pixel-Lore|Shattered Pixel Lore, lore mini games|1.0.3
 trap|https://github.com/CoralCOasa/shattered-trap-dungeon|Shattered Trap Dungeon|0.7.3
 reremixed|https://github.com/QuasiStellar/Re-Remixed_Dungeon|Re-Remixed Dungeon|0.7.4b
+greedy|https://github.com/borgfield/greedy-pixel-dungeon|Greedy PD, hard versions of Shattered's monsters|3.2.0

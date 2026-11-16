@@ -81,3 +81,6 @@ Spinner crashed during its own turns
 DwarfKing crashed during its own turns
 RatKing crashed during its own turns
 TempleEbonyMimic has no health (HP 0, HT 0)
+MimicForChallenge has no health (HP 0, HT 0)
+GoldenMimicForChallenge has no health (HP 0, HT 0)
+CrystalMimicForChallenge has no health (HP 0, HT 0)

@@ -1026,3 +1026,13 @@ A copy from GitHub plays plain Shattered until Yog is beaten, then every mod ope
 - `LockedModeTest` builds 10 locked dungeons of 26 floors (30 were run once, 915 checks, 0 failures) and fails on any level, monster, floor item or Generator roll from a mod.
 - Not seen on screen yet. Turn Friend view on and look at the title screen, hero select and a few floors.
 
+## Greedy PD, batch 1 of its monsters (2026-11-16, key `greedy`)
+Repo borgfield/greedy-pixel-dungeon, base Shattered 3.2.0. The mod is a challenge mod. Its monsters are harder versions of Shattered's own, each with extra tricks. First batch of 15 classes, which came out as 18 roster entries because three of them are abstract bases with concrete kinds inside.
+
+- In the roster. Goo split (GooMini), the challenge mimic, golden mimic and crystal mimic, vampire bat, gnoll brute, three gnoll shamans (control, elemental, trick), cave spinner, four elementals (freezing, blazing, lightning, chaos), elemental golem, dwarf monk, monk master and dwarf warlock.
+- Helpers that came with them. MobHard (the abstract base every H monster extends), MimicStatusShower and MimicParticle, RangeMap and MapXY, Timer, SpreadWave and MissileSpriteCustom. They live under `custom/`, the package the mod used.
+- Left out. DummyChar is a Char the mod uses to hold level wide buffs, not a monster, so it is copied but not registered. MobHard, ShamanH and ElementalH are abstract and only their concrete kinds are registered. GooHard, the mod's hard Goo, needs the mod's own `Boss` base and its boss level, so it was deleted and both names are in `scripts/port-skip.txt` as `greedy:GooHard` and `greedy:Boss`.
+- Text. The mod's English bundle is empty and all its text is Chinese. The English lines reuse Shattered's own descriptions for the monsters these are built from, and the mod's extra ability lines are translated (for example the vampire bat's "Extra evasion, keeps its distance"). They sit in `actors/actors.properties` under `###greedy`, keyed `custom.ch.*`.
+- Art. No new sprite sheets, every sprite uses a Shattered texture. Icon at `assets/interfaces/mods/greedy.png`, made from the mod's launcher icon.
+- Still to port. 28 more monsters (the mimic challenge pieces, the sewer and prison H monsters, the eye, ripper, scorpio and succubus), 55 items, the MultiWielding hero, six levels and the mod's bosses.
+

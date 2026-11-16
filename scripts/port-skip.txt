@@ -235,3 +235,5 @@ YuanTaStoneScene
 AutoRandomBuff
 WndTextNumberInput
 ScrollOfTeleTation
+greedy:GooHard
+greedy:Boss
