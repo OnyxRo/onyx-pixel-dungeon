@@ -1549,4 +1549,18 @@ public class Dungeon {
 
 	}
 
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.3 mod code called the random helpers on Dungeon
+	public static int Int( int max ) { return Random.Int( max ); }
+	@Deprecated //pre-0.3 mod code
+	public static int Int( int min, int max ) { return Random.Int( min, max ); }
+	@Deprecated //pre-0.3 mod code
+	public static float Float( float max ) { return Random.Float( max ); }
+	@Deprecated //pre-0.3 mod code
+	public static int IntRange( int min, int max ) { return Random.IntRange( min, max ); }
+	@Deprecated //pre-0.3 mod code
+	public static int NormalIntRange( int min, int max ) { return Random.NormalIntRange( min, max ); }
+	@Deprecated //fork code: Dungeon.scaleWithDepth()
+	public static int scaleWithDepth() { return depth; }
+
 }

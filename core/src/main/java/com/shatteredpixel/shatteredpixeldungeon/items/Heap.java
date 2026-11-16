@@ -504,4 +504,8 @@ public class Heap implements Bundlable {
 		bundle.put( HIDDEN, hidden );
 	}
 	
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-1.x mod code passed a chance
+	public Heap setHauntedIfCursed( float chance ) { return setHauntedIfCursed(); }
+
 }

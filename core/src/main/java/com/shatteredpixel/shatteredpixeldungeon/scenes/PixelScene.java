@@ -514,4 +514,10 @@ public class PixelScene extends Scene {
 			
 		}
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.7 mod code: PixelScene.renderMultiline(text, size)
+	public static RenderedTextBlock renderMultiline( String text, int size ) { return renderTextBlock( text, size ); }
+	@Deprecated //pre-0.7 mod code
+	public static RenderedTextBlock renderMultiline( int size ) { return renderTextBlock( size ); }
+
 }

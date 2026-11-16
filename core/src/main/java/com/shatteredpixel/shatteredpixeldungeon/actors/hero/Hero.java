@@ -4088,4 +4088,8 @@ public class Hero extends Char {
 	public static interface Doom {
 		public void onDeath();
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-2.x mod code: hero.givenName()
+	public String givenName() { return name(); }
+
 }

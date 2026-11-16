@@ -160,4 +160,14 @@ public class Terrain {
 		}
 	}
 
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //SPS fork tile names
+	public static final int OLD_HIGH_GRASS = HIGH_GRASS;
+	@Deprecated //SPS fork tile names
+	public static final int SHRUB = HIGH_GRASS;
+	@Deprecated //SPS fork tile names
+	public static final int GROUND_A = EMPTY_SP;
+	@Deprecated //SPS fork tile names
+	public static final int GLASS_WALL = WALL;
+
 }

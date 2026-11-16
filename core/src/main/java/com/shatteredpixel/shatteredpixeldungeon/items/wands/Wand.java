@@ -252,7 +252,7 @@ public abstract class Wand extends Item {
 	}
 
 	//TODO Consider externalizing char awareness buff
-	protected static void wandProc(Char target, int wandLevel, int chargesUsed){
+	public static void wandProc(Char target, int wandLevel, int chargesUsed){ //public for pre-1.2 mod code
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.onWandProc(target); //transformation, wand talents of the catalog
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.outsiderWandProc(target); //xun, Resonant Sensing and Ionizing Radiation
 		if (Dungeon.hero.hasTalent(Talent.ARCANE_VISION)) {
@@ -1102,5 +1102,9 @@ public abstract class Wand extends Item {
 
 	public Modification modify = null;
 	public int modDurability = 0;
+
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-1.2 mod code: Wand.processSoulMark(target, lvl, charges)
+	public static void processSoulMark(Char target, int wandLevel, int chargesUsed){ wandProc( target, wandLevel, chargesUsed ); }
 
 }

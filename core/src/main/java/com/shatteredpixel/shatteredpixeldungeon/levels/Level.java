@@ -2092,4 +2092,24 @@ public abstract class Level implements Bundlable {
 				return "";
 		}
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-1.x mod code: level.nMobs()
+	public int nMobs() { return mobLimit(); }
+	@Deprecated //pre-1.x mod code: level.respawnTime()
+	public float respawnTime() { return respawnCooldown(); }
+	@Deprecated //pre-1.2 mod code: level.press(cell, ch)
+	public void press( int cell, Char ch ) { if (ch != null) occupyCell( ch ); }
+	@Deprecated //pre-1.2 mod code: level.press(cell, ch, hard)
+	public void press( int cell, Char ch, boolean hard ) { if (ch != null) occupyCell( ch ); }
+	@Deprecated //pre-1.0 mod code: level.randomRespawnCell()
+	public int randomRespawnCell() { return randomRespawnCell( null ); }
+	@Deprecated //SPS fork: level.randomRespawnCellMob()
+	public int randomRespawnCellMob() { return randomRespawnCell( null ); }
+	@Deprecated //pre-1.0 mod code: level.randomDestination()
+	public int randomDestination() { return randomDestination( null ); }
+	@Deprecated //pre-0.7 mod code: level.updateFieldOfView(ch)
+	public void updateFieldOfView( Char c ) { updateFieldOfView( c, c.fieldOfView ); }
+	@Deprecated //pre-0.4 mod code: level.getLength()
+	public int getLength() { return length(); }
+
 }

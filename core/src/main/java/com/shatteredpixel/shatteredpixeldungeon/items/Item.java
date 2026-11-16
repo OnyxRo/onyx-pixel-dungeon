@@ -910,4 +910,10 @@ public class Item implements Bundlable {
 		String hint = Messages.get(this, "discover_hint");
 		return hint.equals(Messages.NO_TEXT_FOUND) ? "" : hint;
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.7 mod code: Item.price()/Item.cost()
+	public int price() { return value(); }
+	@Deprecated //pre-0.7 mod code (Spacebase)
+	public int cost() { return value(); }
+
 }

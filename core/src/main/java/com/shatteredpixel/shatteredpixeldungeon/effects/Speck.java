@@ -609,4 +609,14 @@ public class Speck extends Image {
 
 		return factory;
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.6 mod code used the old speck names
+	public static final int STEAM_BLAST = STEAM;
+	@Deprecated //pre-0.6 mod code
+	public static final int ROT = TOXIC;
+	@Deprecated //pre-0.6 mod code
+	public static final int DIED = DUST;
+	@Deprecated //pre-0.6 mod code
+	public static final int KIT = DUST;
+
 }

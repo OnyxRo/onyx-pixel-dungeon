@@ -268,4 +268,12 @@ public class Ballistica {
 			return new ArrayList<>();
 		}
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.6 mod code: Ballistica.STOP_TERRAIN
+	public static final int STOP_TERRAIN = STOP_SOLID;
+	@Deprecated //pre-0.6 mod code: Ballistica.THROWN_ITEM
+	public static final int THROWN_ITEM = PROJECTILE;
+	@Deprecated //pre-0.6 mod code: static Ballistica.cast(..) returned the collision cell
+	public static int cast( int from, int to, boolean a, boolean b ) { return new Ballistica( from, to, PROJECTILE ).collisionPos; }
+
 }

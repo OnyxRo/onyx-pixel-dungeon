@@ -220,4 +220,8 @@ public class GooSprite extends MobSprite {
 			spray.killAndErase();
 		}
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-1.x mod code: goo.pumpUp() took no warn distance
+	public void pumpUp() { pumpUp( 2 ); }
+
 }

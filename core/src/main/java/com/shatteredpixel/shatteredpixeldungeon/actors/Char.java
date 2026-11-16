@@ -1920,7 +1920,7 @@ public abstract class Char extends Actor {
 				|| com.shatteredpixel.shatteredpixeldungeon.TooCruel.isInvulnerable(this, effect); //toocruel
 	}
 
-	protected HashSet<Property> properties = new HashSet<>();
+	public HashSet<Property> properties = new HashSet<>(); //public for pre-1.x mod code
 
 	//Transformation PD
 	public void addProperties(Property... added) {
@@ -2020,4 +2020,14 @@ public abstract class Char extends Actor {
 	public static boolean hasProp( Char ch, Property p){
 		return (ch != null && ch.properties().contains(p));
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.3 mod code read HP/HT through getters
+	public int HP() { return HP; }
+	@Deprecated //pre-0.3 mod code
+	public int HT() { return HT; }
+	@Deprecated //pre-0.6 mod code: ch.immunities().contains(X.class)
+	public HashSet<Class> immunities() { return immunities; }
+	@Deprecated //pre-0.6 mod code: ch.resistances().contains(X.class)
+	public HashSet<Class> resistances() { return resistances; }
+
 }

@@ -421,4 +421,8 @@ public abstract class Actor implements Bundlable {
 	}
 
 	public static synchronized HashSet<Char> chars() { return new HashSet<>(chars); }
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.9 mod code called Actor.freeCell(cell), which no longer does anything
+	public static void freeCell( int cell ) { }
+
 }

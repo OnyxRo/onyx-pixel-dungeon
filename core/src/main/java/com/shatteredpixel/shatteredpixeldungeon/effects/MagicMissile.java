@@ -828,4 +828,34 @@ public class MagicMissile extends Emitter {
 			am = 1 - left / lifespan;
 		}
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.6 mod code: MagicMissile.<type>(parent, from, to, callback)
+	private static void oldBolt( Group parent, int type, int from, int to, Callback callback ) {
+		((MagicMissile)parent.recycle( MagicMissile.class )).reset( type, from, to, callback );
+	}
+	@Deprecated //pre-0.6 mod code
+	public static void fire( Group parent, int from, int to, Callback callback ) { oldBolt( parent, FIRE, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void poison( Group parent, int from, int to, Callback callback ) { oldBolt( parent, POISON, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void shadow( Group parent, int from, int to, Callback callback ) { oldBolt( parent, SHADOW, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void coldLight( Group parent, int from, int to, Callback callback ) { oldBolt( parent, FROST, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void blueLight( Group parent, int from, int to, Callback callback ) { oldBolt( parent, LIGHT_MISSILE, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void earth( Group parent, int from, int to, Callback callback ) { oldBolt( parent, EARTH, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void force( Group parent, int from, int to, Callback callback ) { oldBolt( parent, FORCE, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void foliage( Group parent, int from, int to, Callback callback ) { oldBolt( parent, FOLIAGE, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void purpleLight( Group parent, int from, int to, Callback callback ) { oldBolt( parent, SHAMAN_PURPLE, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void whiteLight( Group parent, int from, int to, Callback callback ) { oldBolt( parent, LIGHT_MISSILE, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void rainbow( Group parent, int from, int to, Callback callback ) { oldBolt( parent, RAINBOW, from, to, callback ); }
+	@Deprecated //pre-0.6 mod code
+	public static void corrosion( Group parent, int from, int to, Callback callback ) { oldBolt( parent, CORROSION, from, to, callback ); }
+
 }

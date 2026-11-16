@@ -285,4 +285,8 @@ public class Blob extends Actor {
 			return gas.cur[cell];
 		}
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.6 mod code: blob.seed(cell, amount)
+	public void seed( int cell, int amount ) { seed( Dungeon.level, cell, amount ); }
+
 }

@@ -75,4 +75,8 @@ public class RainbowParticle extends PixelParticle {
 		// alpha: 1 -> 0; size: 1 -> 5
 		size( 5 - (am = left / lifespan) * 4 );
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.7 mod code: RainbowParticle.ATTRACTING
+	public static final Emitter.Factory ATTRACTING = BURST;
+
 }

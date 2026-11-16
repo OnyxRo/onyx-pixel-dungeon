@@ -77,4 +77,10 @@ public class GLog {
 	public static void negative( String text, Object... args ) { n( text, args ); }
 	public static void warning( String text, Object... args ) { w( text, args ); }
 	public static void highlight( String text, Object... args ) { h( text, args ); }
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.3 mod code: GLog.b(..) / GLog.pink(..)
+	public static void b( String text, Object... args ) { p( text, args ); }
+	@Deprecated //pre-0.3 mod code
+	public static void pink( String text, Object... args ) { p( text, args ); }
+
 }

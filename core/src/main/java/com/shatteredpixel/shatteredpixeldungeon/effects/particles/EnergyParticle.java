@@ -66,4 +66,8 @@ public class EnergyParticle extends PixelParticle {
 		am = p < 0.5f ? p * p * 4 : (1 - p) * 2;
 		size( Random.Float( 5 * left / lifespan ) );
 	}
+	//=== old API shims, see build/pipeline/shim-results.md
+	@Deprecated //pre-0.7 mod code: EnergyParticle.BURST
+	public static final Emitter.Factory BURST = FACTORY;
+
 }
