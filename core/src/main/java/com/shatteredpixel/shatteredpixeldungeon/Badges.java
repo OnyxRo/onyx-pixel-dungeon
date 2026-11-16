@@ -105,6 +105,7 @@ public class Badges {
 		MASTERY_SR_CLERIC, //serenity
 		MASTERY_ECH_ADVENTURER, //ech
 		MASTERY_TM_ARCHER, //torment
+		MASTERY_PUSHER, //pushpull
 		MASTERY_TOWERPRIEST, //tower
 		//bluearchive
 		MASTERY_BA_ARIS, MASTERY_BA_NONOMI, MASTERY_BA_MIYAKO, MASTERY_BA_HOSHINO, MASTERY_BA_SHIROKO,
@@ -233,6 +234,7 @@ public class Badges {
 		BOSS_SLAIN_1_SR_CLERIC, //serenity
 		BOSS_SLAIN_1_ECH_ADVENTURER, //ech
 		BOSS_SLAIN_1_TM_ARCHER, //torment
+		BOSS_SLAIN_1_PUSHER, //pushpull
 		BOSS_SLAIN_1_VIKING,
 		BOSS_SLAIN_1_DRAGONKNIGHT,
 		BOSS_SLAIN_1_ALL_CLASSES    ( 54, BadgeType.GLOBAL ),
@@ -319,6 +321,7 @@ public class Badges {
 		VICTORY_SR_CLERIC, //serenity
 		VICTORY_ECH_ADVENTURER, //ech
 		VICTORY_TM_ARCHER, //torment
+		VICTORY_PUSHER, //pushpull
 		VICTORY_VIKING,
 		VICTORY_DRAGONKNIGHT,
 		VICTORY_ALL_CLASSES         ( 103, BadgeType.GLOBAL ),
@@ -1064,6 +1067,7 @@ public class Badges {
 		firstBossClassBadges.put(HeroClass.FLANDRE, Badge.BOSS_SLAIN_1_FLANDRE); //satori
 		firstBossClassBadges.put(HeroClass.SR_CLERIC, Badge.BOSS_SLAIN_1_SR_CLERIC); //serenity
 		firstBossClassBadges.put(HeroClass.TM_ARCHER, Badge.BOSS_SLAIN_1_TM_ARCHER); //torment
+		firstBossClassBadges.put(HeroClass.PUSHER, Badge.BOSS_SLAIN_1_PUSHER); //pushpull
 		firstBossClassBadges.put(HeroClass.ECH_ADVENTURER, Badge.BOSS_SLAIN_1_ECH_ADVENTURER); //ech
 		firstBossClassBadges.put(HeroClass.VIKING, Badge.BOSS_SLAIN_1_VIKING);
 		firstBossClassBadges.put(HeroClass.DRAGONKNIGHT, Badge.BOSS_SLAIN_1_DRAGONKNIGHT);
@@ -1114,6 +1118,7 @@ public class Badges {
 		victoryClassBadges.put(HeroClass.FLANDRE, Badge.VICTORY_FLANDRE); //satori
 		victoryClassBadges.put(HeroClass.SR_CLERIC, Badge.VICTORY_SR_CLERIC); //serenity
 		victoryClassBadges.put(HeroClass.TM_ARCHER, Badge.VICTORY_TM_ARCHER); //torment
+		victoryClassBadges.put(HeroClass.PUSHER, Badge.VICTORY_PUSHER); //pushpull
 		victoryClassBadges.put(HeroClass.ECH_ADVENTURER, Badge.VICTORY_ECH_ADVENTURER); //ech
 		victoryClassBadges.put(HeroClass.VIKING, Badge.VICTORY_VIKING);
 		victoryClassBadges.put(HeroClass.DRAGONKNIGHT, Badge.VICTORY_DRAGONKNIGHT);
@@ -1356,6 +1361,9 @@ public class Badges {
 				break;
 			case TM_ARCHER: //torment
 				badge = Badge.MASTERY_TM_ARCHER;
+				break;
+			case PUSHER: //pushpull
+				badge = Badge.MASTERY_PUSHER;
 				break;
 			case ECH_ADVENTURER: //ech
 				badge = Badge.MASTERY_ECH_ADVENTURER;

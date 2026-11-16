@@ -85,6 +85,7 @@ public class A_New_LifeStaff extends Wand{
             n=1;
         }
         //Onyx: the mod's Pusher hero talent hook here is left out with the hero class
+        n = com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.rolledLevel(n); //pushpull, Effortless Control
         level(n);
         curCharges+=n;
 

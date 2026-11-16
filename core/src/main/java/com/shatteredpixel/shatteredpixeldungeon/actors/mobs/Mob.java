@@ -935,6 +935,7 @@ public abstract class Mob extends Char {
 		if ( buff(Adrenaline.class) != null) delay /= 1.5f;
 		if ( buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Acceleration.class ) != null) delay /= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Acceleration.multiplier(this);
 		delay *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.weakenedDelay(this); //xun, Bluring Body
+		delay = com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.attackDelay(this, delay); //pushpull, the water gun's stun
 		return delay;
 	}
 	
@@ -1439,7 +1440,7 @@ public abstract class Mob extends Char {
 			if (Random.Float() < lootChance()) {
 				for (Item loot : createLootDrops()) {
 					if (loot != null && !com.shatteredpixel.shatteredpixeldungeon.SinEffects.shouldDesireDestroy(loot)) {
-						Dungeon.level.drop(loot, pos).sprite.drop();
+						Dungeon.level.drop(loot, com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.lootCell(this)).sprite.drop(); //pushpull, Moisture Bomb
 					}
 				}
 			}

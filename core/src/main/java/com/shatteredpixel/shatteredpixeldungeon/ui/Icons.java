@@ -575,6 +575,8 @@ public enum Icons {
 				return new ItemSprite(ItemSpriteSheet.MAGES_STAFF);
 			case ECH_ADVENTURER: //ech, the spirit bow
 				return new ItemSprite(ItemSpriteSheet.SPIRIT_BOW);
+			case PUSHER: //pushpull, the water gun
+				return new ItemSprite(ItemSpriteSheet.HIGH_PRESSURE_WATER_GUN);
 			case TM_ARCHER: //torment, the old bow
 				return new ItemSprite(ItemSpriteSheet.OLD_BOW);
 			case SR_CLERIC: //serenity, the handwraps

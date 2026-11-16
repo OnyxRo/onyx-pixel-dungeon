@@ -938,6 +938,8 @@ public class ModRoster {
 		add( "satori", com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Author.class, 0, 25, 25 );
 		//ech, Ech PD's abyssal nightmare. It only climbs out of possessed monsters (the Possessed Monsters game mode).
 		add( "ech", EchNightmare.class, 0, 1, 26 );
+		//pushpull, Pushpull PD's abyss creation. It only climbs out of a chasm the Pusher forges (Forge the Abyss).
+		add( "pushpull", AbyssCreation.class, 0, 1, 26 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

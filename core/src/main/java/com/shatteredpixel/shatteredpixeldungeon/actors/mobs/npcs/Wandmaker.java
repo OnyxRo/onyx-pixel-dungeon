@@ -199,6 +199,9 @@ public class Wandmaker extends NPC {
 				case TM_ARCHER: //torment
 					msg1 += Messages.get(this, "intro_tm_archer");
 					break;
+				case PUSHER: //pushpull
+					msg1 += Messages.get(this, "intro_pusher");
+					break;
 				case ECH_ADVENTURER: //ech
 					msg1 += Messages.get(this, "intro_ech_adventurer");
 					break;

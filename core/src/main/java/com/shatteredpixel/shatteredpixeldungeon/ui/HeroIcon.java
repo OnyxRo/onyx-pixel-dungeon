@@ -270,6 +270,12 @@ public class HeroIcon extends Image {
 	//rebluearchive, Re Blue Archive PD's icons, drawn from its own sheet (interfaces/rebluearchive/hero_icons.png)
 	public static final int RBA = 50000;
 	//ringed, Ringed PD's icons, 70000 plus the cell on interfaces/ringed/hero_icons.png
+	//pushpull, Pushpull PD's icons, drawn from its own sheet (interfaces/pushpull/hero_icons.png)
+	public static final int PP = 110000;
+	public static final int PP_HEAVYGUNNER     = PP + 12;
+	public static final int PP_FORGE_THE_ABYSS = PP + 35;
+	private static TextureFilm ppFilm;
+
 	public static final int RINGED = 70000;
 	private static TextureFilm ringedFilm;
 	public static final int TRAVELER = RINGED + 2;
@@ -453,6 +459,13 @@ public class HeroIcon extends Image {
 	}
 
 	private void pick( int icon ){
+		//pushpull
+		if (icon >= PP){
+			texture( Assets.Interfaces.PP_HERO_ICONS );
+			if (ppFilm == null) ppFilm = new TextureFilm(texture, SIZE, SIZE);
+			safeFrame(ppFilm.get(icon - PP));
+			return;
+		}
 		//ringed, checked first as its numbers are the highest
 		if (icon >= RINGED){
 			texture( Assets.Interfaces.RINGED_HERO_ICONS );

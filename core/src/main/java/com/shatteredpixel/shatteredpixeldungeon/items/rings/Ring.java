@@ -354,6 +354,7 @@ public class Ring extends KindofMisc {
 			}
 		}
 		n = com.shatteredpixel.shatteredpixeldungeon.SinEffects.desireRoll(n); //Matt Edition, Sin of Desire
+		n = com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.rolledLevel(n); //pushpull, Effortless Control
 		level(n);
 		
 		//30% chance to be cursed
@@ -444,6 +445,7 @@ public class Ring extends KindofMisc {
 		}
 		lvl += com.shatteredpixel.shatteredpixeldungeon.actors.hero.RearrangedRework.ringBonus(); //rearranged
 		lvl += com.shatteredpixel.shatteredpixeldungeon.RBAHooks.ringBonus(); //rebluearchive, Aris
+		lvl += com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.ringBonus(this); //pushpull, Water Gun Attack
 		return lvl;
 	}
 

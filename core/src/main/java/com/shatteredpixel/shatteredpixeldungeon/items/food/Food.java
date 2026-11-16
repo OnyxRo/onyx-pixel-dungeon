@@ -148,6 +148,10 @@ public class Food extends Item {
 	}
 
 	protected float eatingTime(){
+		return com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.eatingTime(Dungeon.hero, eatingTimeBase()); //pushpull, Save Food
+	}
+
+	private float eatingTimeBase(){
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.quickMeal(Dungeon.hero)) return TIME_TO_EAT - 2; //scorched, Encouraging Meal
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.quickMeal(this)) return 0; //scorched, Butchery
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.BATalents.fastMeal(Dungeon.hero)) return TIME_TO_EAT - 2; //bluearchive

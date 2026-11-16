@@ -594,6 +594,7 @@ abstract public class Weapon extends KindOfWeapon {
 			}
 		}
 		n = com.shatteredpixel.shatteredpixeldungeon.SinEffects.desireRoll(n); //Matt Edition, Sin of Desire
+		n = com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.rolledLevel(n); //pushpull, Effortless Control
 		level(n);
 
 		//we use a separate RNG here so that variance due to things like parchment scrap

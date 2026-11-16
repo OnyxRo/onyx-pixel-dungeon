@@ -210,6 +210,9 @@ abstract public class ClassArmor extends Armor {
 			case TM_ARCHER: //torment
 				classArmor = new TormentArcherArmor();
 				break;
+			case PUSHER: //pushpull
+				classArmor = new PusherArmor();
+				break;
 			case ECH_ADVENTURER: //ech, the mod gave him the Rogue's armor
 				classArmor = new RogueArmor();
 				break;

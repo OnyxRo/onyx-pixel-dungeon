@@ -52,9 +52,9 @@ public class TransformationHeroesTest {
 				check( hero.heroClass == cls, n + " hero class" );
 				check( hasText( cls.title() ) && hasText( cls.desc() ) && hasText( cls.shortDesc() ), n + " class text" );
 				boolean xun = cls == HeroClass.EXPLORER || cls == HeroClass.WRAITH || cls == HeroClass.ENGINEER; //xun heroes have three subclasses of five talents
-				int subs = xun ? 3 : cls == HeroClass.ECH_ADVENTURER ? 1 : 2; //ech, the Adventurer has one subclass that counts as eight
+				int subs = xun ? 3 : cls == HeroClass.ECH_ADVENTURER || cls == HeroClass.PUSHER ? 1 : 2; //pushpull, the Pusher has only the Heavy Gunner //ech, the Adventurer has one subclass that counts as eight
 				check( cls.subClasses().length == subs, n + " has " + subs + " subclasses" );
-				int abilities = cls == HeroClass.HACKER || cls == HeroClass.FLANDRE || cls == HeroClass.SR_CLERIC || cls == HeroClass.TM_ARCHER ? 1 : cls == HeroClass.ECH_ADVENTURER ? 13 : 3; //ringed, the Hacker has only Broadcast Storm, as in the mod. satori, Flandre only Scarlet Night. ech, the Adventurer has 13
+				int abilities = cls == HeroClass.HACKER || cls == HeroClass.FLANDRE || cls == HeroClass.SR_CLERIC || cls == HeroClass.TM_ARCHER || cls == HeroClass.PUSHER ? 1 : cls == HeroClass.ECH_ADVENTURER ? 13 : 3; //ringed, the Hacker has only Broadcast Storm, as in the mod. satori, Flandre only Scarlet Night. ech, the Adventurer has 13
 				check( cls.armorAbilities().length == abilities, n + " has " + abilities + " armor abilities" );
 				check( hero.HT > 0 && hero.HP == hero.HT, n + " health " + hero.HP + "/" + hero.HT );
 				check( cls.splashArt() != null && cls.spritesheet() != null, n + " art" );

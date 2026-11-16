@@ -563,6 +563,7 @@ public class Armor extends EquipableItem {
 				lvl = armorEnhance.armorLevel(lvl);
 			}
 			lvl += hero.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.CRAFTMANS_SKILLS);
+			lvl += com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.armorBonus(hero, this); //pushpull, Water Gun Defence
 		}
 		return lvl;
 	}
@@ -906,6 +907,7 @@ public class Armor extends EquipableItem {
 			}
 		}
 		n = com.shatteredpixel.shatteredpixeldungeon.SinEffects.desireRoll(n); //Matt Edition, Sin of Desire
+		n = com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.rolledLevel(n); //pushpull, Effortless Control
 		level(n);
 
 		//we use a separate RNG here so that variance due to things like parchment scrap

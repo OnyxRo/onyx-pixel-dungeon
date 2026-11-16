@@ -442,6 +442,7 @@ public class Hero extends Char {
 			HT += (int) Math.round(0.5 * lvl * (1 + pointsInTalent(Talent.WATER_BODY)));
 		}
 		//Pixel Dungeon Reforged, x1.1 easy, x1.0 medium, x0.9 hard, x0.8 impossible
+		HT += PusherHero.bonusHT(this); //pushpull, Echo of the Hose
 		HT = Math.round(HT * (1.2f - 0.1f * Dungeon.difficulty));
 		HT = com.shatteredpixel.shatteredpixeldungeon.Playstyles.maxHP(HT); //radar
 		float multiplier = RingOfMight.HTMultiplier(this);
@@ -1355,6 +1356,7 @@ public class Hero extends Char {
 		speed = com.shatteredpixel.shatteredpixeldungeon.Playstyles.moveSpeed(speed); //radar
 		speed = ScorchedHeretic.speed(this, speed); //scorched, Rush of Blood
 		speed = ScorchedTroll.speed(this, speed); //scorched, the Troll squeezes through doors
+		speed = PusherHero.speed(this, speed); //pushpull, Echo of the Hose
 
 		return speed;
 		
@@ -1413,7 +1415,7 @@ public class Hero extends Char {
 	}
 	
 	public float attackDelay() {
-		return ScorchedHeretic.attackDelay(this, HackerHero.attackDelay(this, com.shatteredpixel.shatteredpixeldungeon.DeisticPD.attackDelay(this, attackDelayBase()))); //deistic, mercenary. ringed, Overclock. scorched, demon form
+		return PusherHero.attackDelay(this, ScorchedHeretic.attackDelay(this, HackerHero.attackDelay(this, com.shatteredpixel.shatteredpixeldungeon.DeisticPD.attackDelay(this, attackDelayBase())))); //deistic, mercenary. ringed, Overclock. scorched, demon form. pushpull, stun and Echo of the Hose
 	}
 
 	private float attackDelayBase() {
@@ -3105,6 +3107,7 @@ public class Hero extends Char {
 	
 	public void earnExp( int exp, Class source ) {
 		exp = com.shatteredpixel.shatteredpixeldungeon.TooCruel.earnExp(this, exp, source); //toocruel
+		exp = PusherHero.earnExp(this, exp); //pushpull, Experience Increase
 		exp = com.shatteredpixel.shatteredpixeldungeon.MusicImplant.expGain(exp, source); //musicimplant, quick learner
 		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) exp = Math.round(exp * com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAptitude.experienceMultiplier(this)); //chancel
 

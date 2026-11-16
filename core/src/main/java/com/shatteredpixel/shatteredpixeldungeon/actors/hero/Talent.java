@@ -1311,7 +1311,13 @@ public enum Talent {
 	ECH_POWER_TRIP_2(100137, 3), ECH_OMNISTRENGTH(100138, 3),
 	ECH_ENDURANCE(100139, 3), ECH_REACTION(100140, 3), ECH_DIVERSITY(100141, 3),
 	//torment, the Archer's Sharp Eye. The mod had no talents, these three are new, on Shattered's icons
-	TM_ROOTING_GAZE(116, 4), TM_BLINDING_GAZE(120, 4), TM_QUICK_EYE(118, 4);
+	TM_ROOTING_GAZE(116, 4), TM_BLINDING_GAZE(120, 4), TM_QUICK_EYE(118, 4),
+	//pushpull, the Pusher. Icons of 110000 and up come from Pushpull PD's sheet. Hooks in PusherHero
+	SAVEFOOD(110192, 2), EFFORTLESS_CONTROL(110193, 2), PROFESSIONAL(110194, 2), WATER_VAPOR_SHIELD(110195, 2),
+	DO_WHILE_EATING(110196, 2), EXPANDABLE_WATER_BAG(110197, 2), GET_READY(110198, 2), MOISTURE_BOMB(110200, 2), EXPERIENCE_INCREASE(110199, 2),
+	WATER_GUN_DEFENCE(110201, 2), WATER_GUN_ATTACK(110202, 3),
+	SACRIFICE_HOSE(110203, 3), GUN_STUN(110204, 3), ECHO_OF_HOSE(110205, 4),
+	MYSTIC_BYPASS_ARMOR(110209, 4), KINDRED_STRIKE(110210, 4), SERENE_SUMMONS(110211, 4);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -2560,6 +2566,7 @@ public enum Talent {
 	}
 
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
+		PusherHero.onTalentUpgraded(hero, talent); //pushpull, Echo of the Hose
 		ElementalTalents.onTalentUpgraded(hero, talent); //elemental
 		ScorchedHeretic.onTalentUpgraded(hero, talent); //scorched
 		ScorchedTroll.onTalentUpgraded(hero, talent); //scorched, the Troll
@@ -2685,6 +2692,7 @@ public enum Talent {
 	public static class NatureBerriesDropped extends CounterBuff{{revivePersists = true;}};
 
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
+		PusherHero.onFoodEaten(hero); //pushpull, Save Food and Do While Eating
 		SerenityCleric.onFoodEaten(hero); //serenity, Healing Meal
 		ScorchedTroll.onFoodEaten(hero); //scorched, the Troll's meals
 		ScorchedAlchemist.onFoodEaten(hero); //scorched, Fresh Meal
@@ -3447,6 +3455,9 @@ public enum Talent {
 			case SR_CLERIC: //serenity
 				Collections.addAll(tierTalents, SR_HEALING_MEAL, SR_STRONG_FAITH, SR_DIVINE_TOUCH, SR_MANTRA);
 				break;
+			case PUSHER: //pushpull
+				Collections.addAll(tierTalents, SAVEFOOD, EFFORTLESS_CONTROL, PROFESSIONAL, WATER_VAPOR_SHIELD);
+				break;
 			case TM_ARCHER: //torment, the mod gave its Archer no talents, these are the Huntress's
 				Collections.addAll(tierTalents, NATURES_BOUNTY, SURVIVALISTS_INTUITION, FOLLOWUP_STRIKE, NATURES_AID);
 				break;
@@ -3584,6 +3595,9 @@ public enum Talent {
 			case TM_ARCHER: //torment
 				Collections.addAll(tierTalents, INVIGORATING_MEAL, LIQUID_NATURE, REJUVENATING_STEPS, HEIGHTENED_SENSES, DURABLE_PROJECTILES);
 				break;
+			case PUSHER: //pushpull
+				Collections.addAll(tierTalents, DO_WHILE_EATING, EXPANDABLE_WATER_BAG, EXPERIENCE_INCREASE, GET_READY, MOISTURE_BOMB);
+				break;
 			case ECH_ADVENTURER: //ech
 				Collections.addAll(tierTalents, ECH_SMORGASBORD_2, ECH_RENEW, ECH_PRAGMATISM, ECH_CONTROL, ECH_DIVINE_SIGHT);
 				break;
@@ -3718,6 +3732,9 @@ public enum Talent {
 				break;
 			case TM_ARCHER: //torment
 				Collections.addAll(tierTalents, POINT_BLANK, SEER_SHOT);
+				break;
+			case PUSHER: //pushpull
+				Collections.addAll(tierTalents, WATER_GUN_DEFENCE, WATER_GUN_ATTACK);
 				break;
 			case ECH_ADVENTURER: //ech
 				Collections.addAll(tierTalents, ECH_POWER_TRIP_2, ECH_OMNISTRENGTH);
@@ -3882,6 +3899,9 @@ public enum Talent {
 			case RR_SCOUT: //reremixed
 			case SNIPER:
 				Collections.addAll(tierTalents, FARSIGHT, SHARED_ENCHANTMENT, SHARED_UPGRADES);
+				break;
+			case HEAVYGUNNER: //pushpull
+				Collections.addAll(tierTalents, SACRIFICE_HOSE, GUN_STUN, ECHO_OF_HOSE);
 				break;
 			case RR_ALCHEMIST: case RR_SHAMAN: //reremixed
 			case WARDEN:

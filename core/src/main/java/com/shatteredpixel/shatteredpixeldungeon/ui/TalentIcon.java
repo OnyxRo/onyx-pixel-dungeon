@@ -49,11 +49,18 @@ public class TalentIcon extends Image {
 	private static TextureFilm scorchedFilm; //scorched
 	private static TextureFilm serenityFilm; //serenity
 	private static TextureFilm echFilm; //ech
+	private static TextureFilm ppFilm; //pushpull
 
 	public TalentIcon(int icon){
-		super( icon >= 100000 ? Assets.Interfaces.ECH_TALENT_ICONS : icon >= 90000 ? Assets.Interfaces.SERENITY_TALENT_ICONS : icon >= 80000 ? Assets.Interfaces.SCORCHED_TALENT_ICONS : icon >= 70000 ? Assets.Interfaces.RINGED_TALENT_ICONS : icon >= 60000 ? Assets.Interfaces.CV_TALENT_ICONS : icon >= 50000 ? Assets.Interfaces.RBA_TALENT_ICONS : icon >= 40000 ? Assets.Interfaces.XUN_TALENT_ICONS : icon >= 30000 ? Assets.Interfaces.BA_TALENT_ICONS : icon >= 20000 ? Assets.Interfaces.DR_TALENT_ICONS : icon >= 10000 ? Assets.Interfaces.RA_TALENT_ICONS
+		super( icon >= 110000 ? Assets.Interfaces.PP_TALENT_ICONS : icon >= 100000 ? Assets.Interfaces.ECH_TALENT_ICONS : icon >= 90000 ? Assets.Interfaces.SERENITY_TALENT_ICONS : icon >= 80000 ? Assets.Interfaces.SCORCHED_TALENT_ICONS : icon >= 70000 ? Assets.Interfaces.RINGED_TALENT_ICONS : icon >= 60000 ? Assets.Interfaces.CV_TALENT_ICONS : icon >= 50000 ? Assets.Interfaces.RBA_TALENT_ICONS : icon >= 40000 ? Assets.Interfaces.XUN_TALENT_ICONS : icon >= 30000 ? Assets.Interfaces.BA_TALENT_ICONS : icon >= 20000 ? Assets.Interfaces.DR_TALENT_ICONS : icon >= 10000 ? Assets.Interfaces.RA_TALENT_ICONS
 				: icon >= TRANSFORMATION_BASE ? Assets.Interfaces.TALENT_ICONS_TRANSFORMATION : Assets.Interfaces.TALENT_ICONS );
 
+		//pushpull, icons of 110000 and up come from Pushpull PD's sheet
+		if (icon >= 110000){
+			if (ppFilm == null) ppFilm = new TextureFilm(texture, SIZE, SIZE);
+			frame(ppFilm.get(icon - 110000));
+			return;
+		}
 		//ech, icons of 100000 and up come from Ech PD's sheet
 		if (icon >= 100000){
 			if (echFilm == null) echFilm = new TextureFilm(texture, SIZE, SIZE);

@@ -205,6 +205,8 @@ public class Assets {
 		public static final String SCORCHED_TALENT_ICONS = "interfaces/scorched/talent_icons.png"; //scorched
 		public static final String SERENITY_TALENT_ICONS = "interfaces/serenity/talent_icons.png"; //serenity
 		public static final String ECH_TALENT_ICONS = "interfaces/ech/talent_icons.png"; //ech
+		public static final String PP_TALENT_ICONS = "interfaces/pushpull/talent_icons.png"; //pushpull
+		public static final String PP_HERO_ICONS = "interfaces/pushpull/hero_icons.png"; //pushpull
 		public static final String RINGED_HERO_ICONS   = "interfaces/ringed/hero_icons.png"; //ringed
 		public static final String XUN_HERO_ICONS   = "interfaces/xun/hero_icons.png";
 		public static final String XUN_BUFFS_SMALL  = "interfaces/xun/buffs.png";
@@ -653,6 +655,7 @@ public class Assets {
 		public static final String MAGE     = "splashes/mage.jpg";
 		public static final String ROGUE    = "splashes/rogue.jpg";
 		public static final String HUNTRESS = "splashes/huntress.jpg";
+		public static final String PUSHER = "splashes/pushpull/pusher.jpg"; //pushpull
 		public static final String DUELIST  = "splashes/duelist.jpg";
 		public static final String CLERIC   = "splashes/cleric.jpg";
 		public static final String ZEALOT   = "splashes/zealot.png"; //ported, devoted
@@ -1043,6 +1046,8 @@ public class Assets {
 		public static final String SATORI_FLANDRE = "sprites/satori/flandre.png"; //satori
 		public static final String ECH_ADVENTURER = "sprites/ech/adventurer.png"; //ech
 		public static final String TORMENT_ARCHER = "sprites/torment/archer.png"; //torment
+		public static final String PUSHER = "sprites/pushpull/pusher.png"; //pushpull
+		public static final String ABYSS_CREATION = "sprites/pushpull/abyss_creation.png"; //pushpull
 		public static final String SCORCHED_CONDUIT = "sprites/scorched/conduit.png"; //scorched
 		public static final String RR_DEATHLING = "reremixed/deathling.png"; //reremixed
 		public static final String STABLE_ELEMENTAL = "sprites/clairvoyant/stable_elemental.png"; //clairvoyant

@@ -42,7 +42,8 @@ RENAMES = [
     ('mod package outside com', r'\bstudio\.baka\.satoripixeldungeon\.', PKG + '.'),
     ('mod package outside com, package line', r'\bstudio\.baka\.satoripixeldungeon;', PKG + ';'),
     ('Satori, SatoriPixelDungeon is the app class', r'\bSatoriPixelDungeon\b', 'ShatteredPixelDungeon'),
-('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
+    ('Pushpull level chasm array is pit', r'\blevel\.chasm\[', 'level.pit['),
+    ('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
     # Shattered before 0.8 kept every asset name flat in Assets
     ('old flat sound names moved to Assets.Sounds', r'\bAssets\.SND_(\w+)', r'Assets.Sounds.\1'),
     ('old flat sprite sheet names moved to Assets.Sprites', r'\bAssets\.(?!Sounds|Sprites|Music|Environment|Interfaces|Effects|Splashes|Messages|Fonts)([A-Z][A-Z0-9_]+)\b', r'Assets.Sprites.\1'),

@@ -1031,6 +1031,7 @@ public abstract class Char extends Actor {
 		speed = XunHooks.speed(this, speed); //xun
 		if ( buff( Dread.class ) != null) speed *= 2f;
 		if ( buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.A_New_Prayer.class ) != null) speed *= 0.5f; //pushpull
+		if ( buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Stun.class ) != null) speed *= 0.5f; //pushpull, the water gun's stun
 		if ( buff( com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.LeanyElixir.Lean.class ) != null) speed *= 2f; //Community PD
 		if ( buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ninja_Energy.WaterSmooth.class ) != null && Dungeon.level.water[pos]) speed *= 2f; //Transformation PD
 		//from Shittened PD
@@ -1389,6 +1390,8 @@ public abstract class Char extends Actor {
 
 		if (!isAlive() && TowerChar.cheatDeath(this)) {
 			//tower, Undying
+		} else if (!isAlive() && com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.sacrificeHose(this)) {
+			//pushpull, Sacrifice the Hose
 		} else if (!isAlive()) {
 			com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onCharDeath(this); //scorched, the Summoner's fiends
 			die( src );

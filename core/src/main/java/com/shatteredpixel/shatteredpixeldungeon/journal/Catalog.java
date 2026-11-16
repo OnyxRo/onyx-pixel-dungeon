@@ -1745,6 +1745,10 @@ public enum Catalog {
 		TRINKETS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.trinkets.A_New_Gravitometer.class);
 		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.A_New_LifeStaff.class);
 
+		//items ported from Pushpull PD
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HighPressureWaterGun.class);
+		ARMOR.addItems(com.shatteredpixel.shatteredpixeldungeon.items.armor.PusherArmor.class);
+
 
 
 	}

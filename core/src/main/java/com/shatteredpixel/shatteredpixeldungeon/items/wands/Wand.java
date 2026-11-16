@@ -668,6 +668,7 @@ public abstract class Wand extends Item {
 			}
 		}
 		n = com.shatteredpixel.shatteredpixeldungeon.SinEffects.desireRoll(n); //Matt Edition, Sin of Desire
+		n = com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.rolledLevel(n); //pushpull, Effortless Control
 		level(n);
 		curCharges += n;
 		

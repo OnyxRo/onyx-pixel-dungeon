@@ -472,3 +472,4 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 
 - Mods that name items `A_New_Sword` need the picture copier to match lower case constants (fixed in `port-item.py`). A sheet with `WIDTH = TX_WIDTH / SIZE` is read from `TX_WIDTH` now, and constants written after the nested `Icons` class are found too.
 - `hero.damage` in a headless test reaches `GameScene.resetKeyHold` and throws. Set `hero.damageInterrupt = false` before each call, also before damage that bounces back to the hero.
+- (2026-11-15, Pushpull) A mod talent that raises an item's level for a while by calling `upgrade()` and `degrade()` also uncurses armor and fills seals. Port it as a bonus in `Armor.buffedLvl` or `Ring.buffedLvl` read from the buff instead. A mod that moves a monster with `sprite.move` before setting `pos` stops headless at `CharSprite.worldToCamera`, set `pos` first. Pushpull's hero talent icons use 110000 plus the mod's number.
