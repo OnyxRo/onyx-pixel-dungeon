@@ -1173,6 +1173,12 @@ Original mods in this window (2026-11-15). Onyx asked for the mods to play insid
 
 Original mods crash fix (2026-11-15, crash 7ea5042b). A mod loading its save looked classes up through libGDX ClassReflection, which was shared, so it got this game's classes (Shittened built our ThrowingStone and crashed). Each mod now loads its own `com.badlogic.gdx.utils.reflect`, never borrows a `com.shatteredpixel` or `com.watabou` class from this game, and a crash on a mod thread returns to Onyx instead of closing it. The hidden test has `-Donyx.original.probe=ClassName` to check this.
 
+## Shorter PD (2026-11-15, key `shorter`)
+Repo `~/mod-sources/shorter` (Short-1.7, Shattered 3.2.2 base). It is Shattered cut to 21 floors, four to a region, with a full rebalance of every monster, weapon and armor to fit a 15 strength cap. It differs from Even Shorter PD (that one stops after the prison). Added as the game mode Shorter Dungeon (`GameModes.SHORTER`, in the layout group with Half and Even Shorter).
+- Floors 1, 2, 4, 5 of each region and so on (the third floor is skipped, so the quest floor and the shop floor stay), 21 floors with the amulet floor. The strength potions, upgrade scrolls and stylus of the skipped floor are topped up on the region's fourth floor (`topUpDrops`).
+- Experience per level times 0.8 and level cap 24, shop prices halved (`Shopkeeper.sellPrice`), armor abilities charge twice as fast (`ClassArmor`), wandering monster cooldown 80 instead of 50 (`Level.respawnCooldown`). Short Story badge counts it.
+- Left out. The stat rebalance (lower HP and damage for every monster and boss, weapons and armor 20 to 40 percent weaker, 15 strength cap, 5 strength potions and 8 upgrade scrolls), the talent point and talent changes, the hunger change and smaller level sizes. They only make sense together and would touch dozens of shared classes. `GameModesTest` builds a full Shorter run from floor 1 to 26.
+
 ## Small fixes (2026-11-15)
 
 Transformation's boss floors in the boss crawl and the tour always built the tower boss, because `WorldShuffle.modBoss` returned the first variant and ignored `forcedVariant`. It now uses the asked for variant. Normal runs are unchanged. The fast compile in `check.sh`, `fastcheck.sh` and `fastjavac.sh` put every jar in the Gradle cache on the classpath, and once the original mod builds added libGDX 1.9 to 1.13 the compile failed. `scripts/cache-jars.sh` now lists only the newest version of each library.

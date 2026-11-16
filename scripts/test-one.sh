@@ -16,6 +16,9 @@ if [ -n "${FAST:-}" ]; then
   ARGS="$ROOT/build/cp-fast-run.args"
   # the test class itself is not built by fastjavac, so recompile it here (2026-11-13, an edited test ran stale)
   [ -f "$ROOT/scripts/test/$1.java" ] && javac -nowarn -encoding UTF-8 @"$(W "$ARGS")" -d "$(W "$ROOT/build/test")" "$ROOT/scripts/test/$1.java" 2>&1 | grep -v "^Note:"
+elif [ "$ROOT/scripts/test/$1.java" -nt "$ROOT/build/test/$1.class" ]; then
+  # an edited test is recompiled before it runs, with build/test on the classpath for TestBoot (2026-11-15)
+  javac -nowarn -encoding UTF-8 @"$(W "$ARGS")" -d "$(W "$ROOT/build/test")" "$ROOT/scripts/test/$1.java" 2>&1 | grep -v "^Note:\|warning"
 fi
 cd "$ROOT/core/src/main/assets" || exit 1
 java -Dsrc.root="$(W "$ROOT")" -Dmob.baseline="$(W "$ROOT/scripts/test/mob-baseline.txt")" @"$(W "$ARGS")" "$@"

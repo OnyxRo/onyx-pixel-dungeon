@@ -1845,7 +1845,7 @@ public class Badges {
 
 		validateNotShittened();
 
-		if (GameModes.on( GameModes.HALF ) || GameModes.on( GameModes.EVEN_SHORTER )) {
+		if (GameModes.on( GameModes.HALF ) || GameModes.on( GameModes.EVEN_SHORTER ) || GameModes.on( GameModes.SHORTER )) {
 			validateOnce( Badge.SHORT_STORY );
 		}
 

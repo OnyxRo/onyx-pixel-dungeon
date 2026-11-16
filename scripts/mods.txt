@@ -85,3 +85,4 @@ gensokyo|https://github.com/GrampHoang/Gensokyo-pixel-dungeon|Gensokyo PD, Touho
 radish|https://github.com/F-LTP/Radish_Pixel_Dungeon|Radish PD, not started|0.3.8
 fushigi|https://github.com/HappyAlfred/fushigi-no-pixel-dungeon|Fushigi no PD, not started|
 girlsfrontline|https://github.com/Sharku2011/GirlsFrontline-pixel-dungeon|Girls Frontline PD, older than Reborn, not started|
+shorter|https://github.com/trashboxbobylev/shorter-pixel-dungeon|Shorter PD, a game mode|3.2.2

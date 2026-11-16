@@ -1024,6 +1024,7 @@ public abstract class Level implements Bundlable {
 		}
 		//Pixel Dungeon Reforged, the Horde challenge brings wandering monsters twice as often
 		if (Dungeon.isChallenged(Challenges.HORDE)) cooldown /= 2f;
+		cooldown *= com.shatteredpixel.shatteredpixeldungeon.GameModes.respawnMult(); //shorter
 		cooldown = com.shatteredpixel.shatteredpixeldungeon.TooCruel.respawnCooldown(this, cooldown); //toocruel
 		return cooldown * Dungeon.respawnBoost * com.shatteredpixel.shatteredpixeldungeon.RBAHooks.respawnFactor() / DimensionalSundial.spawnMultiplierAtCurrentTime(); //rebluearchive, Mari
 	}

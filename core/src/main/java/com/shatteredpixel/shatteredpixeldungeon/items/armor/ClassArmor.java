@@ -454,6 +454,7 @@ abstract public class ClassArmor extends Armor {
 			if (Regeneration.regenOn()) {
 				float chargeGain = 100 / 500f; //500 turns to full charge
 				chargeGain *= RingOfEnergy.armorChargeMultiplier(target);
+				chargeGain *= com.shatteredpixel.shatteredpixeldungeon.GameModes.armorChargeMult(); //shorter
 				charge += chargeGain;
 				updateQuickslot();
 				if (charge > 100) {

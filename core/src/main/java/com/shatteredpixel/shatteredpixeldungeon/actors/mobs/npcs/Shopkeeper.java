@@ -230,7 +230,7 @@ public class Shopkeeper extends NPC {
 
 	//shopkeepers are greedy!
 	public static int sellPrice(Item item){
-		return greedPrice(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ElementalTalents.potionPrice(item, sellPriceBase(item))); //elemental, Familiar Face
+		return greedPrice(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ElementalTalents.potionPrice(item, com.shatteredpixel.shatteredpixeldungeon.GameModes.shopPrice(sellPriceBase(item)))); //elemental, Familiar Face, shorter halves prices
 	}
 
 	//Matt Edition, Sin of Greed raises shop prices over time

@@ -234,7 +234,8 @@ Leftovers of mods already in
 
 New mods, smallest first
 
-- [ ] Shorter PD (trashboxbobylev/shorter-pixel-dungeon, 0%). Probably a game mode like Even Shorter.
+- [x] Shorter PD (trashboxbobylev/shorter-pixel-dungeon). A game mode, Shorter Dungeon (2026-11-15, see PORTING.md).
+- [ ] Try the Shorter Dungeon mode. On hero select open Game modes, pick Shorter Pixel Dungeon, and play a few regions. Tell Claude if the levels, shop prices or armor ability charge feel off.
 - [ ] SPDNet (saqfish/spdnet, 1%). Online multiplayer, port only what works offline.
 - [ ] Pixel Dungeon Rescue (bcasiello/pixel-dungeon-rescue, 1%)
 - [ ] Shutter PD (trashboxbobylev/shutter-pixel-dungeon, 1%)

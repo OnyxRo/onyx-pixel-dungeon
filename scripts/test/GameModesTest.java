@@ -54,6 +54,12 @@ public class GameModesTest {
 		return -99;
 	}
 
+	//the main dungeon's exit, leaving out branch doors such as the Ice Caves door on floor 14
+	static int mainExitDepth( Level l, LevelTransition.Type type ) {
+		for (LevelTransition t : l.transitions) if (t.type == type && t.destBranch == 0) return t.destDepth;
+		return -99;
+	}
+
 	static boolean has( Class<?> cls ) {
 		for (Item i : Dungeon.hero.belongings) if (cls.isInstance( i )) return true;
 		return false;
@@ -114,6 +120,31 @@ public class GameModesTest {
 				check( ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon) w).tier <= 3, "Even Shorter weapons stay at tier 3 or lower" );
 			}
 			check( Hero.maxExp( 1 ) == 10, "Even Shorter keeps the normal level curve" );
+
+			//Shorter PD, a full run from floor 1 to the amulet floor
+			newRun( 15, GameModes.SHORTER );
+			check( !GameModes.on( GameModes.EVEN_SHORTER ) && !GameModes.on( GameModes.HALF ), "Shorter replaces the other layouts" );
+			int sFloors = 0;
+			int prev = -1;
+			for (int d = 1; d <= 26; d = GameModes.nextDepth( d )) {
+				sFloors++;
+				l = build( d );
+				check( l != null, "Shorter builds floor " + d );
+				if (prev > 0) check( mainExitDepth( l, LevelTransition.Type.REGULAR_ENTRANCE ) == prev, "Shorter floor " + d + " leads up to " + prev + ", got " + mainExitDepth( l, LevelTransition.Type.REGULAR_ENTRANCE ) );
+				//floor 14's only way down is Matt Edition's Ice Caves branch, whose far end leads to floor 15
+				boolean iceCaves = d == 14 && mainExitDepth( l, LevelTransition.Type.REGULAR_EXIT ) == -99 && exitDepth( l, LevelTransition.Type.REGULAR_EXIT ) == 14 && GameModes.nextDepth( 14 ) == 15;
+				if (d < 26 && !iceCaves) check( mainExitDepth( l, LevelTransition.Type.REGULAR_EXIT ) == GameModes.nextDepth( d ), "Shorter floor " + d + " leads down to " + GameModes.nextDepth( d ) + ", got " + mainExitDepth( l, LevelTransition.Type.REGULAR_EXIT ) );
+				if (d == 4) {
+					check( Dungeon.LimitedDrops.STRENGTH_POTIONS.count == 2, "Shorter sewers give 2 strength potions, got " + Dungeon.LimitedDrops.STRENGTH_POTIONS.count );
+					check( Dungeon.LimitedDrops.UPGRADE_SCROLLS.count == 3, "Shorter sewers give 3 upgrade scrolls, got " + Dungeon.LimitedDrops.UPGRADE_SCROLLS.count );
+				}
+				prev = d;
+			}
+			check( sFloors == 21, "Shorter has 21 floors with the amulet floor, got " + sFloors );
+			check( Dungeon.LimitedDrops.STRENGTH_POTIONS.count >= 9, "Shorter gives the strength potions of the whole dungeon, got " + Dungeon.LimitedDrops.STRENGTH_POTIONS.count );
+			check( GameModes.maxLevel() == 24 && Hero.maxExp( 1 ) == 8, "Shorter caps at 24 and levels up a fifth faster" );
+			check( GameModes.shopPrice( 100 ) == 50, "Shorter halves shop prices" );
+			System.out.println( "INFO shorter, " + sFloors + " floors, " + Dungeon.LimitedDrops.STRENGTH_POTIONS.count + " strength potions, " + Dungeon.LimitedDrops.UPGRADE_SCROLLS.count + " upgrade scrolls" );
 
 			//no mode, the normal dungeon
 			newRun( 13 );

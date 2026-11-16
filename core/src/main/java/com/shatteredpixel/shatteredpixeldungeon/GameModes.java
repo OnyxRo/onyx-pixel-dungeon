@@ -109,6 +109,7 @@ public class GameModes {
 
 	public static final String HALF         = "half";
 	public static final String EVEN_SHORTER = "even_shorter";
+	public static final String SHORTER      = "shorter";
 
 	public static final String KIT_CAPE     = "kit_cape";
 	public static final String KIT_CURSED   = "kit_cursed";
@@ -122,6 +123,7 @@ public class GameModes {
 
 	public static final String MOD_HALF     = "Half Pixel Dungeon";
 	public static final String MOD_SHORTER  = "Even Shorter Pixel Dungeon";
+	public static final String MOD_SHORTER_PD = "Shorter Pixel Dungeon";
 	public static final String MOD_RADAR    = "Shattered Pixel Dungeon Radar";
 	public static final String MOD_CUSTOM   = "Custom Pixel Dungeon";
 	public static final String MOD_TOOCRUEL = "Too Cruel Pixel Dungeon Trials";
@@ -134,6 +136,7 @@ public class GameModes {
 	static {
 		MODES.add(new Mode(HALF, MOD_HALF, 1, "layout"));
 		MODES.add(new Mode(EVEN_SHORTER, MOD_SHORTER, 1, "layout"));
+		MODES.add(new Mode(SHORTER, MOD_SHORTER_PD, 1, "layout"));
 		for (String style : Playstyles.NAME_IDS){
 			MODES.add(new Mode(Playstyles.PREFIX + style, MOD_RADAR, 3, null));
 		}
@@ -285,10 +288,14 @@ public class GameModes {
 	private static final int[] HALF_FLOORS = {1, 4, 5, 6, 9, 10, 11, 14, 15, 16, 19, 20, 21, 24, 25, 26};
 	//Even Shorter PD is the sewers and the prison, then the amulet
 	private static final int[] SHORTER_FLOORS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 26};
+	//Shorter PD has 21 floors, four to a region (three floors and the boss). Here each region drops
+	//its third floor, so the quest floor and the shop floor stay
+	private static final int[] SHORTER_PD_FLOORS = {1, 2, 4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 17, 19, 20, 21, 22, 24, 25, 26};
 
 	public static int[] floors(){
 		if (on(HALF)) return HALF_FLOORS;
 		if (on(EVEN_SHORTER)) return SHORTER_FLOORS;
+		if (on(SHORTER)) return SHORTER_PD_FLOORS;
 		return null;
 	}
 
@@ -321,12 +328,32 @@ public class GameModes {
 	//Half PD levels up faster, as its floors hold fewer monsters
 	public static int maxExp( int lvl, int normal ){
 		if (on(HALF)) return 3 + lvl * 3;
+		//Shorter PD needs a fifth less experience per level
+		if (on(SHORTER)) return Math.max(1, Math.round(normal * 0.8f));
 		return normal;
 	}
 
-	//Even Shorter PD caps the hero at level 12
+	//Even Shorter PD caps the hero at level 12, Shorter PD at 24
 	public static int maxLevel(){
-		return on(EVEN_SHORTER) ? 12 : Hero.MAX_LEVEL;
+		if (on(EVEN_SHORTER)) return 12;
+		if (on(SHORTER)) return 24;
+		return Hero.MAX_LEVEL;
+	}
+
+	//Shorter PD halves shop prices
+	public static int shopPrice( int price ){
+		if (!on(SHORTER) || price <= 1) return price;
+		return Math.max(1, Math.round(price / 2f));
+	}
+
+	//Shorter PD recharges armor abilities twice as fast
+	public static float armorChargeMult(){
+		return on(SHORTER) ? 2f : 1f;
+	}
+
+	//Shorter PD's wandering monsters come every 80 turns instead of 50
+	public static float respawnMult(){
+		return on(SHORTER) ? 1.6f : 1f;
 	}
 
 	public static float foodMult(){
@@ -356,12 +383,14 @@ public class GameModes {
 	//Half PD skips two floors of every region, so the strength potions, upgrade scrolls and styli of
 	//those floors are added to the floors that are left, as in Half PD (two scrolls on the first floor, one on the second)
 	public static void topUpDrops( Level level ){
-		if (!on(HALF)) return;
+		if (!on(HALF) && !on(SHORTER)) return;
 		int depth = Dungeon.depth;
 		int set = depth / 5;
 		int floorThisSet = depth % 5;
 		if (floorThisSet == 0) return;
 		boolean last = floorThisSet >= 4;
+		//Shorter PD only skips one floor a region, so only its last floor catches up
+		if (on(SHORTER) && !last) return;
 
 		int pos = 2*set + (last ? 2 : 1);
 		while (Dungeon.LimitedDrops.STRENGTH_POTIONS.count < pos){
@@ -382,7 +411,7 @@ public class GameModes {
 			}
 		}
 		//Half PD hands out a random weapon or armor on the first floor
-		if (depth == 1){
+		if (depth == 1 && on(HALF)){
 			level.addItemToSpawn(Random.Int(2) == 0 ? Generator.randomWeapon(0) : Generator.randomArmor(0));
 		}
 	}
