@@ -171,6 +171,12 @@ public class ElementalBlast extends ArmorAbility {
 			return;
 		}
 
+		//ported wands without their own entry fire a plain magic missile cone instead of crashing
+		if (!effectTypes.containsKey(wandCls) || !damageFactors.containsKey(wandCls)){
+			effectTypes.put(wandCls, MagicMissile.MAGIC_MISS_CONE);
+			damageFactors.put(wandCls, 0.5f);
+		}
+
 		int aoeSize = 4 + hero.pointsInTalent(Talent.BLAST_RADIUS);
 
 		int projectileProps = Ballistica.STOP_SOLID | Ballistica.STOP_TARGET;

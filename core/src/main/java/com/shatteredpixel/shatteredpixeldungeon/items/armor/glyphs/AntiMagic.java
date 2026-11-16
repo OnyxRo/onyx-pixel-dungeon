@@ -135,6 +135,7 @@ public class AntiMagic extends Armor.Glyph {
 		RESISTS.add( YogFist.DarkFist.DarkBolt.class );
 		RESISTS.add( com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfChaos.class ); //elektro
 		RESISTS.add( com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfCosmicTravel.class ); //elektro
+		RESISTS.add( com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfSapping.class ); //prismatic
 		RESISTS.add( com.shatteredpixel.shatteredpixeldungeon.items.spells.ElementalSpell.ElementalSpellFire.class ); //scorched
 		RESISTS.add( com.shatteredpixel.shatteredpixeldungeon.items.spells.ElementalSpell.ElementalSpellIce.class ); //scorched
 		RESISTS.add( com.shatteredpixel.shatteredpixeldungeon.items.spells.ElementalSpell.ElementalSpellElec.class ); //scorched

@@ -247,7 +247,8 @@ New mods, smallest first
 - [ ] Try the Pushpull items. In the sandbox spawn desperate three blades, a ring of refining, a gravitometer, a wand of life and some bloodvenom dartblades. Fight a few monsters with the blades and watch both of you lose health. Tell Claude if the ring feels too strong.
 - [x] Thief PD (hoto-mocha/thief-pixel-dungeon, 2%). Its 40 thieves and the Thieves Only game mode, done 2026-11-15 (see PORTING.md).
 - [ ] Try Thieves Only. On hero select open Game modes, pick Thief Pixel Dungeon and switch on Thieves Only, then start a run. Every monster should be a thief of some colour. Tell Claude if losing items to them gets too annoying.
-- [ ] Prismatic PD (l-luna/prismatic-pixel-dungeon, 3%)
+- [ ] Prismatic PD (l-luna/prismatic-pixel-dungeon, 3%). Batch 1 done 2026-11-15 (wands of sapping and channeling, ring statue). Left, its four puzzle floors with pressure pads and pushable sheep, see build/prismatic/handoff.md.
+- [ ] Try the Prismatic wands. In the sandbox spawn a wand of sapping and a wand of channeling. Zap a monster with sapping and watch your health come back with a side effect, then get poisoned or weakened and zap channeling at a monster to pass it on. Tell Claude if sapping heals too much.
 - [ ] Smashed PD (lukasanda/smashedpixeldungeon, 3%)
 - [ ] Flashcard PD (andersenj/flashcard-pixel-dungeon, 4%)
 - [ ] Fellow PD (xuyy21/fantong-pixel-dungeon, 4%)

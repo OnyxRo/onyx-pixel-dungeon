@@ -92,3 +92,4 @@ shutter|https://github.com/trashboxbobylev/shutter-pixel-dungeon|Shutter PD|
 hexagonal|https://github.com/dimsfromdergachy/hexagonal-pixel-dungeon|Hexagonal PD|
 pushpull|https://github.com/msler555/pushpull-pixel-dungeon-master|Pushpull PD|
 thief|https://github.com/hoto-mocha/thief-pixel-dungeon|Thief PD|
+prismatic|https://github.com/l-luna/prismatic-pixel-dungeon|Prismatic PD|

@@ -1236,3 +1236,12 @@ Repo `~/mod-sources/thief` (hoto-mocha, one commit, Shattered 2.0.2 base). The w
 - Icon `interfaces/mods/thief.png` is a fire thief frame from the sheet, since the mod kept Shattered's app icon.
 - `ThiefModeTest` (in `check.sh`) checks the mode's text, that floors are untouched with it off, and that every floor's rotation is thieves of the right strength that can be made with a name and sprite.
 - Not ported. Nothing left. Its other changes against 2.5.4 are Shattered version differences.
+
+## Prismatic PD (2026-11-15, key `prismatic`, batch 1)
+
+Base is Shattered 0.9.3 in development. The mod kept Shattered's app icon.
+- Wand of Sapping (hurts, heals the hero by half the damage, then gives the hero a side effect that depends on the target, like weakness from undead or charm from plain monsters) and Wand of Channeling (passes the hero's debuffs and the gas he stands in to the target). Both are in the wand deck through `CommunityLoot` with the mod's weights 3 and 2. Anti-magic resists sapping. 63 `.affect` buff strings came along for the channeling description.
+- Ring statue (`RingStatue`, roster key `prismatic`), a statue wearing a +2 ring it drops on death. In the mod it only stands in the caves puzzle floor, so it is sandbox only for now.
+- Fixed `ElementalBlast`, which crashed with any ported wand that had no table entry. Those wands now fire a magic missile cone.
+- `PrismaticTest` in `check.sh`.
+- Left for batch 2, its four puzzle floors (pressure pads, pushable sheep, resetting and fleecing traps), see `build/prismatic/handoff.md`. Left out, its six floor regions and its debug scroll.

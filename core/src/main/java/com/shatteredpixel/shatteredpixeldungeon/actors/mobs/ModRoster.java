@@ -980,6 +980,7 @@ public class ModRoster {
 		add( "thief", WaterThief_3.class, 0, 1, 99 );
 		add( "thief", WaterThief_4.class, 0, 1, 99 );
 		add( "thief", WaterThief_5.class, 0, 1, 99 );
+		add( "prismatic", RingStatue.class, 1, 1, 99 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

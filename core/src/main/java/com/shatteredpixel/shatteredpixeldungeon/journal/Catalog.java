@@ -1749,6 +1749,10 @@ public enum Catalog {
 		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HighPressureWaterGun.class);
 		ARMOR.addItems(com.shatteredpixel.shatteredpixeldungeon.items.armor.PusherArmor.class);
 
+		//items ported from Prismatic PD
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfChanneling.class);
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfSapping.class);
+
 
 
 	}

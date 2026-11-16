@@ -330,3 +330,7 @@ About 90 tool calls. The water gun crashed headless in `CharSprite.move` before 
 
 ## 2026-11-15 Thief PD
 About 45 tool calls. `port-mob.py` with 40 monsters ran for about 8 minutes with an empty log until it ended, so it looked stuck. The mod's sprites asked for Shattered's thief sheet name while the mod's sheet is taller. `check-sprites.py` in `check.sh` catches that kind of mismatch, the fix was a separate sheet and asset constant. The one arena picture came out 0 by 0 (window hidden), and `arena.sh` said it had made one. It now says the picture is empty and exits 1. The 40 thieves were checked by `test-one.sh MobArenaTest` instead (40 clean).
+
+## 2026-11-15 Prismatic PD batch 1
+About 50 tool calls. `RingStatue` hit the old one argument `accuracyFactor(this)`, now a renames row. `add-renames.py` put the row in SPS_RULES by default, it had to be moved by hand, pass `--before="('mod package name is not ours'"` for general rows. The test could not set `Item.curUser` (protected), reflection works.
+In our Statue the constructor no longer picks a weapon, so a ported statue subclass must call `createWeapon(false)` itself (MobArenaTest caught the null weapon). The final PrismaticTest rerun was stopped for low memory.
