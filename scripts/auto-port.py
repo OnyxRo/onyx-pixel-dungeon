@@ -113,8 +113,15 @@ def main():
     skip = set()
     _skipfile = os.path.join(root, 'scripts', 'port-skip.txt')
     if os.path.exists(_skipfile):
-        skip = {l.strip() for l in open(_skipfile, encoding='utf-8')
-                if l.strip() and not l.lstrip().startswith('#') and not l.strip().endswith('/')}
+        for _l in open(_skipfile, encoding='utf-8'):
+            _l = _l.strip()
+            if not _l or _l.startswith('#') or _l.endswith('/'): continue
+            # "reforged:Gun" binds only while that mod is ported, see port-copier.py
+            if ':' in _l:
+                _k, _n = _l.split(':', 1)
+                if _k.strip().lower() == key.lower(): skip.add(_n.strip())
+            else:
+                skip.add(_l)
     items = [r['cls'] for k in sorted(ITEM_KINDS) for r in by_kind.get(k, []) if r['cls'] not in skip]
     mobs = [r['cls'] for k in sorted(MOB_KINDS) for r in by_kind.get(k, []) if r['cls'] not in skip]
     dropped = sorted({r['cls'] for k in sorted(ITEM_KINDS) + sorted(MOB_KINDS)

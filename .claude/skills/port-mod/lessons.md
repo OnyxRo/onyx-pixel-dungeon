@@ -479,3 +479,24 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 Prismatic's puzzle floors replace the shuffled world on floor 3, 8, 13 and 18. That quietly broke `ReforgedChallengeTest`, which builds floor 3 for sixty seeds and counts the rooms it finds, because a fifth of those floors were suddenly a puzzle with no rooms at all.
 
 Before starting a full check on a level that can replace a normal floor, grep the tests for the depths it takes (`grep -n "depth = 3\|depth = 8\|depth = 13\|depth = 18" scripts/test/*.java`). Any test that builds one fixed depth many times and counts what it finds needs a line that skips the new level. Also make `WorldShuffle.shuffles(depth)` false for that floor, or `WorldShuffleTest` fails with "shuffled floor is not a known world".
+
+## A mod written against an old Shattered may be half in our base already (2026-11-16, Added PD)
+
+Mods from 0.9.x often added what Shattered itself added later. Added PD's Cleric, its Warden
+subclass and its Cleric talents are all in our 4.0.2 base, so two thirds of its port was already
+done. Before planning a batch, read the survey's "Heroes, talents and rules added inside Shattered
+files" row and grep our `HeroClass`, `HeroSubClass` and `Talent` for each name. What is left is the
+real port. For Added PD that was one hero, the DM-301.
+
+A hero class whose mod only wrote tier 1 talents borrows Shattered's tiers 2 and 3 from the nearest
+hero, as the Torment Archer did, and a mod hero with no class armor borrows that hero's armor and
+abilities too. A talent that does nothing in the mod is left out, not ported as a dead row.
+
+## Mod source layouts and scoped skip lines (2026-11-16, Moonshine PD)
+
+`renames.mod_package_dir` now tries `core/src/main/java`, `src/main/java`, `java`, `core/src` and
+`src`. If a copier says "not found in the mod" for every class, print `mod_package_dir` for that mod
+first, the layout is the usual reason.
+
+`port-skip.txt` lines can be scoped, `reforged:Gun` binds only while Reforged is ported. A bare name
+blocks that class in every mod, which is almost never what a skip means. Scope new lines.

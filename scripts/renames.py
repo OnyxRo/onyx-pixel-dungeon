@@ -18,6 +18,8 @@ def mod_package_dir(mod):
     base = os.path.join(mod, 'core', 'src', 'main', 'java')
     if not os.path.isdir(base): base = os.path.join(mod, 'src', 'main', 'java')  # single module mods (Unleashed)
     if not os.path.isdir(base): base = os.path.join(mod, 'java')  # Android era mods with sources at the top (SPS)
+    if not os.path.isdir(base): base = os.path.join(mod, 'core', 'src')  # libGDX era mods with no main/java (Moonshine)
+    if not os.path.isdir(base): base = os.path.join(mod, 'src')
     best = None
     for dp, dirs, files in os.walk(base):
         if 'actors' in dirs and 'items' in dirs:

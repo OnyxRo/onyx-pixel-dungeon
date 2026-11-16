@@ -23,7 +23,8 @@ CombatModifier
 BundleableProperty
 
 # Reforged's Artificer class, its Gun and the talent trackers hook into its combat resolver and its hero talents
-Gun
+# scoped to Reforged, every other mod is free to bring its own Gun (2026-11-16, Moonshine)
+reforged:Gun
 EffectiveShotTracker
 EffectiveShotCooldown
 HeavyBlowTracker

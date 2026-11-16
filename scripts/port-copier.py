@@ -101,8 +101,19 @@ clashes = []
 SKIP = set(filter(None, os.environ.get('PORT_SKIP', '').split(','))) | {'Perks', 'TreasureBag', 'GambleBag'}
 # scripts/port-skip.txt lists classes that were dropped on purpose and must not be copied back in
 _skipfile = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'port-skip.txt')
+# A line may be scoped to one mod, "reforged:Gun", and then only binds while that mod is being
+# ported. Without that, one mod's skipped class name blocks every other mod's class of that name
+# (2026-11-16, Reforged's Gun blocked all of Moonshine's guns).
+_modkey = os.path.basename(MOD.rstrip('/')).lower()
 if os.path.exists(_skipfile):
-    SKIP |= {l.strip() for l in open(_skipfile, encoding='utf-8') if l.strip() and not l.lstrip().startswith('#')}
+    for _l in open(_skipfile, encoding='utf-8'):
+        _l = _l.strip()
+        if not _l or _l.startswith('#'): continue
+        if ':' in _l:
+            _k, _n = _l.split(':', 1)
+            if _k.strip().lower() == _modkey: SKIP.add(_n.strip())
+        else:
+            SKIP.add(_l)
 SKIP_DIRS = [s for s in SKIP if s.endswith('/')]
 for rnd in range(ROUNDS):
     out = compile_errors()

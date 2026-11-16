@@ -425,3 +425,17 @@ tool does pay, but not in the way the bench measures.
   much of a mod lands.
 - A mod whose whole idea is one system (a currency, a shop, four abilities) is cheap to port and the
   class count says nothing about that. Smashed is 15 classes and became 5 files plus 5 hooks.
+
+## 2026-11-16, Added PD and the two copier blind spots (sequential queue run)
+
+- Added PD's auto-port left 46 compile errors, 44 of them in one class (`Devotion`) that belongs to
+  the mod's Cleric. Our 4.0.2 base already has a Cleric, a Warden and those talents, because
+  Shattered grew them after the mod was written. Checking `HeroClass` and `HeroSubClass` for the
+  mod's new enum names against ours before porting would have cut the batch in half straight away.
+  Cost about 20 minutes. The survey already prints those names, so read that row first.
+- `port-item.py` reported every Moonshine class as "not found in the mod". The mod keeps its code in
+  `core/src/`, with no `main/java`, and `renames.mod_package_dir` only knew the three newer layouts.
+  Fixed: it now also tries `core/src` and `src`. Cost 15 minutes of a port that looked impossible.
+- Reforged's `Gun` sat in `port-skip.txt` under its bare name, so it blocked Moonshine's guns too.
+  Fixed: a skip line can now be scoped to one mod, `reforged:Gun`, in both `port-copier.py` and
+  `auto-port.py`. Scope every new skip line unless it really is global.
