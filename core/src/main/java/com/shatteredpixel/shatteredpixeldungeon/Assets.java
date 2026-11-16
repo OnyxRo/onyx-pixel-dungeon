@@ -1330,6 +1330,7 @@ public class Assets {
 		public static final String SARKAZSNIPER = "sprites/arknights/sarkaz_sniper.png"; //ported, arknights
 		public static final String DUBLINNHEAVYDEFENDER = "sprites/arknights/dublinn_heavy_defender.png"; //ported, arknights
 		public static final String SARKAZWITHERER = "sprites/arknights/sarkaz_witherer.png"; //ported, arknights
+		public static final String SARKAZCENTURION = "sprites/arknights/sarkaz_centurion.png"; //ported, arknights
 		public static final String FREE = "sprites/arknights/free.png"; //ported, arknights
 		public static final String SENTRYAGENT = "sprites/arknights/sentry_agent.png"; //ported, arknights
 		public static final String GOPNIK = "sprites/arknights/gopnik.png"; //ported, arknights

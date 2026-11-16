@@ -137,6 +137,8 @@ public class SpecialFloors {
 		add( "Elemental PD", "Water DM-300 boss, the Endless Lakes", com.shatteredpixel.shatteredpixeldungeon.levels.WaterBossLevel::new );
 		add( "Elemental PD", "Earth Dwarf King boss, the Last Stand", com.shatteredpixel.shatteredpixeldungeon.levels.EarthBossLevel::new );
 		add( "Satori PD", "Author boss, the Hallow mazes", com.shatteredpixel.shatteredpixeldungeon.levels.HallowBossLevel::new );
+		//Arknights PD has no worlds, so its floor 5 boss is only here (2026-11-15)
+		add( "Arknights PD", "Sarkaz centurion boss, the sewer arena", ArknightsSewerBossLevel::new );
 
 		//sps, SPS's side boss arenas, reached in the mod through its challenge books and keys
 		add( "SPecial Surprise PD", "Gnoll King boss, the field", FieldBossLevel::new );

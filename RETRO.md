@@ -303,3 +303,6 @@ About 25 tool calls. The first test only reached title screens, so it missed wha
 
 ## 2026-11-15 Torment Archer
 About 45 tool calls. TransformationHeroesTest hard codes which classes have one armor ability, so a one ability hero fails it until the class is added there. Noted in lessons.md under hero class.
+
+## 2026-11-15 Sarkaz centurion
+About 40 tool calls. A grep -rn from the repo root ran for minutes (mod sources and build output), search core/src and scripts only.

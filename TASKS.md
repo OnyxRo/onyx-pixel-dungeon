@@ -164,7 +164,8 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [ ] Try Chancel PD's gear. In the sandbox item list pick the pavise, the scroll of supernova, the potion of thunderstorm and the stone of linkage, and check each one does what its description says
 - [x] Port Arknights PD (key `arknights`, 8%). Done 2026-11-14. Its sixteen monsters, in the sandbox and the bestiary. The heroes, the guns (Exusiai's skills) and the Frost Nova story stay out, see `docs/game-notes.md`
 - [ ] Look at Arknights PD's monsters. In the sandbox monster list pick the Dublinn scout, the touch of the Sanguinarch and the Sarkaz engineering drone and check they fight the way their descriptions say
-- [ ] Port Arknights PD's Sarkaz centurion, its floor 5 boss (`SarkazCenturion`, 394 lines, `SewerBossLevel` summons slugs and scouts), as a boss floor like the Devoted bosses
+- [x] Port Arknights PD's Sarkaz centurion, its floor 5 boss (`SarkazCenturion`, 394 lines, `SewerBossLevel` summons slugs and scouts), as a boss floor like the Devoted bosses. Done 2026-11-15. Arknights has no worlds, so the fight is a sandbox Special floor only (not on floor 5 of a run, not in the boss crawl)
+- [ ] Play the Sarkaz centurion in the sandbox. Floors panel, Special floors, Arknights PD, "Sarkaz centurion boss, the sewer arena". Walk to the middle of the top room. Check the charged blow, the two rages (slugs come in) and the sleep after each rage (scouts come in)
 - [x] Port Expanded SPD (key `expanded`, 6%). Stronger versions of every regular monster, soul pact rooms.
   - Batch 1 done 2026-11-14. The 22 talented enemies as the Talented Enemies game mode, the golden skeleton as a rare prison skeleton, the energy slime in the sandbox
   - Batch 2 done 2026-11-14. The wooden spoon trinket and its 13 foods, the claymore, the Spectronomicon artifact and the vitality glyph. The monkey fist is left out, the mod never finished it
@@ -226,7 +227,7 @@ Leftovers of mods already in
 
 - [x] Fix four Transformation sandbox boss floors (Prison new boss, Huntress boss, city boss, halls boss) that build TransformationRunBossLevel instead of their own level. Found by BossCrawlTest on 2026-11-13. Fixed 2026-11-15, the chooser now honours the asked for variant, normal runs still get the tower boss.
 - [x] Port Torment PD's Archer hero (key `torment`). See the item above in the Torment section.
-- [ ] Port Arknights PD's Sarkaz centurion, the floor 5 boss (key `arknights`). See the item above in the Arknights section.
+- [x] Port Arknights PD's Sarkaz centurion, the floor 5 boss (key `arknights`). See the item above in the Arknights section.
 - [ ] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.
 - [ ] Minecraft PD's retexture (key `minecraft`), the last piece of the 19 tiny mods task.
 

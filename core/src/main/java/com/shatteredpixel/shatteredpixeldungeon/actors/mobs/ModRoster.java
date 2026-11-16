@@ -890,6 +890,7 @@ public class ModRoster {
 		add( "arknights", BlackwaterOriginiumSlug.class, 0, 2, 4 );
 		add( "arknights", DublinnHeavyDefender.class, 0, 2, 4 );
 		add( "arknights", SarkazSniper.class, 0, 2, 4 );
+		add( "arknights", SarkazCenturion.class, 0, 5, 5 );
 		//expanded, Expanded SPD has no worlds. The talented enemies replace the normal ones under its Talented enemies
 		//game mode (ExpandedPD), the golden skeleton is a rare prison skeleton, the energy slime is sandbox only
 		add( "expanded", com.shatteredpixel.shatteredpixeldungeon.expanded.actors.mobs.GoldenSkeleton.class, 0, 6, 9 );
