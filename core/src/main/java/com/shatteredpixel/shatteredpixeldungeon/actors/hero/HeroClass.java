@@ -171,7 +171,9 @@ public enum HeroClass {
 	//serenity, Serenity PD's Cleric, SR_ because Shattered has its own Cleric. See SerenityCleric
 	SR_CLERIC( HeroSubClass.SR_PRIEST, HeroSubClass.SR_MONK ),
 	//ech, Ech PD's Adventurer, ECH_ because Re-ARranged has an Adventurer. See EchAdventurer
-	ECH_ADVENTURER( HeroSubClass.ECH_ALLROUNDER );
+	ECH_ADVENTURER( HeroSubClass.ECH_ALLROUNDER ),
+	//torment, Torment PD's Archer, TM_ because Pixel Dungeon Gunner has an Archer. See TormentArcher
+	TM_ARCHER( HeroSubClass.SNIPER, HeroSubClass.WARDEN );
 
 	//deranged, the Rat King counts as the classes he shares, everyone else only as themselves
 	public boolean is( HeroClass cls ){
@@ -328,6 +330,9 @@ public enum HeroClass {
 				break;
 			case SR_CLERIC: //serenity
 				SerenityCleric.init( hero );
+				break;
+			case TM_ARCHER: //torment
+				TormentArcher.init( hero );
 				break;
 			case ECH_ADVENTURER: //ech
 				EchAdventurer.init( hero );
@@ -489,6 +494,8 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_FLANDRE;
 			case SR_CLERIC: //serenity
 				return Badges.Badge.MASTERY_SR_CLERIC;
+			case TM_ARCHER: //torment
+				return Badges.Badge.MASTERY_TM_ARCHER;
 			case ECH_ADVENTURER: //ech
 				return Badges.Badge.MASTERY_ECH_ADVENTURER;
 			case TOWERPRIEST:
@@ -968,6 +975,8 @@ public enum HeroClass {
 				return RemixedHeroes.armorAbilities( this );
 			case ECH_ADVENTURER: //ech, every ability of the mod's four classes and Ratmogrify
 				return EchAdventurer.armorAbilities();
+			case TM_ARCHER: //torment, the mod's class armor had only the one special
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.torment.SharpEye()};
 			case SR_CLERIC: //serenity, the mod's class armor had only the one leap
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.serenity.HolyLeap()};
 			case FLANDRE: //satori, the mod's class armor had only the one special
@@ -1079,6 +1088,8 @@ public enum HeroClass {
 				return Assets.Sprites.SCORCHED_ELEMENTALIST;
 			case FLANDRE: //satori
 				return Assets.Sprites.SATORI_FLANDRE;
+			case TM_ARCHER: //torment
+				return Assets.Sprites.TORMENT_ARCHER;
 			case SR_CLERIC: //serenity, the mod drew its Cleric with the Mage's sheet
 				return Assets.Sprites.MAGE;
 			case ECH_ADVENTURER: //ech
@@ -1186,6 +1197,8 @@ public enum HeroClass {
 				return Assets.Splashes.SATORI_FLANDRE;
 			case SR_CLERIC: //serenity
 				return Assets.Splashes.SERENITY_CLERIC;
+			case TM_ARCHER: //torment, the mod had no splash art, this borrows the Huntress's
+				return Assets.Splashes.HUNTRESS;
 			case ECH_ADVENTURER: //ech
 				return Assets.Splashes.ECH_ADVENTURER;
 			case TOWERPRIEST:
@@ -1285,6 +1298,7 @@ public enum HeroClass {
 			case SC_ALCHEMIST: //scorched
 			case SC_ELEMENTALIST: //scorched
 			case SR_CLERIC: //serenity, open from the start like the other ported heroes
+			case TM_ARCHER: //torment, open from the start like the other ported heroes
 			case ECH_ADVENTURER: //ech, open from the start like the other ported heroes
 			case FLANDRE: //satori, open from the start like the other ported heroes
 				return true;

@@ -1284,6 +1284,7 @@ public abstract class Char extends Actor {
 		dmg = Math.max(0, modifyPreShieldDamage(dmg, src)); //Transformation PD
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHero.damageReduction(this, dmg, src); //rebluearchive
 		dmg = com.shatteredpixel.shatteredpixeldungeon.TooCruel.beforeShield(this, dmg, src); if (dmg < 0) return; //toocruel
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.TormentArcher.damageTaken(this, dmg); //torment, the Archer takes 15% more
 		int shielded = dmg;
 		dmg = ShieldBuff.processDamage(this, dmg, src);
 		shielded -= dmg;

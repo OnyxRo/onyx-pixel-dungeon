@@ -300,3 +300,6 @@ About 45 tool calls. Testing without a visible window was the key, so DesktopLau
 
 ## 2026-11-15 Original mods save crash
 About 25 tool calls. The first test only reached title screens, so it missed what happens when a mod loads a save. A test that only opens menus is not enough for a loader change, the probe now checks class lookup the way save loading does.
+
+## 2026-11-15 Torment Archer
+About 45 tool calls. TransformationHeroesTest hard codes which classes have one armor ability, so a one ability hero fails it until the class is added there. Noted in lessons.md under hero class.

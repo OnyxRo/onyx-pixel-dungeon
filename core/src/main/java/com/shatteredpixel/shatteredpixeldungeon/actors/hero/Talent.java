@@ -1309,7 +1309,9 @@ public enum Talent {
 	ECH_SMORGASBORD(100128), ECH_DOMINANCE(100129), ECH_POWER_TRIP(100130), ECH_BLOCKADE(100131),
 	ECH_SMORGASBORD_2(100132), ECH_RENEW(100133), ECH_PRAGMATISM(100134), ECH_CONTROL(100135), ECH_DIVINE_SIGHT(100136),
 	ECH_POWER_TRIP_2(100137, 3), ECH_OMNISTRENGTH(100138, 3),
-	ECH_ENDURANCE(100139, 3), ECH_REACTION(100140, 3), ECH_DIVERSITY(100141, 3);
+	ECH_ENDURANCE(100139, 3), ECH_REACTION(100140, 3), ECH_DIVERSITY(100141, 3),
+	//torment, the Archer's Sharp Eye. The mod had no talents, these three are new, on Shattered's icons
+	TM_ROOTING_GAZE(116, 4), TM_BLINDING_GAZE(120, 4), TM_QUICK_EYE(118, 4);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -3445,6 +3447,9 @@ public enum Talent {
 			case SR_CLERIC: //serenity
 				Collections.addAll(tierTalents, SR_HEALING_MEAL, SR_STRONG_FAITH, SR_DIVINE_TOUCH, SR_MANTRA);
 				break;
+			case TM_ARCHER: //torment, the mod gave its Archer no talents, these are the Huntress's
+				Collections.addAll(tierTalents, NATURES_BOUNTY, SURVIVALISTS_INTUITION, FOLLOWUP_STRIKE, NATURES_AID);
+				break;
 			case ECH_ADVENTURER: //ech
 				Collections.addAll(tierTalents, ECH_SMORGASBORD, ECH_DOMINANCE, ECH_POWER_TRIP, ECH_BLOCKADE);
 				break;
@@ -3575,6 +3580,9 @@ public enum Talent {
 				break;
 			case SR_CLERIC: //serenity
 				Collections.addAll(tierTalents, SR_BLESSING_OF_DEXTERITY, SR_BLESSING_OF_WIND, SR_BLESSING_OF_LIFE, SR_BLESSING_OF_LUCK, SR_BLESSING_OF_WEALTH);
+				break;
+			case TM_ARCHER: //torment
+				Collections.addAll(tierTalents, INVIGORATING_MEAL, LIQUID_NATURE, REJUVENATING_STEPS, HEIGHTENED_SENSES, DURABLE_PROJECTILES);
 				break;
 			case ECH_ADVENTURER: //ech
 				Collections.addAll(tierTalents, ECH_SMORGASBORD_2, ECH_RENEW, ECH_PRAGMATISM, ECH_CONTROL, ECH_DIVINE_SIGHT);
@@ -3707,6 +3715,9 @@ public enum Talent {
 				break;
 			case SR_CLERIC: //serenity
 				Collections.addAll(tierTalents, SR_BLESSING_OF_REGENERATION, SR_BLESSING_OF_PROTECTION);
+				break;
+			case TM_ARCHER: //torment
+				Collections.addAll(tierTalents, POINT_BLANK, SEER_SHOT);
 				break;
 			case ECH_ADVENTURER: //ech
 				Collections.addAll(tierTalents, ECH_POWER_TRIP_2, ECH_OMNISTRENGTH);

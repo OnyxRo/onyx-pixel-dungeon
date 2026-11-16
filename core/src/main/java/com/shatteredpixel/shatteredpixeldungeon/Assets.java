@@ -1042,6 +1042,7 @@ public class Assets {
 		public static final String SCORCHED_ELEMENTALIST = "sprites/scorched/elementalist.png"; //scorched
 		public static final String SATORI_FLANDRE = "sprites/satori/flandre.png"; //satori
 		public static final String ECH_ADVENTURER = "sprites/ech/adventurer.png"; //ech
+		public static final String TORMENT_ARCHER = "sprites/torment/archer.png"; //torment
 		public static final String SCORCHED_CONDUIT = "sprites/scorched/conduit.png"; //scorched
 		public static final String RR_DEATHLING = "reremixed/deathling.png"; //reremixed
 		public static final String STABLE_ELEMENTAL = "sprites/clairvoyant/stable_elemental.png"; //clairvoyant

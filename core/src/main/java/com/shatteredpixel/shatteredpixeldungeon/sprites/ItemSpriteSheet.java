@@ -493,6 +493,7 @@ public class ItemSpriteSheet {
 	public static final int FISHSKELETON = xy(5, 60);
 	public static final int WOODEN_BOOMERANG = MOD_ITEMS+1;
 	public static final int ARMOR_SR_CLERIC = xy(6, 80);
+	public static final int ARMOR_TM_ARCHER = xy(7, 80); //torment
 	public static final int ARTIFACT_CARPET = xy(3, 80);
 	public static final int STONE_DOUBLEENCHANT = xy(4, 80);
 	public static final int WAND_ANTIMAGIC = xy(5, 80);
@@ -1827,6 +1828,7 @@ public class ItemSpriteSheet {
 		assignItemRect(FISHSKELETON, 16, 16);
 		assignItemRect(WOODEN_BOOMERANG, 12, 12);
 		assignItemRect(ARMOR_SR_CLERIC, 15, 15);
+		assignItemRect(ARMOR_TM_ARCHER, 14, 12);
 		assignItemRect(ARTIFACT_CARPET, 11, 14);
 		assignItemRect(STONE_DOUBLEENCHANT, 14, 12);
 		assignItemRect(WAND_ANTIMAGIC, 14, 14);

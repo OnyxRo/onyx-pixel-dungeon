@@ -65,6 +65,11 @@ public class TormentBow extends MeleeWeapon {
 
 	private boolean quiverGiven = false;
 
+	//the Archer's starting bow, his 50 arrows are given apart
+	public void markQuiverGiven(){
+		quiverGiven = true;
+	}
+
 	public int minRanged(){
 		return minRanged(buffedLvl());
 	}

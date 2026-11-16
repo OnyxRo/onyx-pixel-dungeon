@@ -395,6 +395,7 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 
 ## Added after Ringed PD batch 3, the Hacker (2026-11-14)
 - A hero class port goes fastest as one helper class (`HackerHero`, like `RemixedHeroes`) with the kit and one static method per talent hook, then one line edit spec for every touchpoint in the lessons list above. Add the enum values (HeroClass, HeroSubClass, Talent, Badges) before running the copier, or the copier sees only missing enum errors.
+- A small hero with no talents of its own (Torment's Archer, 2026-11-15) takes one edit spec anchored on the `SR_CLERIC` lines of HeroClass, Talent, Badges, ClassArmor, Icons, Wandmaker, ItemSpriteSheet and Assets (see `build/torment/archer.spec`), borrowed Shattered talents and subclasses like the Tower heroes, and a line in check.sh for `TransformationHeroesTest <CLASS>`. That test hard codes which classes have one armor ability or one subclass, add the class there.
 - `MobArenaTest.level()` makes a fresh plain hero. A hero test that needs the class kit calls `HeroClass.X.initHero( Dungeon.hero )` after it, and sets `Dungeon.challenges` after `Dungeon.init()` (init reads the settings).
 - Tests that need sight fill `hero.fieldOfView` and `Dungeon.level.heroFOV` with true, the headless floor computes no field of view.
 - A mod ring the earlier batch left out on purpose can come back through the copier when a kit names it (Ringed's ring of agility). Such classes go in `port-skip.txt` the batch they are left out.

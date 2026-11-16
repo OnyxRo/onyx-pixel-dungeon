@@ -223,6 +223,13 @@ if [ $QUICK -eq 0 ]; then
   run "SerenityTest" SerenityTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY serenity)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #torment, Torment PD's Archer
+  run "TormentHeroesTest" TransformationHeroesTest TM_ARCHER; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|LIMIT|SUMMARY Transformation)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  run "TormentArcherTest" TormentArcherTest; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY tormentarcher)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #ech, Ech PD's Adventurer
   run "EchHeroesTest" TransformationHeroesTest ECH_ADVENTURER; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|LIMIT|SUMMARY Transformation)" | tail -12 | sed 's/^/  /'

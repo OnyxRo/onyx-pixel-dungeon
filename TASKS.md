@@ -182,7 +182,9 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [x] Port Torment PD (key `torment`, 4%). Bows and arrows, venom wands, new swords.
   - Done 2026-11-14 in one batch. Six bows with arrows, eleven melee weapons, the cobalt scythe, wand of plasma, experience belt, impulse and soporific, composite armor, electroshock and four monsters. The Archer hero is a separate task below
 - [ ] Try the Torment PD bows. In the sandbox give yourself an exact bow and equip it. You should get a quiver of arrows. Tap the bow and pick a monster to shoot, then walk over to pick some arrows back up. Try the double shortswords too, their menu switches between a fast and an accurate style
-- [ ] Port Torment PD's Archer hero (key `torment`). A fifth class from the mod, 15% more damage, starts with the old bow and 50 arrows, has its own sprite (`archer.png`) and class armor
+- [x] Port Torment PD's Archer hero (key `torment`). A fifth class from the mod, 15% more damage, starts with the old bow and 50 arrows, has its own sprite (`archer.png`) and class armor
+  - Done 2026-11-15. `HeroClass.TM_ARCHER`, the Torment Archer, with the mod's sprite, kit and mithril chainmail with Sharp Eye. The mod had no talents or subclasses, so he uses the Huntress's talents, Sniper and Warden, and three new Sharp Eye talents
+- [ ] Try the Torment Archer. Pick him on the hero select screen. He holds the old bow and has 50 arrows. Shoot a few monsters with the bow's Shoot action. In the sandbox give him class armor and use Sharp Eye, every enemy in sight should catch fire and stay rooted
 - [x] Port Scorched PD (key `scorched`, 3%). Elemental spells, pistol, siege machine. All four heroes are in.
   - Batch 1 done 2026-11-14, the Heretic hero class (two subclasses, 26 talents, three armor abilities, bone blade, blind powder, fiends). Left, one batch each. The Alchemist (Pistol clashes with Lovecraft's `guns/Pistol`, Siege Machine, Exoskeleton, Mount N Load, Anvil and WndAnvil, InnovationSpell). The Elementalist (ElementalSpell, SpellWeave and WndSpellWeave, ElementalArmor, ClothArmorVariant, Reaction, ElixirOfEmberBlood, Resonance, Aether Blink, Conduit). Handoff in `build/scorched/handoff.md`
   - Batch 2 done 2026-11-14, the Troll hero class (Warsmith and Geomancer, 26 talents, Sapper, Cape and Great Throwing Weapon, smith's hammer, reforge window).
@@ -223,7 +225,7 @@ Every Shattered mod left on Dominowood371's public mod list (github.com/Dominowo
 Leftovers of mods already in
 
 - [x] Fix four Transformation sandbox boss floors (Prison new boss, Huntress boss, city boss, halls boss) that build TransformationRunBossLevel instead of their own level. Found by BossCrawlTest on 2026-11-13. Fixed 2026-11-15, the chooser now honours the asked for variant, normal runs still get the tower boss.
-- [ ] Port Torment PD's Archer hero (key `torment`). See the item above in the Torment section.
+- [x] Port Torment PD's Archer hero (key `torment`). See the item above in the Torment section.
 - [ ] Port Arknights PD's Sarkaz centurion, the floor 5 boss (key `arknights`). See the item above in the Arknights section.
 - [ ] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.
 - [ ] Minecraft PD's retexture (key `minecraft`), the last piece of the 19 tiny mods task.
