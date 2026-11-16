@@ -1802,6 +1802,23 @@ public enum Catalog {
 		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.BatBody.class);
 		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.BigEye.class);
 
+		//items ported from Fellow PD (fantong)
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.RecipeFolder.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.Cookit.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROCookit.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.HoneyMeat.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROHoneyMeat.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.Tempura.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROTempura.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.MushroomSoup.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROMushroomSoup.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.Juice.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROJuice.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.GoldenPudding.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROGoldenPudding.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.SlimeBlob.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.Honeypot.HalfPot.class);
+
 
 
 

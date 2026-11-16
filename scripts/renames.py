@@ -51,7 +51,8 @@ RENAMES = [
     ('Moonshine ballistica subpackage is our one Ballistica', r'\bmechanics\.ballistica\.(Default|Precise)?Ballistica\b', 'mechanics.Ballistica'),
     ('Moonshine precise aim setting, our Ballistica has no such argument', r',\s*SPDSettings\.preciseAim\(\)', ''),
     ('Moonshine engine helpers live in our utils', r'\bcom\.watabou\.utils\.(GameArrays|Storeable)\b', r'com.shatteredpixel.shatteredpixeldungeon.utils.\1'),
-    ('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
+        ('food mods, our Food has no effect(Hero) to override', r'\n[ \t]*@Override[ \t]*\r?\n([ \t]*(?:public|protected) void effect\(\s*Hero )', r'\n\1'),
+('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
     # Shattered before 0.8 kept every asset name flat in Assets
     ('old flat sound names moved to Assets.Sounds', r'\bAssets\.SND_(\w+)', r'Assets.Sounds.\1'),
     ('old flat sprite sheet names moved to Assets.Sprites', r'\bAssets\.(?!Sounds|Sprites|Music|Environment|Interfaces|Effects|Splashes|Messages|Fonts)([A-Z][A-Z0-9_]+)\b', r'Assets.Sprites.\1'),
