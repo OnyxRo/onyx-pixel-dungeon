@@ -471,3 +471,17 @@ tool does pay, but not in the way the bench measures.
   branch's sheet and picture, drops the incoming constants and reruns `port-itemsprites.py` for the
   incoming names, about five minutes a merge. A brief for a parallel batch should ask the agent to
   list every constant it adds, which makes the rerun one command.
+
+2026-11-16, Fellow PD batch 2, the cooking chain
+
+- Every food class copied from a mod built on an older base keeps `@Override` on `effect(Hero)`,
+  which our `Food` does not declare, so each one is a compile error fixed by hand. Fixed with a
+  rename row, "food mods, our Food has no effect(Hero) to override", so the copiers strip it.
+- `port-item.py` skipped `Icecream` because Shittened PD's `IceCream` already exists and Windows
+  cannot tell the two apart, but it still wrote the journal catalog line for `ROIcecream`, which
+  then failed to compile. The skip is printed once at the end of a long run, easy to miss. Worth a
+  tool change next time it bites, the catalog line should not be written for a class that was not
+  copied.
+- Batch 1 left no `build/fellow/handoff.md`, so batch 2 spent its first several calls hunting for
+  it. A batch that writes its handoff into its own worktree loses it when the worktree goes. Write
+  the handoff, then commit it, or put it somewhere the next agent can reach.

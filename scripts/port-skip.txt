@@ -289,3 +289,6 @@ fellow:Feast
 fellow:Magic_mark
 fellow:MagicianImage
 fellow:WndMagicianAbilities
+fellow:Icecream
+fellow:ROIcecream
+fellow:ROSmallRation

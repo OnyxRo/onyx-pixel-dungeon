@@ -283,4 +283,63 @@ public class Honeypot extends Item {
 	public String desc() {
 		return com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(this, "desc", mood());
 	}
+
+	//Fellow PD, half a pot, the honey its cooking recipes are measured in
+	public static class HalfPot extends Item {
+
+		{
+			image = com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.HALFPOT;
+			stackable = true;
+		}
+
+		@Override
+		public boolean isUpgradable() {
+			return false;
+		}
+
+		@Override
+		public boolean isIdentified() {
+			return true;
+		}
+
+		@Override
+		public int value() {
+			return 2 * quantity;
+		}
+
+		@Override
+		public int energyVal() {
+			return quantity;
+		}
+
+		public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe {
+
+			@Override
+			public boolean testIngredients(ArrayList<Item> ingredients) {
+				for (Item ingredient : ingredients) {
+					if (ingredient.quantity() > 0 && ingredient instanceof Honeypot.ShatteredPot) return true;
+				}
+				return false;
+			}
+
+			@Override
+			public int cost(ArrayList<Item> ingredients) {
+				return 0;
+			}
+
+			@Override
+			public Item brew(ArrayList<Item> ingredients) {
+				if (!testIngredients(ingredients)) return null;
+				for (Item ingredient : ingredients) {
+					ingredient.quantity(ingredient.quantity() - 1);
+				}
+				return sampleOutput(null);
+			}
+
+			@Override
+			public Item sampleOutput(ArrayList<Item> ingredients) {
+				return new HalfPot().quantity(2);
+			}
+		}
+	}
 }

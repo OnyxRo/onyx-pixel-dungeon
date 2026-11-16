@@ -1447,7 +1447,36 @@ is still to come.
   and the treant behave as they do without it. Its talents, so the barbecue and salad recipes are
   open to every hero instead of being locked behind the chief. Flashbang, shock bomb and berry cake
   were already in the game from other mods.
-- **Not done.** The other 50 or so items (the cooking chain, the recipe books, the ring of skill,
-  the food bag, the goo stylus and the rest), its two hero classes, its challenge and its change
-  log screens. Nothing spawns Fellow's monsters in a normal run yet, they are bestiary and sandbox
-  only.
+- **Not done after batch 1.** The other 50 or so items (the cooking chain, the recipe books, the
+  ring of skill, the food bag, the goo stylus and the rest), its two hero classes, its challenge
+  and its change log screens. Nothing spawns Fellow's monsters in a normal run yet, they are
+  bestiary and sandbox only.
+
+### Batch 2, the cooking chain (2026-11-16)
+
+Fifteen classes, the recipe book system and the first six dishes.
+
+- **The recipe books.** `RecipeBook` is an abstract item, one booklet per dish. Holding the booklet
+  is what opens its recipe in the alchemy pot, so a dish no longer belongs to one hero class. Each
+  booklet takes its name and part of its description from the dish it makes. `RecipeFolder` is a
+  ring binder that swallows any booklet you pick up and answers for all of them, and it lists what
+  it holds in its own description. Ported books, `ROCookit`, `ROHoneyMeat`, `ROTempura`,
+  `ROMushroomSoup`, `ROJuice` and `ROGoldenPudding`.
+- **The dishes.** The mushroom cookie, the honey roast, tempura, mushroom soup, flavoured juice and
+  the golden pudding, with their recipes registered in `Recipe.java`. `SlimeBlob` (slime jelly, a
+  drop the golden pudding needs) came along with them.
+- **Half a honeypot.** The mod added `Honeypot.HalfPot`, half a shattered pot, as the unit of honey
+  its recipes are measured in. It is now an inner class of our `Honeypot` with its own splitting
+  recipe. Nothing in plain Shattered refers to it, and `findRecipes` already drops recipes that are
+  not Shattered's own while the game is locked, so it needs no extra gate.
+- **The chief is gone from the gates.** Three dishes were open to one hero class or to the mod's
+  chief subclass. The chief is not ported, so those checks now read as the hero class or the
+  booklet.
+- **Left out of this batch.** Its ice cream and `ROIcecream`, because Shittened PD's `IceCream` is
+  already in the game under a name Windows cannot tell apart, and `ROSmallRation`, because
+  Shattered 4.0.2 has no `SmallRation.Recipe` for it to point at. All three are in
+  `port-skip.txt` scoped to `fellow`.
+- **Still to do.** About 35 items, among them the rest of the cooking chain (black pudding, sorbet,
+  the scorpion and larva dishes, the gland candy, the eye cake, the mandrake line), the ring of
+  skill, the food bag, the goo stylus and `Cookware`, which needs `AlchemyScene.assignCookware`.
+  Its two hero classes, its challenge and its change log screens stay out.

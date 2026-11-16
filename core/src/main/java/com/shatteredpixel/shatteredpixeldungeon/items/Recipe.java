@@ -187,6 +187,10 @@ public abstract class Recipe {
 	};
 	
 	private static Recipe[] oneIngredientRecipes = new Recipe[]{
+		//Fellow PD, its cooking chain
+		new com.shatteredpixel.shatteredpixeldungeon.items.Honeypot.HalfPot.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.Juice.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.Tempura.Recipe(),
 		//deranged, three red crystals make a potion of strength (one stack, so a one ingredient recipe)
 		new com.shatteredpixel.shatteredpixeldungeon.items.quest.RedCrystal.StrengthRecipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.RatBeacon1.Recipe(), //trap dungeon
@@ -277,6 +281,10 @@ public abstract class Recipe {
 		new ReclaimTrap.Recipe(),
 		new WildEnergy.Recipe(),
 		new StewedMeat.twoMeat(),
+		//Fellow PD, its cooking chain
+		new com.shatteredpixel.shatteredpixeldungeon.items.Honeypot.HalfPot.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.Cookit.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.HoneyMeat.Recipe(),
 		//Clover PD, two stones of enchantment make a stone of double enchantment
 		new com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfDoubleEnchantment.StoneRecipe(),
 		//Shittened PD
@@ -339,6 +347,9 @@ public abstract class Recipe {
 	};
 
 	private static Recipe[] threeIngredientRecipes = new Recipe[]{
+		//Fellow PD, its cooking chain
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.MushroomSoup.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.GoldenPudding.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.TriWand.CraftingRecipe(), //toocruelold, basis wand and two seeds
 		new com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.TriWand.Augmentation(), //toocruelold
 		new Potion.SeedToPotion(),
