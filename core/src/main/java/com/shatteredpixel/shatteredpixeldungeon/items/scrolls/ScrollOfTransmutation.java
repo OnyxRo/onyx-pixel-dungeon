@@ -68,7 +68,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	}
 
 	@Override
-	protected boolean usableOnItem(Item item) {
+	public boolean usableOnItem(Item item) {
 		if (!item.transmutable()) return false; //rebluearchive
 		//all melee weapons, except pickaxe when in a mining level
 		if (item instanceof MeleeWeapon){
@@ -105,7 +105,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	}
 	
 	@Override
-	protected void onItemSelected(Item item) {
+	public void onItemSelected(Item item) {
 
 		int ringedLevel = item.level(); //ringed, Memory Recycling looks at the ring before it changes
 		Item result = changeItem(item);

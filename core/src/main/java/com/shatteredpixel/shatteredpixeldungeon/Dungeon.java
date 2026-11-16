@@ -107,6 +107,8 @@ public class Dungeon {
 	public static enum LimitedDrops {
 		//from Ringed PD, the slime with a ring's old ring
 		SLIME_RING,
+		//from Fellow PD, the armed skeleton's cursed wand
+		Skeleton_WAND,
 		//from Magic Ling PD, the Shield Huntsman's drop and its necromancer drops
 		HUNR_HP,
 		NSR,

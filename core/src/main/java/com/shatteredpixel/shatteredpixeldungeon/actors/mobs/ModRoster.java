@@ -17,6 +17,13 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Zako;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Xuyy;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.StfNPC;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.SmallLeaf;
+
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ling;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Doge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.TabletSearch;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.TabletFocus;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Elderbug;
@@ -997,6 +1004,18 @@ public class ModRoster {
 		add( "hollow", Elderbug.class, 1, 1, 99 );
 		add( "hollow", TabletFocus.class, 1, 1, 99 );
 		add( "hollow", TabletSearch.class, 1, 1, 99 );
+		add( "fellow", ArmedSkeleton.class, 1, 1, 99 );
+		add( "fellow", Chomper.class, 1, 1, 99 );
+
+		add( "fellow", MushMen.class, 1, 1, 99 );
+		add( "fellow", Treants.class, 1, 1, 99 );
+		add( "fellow", Doge.class, 1, 1, 99 );
+		add( "fellow", Ling.class, 1, 1, 99 );
+
+		add( "fellow", SmallLeaf.class, 1, 1, 99 );
+		add( "fellow", StfNPC.class, 1, 1, 99 );
+		add( "fellow", Xuyy.class, 1, 1, 99 );
+		add( "fellow", Zako.class, 1, 1, 99 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

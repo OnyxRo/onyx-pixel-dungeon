@@ -284,3 +284,8 @@ lustrous:BlockingWeapon
 lustrous:Meat
 lustrous:ThrowingGlaive
 lustrous:Boomerang
+# Fellow PD, everything below belongs to its two hero classes (the chief and the magician), which are not ported
+fellow:Feast
+fellow:Magic_mark
+fellow:MagicianImage
+fellow:WndMagicianAbilities

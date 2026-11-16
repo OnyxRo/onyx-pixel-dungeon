@@ -26,6 +26,7 @@ public class Assets {
 	public static class Effects {
 		public static final String EFFECTS      = "effects/effects.png";
 		public static final String RA_EFFECTS   = "effects/rearranged_effects.png"; //rearranged
+		public static final String FT_EFFECTS   = "effects/fellow_effects.png"; //fellow
 		public static final String FIREBALL     = "effects/fireball.png";
 		public static final String SPECKS       = "effects/specks.png";
 		public static final String SPELL_ICONS  = "effects/spell_icons.png";
@@ -371,6 +372,7 @@ public class Assets {
 	}
 
 	public static class Sounds {
+		public static final String FEAST = "sounds/fellow/feast.mp3"; //ported, fellow
 		public static final String DOGWOOF = "sounds/magicling/puppy_bark.ogg"; //ported, magicling
 		public static final String WOOD_3 = "sounds/movement/shittened/wood_3.mp3"; //ported, shittened
 		public static final String WOOD_2 = "sounds/movement/shittened/wood_2.mp3"; //ported, shittened
@@ -711,6 +713,14 @@ public class Assets {
 
 	public static class Sprites {
 		public static final String CONS_ICONS = "sprites/flashcard/consumable_icons.png"; //ported, flashcard
+		public static final String XUYY = "sprites/fellow/xuyy.png"; //ported, fellow
+		public static final String TREANTS = "sprites/fellow/treants.png"; //ported, fellow
+		public static final String MUSHMEN = "sprites/fellow/mushmen.png"; //ported, fellow
+		public static final String MANDRAKE = "sprites/fellow/mandrake.png"; //ported, fellow
+		public static final String LING = "sprites/fellow/whiteling.png"; //ported, fellow
+		public static final String DOGE = "sprites/fellow/doge.png"; //ported, fellow
+		public static final String CHOMPER = "sprites/fellow/chomper.png"; //ported, fellow
+		public static final String ARMEDSKELETON = "sprites/fellow/armedskeleton.png"; //ported, fellow
 		public static final String TABLET = "sprites/hollow/tablet.png"; //ported, hollow
 		public static final String SHADE = "sprites/hollow/shade.png"; //ported, hollow
 		public static final String MAGGOT = "sprites/hollow/maggot.png"; //ported, hollow

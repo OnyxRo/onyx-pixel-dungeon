@@ -44,6 +44,11 @@ import java.util.ArrayList;
 
 public class Food extends Item {
 
+	//from Fellow PD, its chief hero could imagine eating these. The hero is not ported, so nothing
+	//reads this yet, but its food items set it in their constructors.
+	public boolean canFakeEat = false;
+	public static final String AC_IMAGINE = "IMAGINE";
+
 	public static final float TIME_TO_EAT	= 3f;
 	
 	public static final String AC_EAT	= "EAT";

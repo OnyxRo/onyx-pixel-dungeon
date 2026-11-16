@@ -1796,6 +1796,11 @@ public enum Catalog {
 		ENCHANTMENTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Necromantic.class);
 		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Cord.class);
 		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ObsidianKnife.class);
+		//items ported from Fellow PD (fantong)
+		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.PawWithRings.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.BBQ.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.BatBody.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.BigEye.class);
 
 
 
