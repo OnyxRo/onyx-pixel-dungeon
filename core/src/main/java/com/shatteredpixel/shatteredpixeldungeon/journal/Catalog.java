@@ -1784,6 +1784,8 @@ public enum Catalog {
 		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.BallsOfSteel.class);
 		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.CastNet.class);
 
+		//items ported from Hollow Dungeon
+
 
 
 

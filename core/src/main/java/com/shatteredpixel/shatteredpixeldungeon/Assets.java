@@ -228,6 +228,7 @@ public class Assets {
 	}
 
 	public static class Music {
+		public static final String SURFACE = "music/hollow/surface.ogg"; //ported, hollow
 		public static final String TOWN = "music/magicling/town.ogg"; //ported, magicling
 		public static final String PRACH = "music/magicling/peach.ogg"; //ported, magicling
 		public static final String SAND = "music/magicling/Sand.ogg"; //ported, magicling
@@ -709,6 +710,13 @@ public class Assets {
 	}
 
 	public static class Sprites {
+		public static final String TABLET = "sprites/hollow/tablet.png"; //ported, hollow
+		public static final String SHADE = "sprites/hollow/shade.png"; //ported, hollow
+		public static final String MAGGOT = "sprites/hollow/maggot.png"; //ported, hollow
+		public static final String FALSE_KNIGHT = "sprites/hollow/false_knight.png"; //ported, hollow
+		public static final String ELDERBUG = "sprites/hollow/elderbug.png"; //ported, hollow
+		public static final String ASPID = "sprites/hollow/aspid.png"; //ported, hollow
+		public static final String CORNIFER = "sprites/hollow/cornifer.png"; //ported, hollow
 		public static final String AUTHOR = "sprites/satori/author.png"; //ported, satori
 		public static final String UNKNOWN = "sprites/satori/unknown.png"; //ported, satori
 		public static final String HERETIC_SUMMON = "sprites/scorched/heretic_summon.png"; //ported, scorched

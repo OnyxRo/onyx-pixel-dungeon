@@ -17,6 +17,9 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.TabletSearch;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.TabletFocus;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Elderbug;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.bosses.notsync.DiedClearElemet;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.bosses.peach.SoulCrystal;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.bosses.notsync.CrivusStarFruitsLasher;
@@ -981,6 +984,19 @@ public class ModRoster {
 		add( "thief", WaterThief_4.class, 0, 1, 99 );
 		add( "thief", WaterThief_5.class, 0, 1, 99 );
 		add( "prismatic", RingStatue.class, 1, 1, 99 );
+		add( "hollow", Aspid.class, 1, 1, 99 );
+		add( "hollow", FalseKnight1.class, 1, 1, 99 );
+		add( "hollow", FalseKnight2.class, 1, 1, 99 );
+		add( "hollow", FalseKnight3.class, 1, 1, 99 );
+		add( "hollow", FalseKnightMaggot1.class, 1, 1, 99 );
+		add( "hollow", FalseKnightMaggot2.class, 1, 1, 99 );
+		add( "hollow", FalseKnightMaggot3.class, 1, 1, 99 );
+		add( "hollow", Shade.class, 1, 1, 99 );
+		add( "hollow", Vengefly.class, 1, 1, 99 );
+		add( "hollow", WanderingHusk.class, 1, 1, 99 );
+		add( "hollow", Elderbug.class, 1, 1, 99 );
+		add( "hollow", TabletFocus.class, 1, 1, 99 );
+		add( "hollow", TabletSearch.class, 1, 1, 99 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

@@ -258,7 +258,8 @@ New mods, smallest first
 - [x] Moonshine PD (juh9870/moonshine, 5%). Done 2026-11-16. Seven guns with bullets and attachments, three effect wands with their gases, the cast net, balls of steel and throwing club. Its test hero, its test level and its aiming rewrite were left out (see PORTING.md).
 - [ ] Decide whether Moonshine's guns should drop in normal runs. The mod never put them in a loot table, it only handed them to a test hero, so right now they are in the journal catalog and the sandbox only. Try a gun from the sandbox item list first (take a bullet stack too, and a barrel and a lock), then tell Claude which tiers they should drop at, or that they should stay sandbox only.
 - [ ] Lustrous PD (zrp200/lustrous-pixel-dungeon, 5%)
-- [ ] Hollow Dungeon (quasistellar/hollowdungeon, 5%)
+- [ ] Hollow Dungeon (quasistellar/hollowdungeon, 5%). Monsters done 2026-11-16, thirteen of them including the False Knight and his maggots. Its six worlds, its Geo currency and its map quest are still to do (see PORTING.md).
+- [ ] Spawn the Hollow Dungeon monsters from the sandbox list (Aspid, Vengefly, Wandering Husk, Shade, and the False Knight, who fights in three phases) and tell Claude how they feel. They drop gold instead of the mod's Geo, and nothing spawns them in a normal run yet.
 - [ ] DaiDuo Dungeon (badcw/DaiduoDungeon, 5%). Not on the list's code column, found by search.
 - [x] Added PD (addedpd-dev/added-pixel-dungeon, 6%). Done 2026-11-16 as the DM-301 hero, his mechanical body and his two ways. Its Cleric, Warden and Cleric talents were things Shattered itself grew later, so they were left out (see PORTING.md).
 - [ ] Play the DM-301 on screen. Pick him on hero select, check the mechanical body grows with his level, punch things bare handed, then take the Tracer way and use the teleport engine. Tell Claude what feels wrong.

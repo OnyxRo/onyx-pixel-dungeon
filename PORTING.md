@@ -1350,3 +1350,21 @@ with `auto-port.py` after two copier fixes (see RETRO). The mod keeps its code i
 - **Not in loot yet.** The mod never put its guns in a loot table, only in that test hero's kit, so
   here they are in the journal catalog and the sandbox but nothing drops them. Onyx decides whether
   guns, bullets and attachments should appear in normal runs, see TASKS.md.
+
+## Hollow Dungeon (2026-11-16, key `hollow`)
+
+Repo `~/mod-sources/hollow` (quasistellar, Shattered 0.9.0b base), a Hollow Knight themed mod. Its
+monsters came across, its own systems did not.
+
+- **Monsters.** Aspid, Vengefly, Wandering Husk and Shade, plus the **False Knight** in his three
+  phases with the three maggots that come out of him. All thirteen are in `ModRoster` under the key
+  `hollow` and passed `MobArenaTest` with no failures.
+- **NPCs.** Elderbug and the two tablets, Focus and Search, which tell you what they are when you
+  talk to them. The tablets use Shattered's info icon, the mod drew its own.
+- The mod's icon is in `assets/interfaces/mods/hollow.png`, taken from its Android launcher icon.
+- **Left out.** Geo, the mod's own currency, so its monsters drop gold instead. The city crest and
+  the map item, and with the map gone, Cornifer, who sells it. The False Knight arena level, so the
+  maggots no longer push a fight through its phases on their own. The mod's settings class and its
+  quest trade window. All six are in `port-skip.txt` scoped to `hollow`.
+- **Not done.** The mod's six worlds. They need their own pass, and until one exists nothing adds
+  Hollow's monsters to a floor's spawn table, so they are bestiary and sandbox only for now.
