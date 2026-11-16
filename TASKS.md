@@ -214,7 +214,7 @@ Onyx's order. Finish one mod (port, check, commit) before starting the next, to 
 - [x] Play original mods inside the Onyx window instead of a pop up (2026-11-15, `OriginalModRunner`). Old engine mods still open in their own window.
 - [ ] Try it. Title screen, Mods, Play an original mod, tap Ech Pixel Dungeon (24 MB). It should download and play right in the Onyx window. Esc on its title screen comes back.
 - [x] Original mods with no desktop jar (2026-11-15). 28 built from their own source and uploaded to the `original-mods` pre-release on GitHub, now in `original-mods.txt` (68 mods in all). Only build fixes were made (Android modules dropped, newer Gradle, deleted library test versions swapped for releases, two dead imports).
-- [ ] Four original mods that did not build. Clairvoyant (100 compile errors, folders differ only by case), Girls Frontline PD Reborn (13 errors in its own code), Music Implant (its desktop module is out of date with its core) and Ryuse's PD (javac crashes). Each needs a small code fix before it builds.
+- [x] Four original mods that did not build (Clairvoyant, Girls Frontline PD Reborn, Music Implant, Ryuse's PD). Built and added to the list 2026-11-15, 72 mods in all.
 
 ## Final port queue (set 2026-11-15)
 

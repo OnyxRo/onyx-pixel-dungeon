@@ -5,6 +5,7 @@ arknights|Arknights Pixel Dungeon|29|https://github.com/OnyxRo/onyx-pixel-dungeo
 arranged|ARranged Pixel Dungeon|49|https://github.com/Hoto-Mocha/ARranged-Pixel-Dungeon/releases/download/v2.67.0/v2.67.0-desktop.jar
 bluearchive|Blue Archive Pixel Dungeon|46|https://github.com/Hoto-Mocha/Blue-Archive-Pixel-Dungeon/releases/download/v0.4.0/v0.4.0-desktop.jar
 chancel|Chancel Pixel Dungeon|25|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/chancel.jar
+clairvoyant|Clairvoyant Pixel Dungeon|21|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/clairvoyant.jar
 clover|Clover Pixel Dungeon|51|https://github.com/sethoscope/clover-pixel-dungeon/releases/download/v3.3.1.1/CloverPD-v3.3.1.1-Java.jar
 combusted|Combusted Pixel Dungeon|35|https://github.com/Inferno214221/combusted-pixel-dungeon/releases/download/v0.27.0/desktop-0.27.0.jar
 community|Community Pixel Dungeon|49|https://github.com/TrashboxBobylev/Community-Pixel-Dungeon/releases/download/CommPD-2.0.1/desktop-CommPD-2.0.1.jar
@@ -24,6 +25,7 @@ experienced|Experienced Pixel Dungeon|53|https://github.com/TrashboxBobylev/Expe
 extendedexp|Extended Experienced Pixel Dungeon|50|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/extendedexp.jar
 fellow|Fellow Pixel Dungeon|48|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/fellow.jar
 gensokyo|Gensokyo Pixel Dungeon|33|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/gensokyo.jar
+gfreborn|Girls Frontline Pixel Dungeon Reborn|64|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/gfreborn.jar
 greedy|Greedy Pixel Dungeon|48|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/greedy.jar
 half|Half Pixel Dungeon|50|https://github.com/lordlen/half-pixel-dungeon/releases/download/1.2.0/desktop-1.2.0-3.2.1.jar
 hexagonal|Hexagonal Pixel Dungeon|51|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/hexagonal.jar
@@ -32,6 +34,7 @@ infinite|Infinite Pixel Dungeon|54|https://github.com/DragonMaster14545/Infinite
 legendary|Legendary Pixel Dungeon|54|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/legendary.jar
 magicling|Magic Ling Pixel Dungeon|135|https://github.com/LingASDJ/Magic_Ling_Pixel_Dungeon/releases/download/0.9.7.2/V0.9.7.2.jar
 modded|Modded Pixel Dungeon|31|https://github.com/Hoto-Mocha-sub/Modded-Pixel-Dungeon/releases/download/v0.0.1/desktop-1.2.3_based_0.0.1.jar
+musicimplant|Music Implant Shattered Pixel Dungeon|20|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/musicimplant.jar
 reforged|Pixel Dungeon Reforged|46|https://github.com/nathanlink169/pixel-dungeon-reforged/releases/download/v0.3.4.0/pixel-dungeon-reforged-0-3-4-0.jar
 rescue|Pixel Dungeon Rescue|24|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/rescue.jar
 souls|Pixel Dungeon Souls|24|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/souls.jar
@@ -46,6 +49,7 @@ rearranged|Re-ARranged Pixel Dungeon|54|https://github.com/Hoto-Mocha/Re-ARrange
 rerearranged|Re-ReARranged Pixel Dungeon|61|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/rerearranged.jar
 relic|Relic Pixel Dungeon|35|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/relic.jar
 ringed|Ringed Pixel Dungeon|51|https://github.com/yantianyv/ringed-pixel-dungeon/releases/download/v0.1.7/RingedPixelDungeon_v0.1.7.jar
+ryuse|Ryuse's Pixel Dungeon|24|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/ryuse.jar
 sandboxpd|Sandbox Pixel Dungeon|63|https://github.com/AlphaDraxonis/SandboxPixelDungeon/releases/download/v1.4.1/Sandbox-Pixel-Dungeon-PC-1.4.1.jar
 satori|Satori's Pixel Dungeon|33|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/satori.jar
 scorched|Scorched Pixel Dungeon|22|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/scorched.jar
