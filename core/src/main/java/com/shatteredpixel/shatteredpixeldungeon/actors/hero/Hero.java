@@ -1158,6 +1158,7 @@ public class Hero extends Char {
 	@Override
 	public int drRoll() {
 		int dr = super.drRoll();
+		dr += com.shatteredpixel.shatteredpixeldungeon.SmashedSouls.drBonus(this, dr); //smashed, Titan Skin
 		//Dragonic PD, Fortify hardens the skin
 		if (buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Fortify.class) != null) dr += Random.NormalIntRange(1, 2 + Dungeon.depth / 4);
 

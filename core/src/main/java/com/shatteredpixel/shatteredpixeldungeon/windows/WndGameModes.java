@@ -162,6 +162,19 @@ public class WndGameModes extends Window {
 				pos = items.bottom() + 2*GAP;
 			}
 
+			//smashed, the soul shop spends the wallet that outlives a run
+			if (mod.equals(com.shatteredpixel.shatteredpixeldungeon.SmashedSouls.MOD)){
+				RedButton shop = new RedButton( Messages.get(WndGameModes.class, "soul_shop") ){
+					@Override
+					protected void onClick() {
+						ShatteredPixelDungeon.scene().addToFront( new WndSoulShop() );
+					}
+				};
+				shop.setRect( 0, pos, WIDTH, BTN_HEIGHT );
+				content.add( shop );
+				pos = shop.bottom() + 2*GAP;
+			}
+
 			//toocruel, the mod's built in trials turn on a set of its modes
 			if (mod.equals(GameModes.MOD_TOOCRUEL)){
 				RedButton trials = new RedButton( Messages.get(WndGameModes.class, "trials") ){

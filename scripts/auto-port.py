@@ -107,8 +107,20 @@ def main():
     rows = d['rows']
     by_kind = collections.defaultdict(list)
     for r in rows: by_kind[r.get('kind', 'other')].append(r)
-    items = [r['cls'] for k in sorted(ITEM_KINDS) for r in by_kind.get(k, [])]
-    mobs = [r['cls'] for k in sorted(MOB_KINDS) for r in by_kind.get(k, [])]
+    # port-skip.txt names classes dropped on purpose. The copier honoured it when following a
+    # dependency but not when the survey named a class directly, so smashed's SeedPouch and
+    # WandHolster landed beside our velvet pouch and magical holster (2026-11-16).
+    skip = set()
+    _skipfile = os.path.join(root, 'scripts', 'port-skip.txt')
+    if os.path.exists(_skipfile):
+        skip = {l.strip() for l in open(_skipfile, encoding='utf-8')
+                if l.strip() and not l.lstrip().startswith('#') and not l.strip().endswith('/')}
+    items = [r['cls'] for k in sorted(ITEM_KINDS) for r in by_kind.get(k, []) if r['cls'] not in skip]
+    mobs = [r['cls'] for k in sorted(MOB_KINDS) for r in by_kind.get(k, []) if r['cls'] not in skip]
+    dropped = sorted({r['cls'] for k in sorted(ITEM_KINDS) + sorted(MOB_KINDS)
+                      for r in by_kind.get(k, []) if r['cls'] in skip})
+    if dropped:
+        print('skipped by port-skip.txt: ' + ', '.join(dropped))
     hard = [(k, [r['cls'] for r in by_kind[k]]) for k in sorted(by_kind) if k in HARD_KINDS]
     if 'limit' in opt:
         items, mobs = items[:int(opt['limit'])], mobs[:int(opt['limit'])]

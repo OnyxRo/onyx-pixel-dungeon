@@ -393,3 +393,35 @@ worth more than the shims themselves.
   wrapper calls should take both `--opt X` and `--opt=X`.
 - Bash on Windows hands out `/c/Users/...` and Python cannot use it. `cygpath -w` at the one place a
   path crosses from bash into python.
+
+## 2026-11-16, Smashed PD, the first mod ported with auto-port.py
+
+Auto-port ran 12 minutes unattended and left 13 compile errors, all in the six files it copied. The
+port itself then took about 30 tool calls against the 45 to 60 the baseline gives a hand port, so the
+tool does pay, but not in the way the bench measures.
+
+- **The survey's class counts are not content counts.** It said "5 items". Four of them (SeedPouch,
+  WandHolster, DarkSpellbook, Weightstone) are things Shattered itself grew after the mod's 0.6.5c
+  base, under new names: velvet pouch, magical holster, scroll holder, weightstone. Only two landed as
+  duplicates, because the copier skips a file whose path we already own, which caught Weightstone and
+  nothing else. Fix, all three names are in `port-skip.txt` now, and the lesson for any pre 1.0 mod is
+  to read the item list against today's Shattered before believing a count.
+- **`port-skip.txt` only covered dependencies, not the class list.** The copier honoured it when
+  following a reference, but `auto-port.py` took its item list straight from the survey, so the two
+  bags it was told to skip were ported anyway. Fix, auto-port filters its item and mob lists through
+  `port-skip.txt` and prints what it dropped.
+- **The copier left the mod's own package line in place.** `SoulStoneWallet.java` moved into our tree
+  still saying `package com.lukasanda.smashedpixeldungeon;`, so it could not compile and every
+  reference to it dangled. `renames.py` had a hand written row for exactly this, once per mod somebody
+  had already hit (yasd, satori). Fix, `copyrules.repackage` derives the package from where the file
+  now sits and rewrites the mod's root package everywhere, which is right for every mod including the
+  ones nobody has ported.
+- **The bench cannot see a fix aimed at name clashes.** Rerunning torment and shutter after the three
+  copier fixes gave identical scores, because neither mod owns a class whose simple name we also own.
+  Bench mods were picked for a spread of Shattered bases, which was right for the shims and wrong here.
+  The two mods that do own such a class, souls and teller, have no hand port, so `bench.sh` cannot
+  score them at all. Fix, measure a copier change with the raw error count over the set A and B mods
+  (`build/pipeline/copier-fixes.md`), which needs no hand port, and keep `bench.sh` for measuring how
+  much of a mod lands.
+- A mod whose whole idea is one system (a currency, a shop, four abilities) is cheap to port and the
+  class count says nothing about that. Smashed is 15 classes and became 5 files plus 5 hooks.

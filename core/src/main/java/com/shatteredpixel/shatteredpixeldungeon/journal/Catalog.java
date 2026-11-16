@@ -1753,6 +1753,9 @@ public enum Catalog {
 		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfChanneling.class);
 		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfSapping.class);
 
+		//items ported from Smashed PD
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.SoulStone.class);
+
 
 
 	}

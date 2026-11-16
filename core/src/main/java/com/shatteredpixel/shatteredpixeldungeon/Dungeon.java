@@ -473,6 +473,7 @@ public class Dungeon {
 		SmallModes.applyStartKits( hero ); //modded pd test kit
 		SmallModes.reset(); //speedrun pd timer
 		LoreGoo.initHero( hero ); //lore, the hero becomes the Goo
+		SmashedSouls.applyToHero( hero ); //smashed, the abilities the wallet has bought
 		TrapDungeon.reset(); //trap dungeon, trap skill
 		ElementalPD.onStart( hero ); //elemental, dew vial and flasks
 		SurvivalPD.onStart( hero ); //survival, frying pan and tinder

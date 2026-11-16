@@ -152,6 +152,7 @@ public class GameModes {
 		ButteredArena.register(); //buttered
 		MusicImplant.register(); //musicimplant
 		SmallModes.register(); //modded, speedrun and old speedrun pd
+		SmashedSouls.register(); //smashed
 		ElementalPD.register(); //elemental
 		RemixedLayout.register(); //reremixed
 		BlueArchiveModes.register(); //bluearchive and rebluearchive, students only

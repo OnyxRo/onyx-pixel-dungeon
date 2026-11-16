@@ -152,7 +152,9 @@ for rnd in range(ROUNDS):
             if name not in clashes: clashes.append(name + ' (mod ' + rel + ', we have one too)')
         os.makedirs(os.path.dirname(B + rel), exist_ok=True)
         shutil.copy(LP(cands[0]), B + rel)
-        wr(B + rel, renames.apply(rd(B + rel), own=name)[0])
+        # the package follows where the file now lives, not where the mod kept it (smashed, 2026-11-16)
+        _txt, _ = copyrules.repackage(rd(B + rel), rel)
+        wr(B + rel, renames.apply(_txt, own=name)[0])
         copied_total.append(rel)
         changed = True
     n = out.count(': error: ')

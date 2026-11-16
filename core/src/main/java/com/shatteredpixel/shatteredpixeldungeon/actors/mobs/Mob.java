@@ -1250,6 +1250,7 @@ public abstract class Mob extends Char {
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.RemixedSkills.onMobDie(this, cause)) return; //reremixed, Plunder raises the dead
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedHeretic.onMobDie(this); //scorched, Carnage and End of Conflict
 
+		com.shatteredpixel.shatteredpixeldungeon.SmashedSouls.onMobDie(this); //smashed, the soul stone drop
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.onMobDied(this, cause); //ringed, Device Discovery and Holo Rations
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AliceThresholdBuff.onMobDied(this); //ringed, the Threshold Line challenge
 

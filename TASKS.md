@@ -250,7 +250,8 @@ New mods, smallest first
 - [x] Prismatic PD (l-luna/prismatic-pixel-dungeon, 3%). Batch 1 done 2026-11-15 (wands of sapping and channeling, ring statue). Batch 2 done 2026-11-16, all four puzzle floors with pressure pads, pushable sheep and the resetting and fleecing traps. They turn up on floor 3, 8, 13 or 18, one chance in five each. Left out, the mod's six floor regions and its debug scroll.
 - [ ] Play a Prismatic puzzle floor. Start a run and look for a floor with pressure pads and sheep (floors 3, 8, 13 and 18, about one in five each), or open one from the sandbox Floors panel. Push the sheep onto the pads to open the doors. Tell Claude if a puzzle cannot be solved or a sheep will not move.
 - [ ] Try the Prismatic wands. In the sandbox spawn a wand of sapping and a wand of channeling. Zap a monster with sapping and watch your health come back with a side effect, then get poisoned or weakened and zap channeling at a monster to pass it on. Tell Claude if sapping heals too much.
-- [ ] Smashed PD (lukasanda/smashedpixeldungeon, 3%)
+- [x] Smashed PD (lukasanda/smashedpixeldungeon, 3%). Done 2026-11-16 as the Smashed Souls game mode, the soul stone, the wallet that outlives a run and the soul shop with its four abilities. Four of its five items were things Shattered itself grew later and were left out (see PORTING.md).
+- [ ] Try Smashed Souls. On hero select open Game modes, pick Smashed Pixel Dungeon and switch on Smashed Souls, then open the Soul shop button. Souls drop from about one monster death in a hundred, so the shop is a long game. Tell Claude if that rate is too slow to bother with.
 - [ ] Flashcard PD (andersenj/flashcard-pixel-dungeon, 4%)
 - [ ] Fellow PD (xuyy21/fantong-pixel-dungeon, 4%)
 - [ ] UNIST PD (mango-tree/unist-pixel-dungeon, 5%)

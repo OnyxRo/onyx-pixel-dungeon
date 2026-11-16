@@ -256,3 +256,6 @@ RingString
 OriginGem
 SeedPouch
 WandHolster
+# Smashed PD's scroll bag is Shattered's own scroll holder, grown after its 0.6.5c base (2026-11-16).
+# SeedPouch and WandHolster above are the same story, the velvet pouch and the magical holster.
+DarkSpellbook

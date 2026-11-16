@@ -1270,3 +1270,31 @@ It compiles nothing and runs nothing from the mod. It reuses `moddiff.py` for th
 `mod-report.py` for the closure and the tiers rather than repeating either. Each mod runs in its own
 process, so `--open` can be stopped and picked up again, and `--summarize` rebuilds the summary from
 whatever finished.
+
+## Smashed PD (2026-11-16, key `smashed`)
+
+Repo `~/mod-sources/smashed` (lukasanda, one commit, Shattered 0.6.5c base). First mod ported with
+`scripts/auto-port.py` as the opening pass. The whole mod is one idea, a currency that outlives a run.
+
+- Game mode **Smashed Souls** (`SmashedSouls`, id `smashed_souls`). With it on, a monster dying drops a
+  soul stone on 1 death in 100, the mod's own rate, kept as `SmashedSouls.DROP_CHANCE` so it is one
+  line to change. Gated by `ModsUnlock.locked()`, so a locked copy never sees it.
+- `SoulStone` goes straight into `SoulStoneWallet` instead of the pack. The wallet is its own file in
+  the save folder (`smashed_wallet.dat`), so souls and the abilities they bought survive a death and a
+  new game. Its sprite is the Regrown Sprouted `MONSTER_SOUL` icon, the mod's own was a recoloured
+  gold pile.
+- The **Soul shop** (`WndSoulShop`, a button on the Smashed row of the Game modes window) sells four
+  abilities at 50 souls each, bought for good. Midas Touch doubles gold picked up (`Gold.doPickUp`),
+  Titan Skin adds half again to the armor roll (`Hero.drRoll`), Potions Master and Scrolls Master each
+  start a run with one identified potion or scroll. `Dungeon.init` applies what the wallet has bought.
+- `MidasTouch` and `TitanSkin` are plain buffs here, not the mod's `FlavourBuff` that set a field and
+  detached on its first turn. Their effect lives in the two hooks above, so no new field was added to
+  `Hero` (the mod added `goldMultiplier` and `multiplyDef`).
+- `SmashedTest` (in `check.sh`) checks the text, the wallet keeping souls and abilities, the shop
+  refusing what the wallet cannot pay and refusing to sell twice, the mode gating both buffs, and the
+  armor and gold numbers. It puts the real wallet back when it finishes.
+- **Left out.** Four of the mod's five items, which Shattered itself grew later: its SeedPouch is the
+  velvet pouch, WandHolster is the magical holster, DarkSpellbook is the scroll holder and Weightstone
+  is already ours. Its own shop and buy scenes (`SoulShopScene`, `OnBuyInterface`, `OnItemBuyInterface`)
+  became the one window. Its 29 badges are Shattered's own, renamed. The four "hero classes" the survey
+  flagged are edits to Shattered's four, not new heroes.

@@ -244,6 +244,10 @@ if [ $QUICK -eq 0 ]; then
   run "PushpullTest" PushpullTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY pushpull)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #smashed, Smashed PD's Smashed Souls mode, the wallet and the soul shop
+  run "SmashedTest" SmashedTest; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY smashed)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #prismatic, Prismatic PD's wands and ring statue
   run "PrismaticTest" PrismaticTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY prismatic)" | tail -12 | sed 's/^/  /'

@@ -43,3 +43,43 @@ def tree_paths(root_java):
 def clash(have_paths, rel):
     """True only when our tree owns the same package and name, the one case Java cannot hold both."""
     return rel.replace(os.sep, '/') in have_paths
+
+
+# our package root, every copied file ends up under it
+PKG = 'com.shatteredpixel.shatteredpixeldungeon'
+
+_PACKAGE_LINE = re.compile(r'^\s*package\s+([\w.]+)\s*;', re.M)
+
+
+def repackage(text, rel):
+    """Rewrites a copied file's package to match where it now lives, and its mod's own package to ours.
+
+    A copier that moves `com/lukasanda/smashedpixeldungeon/SoulStoneWallet.java` to our tree used to
+    leave `package com.lukasanda.smashedpixeldungeon;` at the top, so the file could not compile and
+    every reference to it dangled. renames.py had a hand written row per mod for this (yasd, satori),
+    which only ever covered a mod somebody had already hit. Deriving the package from the path is
+    general: it is right for every mod, including one nobody has ported yet.
+
+    Returns (text, mod_root) where mod_root is the mod's package root, or None if it could not be
+    worked out. Smashed PD, 2026-11-16.
+    """
+    m = _PACKAGE_LINE.search(text)
+    if not m:
+        return text, None
+    src_pkg = m.group(1)
+
+    rel = rel.replace(os.sep, '/')
+    rel_dir = os.path.dirname(rel).replace('/', '.')
+    want = PKG + ('.' + rel_dir if rel_dir else '')
+
+    # the mod's package root is what is left of the declared package once the file's own folders go
+    mod_root = src_pkg
+    if rel_dir and src_pkg.endswith('.' + rel_dir):
+        mod_root = src_pkg[:-(len(rel_dir) + 1)]
+
+    if src_pkg != want:
+        text = text[:m.start()] + 'package ' + want + ';' + text[m.end():]
+    # imports and fully qualified uses of the mod's own root, which is now ours
+    if mod_root and mod_root != PKG:
+        text = re.sub(r'\b' + re.escape(mod_root) + r'\.', PKG + '.', text)
+    return text, mod_root
