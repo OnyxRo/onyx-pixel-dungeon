@@ -3,6 +3,7 @@
 Update this at the end of every task. Details live in CLAUDE.md.
 
 ## Done per mod
+- Thief PD (2026-11-15). Its 40 thieves and the Thieves Only game mode, details under the Thief PD heading.
 - Pushpull PD (2026-11-15). Its six items and the Pusher hero class are ported, details under the Pushpull PD heading.
 - Shutter PD (2026-11-15). Advanced rapier, burnt pan, phantastical bow, pickaxe+ and the blocking enchantment. No monsters or worlds in the mod. Done.
 - Torment PD Archer (2026-11-15). The mod's fifth class as `HeroClass.TM_ARCHER` (the Torment Archer, TM_ because Pixel Dungeon Gunner has an Archer), helper `actors/hero/TormentArcher`. Kit as in the mod, the old bow (`OldBow`), 50 arrows (a stack of `Arrow`, the mod kept a counter) and paralytic gas known. He takes 15% more damage from everything (hook in `Char.damage`), which is what the mod's code did, the task line read it as 15% more dealt. Sprite `sprites/torment/archer.png`, class armor `TormentArcherArmor` (mithril chainmail, picture at `xy(7, 80)`) with one ability, Sharp Eye (`abilities/torment/SharpEye`, every enemy in sight burns and is rooted 3 turns, allies spared). The mod had no talents, subclasses or splash, so he uses the Huntress's tier 1 to 3 talents, Sniper and Warden, the Huntress splash, and three new Sharp Eye talents (`TM_ROOTING_GAZE`, `TM_BLINDING_GAZE`, `TM_QUICK_EYE`) on Shattered icons. Left out, the mod's bow melee rule (every Torment bow is already a melee weapon here). Huntress talents tied to the spirit bow or thrown weapons (Seer Shot, Point Blank, Followup Strike) do not see Torment bow shots. Tests `TormentArcherTest` and `TransformationHeroesTest TM_ARCHER` in check.sh.
@@ -1225,3 +1226,13 @@ Repo `~/mod-sources/pushpull` (msler555, one commit, version 0.1.0 on Shattered 
 - Left out. The Firefighter subclass (no icon, no class used it), the mod's Moisture Bomb hooks in Thief, Mimic and Hermit Crab (only `Mob` loot moves), and the warning message Effortless Control printed while floors were generated.
 - Tests `PusherTest` and `TransformationHeroesTest PUSHER` in `check.sh`.
 
+## Thief PD (2026-11-15, key `thief`)
+
+Repo `~/mod-sources/thief` (hoto-mocha, one commit, Shattered 2.0.2 base). The whole mod is one idea. Every ordinary monster is a thief, eight kinds (plain, bandit, blind, cripple, electric, fire, ice, water) in five strengths, one strength per region, from the mod's own `Bestiary`. Nothing else differs from its base.
+
+- 40 monsters in `actors/mobs/` (`Thief_1` to `Thief_5`, `Bandit_*`, `BlindThief_*`, `CrippleThief_*`, `ElectricThief_*`, `FireThief_*`, `IceThief_*`, `WaterThief_*`), ported with `port-mob.py` as roster weight 0 (bestiary, sandbox and tests only). Six sprite classes read the mod's taller thief sheet, copied to `sprites/thief/thief.png` (`Assets.Sprites.THIEF_PD`), so Shattered's own thief sheet is untouched.
+- The game mode Thieves Only (`ThiefPD`, id `thief_thieves`). With it on, `WorldShuffle.mobRotation` returns the mod's table for the floor's depth in every world, with the mod's rare stronger thief on floors 4, 9, 14 and 19. Bosses and quest monsters stay. Gated by `ModsUnlock.locked()`.
+- The mod's English called every kind "crazy thief" with broken text and had none for bandits, so names and descriptions were rewritten (`build/thief/strings.py`). The thieves' steal and escape lines fall back to Shattered's thief.
+- Icon `interfaces/mods/thief.png` is a fire thief frame from the sheet, since the mod kept Shattered's app icon.
+- `ThiefModeTest` (in `check.sh`) checks the mode's text, that floors are untouched with it off, and that every floor's rotation is thieves of the right strength that can be made with a name and sprite.
+- Not ported. Nothing left. Its other changes against 2.5.4 are Shattered version differences.

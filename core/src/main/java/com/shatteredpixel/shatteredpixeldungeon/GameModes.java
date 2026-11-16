@@ -163,6 +163,7 @@ public class GameModes {
 		SerenityPD.register(); //serenity, Hardier Heroes
 		EchPD.register(); //ech, Champion Horde, Possessed Monsters, Ech Rules
 		RescuePD.register(); //rescue, Bashable Bookshelves, Rescue Supplies
+		ThiefPD.register(); //thief, Thieves Only
 	}
 
 	//other ports add their modes here, Too Cruel's modifiers among them

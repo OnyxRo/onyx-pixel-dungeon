@@ -245,7 +245,8 @@ New mods, smallest first
 - [x] Pushpull PD (msler555/pushpull-pixel-dungeon-master, 1%). Batch 1 (its six items) and batch 2 (the Pusher hero class) done 2026-11-15.
 - [ ] Play the Pusher. Pick him on the hero select screen, push monsters with the water gun (the first quickslot) into walls, each other and chasms, and try Forge the Abyss once you have his armor. Tell Claude if the gun feels too weak or the abyss creation too strong.
 - [ ] Try the Pushpull items. In the sandbox spawn desperate three blades, a ring of refining, a gravitometer, a wand of life and some bloodvenom dartblades. Fight a few monsters with the blades and watch both of you lose health. Tell Claude if the ring feels too strong.
-- [ ] Thief PD (hoto-mocha/thief-pixel-dungeon, 2%)
+- [x] Thief PD (hoto-mocha/thief-pixel-dungeon, 2%). Its 40 thieves and the Thieves Only game mode, done 2026-11-15 (see PORTING.md).
+- [ ] Try Thieves Only. On hero select open Game modes, pick Thief Pixel Dungeon and switch on Thieves Only, then start a run. Every monster should be a thief of some colour. Tell Claude if losing items to them gets too annoying.
 - [ ] Prismatic PD (l-luna/prismatic-pixel-dungeon, 3%)
 - [ ] Smashed PD (lukasanda/smashedpixeldungeon, 3%)
 - [ ] Flashcard PD (andersenj/flashcard-pixel-dungeon, 4%)

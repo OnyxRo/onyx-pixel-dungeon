@@ -940,6 +940,46 @@ public class ModRoster {
 		add( "ech", EchNightmare.class, 0, 1, 26 );
 		//pushpull, Pushpull PD's abyss creation. It only climbs out of a chasm the Pusher forges (Forge the Abyss).
 		add( "pushpull", AbyssCreation.class, 0, 1, 26 );
+		add( "thief", Thief_1.class, 0, 1, 99 );
+		add( "thief", Thief_2.class, 0, 1, 99 );
+		add( "thief", Thief_3.class, 0, 1, 99 );
+		add( "thief", Thief_4.class, 0, 1, 99 );
+		add( "thief", Thief_5.class, 0, 1, 99 );
+		add( "thief", Bandit_1.class, 0, 1, 99 );
+		add( "thief", Bandit_2.class, 0, 1, 99 );
+		add( "thief", Bandit_3.class, 0, 1, 99 );
+		add( "thief", Bandit_4.class, 0, 1, 99 );
+		add( "thief", Bandit_5.class, 0, 1, 99 );
+		add( "thief", BlindThief_1.class, 0, 1, 99 );
+		add( "thief", BlindThief_2.class, 0, 1, 99 );
+		add( "thief", BlindThief_3.class, 0, 1, 99 );
+		add( "thief", BlindThief_4.class, 0, 1, 99 );
+		add( "thief", BlindThief_5.class, 0, 1, 99 );
+		add( "thief", CrippleThief_1.class, 0, 1, 99 );
+		add( "thief", CrippleThief_2.class, 0, 1, 99 );
+		add( "thief", CrippleThief_3.class, 0, 1, 99 );
+		add( "thief", CrippleThief_4.class, 0, 1, 99 );
+		add( "thief", CrippleThief_5.class, 0, 1, 99 );
+		add( "thief", ElectricThief_1.class, 0, 1, 99 );
+		add( "thief", ElectricThief_2.class, 0, 1, 99 );
+		add( "thief", ElectricThief_3.class, 0, 1, 99 );
+		add( "thief", ElectricThief_4.class, 0, 1, 99 );
+		add( "thief", ElectricThief_5.class, 0, 1, 99 );
+		add( "thief", FireThief_1.class, 0, 1, 99 );
+		add( "thief", FireThief_2.class, 0, 1, 99 );
+		add( "thief", FireThief_3.class, 0, 1, 99 );
+		add( "thief", FireThief_4.class, 0, 1, 99 );
+		add( "thief", FireThief_5.class, 0, 1, 99 );
+		add( "thief", IceThief_1.class, 0, 1, 99 );
+		add( "thief", IceThief_2.class, 0, 1, 99 );
+		add( "thief", IceThief_3.class, 0, 1, 99 );
+		add( "thief", IceThief_4.class, 0, 1, 99 );
+		add( "thief", IceThief_5.class, 0, 1, 99 );
+		add( "thief", WaterThief_1.class, 0, 1, 99 );
+		add( "thief", WaterThief_2.class, 0, 1, 99 );
+		add( "thief", WaterThief_3.class, 0, 1, 99 );
+		add( "thief", WaterThief_4.class, 0, 1, 99 );
+		add( "thief", WaterThief_5.class, 0, 1, 99 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

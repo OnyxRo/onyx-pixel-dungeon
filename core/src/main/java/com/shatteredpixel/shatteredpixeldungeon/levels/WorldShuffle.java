@@ -416,6 +416,9 @@ public class WorldShuffle {
 	 * rest come from ModSpawns). Shattered's own worlds, and mods with no table for the floor, use Shattered's.
 	 */
 	public static java.util.ArrayList<Class<? extends com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob>> mobRotation( Level level, int depth ){
+		if (com.shatteredpixel.shatteredpixeldungeon.ThiefPD.on()) { //thief, Thieves Only
+			return com.shatteredpixel.shatteredpixeldungeon.ThiefPD.rotation(depth);
+		}
 		if (Dungeon.branch == 0 && DEVOTED.equals(worldLogo(level))) {
 			return com.shatteredpixel.shatteredpixeldungeon.actors.mobs.altregion.DevotedSpawner.getMobRotation(depth);
 		}

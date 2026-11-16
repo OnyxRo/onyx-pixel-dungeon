@@ -232,6 +232,10 @@ if [ $QUICK -eq 0 ]; then
   run "RescueTest" RescueTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY rescue)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #thief, Thief PD's Thieves Only mode
+  run "ThiefModeTest" ThiefModeTest; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY thief)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #shutter, Shutter PD's weapons, blocking and sacrifice prizes
   run "ShutterTest" ShutterTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY shutter)" | tail -12 | sed 's/^/  /'

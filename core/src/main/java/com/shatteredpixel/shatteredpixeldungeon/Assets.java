@@ -1431,6 +1431,7 @@ public class Assets {
 		public static final String SKELETON = "sprites/skeleton.png";
 		public static final String SHAMAN   = "sprites/shaman.png";
 		public static final String THIEF    = "sprites/thief.png";
+		public static final String THIEF_PD = "sprites/thief/thief.png"; //ported, thief, the sheet with its seven kinds
 		public static final String THIEF_OOF = "sprites/experienced/thief_oof.png"; //ported, experienced. Taller than the normal thief sheet, the OOF Thief is on its third row
 		public static final String TENGU    = "sprites/tengu.png";
 		public static final String SHEEP    = "sprites/sheep.png";

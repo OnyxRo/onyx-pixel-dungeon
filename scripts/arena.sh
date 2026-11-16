@@ -37,4 +37,6 @@ timeout 90 java "-Donyx.gallery=$(W "$OUT")" -Donyx.gallery.only=arena "-Donyx.g
   -DSpecification-Version=0.0.0-INDEV -DImplementation-Version=922 -cp "$CP" \
   com.shatteredpixel.shatteredpixeldungeon.desktop.DesktopLauncher > "$ROOT/build/arena.log" 2>&1 || true
 grep -E "^\[GALLERY\]" build/arena.log || true
+#a picture of 100 bytes or less is a 0 by 0 PNG, the game window was hidden or minimized (2026-11-15, Thief PD)
+if [ -f "$OUT"/arena.png ] && [ "$(wc -c < "$OUT"/arena.png)" -le 100 ]; then echo "the picture is empty (0 by 0), the game window was hidden or minimized. Rely on the headless MobArenaTest, or run once more with the window in view"; exit 1; fi
 ls "$OUT"/arena.png >/dev/null 2>&1 && echo "picture: build/arena/arena.png" || { echo "no picture was made in 90 seconds, the game probably threw an error. Last lines of build/arena.log"; grep -v "cap character" build/arena.log | grep -E "Exception|Error" | head -3; exit 1; }
