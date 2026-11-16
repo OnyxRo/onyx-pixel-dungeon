@@ -3,6 +3,7 @@
 Update this at the end of every task. Details live in CLAUDE.md.
 
 ## Done per mod
+- Pushpull PD (2026-11-15, batch 1 of 2). Its six items are ported. The Pusher hero class is left for batch 2, see TASKS.md and `build/pushpull/handoff.md`.
 - Shutter PD (2026-11-15). Advanced rapier, burnt pan, phantastical bow, pickaxe+ and the blocking enchantment. No monsters or worlds in the mod. Done.
 - Torment PD Archer (2026-11-15). The mod's fifth class as `HeroClass.TM_ARCHER` (the Torment Archer, TM_ because Pixel Dungeon Gunner has an Archer), helper `actors/hero/TormentArcher`. Kit as in the mod, the old bow (`OldBow`), 50 arrows (a stack of `Arrow`, the mod kept a counter) and paralytic gas known. He takes 15% more damage from everything (hook in `Char.damage`), which is what the mod's code did, the task line read it as 15% more dealt. Sprite `sprites/torment/archer.png`, class armor `TormentArcherArmor` (mithril chainmail, picture at `xy(7, 80)`) with one ability, Sharp Eye (`abilities/torment/SharpEye`, every enemy in sight burns and is rooted 3 turns, allies spared). The mod had no talents, subclasses or splash, so he uses the Huntress's tier 1 to 3 talents, Sniper and Warden, the Huntress splash, and three new Sharp Eye talents (`TM_ROOTING_GAZE`, `TM_BLINDING_GAZE`, `TM_QUICK_EYE`) on Shattered icons. Left out, the mod's bow melee rule (every Torment bow is already a melee weapon here). Huntress talents tied to the spirit bow or thrown weapons (Seer Shot, Point Blank, Followup Strike) do not see Torment bow shots. Tests `TormentArcherTest` and `TransformationHeroesTest TM_ARCHER` in check.sh.
 - Ech PD (2026-11-15, both batches). Champion Horde, Possessed Monsters and Ech Rules game modes, six new champion kinds, the abyssal nightmare (`EchNightmare`), and the Adventurer hero class (`HeroClass.ECH_ADVENTURER`, the Ech Adventurer, helper `EchAdventurer`).
@@ -1200,3 +1201,17 @@ Shutter PD (trashboxbobylev, based on Shattered 2.0.0) is mostly a rebalance. It
 ## Hexagonal PD (2026-11-15, key `hexagonal`, nothing ported)
 
 Repo `~/mod-sources/hexagonal` (one commit, Shattered 3.3.5 base, compared with `~/mod-sources/shattered-3.3.1`). It adds no monsters, items, heroes, worlds or rules. Its 10 new classes are hex tile maps, `HexMath` and a sprite helper, and it changes about 470 core files plus 13 engine files to swap the square grid for an odd-q hex grid. The engine's `PathFinder.NEIGHBOURS8` becomes a parity dependent `NEIGHBORS6[][]`, tiles become 18x16, and level painting still uses the square grid underneath. Its own notes list search, wall assist and pathfinding as unfinished. As a game mode it would need a branch at every one of the 667 files here that use the square neighbour arrays, including every ported mod's monsters and levels, and every ported world's tileset would need redrawing at 18x16. So it was left out and the task closed with nothing added.
+
+## Pushpull PD (2026-11-15, key `pushpull`, batch 1)
+
+Repo `~/mod-sources/pushpull` (msler555, one commit, version 0.1.0 on Shattered 3.2, compared with `~/mod-sources/shattered-3.2.0`). Text is Chinese only, the English here is translated. The mod adds the Pusher hero class (water gun, Forge the Abyss armor ability with its Abyss Creation monster, talents, Heavy Gunner subclass) and six items. Batch 1 ported the items.
+
+- Desperate three blades (`A_New_DesperateThreeBlades`), tier 1, in the tier 1 and tier 2 loot lists at weight 2 as in the mod. A monster that hurts the hero takes double back, and the hero takes half of every melee hit he lands (`counter`, called from `Char.damage`). Damage now grows with upgrades, the mod left it fixed at 1 to 5 with a todo.
+- Greatsword of the New Era (`A_New_sword`), the mod's test sword (100 to 200 damage). Every hit gives two turns of Prayer (`A_New_Prayer`, untouchable and half speed, hooks in `Char.isInvulnerable` and `Char.speed`) and heals 1. Sandbox and catalog only, never loot.
+- Bloodvenom dartblade, a thrown weapon that makes the target bleed, then poisons it two turns later.
+- Ring of refining, adds its level plus one to the hero's weapons and armor (`A_New_RefiningRing.bonus`, called from `Weapon.buffedLvl` and `Armor.buffedLvl`, only for items the hero carries). Kept outside the ring deck with a fixed diamond look, so it is sandbox and catalog only.
+- Gravitometer, a trinket that keeps the hero floating while it is in the pack.
+- Wand of life, zapping an enemy heals the hero 1 plus 3 per level, the Battlemage gets a shield of a fifth of the target's max health. It rolls level 1 to 4 and is cursed half the time, and upgrades lift its curse one time in five. The mod's upgrade skipped the level up, that was fixed.
+- Left out. The mod's test level `A_New_Level0`, and its changes to Shattered's own items (wand of corrosion giving Prayer to its target, paralysis damage and so on).
+- `PushpullTest` (in `check.sh`) checks text, the loot list, the ring bonus, floating, the wand roll and upgrade, the counter damage, Prayer and bleeding.
+

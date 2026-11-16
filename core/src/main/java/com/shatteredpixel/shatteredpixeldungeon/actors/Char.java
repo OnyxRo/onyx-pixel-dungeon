@@ -1030,6 +1030,7 @@ public abstract class Char extends Actor {
 		speed = TowerChar.speed(this, speed); //tower
 		speed = XunHooks.speed(this, speed); //xun
 		if ( buff( Dread.class ) != null) speed *= 2f;
+		if ( buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.A_New_Prayer.class ) != null) speed *= 0.5f; //pushpull
 		if ( buff( com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.LeanyElixir.Lean.class ) != null) speed *= 2f; //Community PD
 		if ( buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ninja_Energy.WaterSmooth.class ) != null && Dungeon.level.water[pos]) speed *= 2f; //Transformation PD
 		//from Shittened PD
@@ -1112,6 +1113,7 @@ public abstract class Char extends Actor {
 		if (!isAlive() || dmg < 0) {
 			return;
 		}
+		com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.A_New_DesperateThreeBlades.counter(this, dmg, src); //pushpull
 		if (src == Dungeon.hero && Dungeon.hero != null && dmg > 0) com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfTimetraveler.reduceEfficiency(Dungeon.hero); //ringed
 
 		if (buff(Cursed.class) != null) dmg = Math.round(dmg * 1.1f);
@@ -1911,6 +1913,7 @@ public abstract class Char extends Actor {
 	//Is used in AI decision-making
 	public boolean isInvulnerable( Class effect ){
 		return buff(Challenge.SpectatorFreeze.class) != null || buff(Invulnerability.class) != null
+				|| buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.A_New_Prayer.class) != null //pushpull
 				|| com.shatteredpixel.shatteredpixeldungeon.TooCruel.isInvulnerable(this, effect); //toocruel
 	}
 

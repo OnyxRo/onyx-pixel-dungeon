@@ -471,6 +471,7 @@ abstract public class Weapon extends KindOfWeapon {
 	public int level() {
 		int level = super.level();
 		if (curseInfusionBonus) level += 1 + level/6;
+		level += com.shatteredpixel.shatteredpixeldungeon.items.rings.A_New_RefiningRing.bonus(this); //pushpull
 		return level;
 	}
 	

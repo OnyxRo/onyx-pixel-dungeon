@@ -644,6 +644,7 @@ public class Armor extends EquipableItem {
 		//TODO warrior's seal upgrade should probably be considered here too
 		// instead of being part of true level
 		if (curseInfusionBonus) level += 1 + level/6;
+		level += com.shatteredpixel.shatteredpixeldungeon.items.rings.A_New_RefiningRing.bonus(this); //pushpull
 		return level;
 	}
 	

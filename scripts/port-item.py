@@ -134,7 +134,7 @@ print('fixed drift in', fix_all(), 'files')
 sheet = rd(ROOT + '/' + PK + 'sprites/ItemSpriteSheet.java')
 need = set()
 for rel in new_java():
-    for m in re.finditer(r'ItemSpriteSheet\.([A-Z0-9_]+)', rd(ROOT + '/' + PK + rel)):
+    for m in re.finditer(r'ItemSpriteSheet\.([A-Za-z0-9_]+)', rd(ROOT + '/' + PK + rel)):
         if not re.search(r'\b' + m.group(1) + r'\s*=', sheet): need.add(m.group(1))
 if need:
     print('copying item pictures', ', '.join(sorted(need)))

@@ -90,3 +90,4 @@ spdnet|https://github.com/saqfish/spdnet|SPDNet, online multiplayer, nothing off
 rescue|https://github.com/bcasiello/pixel-dungeon-rescue|Pixel Dungeon Rescue|
 shutter|https://github.com/trashboxbobylev/shutter-pixel-dungeon|Shutter PD|
 hexagonal|https://github.com/dimsfromdergachy/hexagonal-pixel-dungeon|Hexagonal PD|
+pushpull|https://github.com/msler555/pushpull-pixel-dungeon-master|Pushpull PD|

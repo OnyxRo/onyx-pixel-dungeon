@@ -236,6 +236,10 @@ if [ $QUICK -eq 0 ]; then
   run "ShutterTest" ShutterTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY shutter)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #pushpull, Pushpull PD's items
+  run "PushpullTest" PushpullTest; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY pushpull)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #torment, Torment PD's Archer
   run "TormentHeroesTest" TransformationHeroesTest TM_ARCHER; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|LIMIT|SUMMARY Transformation)" | tail -12 | sed 's/^/  /'

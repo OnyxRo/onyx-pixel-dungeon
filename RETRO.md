@@ -321,3 +321,7 @@ About 40 tool calls. mod-report found no content because the mod is a reskin, co
 
 ## 2026-11-15 Shutter PD
 About 45 tool calls. A headless test of an enchantment failed because the test upgraded the weapon to +30 after enchanting it, and high upgrades can strip enchantments. Enchant after upgrading in tests. Noted in lessons.md.
+
+## 2026-11-15 Pushpull PD batch 1
+About 60 tool calls. The item picture step missed every constant with lower case letters (`A_New_...`), and the mod's sheet is 512 wide with `WIDTH = TX_WIDTH / SIZE` and its new constants written after the nested Icons class, so the first copy took the wrong cell. `port-item.py` now matches lower case names and `port-itemsprites.py` reads `TX_WIDTH` and the constants after `Icons`. Placeholder strings from port-item were LF lines in a CRLF file, so a fix script split on CRLF missed them. Split on plain newlines when fixing message files.
+

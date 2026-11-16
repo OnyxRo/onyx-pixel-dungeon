@@ -1737,6 +1737,14 @@ public enum Catalog {
 		ENCHANTMENTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.BetterBlocking.class);
 		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.quest.BetterPickaxe.class);
 
+		//items ported from Pushpull PD
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.A_New_DesperateThreeBlades.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.A_New_sword.class);
+		THROWN_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.A_New_BloodvenomDartblade.class);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.A_New_RefiningRing.class);
+		TRINKETS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.trinkets.A_New_Gravitometer.class);
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.A_New_LifeStaff.class);
+
 
 
 	}

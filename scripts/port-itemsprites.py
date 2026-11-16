@@ -43,11 +43,18 @@ ms = io.open(sheets[0], encoding='utf-8', errors='replace').read()
 # only the item part of the file, before the small icon sheet nested inside it
 cut = ms.find('class Icons')
 body = ms[:cut] if cut != -1 else ms
+if cut != -1:  # constants written after the nested Icons class (Pushpull PD) belong to the items too
+    i = ms.find('{', cut); d = 0
+    for j in range(i, len(ms)):
+        d += {'{': 1, '}': -1}.get(ms[j], 0)
+        if d == 0: body += ms[j + 1:]; break
 body = re.sub(r'//[^\n]*', '', body)   # commented out lines can reuse a name (Shittened's SCIMITAR), the last one would win
 defs =dict(re.findall(r'int\s+(\w+)\s*=\s*([^;]+);', body))
 # cells per row of the mod's sheet. Most use 16, Tower PD uses 32 (a 512 wide sheet)
 _w = re.search(r'int\s+WIDTH\s*=\s*(\d+)\s*;', body)
 MW = int(_w.group(1)) if _w else 16
+_tw = re.search(r'int\s+TX_WIDTH\s*=\s*(\d+)\s*;', body)
+if not _w and _tw: MW = int(_tw.group(1)) // 16  # WIDTH = TX_WIDTH / SIZE (Pushpull PD, 512 wide)
 
 HALF = 1000000
 

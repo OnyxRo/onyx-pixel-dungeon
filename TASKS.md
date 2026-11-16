@@ -242,7 +242,8 @@ New mods, smallest first
 - [x] Shutter PD (trashboxbobylev/shutter-pixel-dungeon, 1%). Advanced rapier, burnt pan, phantastical bow, pickaxe+ and the blocking enchantment. Its rebalance rules and Knightresque hero were left out (2026-11-15, see PORTING.md).
 - [ ] Try the Shutter weapons. In the sandbox spawn an advanced rapier, a burnt pan and a phantastical bow and fight a few monsters. Hit four times in a row with the pan to see the damage build up. Tell Claude if any of them feel too strong.
 - [x] Hexagonal PD (dimsfromdergachy/hexagonal-pixel-dungeon, 1%). Nothing to port. It only turns the square grid into hexagons, which would mean rewriting every level and every mod, so it was left out (2026-11-15, see PORTING.md).
-- [ ] Pushpull PD (msler555/pushpull-pixel-dungeon-master, 1%)
+- [ ] Pushpull PD (msler555/pushpull-pixel-dungeon-master, 1%). Batch 1 done (2026-11-15), its six items. Left is batch 2, the Pusher hero class (`HighPressureWaterGun`, armor ability `ForgeTheAbyss` with the `AbyssCreation` monster, `PusherArmor`, about 15 talents, subclass Heavy Gunner, buffs `Stun` and `ForceMove`). Read `build/pushpull/handoff.md` first.
+- [ ] Try the Pushpull items. In the sandbox spawn desperate three blades, a ring of refining, a gravitometer, a wand of life and some bloodvenom dartblades. Fight a few monsters with the blades and watch both of you lose health. Tell Claude if the ring feels too strong.
 - [ ] Thief PD (hoto-mocha/thief-pixel-dungeon, 2%)
 - [ ] Prismatic PD (l-luna/prismatic-pixel-dungeon, 3%)
 - [ ] Smashed PD (lukasanda/smashedpixeldungeon, 3%)

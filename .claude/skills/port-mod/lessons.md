@@ -467,3 +467,8 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - In a test, enchant a weapon after upgrading it. `upgrade(30)` on an enchanted weapon can strip the enchantment and the test then finds no effect.
 - An enchantment that calls `weapon.proc` for extra targets can call itself again. Guard it with a static flag (see `BetterBlocking.inRays`).
 - A mod whose commits are mostly rule tweaks still lists its new items in mod-report. `git log --author=<name>` on a full clone (`git fetch --unshallow`) gives the change list in one screen.
+
+## Lower case item names and hero damage in tests (2026-11-15, Pushpull PD)
+
+- Mods that name items `A_New_Sword` need the picture copier to match lower case constants (fixed in `port-item.py`). A sheet with `WIDTH = TX_WIDTH / SIZE` is read from `TX_WIDTH` now, and constants written after the nested `Icons` class are found too.
+- `hero.damage` in a headless test reaches `GameScene.resetKeyHold` and throws. Set `hero.damageInterrupt = false` before each call, also before damage that bounces back to the hero.
