@@ -113,6 +113,7 @@ public class DungeonTileSheet {
 		//special floor
 		chasmStitcheable.put( Terrain.EMPTY_SP,     CHASM_FLOOR_SP );
 		chasmStitcheable.put( Terrain.SP_RUNE,      CHASM_FLOOR );
+		chasmStitcheable.put( Terrain.PRESSUREPAD,  CHASM_FLOOR );
 		chasmStitcheable.put( Terrain.SIGN,         CHASM_FLOOR_SP );
 		chasmStitcheable.put( Terrain.STATUE_SP,    CHASM_FLOOR_SP );
 
@@ -156,7 +157,7 @@ public class DungeonTileSheet {
 			Terrain.TRAP, Terrain.INACTIVE_TRAP, Terrain.EMPTY_DECO, Terrain.WIRE,
 			Terrain.CUSTOM_DECO, Terrain.WELL, Terrain.STATUE, Terrain.REGION_DECO, Terrain.ALCHEMY,
 			Terrain.CUSTOM_DECO_EMPTY, Terrain.MINE_CRYSTAL, Terrain.MINE_BOULDER,
-			Terrain.DOOR, Terrain.OPEN_DOOR, Terrain.LOCKED_DOOR, Terrain.HERO_LKD_DR, Terrain.CRYSTAL_DOOR
+			Terrain.DOOR, Terrain.OPEN_DOOR, Terrain.LOCKED_DOOR, Terrain.HERO_LKD_DR, Terrain.CRYSTAL_DOOR, Terrain.PRESSUREPAD
 	));
 
 	public static boolean waterStitcheable(int tile){
@@ -431,6 +432,7 @@ public class DungeonTileSheet {
 		directVisuals.put(Terrain.EMPTY_SP,         FLOOR_SP);
 		directVisuals.put(Terrain.SP_RUNE,          PEDESTAL); //drawn as a pedestal so the ritual spots can be seen
 		directVisuals.put(Terrain.SIGN,             FLOOR_SP);
+		directVisuals.put(Terrain.PRESSUREPAD,      FLOOR); //prismatic, the pad is drawn on top by TerrainFeaturesTilemap
 		directVisuals.put(Terrain.ADDITIONALBARRIER, FLOOR);
 		//rearranged, the world sheets have no wire tile, the decorated floor stands in
 		directVisuals.put(Terrain.WIRE, FLOOR_DECO);

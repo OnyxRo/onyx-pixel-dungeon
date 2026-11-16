@@ -69,6 +69,12 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 			return plants.get(pos).image + 7*16;
 		}
 
+		//prismatic, Prismatic PD's puzzle floor pressure pads
+		if (tile == Terrain.PRESSUREPAD && Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.PuzzleLevel){
+			int padVisual = ((com.shatteredpixel.shatteredpixeldungeon.levels.PuzzleLevel) Dungeon.level).padVisual(pos);
+			if (padVisual != -1) return padVisual;
+		}
+
 		int stage = (Dungeon.depth-1)/5;
 		if (Dungeon.depth == 21 && Dungeon.level instanceof LastShopLevel) stage--;
 		stage = Math.min(stage, 4);

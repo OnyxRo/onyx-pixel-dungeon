@@ -68,6 +68,9 @@ public class Terrain {
 	public static final int ADDITIONALBARRIER = 42;
 	//rearranged, the Engineer's barbed wire, walks like floor
 	public static final int WIRE = 63;
+	//prismatic, Prismatic PD's pressure pad for its puzzle floors (the mod used 40, taken here by SP_RUNE).
+	//Plain floor underneath, the pad itself is drawn from PuzzleLevel's pads by TerrainFeaturesTilemap.
+	public static final int PRESSUREPAD = 43;
 
 	public static final int CUSTOM_DECO_EMPTY = 32; //regular empty tile that can't be overridden, used for custom visuals mainly
 	//solid environment decorations
@@ -114,6 +117,7 @@ public class Terrain {
 		flags[BARRICADE]	= FLAMABLE | SOLID | LOS_BLOCKING;
 		flags[EMPTY_SP]		= flags[EMPTY];
 		flags[SP_RUNE]		= flags[EMPTY];
+		flags[PRESSUREPAD]	= flags[EMPTY];
 		flags[SIGN]			= PASSABLE | FLAMABLE;
 		flags[ADDITIONALBARRIER] = SOLID;
 		flags[HIGH_GRASS]	= PASSABLE | LOS_BLOCKING | FLAMABLE;

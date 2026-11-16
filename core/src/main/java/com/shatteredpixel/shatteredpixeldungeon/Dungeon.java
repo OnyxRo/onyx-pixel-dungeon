@@ -539,6 +539,9 @@ public class Dungeon {
 		} else if (branch == 0 && WorldShuffle.bossWorldFor(depth) != -1) {
 			//a region that led through a world from a mod with its own bosses ends in that mod's boss
 			level = WorldShuffle.modBossLevel(WorldShuffle.bossWorldFor(depth), depth);
+		} else if (branch == 0 && com.shatteredpixel.shatteredpixeldungeon.levels.PuzzleFloors.builds(depth)) {
+			//prismatic, one of Prismatic PD's hand made puzzle floors instead of this floor's world
+			level = com.shatteredpixel.shatteredpixeldungeon.levels.PuzzleFloors.level(depth);
 		} else if (branch == 0 && WorldShuffle.shuffles(depth)) {
 			//every floor a new world, see WorldShuffle
 			level = WorldShuffle.create(WorldShuffle.worldFor(depth));

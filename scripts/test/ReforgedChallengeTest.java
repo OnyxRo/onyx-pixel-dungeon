@@ -104,6 +104,8 @@ public class ReforgedChallengeTest {
 				Dungeon.branch = 0;
 				depthField.setInt( null, 3 );
 				Level l = Dungeon.newLevel();
+				//prismatic, a floor 3 that rolled one of Prismatic PD's puzzle floors has no rooms at all
+				if (l instanceof com.shatteredpixel.shatteredpixeldungeon.levels.PuzzleLevel) continue;
 				floors++;
 				boolean cup = false;
 				for (Heap h : l.heaps.valueList()) {

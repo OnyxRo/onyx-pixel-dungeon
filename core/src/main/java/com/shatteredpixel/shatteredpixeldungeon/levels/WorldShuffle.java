@@ -327,6 +327,8 @@ public class WorldShuffle {
 	private static final String REBLUEARCHIVE = "interfaces/mods/rebluearchive.png";
 	private static final String ICEDUNGEON = "interfaces/mods/icedungeon.png";
 	private static final String SATORI = "interfaces/mods/satori.png";
+	//prismatic, the puzzle floors are not worlds, so their icon is not in LOGOS
+	private static final String PRISMATIC = "interfaces/mods/prismatic.png";
 	private static final String[] LOGOS = {
 			null, null, null, null, null,
 			COMBUSTED, COMBUSTED, COMBUSTED,
@@ -388,12 +390,14 @@ public class WorldShuffle {
 
 	/** The asset path of the icon of the mod a floor's world comes from, or null for Shattered's own worlds. */
 	public static String modLogo( Level level ){
+		if (level instanceof PuzzleLevel) return PRISMATIC; //prismatic, Prismatic PD's puzzle floors
 		int world = modWorldOf(level);
 		return world >= 0 && world < LOGOS.length ? LOGOS[world] : null;
 	}
 
 	//the logo of a floor's own world only, for gameplay (monsters, traps), a mod boss floor keeps Shattered's rules
 	private static String worldLogo( Level level ){
+		if (level instanceof PuzzleLevel) return PRISMATIC; //prismatic, so modKey() gives "prismatic"
 		int world = worldOf(level);
 		return world >= 0 && world < LOGOS.length ? LOGOS[world] : null;
 	}
@@ -514,6 +518,8 @@ public class WorldShuffle {
 		if (depth % 5 == 0) return false;      //boss floors
 		//quest floors, since each region's quest is guaranteed to spawn by its 4th floor
 		if (depth == 4 || depth == 9 || depth == 14 || depth == 19) return false;
+		//prismatic, a floor that rolled one of Prismatic PD's puzzles is that puzzle, not a shuffled world
+		if (PuzzleFloors.builds(depth)) return false;
 		return true;
 	}
 

@@ -1245,3 +1245,13 @@ Base is Shattered 0.9.3 in development. The mod kept Shattered's app icon.
 - Fixed `ElementalBlast`, which crashed with any ported wand that had no table entry. Those wands now fire a magic missile cone.
 - `PrismaticTest` in `check.sh`.
 - Left for batch 2, its four puzzle floors (pressure pads, pushable sheep, resetting and fleecing traps), see `build/prismatic/handoff.md`. Left out, its six floor regions and its debug scroll.
+
+## Prismatic PD (2026-11-16, key `prismatic`, batch 2, the puzzle floors)
+
+All four hand made puzzle floors are in. `PuzzleLevel` holds the whole system, `SewerPuzzleLevel`, `PrisonPuzzleLevel`, `CavesPuzzleLevel` and `CityPuzzleLevel` are the maps, with `levels/puzzles/` (`PressurePad`, `PuzzleRoom`, `PuzzleGenerator`) and `HardcodedMapHelper` for the string maps.
+- The hero and three kinds of pushable sheep (`HorizontalPuzzleSheep`, `VerticalPuzzleSheep`, `AnyPushablePuzzleSheep`) hold down pressure pads. When every pad of one stage is held at once, that stage's locked doors open. `ResettingTrap` rebuilds the floor so a stuck puzzle can be tried again, `FleecingTrap` destroys a sheep and sends the hero's armor to the exit.
+- `Terrain.PRESSUREPAD` is 43 (the mod's 40 is SP_RUNE here). The pads live in a field of `PuzzleLevel` and are drawn by `TerrainFeaturesTilemap`, instead of the mod's additions to `Level` and `GameScene`.
+- Where they turn up. `PuzzleFloors` puts one on floor 3, 8, 13 or 18 (the middle floor of each of the first four regions, matching where the mod had them), one chance in five per floor, rolled from the dungeon seed. The puzzle replaces that floor's shuffled world, so `WorldShuffle.shuffles` is false there. A puzzle floor has no monsters and no loot of its own. Gated with `ModsUnlock.locked()`, and off when the run's chosen mods leave Prismatic out. The sandbox can still visit all four from the Floors panel.
+- Mod icon `interfaces/mods/prismatic.png` (the mod kept Shattered's icon, so this one was drawn from the pad tile) and a `WndModInfo` summary. `PuzzleLevel` implements `ModWorld`, so entering one logs "You enter the Sewer Puzzle, a world from Prismatic Pixel Dungeon".
+- `PrismaticTest` builds every puzzle floor, pushes sheep, holds every stage down, checks the doors open, saves and reloads, fires both traps, and checks all four come up in 120 seeded normal runs.
+- Changed from the mod. The city floor's optional pad room was stage 1 but only stage 0 was counted, so its door never opened, here the room is stage 0. A reset only rebuilds the floor in the sandbox, in a normal run it sends the hero back to the entrance.

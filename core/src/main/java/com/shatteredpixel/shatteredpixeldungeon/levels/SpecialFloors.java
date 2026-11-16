@@ -147,6 +147,13 @@ public class SpecialFloors {
 		add( "SPecial Surprise PD", "Crab King boss, the shore", CrabBossLevel::new );
 		add( "SPecial Surprise PD", "Shadow Yog boss, the infestation", InfestBossLevel::new );
 		add( "SPecial Surprise PD", "Zot boss, the arena of Zot", ZotBossLevel::new );
+
+		//prismatic, Prismatic PD's puzzle floors. The mod put them on its floors 3, 9, 15 and 21, the middle of each
+		//of its six floor regions, so here they are built at the same point of our five floor regions.
+		add( "Prismatic PD", "Sewer puzzle, pressure pads and sheep", rearranged( SewerPuzzleLevel::new, 3 ) );
+		add( "Prismatic PD", "Prison puzzle, two rooms of pads", rearranged( PrisonPuzzleLevel::new, 8 ) );
+		add( "Prismatic PD", "Caves puzzle, the ring statues", rearranged( CavesPuzzleLevel::new, 13 ) );
+		add( "Prismatic PD", "City puzzle, the fleecing maze", rearranged( CityPuzzleLevel::new, 18 ) );
 	}
 
 	/** Re-ARranged PD's levels read the floor number, so it is set before they are built. */
