@@ -302,6 +302,7 @@ public abstract class Level implements Bundlable {
 				addItemToSpawn( new TrinketCatalyst());
 			}
 			com.shatteredpixel.shatteredpixeldungeon.GameModes.topUpDrops(this); //half, the drops of skipped floors
+			com.shatteredpixel.shatteredpixeldungeon.RescuePD.extraDrops(this); //rescue, Rescue Supplies mode
 			for (Item mi : com.shatteredpixel.shatteredpixeldungeon.MusicImplant.levelDrops()) addItemToSpawn(mi); //musicimplant, torches in the halls
 			//rearranged, a bullet belt for each set of five floors
 			if ( Dungeon.beltNeeded() && !com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked() ) {

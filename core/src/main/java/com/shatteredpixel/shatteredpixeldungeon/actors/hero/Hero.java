@@ -3031,6 +3031,8 @@ public class Hero extends Char {
 			walkingToVisibleTrapInFog = false;
 		}
 		
+		if (com.shatteredpixel.shatteredpixeldungeon.RescuePD.bash( this, cell )) return false; //rescue, Bashable Bookshelves mode
+
 		Char ch = Actor.findChar( cell );
 		Heap heap = Dungeon.level.heaps.get( cell );
 

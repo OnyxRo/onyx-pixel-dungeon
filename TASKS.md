@@ -237,7 +237,8 @@ New mods, smallest first
 - [x] Shorter PD (trashboxbobylev/shorter-pixel-dungeon). A game mode, Shorter Dungeon (2026-11-15, see PORTING.md).
 - [ ] Try the Shorter Dungeon mode. On hero select open Game modes, pick Shorter Pixel Dungeon, and play a few regions. Tell Claude if the levels, shop prices or armor ability charge feel off.
 - [x] SPDNet (saqfish/spdnet, 1%). Online multiplayer, port only what works offline. Nothing to port, every addition needs the server (2026-11-15, see PORTING.md).
-- [ ] Pixel Dungeon Rescue (bcasiello/pixel-dungeon-rescue, 1%)
+- [x] Pixel Dungeon Rescue (bcasiello/pixel-dungeon-rescue, 1%). A reskin of Shattered 1.1 for young children. Its two rule changes are game modes, Bashable Bookshelves and Rescue Supplies (2026-11-15, see PORTING.md).
+- [ ] Try the Rescue modes. On hero select open Game modes, pick Pixel Dungeon Rescue and switch on Bashable Bookshelves and Rescue Supplies. Tap a bookshelf next to the hero to knock it down. Tell Claude if the extra food and healing feel like too much.
 - [ ] Shutter PD (trashboxbobylev/shutter-pixel-dungeon, 1%)
 - [ ] Hexagonal PD (dimsfromdergachy/hexagonal-pixel-dungeon, 1%)
 - [ ] Pushpull PD (msler555/pushpull-pixel-dungeon-master, 1%)

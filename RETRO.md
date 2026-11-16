@@ -315,3 +315,6 @@ About 45 tool calls. test-one.sh ran an edited test without recompiling it (only
 
 ## 2026-11-15 Sarkaz centurion
 About 40 tool calls. A grep -rn from the repo root ran for minutes (mod sources and build output), search core/src and scripts only.
+
+## 2026-11-15 Pixel Dungeon Rescue
+About 40 tool calls. mod-report found no content because the mod is a reskin, comparing file lists with the matching shattered-1.1.1 source and diffing a few core files (Level, Hero, Terrain, Generator) found its two rule changes in minutes. A grep over the whole repo for strings timed out again, search core/src/main only.
