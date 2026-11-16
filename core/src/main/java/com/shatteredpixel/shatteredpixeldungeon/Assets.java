@@ -710,6 +710,7 @@ public class Assets {
 	}
 
 	public static class Sprites {
+		public static final String CONS_ICONS = "sprites/flashcard/consumable_icons.png"; //ported, flashcard
 		public static final String TABLET = "sprites/hollow/tablet.png"; //ported, hollow
 		public static final String SHADE = "sprites/hollow/shade.png"; //ported, hollow
 		public static final String MAGGOT = "sprites/hollow/maggot.png"; //ported, hollow

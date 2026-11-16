@@ -260,6 +260,8 @@ public abstract class Level implements Bundlable {
 		TargetedCell.cells.clear();
 		Random.pushGenerator( Dungeon.seedCurDepth() );
 
+		com.shatteredpixel.shatteredpixeldungeon.Flashcards.addCards(this); //flashcard, one mystical card a floor with that mode on
+
 		//TODO maybe just make this part of RegularLevel?
 		if (!Dungeon.bossLevel() && Dungeon.branch == 0 && !com.shatteredpixel.shatteredpixeldungeon.RemixedLayout.skipsDrops()) {
 

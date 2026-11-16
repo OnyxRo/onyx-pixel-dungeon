@@ -153,6 +153,7 @@ public class GameModes {
 		MusicImplant.register(); //musicimplant
 		SmallModes.register(); //modded, speedrun and old speedrun pd
 		SmashedSouls.register(); //smashed
+		Flashcards.register(); //flashcard
 		ElementalPD.register(); //elemental
 		RemixedLayout.register(); //reremixed
 		BlueArchiveModes.register(); //bluearchive and rebluearchive, students only

@@ -509,3 +509,18 @@ Three tools look for the mod's files by path, and each one knew a different set 
 comes out with placeholder text or "EMPTY CELL" pictures, run `find <mod> -name items.properties`
 and `find <mod> -name items.png` first. Never write a description by hand before checking whether
 the mod wrote one.
+
+## A mod's "new monsters" may be Shattered's own (2026-11-16, Flashcard PD)
+
+`survey.py` calls a class new when it differs from the base Shattered it was diffed against. A mod
+that edits Slime, Snake or Necromancer therefore shows them as new, and `port-mob.py` will register
+them in `ModRoster` as that mod's monsters. Check every monster name in a batch against our own
+`actors/mobs/` before running the copier, and delete any roster line that names a Shattered class.
+
+## fastjavac OK does not always mean check.sh compiles (2026-11-16, Flashcard PD)
+
+`fastjavac.sh` builds against the Gradle cache jars, `check.sh` can build against the official
+Shattered jar and its libs instead. A mod class that imports something only one of them carries
+(Flashcard PD's `org.json`) compiles in the first and fails in the second. If `check.sh` fails at
+"compile" with "package X does not exist" right after a clean fastjavac, the import is the reason.
+Replace that use rather than adding a jar, a ported mod rarely needs it.

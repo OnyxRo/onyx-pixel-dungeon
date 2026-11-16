@@ -252,7 +252,8 @@ New mods, smallest first
 - [ ] Try the Prismatic wands. In the sandbox spawn a wand of sapping and a wand of channeling. Zap a monster with sapping and watch your health come back with a side effect, then get poisoned or weakened and zap channeling at a monster to pass it on. Tell Claude if sapping heals too much.
 - [x] Smashed PD (lukasanda/smashedpixeldungeon, 3%). Done 2026-11-16 as the Smashed Souls game mode, the soul stone, the wallet that outlives a run and the soul shop with its four abilities. Four of its five items were things Shattered itself grew later and were left out (see PORTING.md).
 - [ ] Try Smashed Souls. On hero select open Game modes, pick Smashed Pixel Dungeon and switch on Smashed Souls, then open the Soul shop button. Souls drop from about one monster death in a hundred, so the shop is a long game. Tell Claude if that rate is too slow to bother with.
-- [ ] Flashcard PD (andersenj/flashcard-pixel-dungeon, 4%)
+- [x] Flashcard PD (andersenj/flashcard-pixel-dungeon, 4%). Done 2026-11-16 as the Flashcards game mode and the mystical card. Its reworked Tengu and prison boss levels are a later pass (see PORTING.md).
+- [ ] Try the Flashcards mode. On hero select open Game modes, switch on Flashcards, then find the mystical card on floor 1 and read it. It asks one of ten questions about the dungeon and a right answer lets you pick a reward. Tell Claude whether the questions are any good, and write him better ones if you like, they live in misc.properties under flashcard.flashdecks.
 - [ ] Fellow PD (xuyy21/fantong-pixel-dungeon, 4%)
 - [ ] UNIST PD (mango-tree/unist-pixel-dungeon, 5%)
 - [x] Moonshine PD (juh9870/moonshine, 5%). Done 2026-11-16. Seven guns with bullets and attachments, three effect wands with their gases, the cast net, balls of steel and throwing club. Its test hero, its test level and its aiming rewrite were left out (see PORTING.md).

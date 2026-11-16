@@ -1786,6 +1786,9 @@ public enum Catalog {
 
 		//items ported from Hollow Dungeon
 
+		//items ported from Flashcard PD
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.MysticalCard.class);
+
 
 
 

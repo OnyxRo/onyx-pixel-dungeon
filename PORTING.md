@@ -1368,3 +1368,22 @@ monsters came across, its own systems did not.
   quest trade window. All six are in `port-skip.txt` scoped to `hollow`.
 - **Not done.** The mod's six worlds. They need their own pass, and until one exists nothing adds
   Hollow's monsters to a floor's spawn table, so they are bestiary and sandbox only for now.
+
+## Flashcard PD (2026-11-16, key `flashcard`)
+
+Repo `~/mod-sources/flashcard` (andersenj, Shattered 0.7.4d base). The mod is a study aid: it puts
+quiz cards in the dungeon and asks you a question before it gives you anything.
+
+- **Flashcards** game mode (`Flashcards`, id `flashcard_cards`). With it on, one **mystical card**
+  lies on every floor that is not a boss floor or floor 26. Reading it asks a question. A right
+  answer opens a window where you pick your reward, a potion or scroll effect of your choosing.
+- The mod let the player write their own decks in a scene with text entry (`FlashDeckScene`). That
+  did not come across, so the game ships with one deck of ten questions about the dungeon
+  (`flashcard.flashdecks.*` in `misc.properties`). Writing more is a matter of adding keys there.
+- **Careful.** The survey listed Slime, Snake, Necromancer and CausticSlime as new classes. They are
+  Shattered's own, which this mod edited, and the copier registered all four in `ModRoster` as
+  ported monsters. Those four lines were removed. Check a mod's "new" monsters against our own
+  classes before believing them.
+- **Left out.** The mod's reworked Tengu and its two prison boss levels, its figure eight level
+  builder and its Tengu dart trap. Those are a later pass. Its deck editor scene and the temporary
+  item flag it used for a conjured reward.
