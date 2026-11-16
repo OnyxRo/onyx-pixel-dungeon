@@ -466,3 +466,8 @@ tool does pay, but not in the way the bench measures.
   buff keeps showing its placeholder.
 - `auto-port.py --limit N` takes the first N items and the first N mobs by kind, not the batches
   the survey printed. Pass `--limit 12` for a 24 class batch, or name the classes yourself.
+- Two agents in parallel worktrees both appended to `sprites/items.png` and both took the same
+  `ItemSpriteSheet` cells, so each merge conflicted on a binary file. Resolving it takes the main
+  branch's sheet and picture, drops the incoming constants and reruns `port-itemsprites.py` for the
+  incoming names, about five minutes a merge. A brief for a parallel batch should ask the agent to
+  list every constant it adds, which makes the rerun one command.
