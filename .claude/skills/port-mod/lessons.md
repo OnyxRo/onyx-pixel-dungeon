@@ -473,3 +473,9 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - Mods that name items `A_New_Sword` need the picture copier to match lower case constants (fixed in `port-item.py`). A sheet with `WIDTH = TX_WIDTH / SIZE` is read from `TX_WIDTH` now, and constants written after the nested `Icons` class are found too.
 - `hero.damage` in a headless test reaches `GameScene.resetKeyHold` and throws. Set `hero.damageInterrupt = false` before each call, also before damage that bounces back to the hero.
 - (2026-11-15, Pushpull) A mod talent that raises an item's level for a while by calling `upgrade()` and `degrade()` also uncurses armor and fills seals. Port it as a bonus in `Armor.buffedLvl` or `Ring.buffedLvl` read from the buff instead. A mod that moves a monster with `sprite.move` before setting `pos` stops headless at `CharSprite.worldToCamera`, set `pos` first. Pushpull's hero talent icons use 110000 plus the mod's number.
+
+## A new level that replaces a shuffled floor (2026-11-16, Prismatic PD)
+
+Prismatic's puzzle floors replace the shuffled world on floor 3, 8, 13 and 18. That quietly broke `ReforgedChallengeTest`, which builds floor 3 for sixty seeds and counts the rooms it finds, because a fifth of those floors were suddenly a puzzle with no rooms at all.
+
+Before starting a full check on a level that can replace a normal floor, grep the tests for the depths it takes (`grep -n "depth = 3\|depth = 8\|depth = 13\|depth = 18" scripts/test/*.java`). Any test that builds one fixed depth many times and counts what it finds needs a line that skips the new level. Also make `WorldShuffle.shuffles(depth)` false for that floor, or `WorldShuffleTest` fails with "shuffled floor is not a known world".
