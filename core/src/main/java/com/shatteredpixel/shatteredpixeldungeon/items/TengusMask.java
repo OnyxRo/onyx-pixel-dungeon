@@ -123,6 +123,7 @@ public class TengusMask extends Item {
 		com.shatteredpixel.shatteredpixeldungeon.items.magic.ConjurerSpell.giveSubclassSpells(curUser);
 
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.onSubclassChosen(curUser, way); //ringed, the Architect
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.AddedDM.onSubClassChosen(curUser, way); //added, the Tracer gets his teleport
 		if (way == HeroSubClass.ASSASSIN && curUser.invisible > 0){
 			Buff.affect(curUser, Preparation.class);
 		}

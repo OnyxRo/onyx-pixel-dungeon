@@ -1758,6 +1758,7 @@ public enum Catalog {
 
 
 
+
 	}
 
 	public static ArrayList<Catalog> equipmentCatalogs = new ArrayList<>();

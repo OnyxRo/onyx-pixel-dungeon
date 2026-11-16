@@ -581,6 +581,7 @@ public class Assets {
 		public static final String SATORI_FLANDRE = "splashes/satori/flandre.jpg"; //satori, made from the mod's avatar
 		public static final String SERENITY_CLERIC = "splashes/serenity/cleric.jpg"; //serenity, the mod's second picture on a dark backdrop (its own splash was blank)
 		public static final String ECH_ADVENTURER = "splashes/ech/adventurer.jpg"; //ech
+		public static final String ADDED_DM = "splashes/added/dm_hero.jpg"; //added
 		public static final String LENA = "splashes/magicling/Lena_portraits.png"; //ported, magicling
 		public static final String YXF = "splashes/magicling/huntress_portraits.png"; //ported, magicling
 		public static final String COON = "splashes/magicling/⑨.png"; //ported, magicling
@@ -1046,6 +1047,7 @@ public class Assets {
 		public static final String SATORI_FLANDRE = "sprites/satori/flandre.png"; //satori
 		public static final String ECH_ADVENTURER = "sprites/ech/adventurer.png"; //ech
 		public static final String TORMENT_ARCHER = "sprites/torment/archer.png"; //torment
+		public static final String ADDED_DM = "sprites/added/dm_hero.png"; //added
 		public static final String PUSHER = "sprites/pushpull/pusher.png"; //pushpull
 		public static final String ABYSS_CREATION = "sprites/pushpull/abyss_creation.png"; //pushpull
 		public static final String SCORCHED_CONDUIT = "sprites/scorched/conduit.png"; //scorched

@@ -259,7 +259,8 @@ New mods, smallest first
 - [ ] Lustrous PD (zrp200/lustrous-pixel-dungeon, 5%)
 - [ ] Hollow Dungeon (quasistellar/hollowdungeon, 5%)
 - [ ] DaiDuo Dungeon (badcw/DaiduoDungeon, 5%). Not on the list's code column, found by search.
-- [ ] Added PD (addedpd-dev/added-pixel-dungeon, 6%)
+- [x] Added PD (addedpd-dev/added-pixel-dungeon, 6%). Done 2026-11-16 as the DM-301 hero, his mechanical body and his two ways. Its Cleric, Warden and Cleric talents were things Shattered itself grew later, so they were left out (see PORTING.md).
+- [ ] Play the DM-301 on screen. Pick him on hero select, check the mechanical body grows with his level, punch things bare handed, then take the Tracer way and use the teleport engine. Tell Claude what feels wrong.
 - [ ] Relic PD (0puny0/relicpixeldungeon, 8%)
 - [ ] Teller's PD (1015561267/pixel_dungeon_of_teller, 9%)
 - [ ] Pixel Dungeon Souls (smujb/pixel-dungeon-souls, 11%)

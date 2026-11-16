@@ -579,6 +579,8 @@ public enum Icons {
 				return new ItemSprite(ItemSpriteSheet.HIGH_PRESSURE_WATER_GUN);
 			case TM_ARCHER: //torment, the old bow
 				return new ItemSprite(ItemSpriteSheet.OLD_BOW);
+			case ADD_DM: //added, his own plating
+				return new ItemSprite(ItemSpriteSheet.ARMOR_DM_BASIC);
 			case SR_CLERIC: //serenity, the handwraps
 				return new ItemSprite(ItemSpriteSheet.GLOVES);
 			case ELF: case NECROMANCER: case GNOLL: //reremixed

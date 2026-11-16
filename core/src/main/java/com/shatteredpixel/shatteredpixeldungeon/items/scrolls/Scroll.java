@@ -245,6 +245,7 @@ public abstract class Scroll extends Item {
 				handler.know(this);
 				updateQuickslot();
 				com.shatteredpixel.shatteredpixeldungeon.RBAHooks.onConsumableIdentified(); //rebluearchive, Aris
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.AddedDM.onItemIdentifiedByUse(Dungeon.hero, this); //added, Machine Learning
 			}
 			
 			if (Dungeon.hero.isAlive()) {

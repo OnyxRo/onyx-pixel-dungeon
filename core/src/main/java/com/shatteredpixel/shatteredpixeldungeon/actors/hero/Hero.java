@@ -848,6 +848,8 @@ public class Hero extends Char {
 	}
 	
 	public int tier() {
+		int dm = AddedDM.tier( this ); //added, his plating counts by the way he took
+		if (dm >= 0) return dm;
 		Armor armor = belongings.armor();
 		if (armor instanceof ClassArmor){
 			return ScorchedHeretic.demonForm(this) || ScorchedAlchemist.exoForm(this) ? 7 : 6; //scorched, Metamorphosis and the exoskeleton have their own row
@@ -1243,6 +1245,7 @@ public class Hero extends Char {
 			if (!(wep instanceof MissileWeapon)) dmg += RingOfForce.armedDamageBonus(this);
 		} else {
 			dmg = RingOfForce.damageRoll(this);
+			dmg += AddedDM.unarmedBonus(this); //added, the DM hits with his own arms
 			if (RingOfForce.unarmedGetsWeaponAugment(this)){
 				dmg = ((Weapon)belongings.attackingWeapon()).augment.damageFactor(dmg);
 			}

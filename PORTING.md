@@ -1298,3 +1298,29 @@ Repo `~/mod-sources/smashed` (lukasanda, one commit, Shattered 0.6.5c base). Fir
   is already ours. Its own shop and buy scenes (`SoulShopScene`, `OnBuyInterface`, `OnItemBuyInterface`)
   became the one window. Its 29 badges are Shattered's own, renamed. The four "hero classes" the survey
   flagged are edits to Shattered's four, not new heroes.
+
+## Added PD (2026-11-16, key `added`)
+
+Repo `~/mod-sources/added` (addedpd-dev, Shattered 0.9.0b base). Opened with
+`python -I scripts/auto-port.py added`, which landed the items and left the hero work.
+
+- **DM-301** (`HeroClass.ADD_DM`, helper `actors/hero/AddedDM.java`), a dwarven machine hero. He
+  starts in a **mechanical body** (`DMArmor`), an armor that never upgrades and whose plating grows
+  with his level, plus five stones of shock, a velvet pouch, a potion of mastery, and haste and
+  teleportation known from the start.
+- He fights with his own arms, so bare hands hit for 1 to 3 more.
+- **Ways.** The Breacher's body counts as tier 2 armor, the Tracer's as tier 3, and the Tracer gains
+  the teleport engine the moment he takes the way (`DMArmor.DM_Teleport`, charges while standing
+  still, moves him or pulls an enemy in).
+- **Talents.** The mod only wrote tier 1, so his tier 1 is the mod's three (Reinforcing Meal,
+  Artificial's Intuition, Machine Learning) with Shattered's Iron Will filling the row, and tiers 2
+  and 3 are the Warrior's. His fourth talent, Upgrade Actuator, did nothing in the mod and is left
+  out. The three use Shattered's talent icons, no new sheet.
+- The mod gave him no class armor, so his is the Warrior's with the Warrior's three abilities.
+- `check.sh` runs `TransformationHeroesTest ADD_DM`.
+- **Left out.** The mod's Cleric, its Huntress changes, the Warden subclass and the Cleric talents
+  are all things Shattered itself grew later, so our 4.0.2 base already has them. Its `ClericArmor`,
+  `Devotion`, `BlessedWater` and `CermateFire` came in with the copier and were deleted again. Its
+  Cudgel already existed here from an earlier mod. Two traits did not map onto 4.0.2 and are left
+  out: electric shock hasting him instead of paralysing him (Shattered's `Electricity` no longer
+  paralyses), and the hunger bar reading as fuel for him (six string branches in `Hunger`).

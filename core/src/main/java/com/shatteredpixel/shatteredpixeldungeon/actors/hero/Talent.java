@@ -1317,7 +1317,9 @@ public enum Talent {
 	DO_WHILE_EATING(110196, 2), EXPANDABLE_WATER_BAG(110197, 2), GET_READY(110198, 2), MOISTURE_BOMB(110200, 2), EXPERIENCE_INCREASE(110199, 2),
 	WATER_GUN_DEFENCE(110201, 2), WATER_GUN_ATTACK(110202, 3),
 	SACRIFICE_HOSE(110203, 3), GUN_STUN(110204, 3), ECHO_OF_HOSE(110205, 4),
-	MYSTIC_BYPASS_ARMOR(110209, 4), KINDRED_STRIKE(110210, 4), SERENE_SUMMONS(110211, 4);
+	MYSTIC_BYPASS_ARMOR(110209, 4), KINDRED_STRIKE(110210, 4), SERENE_SUMMONS(110211, 4),
+	//added, the DM hero's three talents, on Shattered's icons. His fourth did nothing in the mod
+	ADD_REINFORCING_MEAL(100), ADD_ARTIFICIALS_INTUITION(97), ADD_MACHINE_LEARNING(109);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -2693,6 +2695,7 @@ public enum Talent {
 
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
 		PusherHero.onFoodEaten(hero); //pushpull, Save Food and Do While Eating
+		AddedDM.onFoodEaten(hero); //added, Reinforcing Meal
 		SerenityCleric.onFoodEaten(hero); //serenity, Healing Meal
 		ScorchedTroll.onFoodEaten(hero); //scorched, the Troll's meals
 		ScorchedAlchemist.onFoodEaten(hero); //scorched, Fresh Meal
@@ -2878,6 +2881,7 @@ public enum Talent {
 		if (item instanceof Ring){
 			factor *= 1f + hero.pointsInTalent(THIEFS_INTUITION);
 		}
+		factor = AddedDM.idSpeedFactor(hero, factor); //added, Artificial's Intuition reads faster while hasted
 		return factor;
 	}
 
@@ -3461,6 +3465,9 @@ public enum Talent {
 			case TM_ARCHER: //torment, the mod gave its Archer no talents, these are the Huntress's
 				Collections.addAll(tierTalents, NATURES_BOUNTY, SURVIVALISTS_INTUITION, FOLLOWUP_STRIKE, NATURES_AID);
 				break;
+			case ADD_DM: //added, the mod's own three, with Shattered's Iron Will filling the row
+				Collections.addAll(tierTalents, ADD_REINFORCING_MEAL, ADD_ARTIFICIALS_INTUITION, ADD_MACHINE_LEARNING, IRON_WILL);
+				break;
 			case ECH_ADVENTURER: //ech
 				Collections.addAll(tierTalents, ECH_SMORGASBORD, ECH_DOMINANCE, ECH_POWER_TRIP, ECH_BLOCKADE);
 				break;
@@ -3594,6 +3601,9 @@ public enum Talent {
 				break;
 			case TM_ARCHER: //torment
 				Collections.addAll(tierTalents, INVIGORATING_MEAL, LIQUID_NATURE, REJUVENATING_STEPS, HEIGHTENED_SENSES, DURABLE_PROJECTILES);
+				break;
+			case ADD_DM: //added, the mod had no tier 2, these are the Warrior's
+				Collections.addAll(tierTalents, IRON_STOMACH, LIQUID_WILLPOWER, RUNIC_TRANSFERENCE, LETHAL_MOMENTUM, IMPROVISED_PROJECTILES);
 				break;
 			case PUSHER: //pushpull
 				Collections.addAll(tierTalents, DO_WHILE_EATING, EXPANDABLE_WATER_BAG, EXPERIENCE_INCREASE, GET_READY, MOISTURE_BOMB);
@@ -3732,6 +3742,9 @@ public enum Talent {
 				break;
 			case TM_ARCHER: //torment
 				Collections.addAll(tierTalents, POINT_BLANK, SEER_SHOT);
+				break;
+			case ADD_DM: //added, the mod had no tier 3, these are the Warrior's
+				Collections.addAll(tierTalents, HOLD_FAST, STRONGMAN);
 				break;
 			case PUSHER: //pushpull
 				Collections.addAll(tierTalents, WATER_GUN_DEFENCE, WATER_GUN_ATTACK);

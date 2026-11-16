@@ -228,6 +228,10 @@ if [ $QUICK -eq 0 ]; then
   run "SerenityTest" SerenityTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY serenity)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #added, Added PD's DM-301
+  run "AddedHeroesTest" TransformationHeroesTest ADD_DM; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|LIMIT|SUMMARY Transformation)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #rescue, Pixel Dungeon Rescue's game modes
   run "RescueTest" RescueTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY rescue)" | tail -12 | sed 's/^/  /'
