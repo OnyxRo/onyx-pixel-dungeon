@@ -315,5 +315,7 @@ Cannot be ported. Source deleted from GitHub (Sprouted PD, Rivals PD, the older 
 
 - [ ] Port Greedy PD (key `greedy`, 43 monsters, 55 items, 1 hero, 6 levels). Batched.
   - [x] Batch 1, the first 15 monsters (2026-11-16). 18 roster entries, see PORTING.md. GooHard and the mod's Boss base are skipped.
-  - [ ] Batches 2 and 3, the other 28 monsters
+  - [x] Batch 2, the sewer and prison monsters (2026-11-17). 12 roster entries, see PORTING.md.
+  - [ ] Batch 3, the last 16 monsters (mimic challenge pieces, eye, ripper, scorpio, succubus)
+  - [ ] Add greedy to `scripts/mod-spawns.py` once its monsters are all in
   - [ ] Its items, the MultiWielding hero and its six levels

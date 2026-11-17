@@ -1034,6 +1034,18 @@ public class ModRoster {
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.MonkH.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.SeniorMonkH.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.city.WarlockH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.sewer.AlbinoH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.sewer.CrabH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.sewer.GnollH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.sewer.RatH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.sewer.SlimeH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.sewer.SnakeH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.sewer.SwarmH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.prison.BanditH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.prison.DM100H.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.prison.GuardH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.prison.SkeletonH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.prison.ThiefH.class, 1, 1, 99 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

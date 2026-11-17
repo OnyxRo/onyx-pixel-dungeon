@@ -1490,3 +1490,13 @@ Repo borgfield/greedy-pixel-dungeon, base Shattered 3.2.0. The mod is a challeng
 - Art. No new sprite sheets, every sprite uses a Shattered texture. Icon at `assets/interfaces/mods/greedy.png`, made from the mod's launcher icon.
 - Still to port. 28 more monsters (the mimic challenge pieces, the sewer and prison H monsters, the eye, ripper, scorpio and succubus), 55 items, the MultiWielding hero, six levels and the mod's bosses.
 
+## Greedy PD, batch 2, its sewer and prison monsters (2026-11-17, key `greedy`)
+Twelve more H monsters, all concrete, all registered under `greedy`. They are in `custom/ch/mob/sewer` and `custom/ch/mob/prison`.
+
+- Sewer. Marsupial rat (summons an albino rat when it dies), albino rat (stats scale with the depth), gnoll scout (carries two darts), sewer crab (drains food and weakens), slime (takes at most 5 damage a hit and knocks back), sewer snake (unchanged from Shattered's), swarm of flies (heals nearby monsters when it dies).
+- Prison. Skeleton (rebuilds itself elsewhere on the floor after it dies, with a nested RevivedSkeleton that inherits its text), crazy thief (steals from one tile further and works as a gang), crazy bandit (flees at full speed, its attacks blind), prison guard (its chain never runs out), DM-100 (charges up a lightning strike, with its own sprite class and a sky lightning death cause).
+- No new helpers. Everything they need was already in `custom/` from batch 1, so only the twelve files were copied, and no new sprite sheets.
+- One fix. The skeleton fired its shadow bolt through `sprite.parent` while dying, which is null when nothing is drawing the level, so it crashed the headless check. The bolt is now drawn only when the sprite is on a scene, and the revive gives up if the floor has no free cell.
+- Text. Same rule as batch 1, Shattered's own name and description for the monster each one is built from, plus one translated line for the extra ability. Written with the new `scripts/base-strings.py` from a spec kept at `build/greedy/strings.txt`, so the base lines are copied out of `actors.properties` rather than retyped.
+- Still to port. 16 more monsters (the mimic challenge pieces, the eye, ripper, scorpio and succubus), 55 items, the MultiWielding hero, six levels and the mod's bosses. Greedy is still not in `ModSpawns`, so its worlds spawn nothing of its own yet.
+

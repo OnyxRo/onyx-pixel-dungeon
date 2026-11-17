@@ -485,5 +485,19 @@ tool does pay, but not in the way the bench measures.
 - Batch 1 left no `build/fellow/handoff.md`, so batch 2 spent its first several calls hunting for
   it. A batch that writes its handoff into its own worktree loses it when the worktree goes. Write
   the handoff, then commit it, or put it somewhere the next agent can reach.
+## 2026-11-17 Greedy PD batch 2
+Two things cost time. `port-mob.py` reported "compile errors left: 1" on a clean port, because it
+counted the copier's `ERRORS BY TYPE:` header as an error line. Three calls went into chasing an
+error that was not there. Fixed in `port-mob.py`, which now stops counting at that header.
+Writing English text for a Chinese only mod meant pulling Shattered's own descriptions out of
+`actors.properties` by hand. That is now `scripts/base-strings.py`, a spec of
+`newkey = basekey | one ability line` that copies the base name and description and appends the line,
+with `--dry` to see it first. Greedy batch 3 and every other Chinese mod can reuse it.
+Also worth knowing, `find .` from the repo root takes minutes, there are 61 worktrees under
+`.claude/worktrees`. Search `core/src` directly.
+The one failure, a shadow bolt fired through `sprite.parent` from inside `die()`, is written up in
+the skill's lessons by shape, since every mod has a monster that does something on death.
+`scripts/test-one.sh MobArenaTest --new` reran it in under a minute without a second full check.
+
 ## 2026-11-16 Greedy PD batch 1
 Three things cost time. `port-mob.py` registered abstract classes (MobHard, ShamanH, ElementalH) and a plain Char (DummyChar) in ModRoster, and wrote bare class names with no import for classes under `custom/`, so every roster line failed to compile. It also pulled in GooHard, a boss whose own base class was skipped, which alone made 100 of the 136 errors. `port-strings.py` found nothing because the mod keeps its text in a `messages/custom` bundle we do not have, and its English file is empty. Worth doing in the tools: skip abstract classes and non Mob classes when writing roster lines, write fully qualified names for any class outside `actors/mobs`, and make port-strings fall back to the `_zh` bundle with a note instead of leaving the monsters nameless. `scripts/mod-lang-strings.py`, which the brief named, does not exist.

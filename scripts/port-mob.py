@@ -114,7 +114,16 @@ rc = run([sys.executable, '-I', 'scripts/port-copier.py', '.', MOD, tag, '12'])
 log = rd(LOG)
 tail = log[log.rfind('COPIED:'):] if 'COPIED:' in log else ''
 remaining = tail[tail.find('REMAINING:'):] if 'REMAINING:' in tail else ''
-rem_lines = [l for l in remaining.split('\n')[1:] if l.strip()]
+def _remaining_errors(block):
+    #the copier prints REMAINING:, the error lines, then an ERRORS BY TYPE: summary.
+    #counting the summary header as an error made a clean port report "1 compile error left".
+    out = []
+    for l in block.split(chr(10))[1:]:
+        if l.strip().startswith('ERRORS BY TYPE'): break
+        if l.strip(): out.append(l)
+    return out
+
+rem_lines = _remaining_errors(remaining)
 
 run([sys.executable, '-I', 'scripts/port-strings.py', '.', MOD, MODNAME])
 
@@ -142,7 +151,7 @@ if new_rel:
     log = rd(LOG)
     tail = log[log.rfind('COPIED:'):] if 'COPIED:' in log else ''
     remaining = tail[tail.find('REMAINING:'):] if 'REMAINING:' in tail else ''
-    rem_lines = [l for l in remaining.split(chr(10))[1:] if l.strip()]
+    rem_lines = _remaining_errors(remaining)
 
 # register in ModRoster, once per monster
 rost = ROOT + '/' + PK + 'actors/mobs/ModRoster.java'

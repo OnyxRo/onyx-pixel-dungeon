@@ -533,3 +533,33 @@ on a binary file and on the constant block. Resolve it like this: keep the branc
 for both `items.png` and `ItemSpriteSheet.java`, drop the incoming constants, then rerun
 `port-itemsprites.py . ~/mod-sources/<key> NAME NAME ...` for the incoming batch so its pictures land
 in fresh cells. Never hand merge the two constant lists, the numbers will not match the picture.
+
+## English text for a mod written in Chinese (2026-11-17, Greedy PD batch 2)
+
+`port-strings.py` copies nothing from a mod whose English bundle is empty, so the text has to be
+written. Do not retype Shattered's descriptions, and do not paste them through your own context.
+Most of these monsters are a Shattered monster with one trick added, so write a spec for
+`scripts/base-strings.py`:
+
+```
+custom.ch.mob.sewer.crabh = actors.mobs.crab | Drains your food and leaves you weakened.
+custom.ch.mob.prison.guardh.scorpion = actors.mobs.guard.scorpion
+custom.ch.mob.prison.dm100h$skylightning.ondeath := Watch out for the lightning!
+```
+
+The first form copies the base's `.name` and `.desc` and appends the ability line after a blank line
+(`|n` joins with a single newline), the second copies one key as it stands, the third writes the text
+given. Keys already in the bundle are left alone, so a spec can be rerun, and `--dry` prints what it
+would add. Read the mod's `*_zh.properties` for the ability line and translate only that line. Keep
+the spec in `build/<key>/strings.txt` so the next batch can copy its shape.
+
+Two paths to remember. The message bundles are in `core/src/main/assets/messages/`, not `resources`.
+And `Messages.get` walks up to the superclass when a key is missing, so a nested monster like
+`SkeletonH$RevivedSkeleton` needs no text of its own.
+
+One real failure came out of the same batch, and it is worth knowing by shape. A monster that fires
+`MagicMissile.boltFromChar(sprite.parent, ...)` from inside `die()` fails the arena with
+`Group.recycle ... because "group" is null`, because a sprite that is not on a scene has no parent.
+That is a bug in the ported code, not a headless limit, so do not baseline it. Wrap the bolt in
+`if (sprite != null && sprite.parent != null) { ... }` and leave everything the bolt's callback does
+to the visible case. Guard the cell too, `Dungeon.level.randomRespawnCell` returns -1 on a full floor.
