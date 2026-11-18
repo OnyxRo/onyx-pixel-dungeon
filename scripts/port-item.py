@@ -153,7 +153,17 @@ log = rd(LOG)
 tail = log[log.rfind('COPIED:'):] if 'COPIED:' in log else ''
 skipped = re.search(r'SKIPPED \(mod only systems\): (.*)', tail)
 rem = tail[tail.find('REMAINING:'):] if 'REMAINING:' in tail else ''
-rem_lines = [l for l in rem.split('\n')[1:] if l.strip()]
+def _remaining_errors(block):
+    #the copier prints REMAINING:, the error lines, then an ERRORS BY TYPE: summary.
+    #counting that header as an error made a clean port report "1 compile error left" (port-mob.py
+    #was fixed for this in Greedy batch 2, port-item.py had the same bug, Greedy batch 3)
+    out = []
+    for l in block.split(chr(10))[1:]:
+        if l.strip().startswith('ERRORS BY TYPE'): break
+        if l.strip(): out.append(l)
+    return out
+
+rem_lines = _remaining_errors(rem)
 
 run([sys.executable, '-I', 'scripts/port-strings.py', '.', MOD, MODLABEL])
 
@@ -187,15 +197,26 @@ CATS = [  # (path prefix under items/, catalog), first match wins
 cat_path = ROOT + '/' + PK + 'journal/Catalog.java'
 cs = rd(cat_path)
 nl = '\r\n' if '\r\n' in cs else '\n'
+#a mod that keeps its items outside items/ (Greedy's are in custom/ch/), so the catalog comes from
+#the base class instead of the folder
+BASES = [('InventoryScroll', 'SCROLLS'), ('ExoticScroll', 'EXOTIC_SCROLLS'), ('Scroll', 'SCROLLS'),
+    ('ExoticPotion', 'EXOTIC_POTIONS'), ('Potion', 'POTIONS'), ('Wand', 'WANDS'), ('Ring', 'RINGS'),
+    ('Artifact', 'ARTIFACTS'), ('Trinket', 'TRINKETS'), ('MeleeWeapon', 'MELEE_WEAPONS'),
+    ('MissileWeapon', 'THROWN_WEAPONS'), ('Armor', 'ARMOR'), ('Food', 'FOOD')]
 lines, regd = [], []
 for rel in copied:
-    if not rel.startswith('items/'): continue
     n = os.path.basename(rel)[:-5]
+    #only the items that were asked for, never a base class the copier dragged in beside them
+    if not rel.startswith('items/') and n not in names: continue
     src = rd(ROOT + '/' + PK + rel)
     if re.search(r'\b(abstract\s+class|interface)\s+' + n + r'\b', src) or not re.search(r'class\s+' + n + r'\b', src): continue
     if re.search(r'\bclass\s+' + n + r'\s+extends\s+(Buff|FlavourBuff)\b', src) or '/traits/' in rel: continue
-    sub = rel[len('items/'):]
-    cat = next((c for p, c in CATS if sub.startswith(p)), 'MISC_CONSUMABLES')
+    if rel.startswith('items/'):
+        sub = rel[len('items/'):]
+        cat = next((c for p, c in CATS if sub.startswith(p)), 'MISC_CONSUMABLES')
+    else:
+        ext = re.search(r'class\s+' + n + r'\s+extends\s+(\w+)', src)
+        cat = next((c for b, c in BASES if ext and ext.group(1) == b), 'MISC_CONSUMABLES')
     fq = 'com.shatteredpixel.shatteredpixeldungeon.' + rel[:-5].replace('/', '.')
     if fq + '.class' in cs: continue
     lines.append('\t\t%s.addItems(%s.class);' % (cat, fq)); regd.append(n)

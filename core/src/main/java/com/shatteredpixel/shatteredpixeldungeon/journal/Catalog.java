@@ -1819,6 +1819,10 @@ public enum Catalog {
 		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.SlimeBlob.class);
 		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.Honeypot.HalfPot.class);
 
+		//items ported from Greedy PD
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.MimicScroll.class);
+		SCROLLS.addItems(com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.ScrollOfUpgradeEater.class);
+
 
 
 

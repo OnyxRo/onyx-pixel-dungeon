@@ -501,3 +501,22 @@ the skill's lessons by shape, since every mod has a monster that does something 
 
 ## 2026-11-16 Greedy PD batch 1
 Three things cost time. `port-mob.py` registered abstract classes (MobHard, ShamanH, ElementalH) and a plain Char (DummyChar) in ModRoster, and wrote bare class names with no import for classes under `custom/`, so every roster line failed to compile. It also pulled in GooHard, a boss whose own base class was skipped, which alone made 100 of the 136 errors. `port-strings.py` found nothing because the mod keeps its text in a `messages/custom` bundle we do not have, and its English file is empty. Worth doing in the tools: skip abstract classes and non Mob classes when writing roster lines, write fully qualified names for any class outside `actors/mobs`, and make port-strings fall back to the `_zh` bundle with a note instead of leaving the monsters nameless. `scripts/mod-lang-strings.py`, which the brief named, does not exist.
+
+## 2026-11-18 Greedy PD batch 3
+`scripts/mod-spawns.py` could not see Greedy's spawn table at all. The mod keeps it in
+`custom/ch/mob/spawner/MobList.java`, so the file name is not one of the two the tool looks for, the
+folder has no `actors` in it, and the method is called `HardMobList`. Three one line changes fixed
+all three, and the tool now also sends an abstract monster that has its own `random()` (Greedy's
+ShamanH and ElementalH) through that method instead of trying to spawn the abstract class, which
+would have spawned nothing on a third of the caves and city floors. The next mod that hides its
+rotation under its own name costs one line, not an hour.
+`port-item.py` then found neither of Greedy's two items worth cataloguing, because it only looks at
+files under `items/` and Greedy keeps its items in `custom/ch/`. It now also takes the items that
+were named on the command line wherever they sit, and reads the catalog off the base class
+(InventoryScroll to SCROLLS, and so on) when the folder says nothing. It also had the same
+`ERRORS BY TYPE:` miscount that `port-mob.py` was fixed for in batch 2, so a clean port reported one
+error. Both are fixed in the script.
+Worth knowing for the next batch, `port-mob.py` and `port-item.py` each spend 20 to 30 minutes in
+`port-copier.py`'s compile and repair loop even when the port is clean, because every round compiles
+the whole core. Start them with `run_in_background` and write the strings, the skip list and the
+PORTING entry while they run, instead of sitting in foreground waits.

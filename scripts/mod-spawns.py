@@ -31,12 +31,13 @@ MODS = OrderedDict([
     ("sps", ("sps", "Bestiary.java")), ("rkpd2", ("ratking", "MobSpawner.java")),
     ("bluearchive", ("bluearchive", "MobSpawner.java")), ("rebluearchive", ("rebluearchive", "MobSpawner.java")),
     ("combusted", ("combusted", "MobSpawner.java")), ("satori", ("satori", "Bestiary.java")),
+    ("greedy", ("greedy", "MobList.java")),
 ])
 
 def find_file(folder, name):
     hits = []
     for dp, dn, fn in os.walk(os.path.join(SRC, folder)):
-        if name in fn and "actors" in dp and "test" not in dp.lower(): hits.append(os.path.join(dp, name))
+        if name in fn and ("actors" in dp or "spawner" in dp) and "test" not in dp.lower(): hits.append(os.path.join(dp, name))
     #prefer the real source tree, some repos keep an old copy at the top
     hits.sort(key=lambda h: ("src" + os.sep + "main" not in h and "core" + os.sep + "src" not in h, len(h)))
     return hits[0] if hits else None
@@ -68,7 +69,7 @@ def cases(body):
 def parse(path):
     text = strip_comments(open(path, encoding="utf-8", errors="replace").read())
     table = {}  #depth -> ("list" | "chance", [(name, weight)])
-    body = body_of(text, ["standardMobRotation", "getMobRotation", "mobClass", "mob"]) or text
+    body = body_of(text, ["standardMobRotation", "getMobRotation", "HardMobList", "mobClass", "mob"]) or text
     #Summoning keeps a small and a big dungeon table before its normal one, the last switch is the normal game
     sw = [m.start() for m in re.finditer(r"switch\s*\(\s*depth\s*\)", body)]
     if len(sw) > 1: body = body[sw[-1]:]
@@ -89,7 +90,8 @@ def parse(path):
 
 #--- our classes, simple name -> full names
 OURS = {}
-for dp, dn, fn in os.walk(os.path.join(JAVA, PKG.replace(".", "/"), "actors/mobs")):
+#actors/mobs holds nearly every ported monster, custom/ holds Greedy's and Magic Ling's
+for dp, dn, fn in [t for d in ("actors/mobs", "custom") for t in os.walk(os.path.join(JAVA, PKG.replace(".", "/"), d))]:
     for f in fn:
         if f.endswith(".java"):
             rel = os.path.relpath(os.path.join(dp, f[:-5]), JAVA).replace(os.sep, ".")
@@ -113,9 +115,20 @@ BOSSES = {"Goo", "Tengu", "DM300", "King", "DwarfKing", "Yog", "YogDzewa", "NewT
 #abstract in this game, picked at random when the rotation is made, as Shattered's own spawner does
 RANDOM = {"Shaman", "Elemental"}
 
+def has_random(cls):
+    """True when the class declares the static random() ModSpawns calls."""
+    p = os.path.join(JAVA, cls.split("$")[0].replace(".", "/") + ".java")
+    if not os.path.exists(p): return False
+    return re.search(r"static\s+Class\s*<[^>]*>\s+random\s*\(", open(p, encoding="utf-8", errors="replace").read()) is not None
+
 def resolve(mod, name):
     if name.endswith(".random"):
-        return name if name[:-7] in RANDOM else resolve(mod, name[:-7])
+        if name[:-7] in RANDOM: return name
+        #a mod's own abstract monster with a random() of its own, like Greedy's ShamanH and ElementalH
+        base = resolve(mod, name[:-7])
+        if base and base != "BOSS" and has_random(base):
+            return base + ".random"
+        return base
     if name in BOSSES: return "BOSS"
     #older mods had one gnoll shaman and one fire elemental under these names
     if name == "Shaman": return "Shaman.random"

@@ -1046,6 +1046,11 @@ public class ModRoster {
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.prison.GuardH.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.prison.SkeletonH.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.prison.ThiefH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.hall.EyeH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.hall.EyeImage.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.hall.RipperH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.hall.ScorpioH.class, 1, 1, 99 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.hall.SuccubusH.class, 1, 1, 99 );
 	}
 
 	/** Every monster on the roster, in the order they were added. */

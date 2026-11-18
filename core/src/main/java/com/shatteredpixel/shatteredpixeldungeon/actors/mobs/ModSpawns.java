@@ -57,6 +57,7 @@ public class ModSpawns {
 		rkpd2();
 		rebluearchive();
 		satori();
+		greedy();
 		FrozenCavesLevel();
 		WaterChallengeLevel();
 		EarthChallengeLevel();
@@ -439,6 +440,28 @@ public class ModSpawns {
 		put( "satori", 22, false, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f );
 		put( "satori", 23, false, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f );
 		put( "satori", 24, false, "actors.mobs.Succubus", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f );
+	}
+
+	private static void greedy(){
+		put( "greedy", 2, false, "custom.ch.mob.sewer.RatH", 1f, "custom.ch.mob.sewer.RatH", 1f, "custom.ch.mob.sewer.SnakeH", 1f, "custom.ch.mob.sewer.GnollH", 1f, "custom.ch.mob.sewer.GnollH", 1f );
+		put( "greedy", 3, false, "custom.ch.mob.sewer.RatH", 1f, "custom.ch.mob.sewer.GnollH", 1f, "custom.ch.mob.sewer.GnollH", 1f, "custom.ch.mob.sewer.GnollH", 1f, "custom.ch.mob.sewer.GnollH", 1f, "custom.ch.mob.sewer.CrabH", 1f, "custom.ch.mob.sewer.SnakeH", 1f );
+		put( "greedy", 4, false, "custom.ch.mob.sewer.CrabH", 1f, "custom.ch.mob.sewer.CrabH", 1f, "custom.ch.mob.sewer.SwarmH", 1f, "custom.ch.mob.sewer.SwarmH", 1f, "custom.ch.mob.sewer.SlimeH", 1f, "custom.ch.mob.sewer.SlimeH", 1f, "custom.ch.mob.sewer.GnollH", 1f );
+		put( "greedy", 6, false, "custom.ch.mob.prison.SkeletonH", 1f, "custom.ch.mob.prison.SkeletonH", 1f, "custom.ch.mob.prison.SkeletonH", 1f, "custom.ch.mob.prison.ThiefH", 1f, "custom.ch.mob.sewer.SwarmH", 1f );
+		put( "greedy", 7, false, "custom.ch.mob.prison.SkeletonH", 1f, "custom.ch.mob.prison.SkeletonH", 1f, "custom.ch.mob.prison.ThiefH", 1f, "custom.ch.mob.prison.ThiefH", 1f, "custom.ch.mob.prison.GuardH", 1f, "custom.ch.mob.prison.DM100H", 1f );
+		put( "greedy", 8, false, "custom.ch.mob.prison.SkeletonH", 1f, "custom.ch.mob.prison.DM100H", 1f, "custom.ch.mob.prison.DM100H", 1f, "custom.ch.mob.prison.DM100H", 1f, "custom.ch.mob.prison.GuardH", 1f, "custom.ch.mob.prison.GuardH", 1f, "actors.mobs.Necromancer", 1f );
+		put( "greedy", 9, false, "custom.ch.mob.prison.ThiefH", 1f, "custom.ch.mob.prison.ThiefH", 1f, "custom.ch.mob.prison.BanditH", 1f, "custom.ch.mob.prison.BanditH", 1f, "custom.ch.mob.prison.GuardH", 1f, "custom.ch.mob.prison.DM100H", 1f );
+		put( "greedy", 11, false, "custom.ch.mob.cave.BatH", 1f, "custom.ch.mob.cave.BatH", 1f, "custom.ch.mob.cave.BatH", 1f, "custom.ch.mob.cave.BruteH", 1f, "custom.ch.mob.cave.ShamanH.random", 1f );
+		put( "greedy", 12, false, "custom.ch.mob.cave.BatH", 1f, "custom.ch.mob.cave.BruteH", 1f, "custom.ch.mob.cave.BruteH", 1f, "custom.ch.mob.cave.ShamanH.random", 1f, "custom.ch.mob.cave.ShamanH.random", 1f );
+		put( "greedy", 13, false, "custom.ch.mob.cave.ShamanH.random", 1f, "custom.ch.mob.cave.BruteH", 1f, "custom.ch.mob.cave.BruteH", 1f, "custom.ch.mob.cave.ShamanH.random", 1f, "custom.ch.mob.cave.ShamanH.random", 1f, "custom.ch.mob.cave.SpinnerH", 1f, "custom.ch.mob.cave.ShamanH.random", 1f );
+		put( "greedy", 14, false, "custom.ch.mob.cave.BatH", 1f, "custom.ch.mob.cave.BruteH", 1f, "custom.ch.mob.cave.ShamanH.random", 1f, "custom.ch.mob.cave.SpinnerH", 1f, "custom.ch.mob.cave.SpinnerH", 1f, "actors.mobs.DM200", 1f );
+		put( "greedy", 16, false, "actors.mobs.Ghoul", 1f, "custom.ch.mob.city.ElementalH.random", 1f, "custom.ch.mob.city.ElementalH.random", 1f, "custom.ch.mob.city.ElementalH.random", 1f );
+		put( "greedy", 17, false, "actors.mobs.Ghoul", 1f, "custom.ch.mob.city.ElementalH.random", 1f, "custom.ch.mob.city.WarlockH", 1f, "custom.ch.mob.city.WarlockH", 1f, "custom.ch.mob.city.WarlockH", 1f );
+		put( "greedy", 18, false, "custom.ch.mob.city.ElementalH.random", 1f, "custom.ch.mob.city.WarlockH", 1f, "custom.ch.mob.city.MonkH", 1f, "custom.ch.mob.city.MonkH", 1f, "custom.ch.mob.city.GolemH", 1f );
+		put( "greedy", 19, false, "custom.ch.mob.city.WarlockH", 1f, "custom.ch.mob.city.MonkH", 1f, "custom.ch.mob.city.MonkH", 1f, "custom.ch.mob.city.GolemH", 1f, "custom.ch.mob.city.GolemH", 1f, "custom.ch.mob.city.SeniorMonkH", 1f );
+		put( "greedy", 21, false, "custom.ch.mob.hall.SuccubusH", 1f, "custom.ch.mob.hall.SuccubusH", 1f, "custom.ch.mob.hall.SuccubusH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.RipperH", 1f );
+		put( "greedy", 22, false, "custom.ch.mob.hall.SuccubusH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.RipperH", 1f );
+		put( "greedy", 23, false, "custom.ch.mob.hall.SuccubusH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.ScorpioH", 1f );
+		put( "greedy", 24, false, "custom.ch.mob.hall.SuccubusH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.ScorpioH", 1f, "custom.ch.mob.hall.ScorpioH", 1f, "custom.ch.mob.hall.ScorpioH", 1f );
 	}
 
 	private static void FrozenCavesLevel(){
