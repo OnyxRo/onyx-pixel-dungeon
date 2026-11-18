@@ -1823,6 +1823,25 @@ public enum Catalog {
 		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.MimicScroll.class);
 		SCROLLS.addItems(com.shatteredpixel.shatteredpixeldungeon.custom.ch.mob.ScrollOfUpgradeEater.class);
 
+		//items ported from Greedy PD
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HeroLongSword.class);
+		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.WheelChair.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfBurst.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfDispelling.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfEpiphany.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfFrozen.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfMimicry.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfPhantom.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfPrance.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfSwift.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfVenom.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfWithstand.class);
+		SCROLLS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfBlank.class);
+		STONES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfBlank.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfFirstAid.class);
+		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfBurning.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.TendonHookSickle.class);
+
 
 
 

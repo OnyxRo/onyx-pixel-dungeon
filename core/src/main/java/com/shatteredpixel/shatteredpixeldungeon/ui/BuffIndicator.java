@@ -314,6 +314,8 @@ public class BuffIndicator extends Component {
 	public static final int BULKY       = 108;
 	public static final int CONSUMING_GREED = 109;
 	public static final int MAGIC_INFUSE = 110;
+	//greedy, Greedy PD
+	public static final int MINIPOTION  = 111;
 
 	public static final int SIZE_SMALL  = 7;
 	public static final int SIZE_LARGE  = 16;

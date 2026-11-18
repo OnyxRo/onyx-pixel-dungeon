@@ -318,4 +318,5 @@ Cannot be ported. Source deleted from GitHub (Sprouted PD, Rivals PD, the older 
   - [x] Batch 2, the sewer and prison monsters (2026-11-17). 12 roster entries, see PORTING.md.
   - [x] Batch 3, the hall monsters and the mimic pieces (2026-11-18). 5 roster entries, 2 items, see PORTING.md. EnemyTome and MimicDocs are skipped.
   - [x] Add greedy to `scripts/mod-spawns.py` once its monsters are all in (2026-11-18)
-  - [ ] Its items, the MultiWielding hero and its six levels
+  - [x] Batch 4, its potions and other items (2026-11-18). 17 items, see PORTING.md. TestChest and ShivaBangle are skipped.
+  - [ ] The MultiWielding hero and its six levels

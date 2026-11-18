@@ -133,11 +133,19 @@ def members_of(path):
     if path not in _member_cache: _member_cache[path] = set(re.findall(r'\b(\w+)\b', rd(path)))
     return _member_cache[path]
 
+# Instance receivers whose class is always the same one in this codebase. Without these the scan
+# only saw ClassName.member and missed hero.belongings.weapon3, which made Greedy's ShivaBangle
+# look easy when it needs the MultiWielding hero's extra weapon slots (2026-11-18).
+RECEIVERS = {'belongings': 'Belongings', 'sprite': 'CharSprite', 'buffs': 'Buff'}
+
 def mod_added_members(rel):
     """Core members the mod added, like Dungeon.cycle. The monster cannot compile here without them."""
     src = rd(theirs[rel])
     missing = set()
-    for cls, member in re.findall(r'\b([A-Z]\w+)\.([a-z]\w*)\b', src):
+    pairs = list(re.findall(r'\b([A-Z]\w+)\.([a-z]\w*)\b', src))
+    for recv, cls in RECEIVERS.items():
+        pairs += [(cls, m) for m in re.findall(r'\.' + recv + r'\.([a-z]\w*)\b', src)]
+    for cls, member in pairs:
         for crel in by_name.get(cls, []):
             if crel in ours and crel in theirs:
                 if member not in members_of(ours[crel]) and member in members_of(theirs[crel]):
@@ -227,12 +235,19 @@ if len(mob_rows) > TOP and '--all' not in opts:
 #   easy   no mod only members, no levels, small closure. Port these first, in one port-item.py command.
 #   shim   needs core members the mod added, or window code. Write one compat shim for the mod, then port these.
 #   hard   is a boss, a level, or drags in a level. Port by hand, in a live session.
+# Only a class that gives itself the boss property, or extends a boss, is a boss. An item that merely
+# tests Char.Property.BOSS is ordinary Shattered code, and flagging it sent Greedy's PotionOfBurning
+# and TendonHookSickle to the hard tier for no reason (2026-11-18).
+BOSS_DECL = re.compile(r'properties\s*\.\s*add\s*\(\s*(?:Char\.)?Property\.(?:BOSS|MINIBOSS)\b'
+                       r'|\badd\s*\(\s*(?:Char\.)?Property\.(?:BOSS|MINIBOSS)\b'
+                       r'|\bextends\s+\w*Boss\b')
+
 def other_notes(rel):
     src = rd(theirs[rel])
     notes = []
     added = mod_added_members(rel)
     if added: notes.append('needs ' + ', '.join(added[:4]))
-    if 'Property.BOSS' in src: notes.append('is a boss')
+    if BOSS_DECL.search(src): notes.append('is a boss')
     if re.search(r'\bPerks\b|\.perks\b', src): notes.append('uses perks')
     for d in closure(rel):
         if kind(d) == 'levels': notes.append('drags in level ' + os.path.basename(d)[:-5]); break

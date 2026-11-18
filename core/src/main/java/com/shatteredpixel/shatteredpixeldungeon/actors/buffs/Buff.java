@@ -245,6 +245,16 @@ public class Buff extends Actor {
 		int totalIncomingDMG();
 	}
 
+	//greedy, cuts a buff's remaining time by a share of it. Greedy PD's reagent of first aid eases
+	//weakness with this. spend() is protected in Actor, so it has to live inside a buff class.
+	public static void reduce(Char target, Class<? extends Buff> buffClass, float reduce) {
+		Buff buff = target.buff(buffClass);
+		if (buff != null) {
+			float remainingTime = buff.visualcooldown();
+			buff.spend(-reduce * remainingTime * target.resist(buffClass));
+		}
+	}
+
 	//rearranged, a harmful buff that is not an ally effect or lost inventory
 	public static boolean isDebuff(Buff b) {
 		return b.type == buffType.NEGATIVE

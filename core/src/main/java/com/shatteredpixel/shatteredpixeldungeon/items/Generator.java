@@ -889,6 +889,9 @@ public class Generator {
 			CommunityLoot.add(Category.WAND, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfAntiMagic.class }, new float[]{ 3 }); //clover, wand of anti-magic
 			CommunityLoot.add(Category.ARTIFACT, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FlyingCarpet.class }, new float[]{ 1 }); //clover, flying carpet
 			CommunityLoot.add(Category.WAND, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfSapping.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfChanneling.class }, new float[]{ 3, 2 }); //prismatic, wands of sapping and channeling, weights as in the mod
+			CommunityLoot.add(Category.WEP_T1, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HeroLongSword.class }, new float[]{ 1 }); //greedy, hero's longsword
+			CommunityLoot.add(Category.WEP_T2, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.TendonHookSickle.class }, new float[]{ 1 }); //greedy, tendon hook sickle
+			CommunityLoot.add(Category.ARTIFACT, new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.artifacts.WheelChair.class }, new float[]{ 1 }); //greedy, wheelchair
 
 			for (Category cat : Category.values()){
 				if (cat.defaultProbs2 != null){

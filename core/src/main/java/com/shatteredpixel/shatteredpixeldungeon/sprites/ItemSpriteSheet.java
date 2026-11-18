@@ -492,6 +492,21 @@ public class ItemSpriteSheet {
 	public static final int DOGSTICK = xy(4, 60);
 	public static final int FISHSKELETON = xy(5, 60);
 	public static final int WOODEN_BOOMERANG = MOD_ITEMS+1;
+	public static final int MINI_CRIMSON = xy(3, 84);
+	public static final int MINI_AMBER = xy(4, 84);
+	public static final int MINI_GOLDEN = xy(5, 84);
+	public static final int MINI_JADE = xy(6, 84);
+	public static final int MINI_TURQUOISE = xy(7, 84);
+	public static final int MINI_AZURE = xy(8, 84);
+	public static final int MINI_INDIGO = xy(9, 84);
+	public static final int MINI_MAGENTA = xy(10, 84);
+	public static final int MINI_BISTRE = xy(11, 84);
+	public static final int MINI_CHARCOAL = xy(12, 84);
+	public static final int MINI_SILVER = xy(13, 84);
+	public static final int MINI_IVORY = xy(14, 84);
+	public static final int SCROLL_BLANK = xy(16, 83);
+	public static final int STONE_BLANK = xy(1, 84);
+	public static final int X_NO = xy(2, 84);
 	public static final int GOLDEN_PUDDING = xy(13, 83);
 	public static final int SLIMEBLOB = xy(14, 83);
 	public static final int HALFPOT = xy(15, 83);
@@ -1883,6 +1898,21 @@ public class ItemSpriteSheet {
 		assignItemRect(DOGSTICK, 11, 15);
 		assignItemRect(FISHSKELETON, 16, 16);
 		assignItemRect(WOODEN_BOOMERANG, 12, 12);
+		assignItemRect(MINI_CRIMSON, 13, 13);
+		assignItemRect(MINI_AMBER, 13, 13);
+		assignItemRect(MINI_GOLDEN, 13, 13);
+		assignItemRect(MINI_JADE, 13, 13);
+		assignItemRect(MINI_TURQUOISE, 13, 13);
+		assignItemRect(MINI_AZURE, 13, 13);
+		assignItemRect(MINI_INDIGO, 13, 13);
+		assignItemRect(MINI_MAGENTA, 13, 13);
+		assignItemRect(MINI_BISTRE, 13, 13);
+		assignItemRect(MINI_CHARCOAL, 13, 13);
+		assignItemRect(MINI_SILVER, 13, 13);
+		assignItemRect(MINI_IVORY, 12, 13);
+		assignItemRect(SCROLL_BLANK, 15, 14);
+		assignItemRect(STONE_BLANK, 14, 12);
+		assignItemRect(X_NO, 14, 14);
 		assignItemRect(GOLDEN_PUDDING, 13, 14);
 		assignItemRect(SLIMEBLOB, 10, 9);
 		assignItemRect(HALFPOT, 10, 12);
@@ -4154,6 +4184,24 @@ public class ItemSpriteSheet {
 			assignIconRect( POTION_PARAGAS,     7, 7 );
 			assignIconRect( POTION_PURITY,      5, 7 );
 			assignIconRect( POTION_EXP,         7, 7 );
+		}
+
+		//greedy, Greedy PD's mini potions, its own row 5 copied across
+		private static final int MINI_POTIONS   =                            xy(1, 5);  //16 slots
+		public static final int POTION_BURST      = MINI_POTIONS + 0;
+		public static final int POTION_FIRSTAID   = MINI_POTIONS + 1;
+		public static final int POTION_PHANTOM    = MINI_POTIONS + 2;
+		public static final int POTION_FROZEN     = MINI_POTIONS + 3;
+		public static final int POTION_BURNING    = MINI_POTIONS + 4;
+		public static final int POTION_VENOM      = MINI_POTIONS + 5;
+		public static final int POTION_SWIFT      = MINI_POTIONS + 6;
+		public static final int POTION_MIMICRY    = MINI_POTIONS + 7;
+		public static final int POTION_PRANCE     = MINI_POTIONS + 8;
+		public static final int POTION_WITHSTAND  = MINI_POTIONS + 9;
+		public static final int POTION_DISPELLING = MINI_POTIONS + 10;
+		public static final int POTION_EPIPHANY   = MINI_POTIONS + 11;
+		static {
+			for (int i = MINI_POTIONS; i < MINI_POTIONS + 12; i++) assignIconRect( i, 7, 7 );
 		}
 
 		private static final int EXOTIC_POTIONS =                            xy(1, 7);  //16 slots

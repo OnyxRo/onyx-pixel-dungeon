@@ -520,3 +520,17 @@ Worth knowing for the next batch, `port-mob.py` and `port-item.py` each spend 20
 `port-copier.py`'s compile and repair loop even when the port is clean, because every round compiles
 the whole core. Start them with `run_in_background` and write the strings, the skip list and the
 PORTING entry while they run, instead of sitting in foreground waits.
+
+## 2026-11-18, Greedy PD batch 4, its items
+
+- `scripts/mod-report.py` flagged `PotionOfBurning` and `TendonHookSickle` as bosses because they
+  test `Char.Property.BOSS`, which is ordinary Shattered code in an item. Two hard tier classes that
+  were both easy, and about 20 minutes reading them to find that out. The report now only calls a
+  class a boss when it gives itself the property or extends a boss.
+- The same report called `ShivaBangle` easy, and it needs `Belongings.weapon3`, so it came back with
+  51 compile errors. `mod_added_members` only matched `ClassName.member`, never `hero.belongings.X`.
+  It now resolves a few fixed instance receivers (`belongings`, `sprite`, `buffs`) as well.
+- `port-item.py` writes a placeholder name and description for every item with no English text, and
+  `base-strings.py` then leaves those keys alone, so the translated lines never land. Dropping the
+  placeholders first took a throwaway script (`build/greedy/restrings4.py`). `base-strings.py` now
+  treats a placeholder value as not there and drops the old line as it writes the real one.

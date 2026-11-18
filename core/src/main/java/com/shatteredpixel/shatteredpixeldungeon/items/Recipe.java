@@ -195,6 +195,8 @@ public abstract class Recipe {
 		new com.shatteredpixel.shatteredpixeldungeon.items.quest.RedCrystal.StrengthRecipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.RatBeacon1.Recipe(), //trap dungeon
 		new Scroll.ScrollToStone(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfBlank.RuneActivation(), //greedy
+		new com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.MiniPotion.PotionToMini(), //greedy
 		new ExoticPotion.PotionToExotic(),
 		new ExoticScroll.ScrollToExotic(),
 		new ArcaneResin.Recipe(),

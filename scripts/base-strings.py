@@ -19,7 +19,7 @@ Spec file, one rule per line, blank lines and lines starting with # ignored:
 Keys already in the bundle are left alone, so the spec can be rerun. The bundle
 is core/src/main/assets/messages/<bundle>/<bundle>.properties, actors by default.
 """
-import io, os, sys
+import io, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -38,6 +38,17 @@ for ln in lines:
         k, v = ln.split('=', 1)
         vals[k.strip()] = v
 
+# port-item.py and port-mob.py write a placeholder name and description for anything the mod never
+# described in English. Those keys are present, so without this every translated line was left alone
+# and had to be stripped out by hand first (Greedy's items, 2026-11-18). A key whose value is one of
+# those placeholders counts as not there, and the old line is dropped as the new one is written.
+PLACEHOLDER = re.compile(r'The mod gave it no description|, from .*\. The mod ')
+
+def taken(key):
+    return key in vals and not PLACEHOLDER.search(vals[key])
+
+replaced = set()
+
 out, missing, skipped = [], [], []
 for ln in io.open(args[0], 'r', encoding='utf-8').read().replace('\r\n', '\n').split('\n'):
     ln = ln.strip()
@@ -46,7 +57,8 @@ for ln in io.open(args[0], 'r', encoding='utf-8').read().replace('\r\n', '\n').s
     if ':=' in ln:
         key, text = ln.split(':=', 1)
         key = key.strip()
-        if key in vals: skipped.append(key); continue
+        if taken(key): skipped.append(key); continue
+        if key in vals: replaced.add(key)
         out.append('%s=%s' % (key, text.strip()))
         continue
     if '=' not in ln:
@@ -61,14 +73,16 @@ for ln in io.open(args[0], 'r', encoding='utf-8').read().replace('\r\n', '\n').s
         rest, extra = rest.split('|', 1)
     base, extra = rest.strip(), extra.strip()
     if base in vals:
-        if key in vals: skipped.append(key); continue
+        if taken(key): skipped.append(key); continue
+        if key in vals: replaced.add(key)
         out.append('%s=%s' % (key, vals[base]))
         continue
     if base + '.name' not in vals:
         missing.append(base); continue
     for part in ('name', 'desc'):
         k = key + '.' + part
-        if k in vals: skipped.append(k); continue
+        if taken(k): skipped.append(k); continue
+        if k in vals: replaced.add(k)
         v = vals[base + '.' + part]
         if part == 'desc' and extra:
             v = v + sep + extra
@@ -82,6 +96,10 @@ if '--dry' in opts:
     print('\n'.join(out) if out else 'nothing to add')
     sys.exit(0)
 if out:
+    if replaced:
+        lines = [l for l in lines
+                 if not ('=' in l and l.split('=', 1)[0].strip() in replaced)]
+        print('replaced %d placeholder lines' % len(replaced))
     while lines and lines[-1] == '':
         lines.pop()
     text = '\n'.join(lines + out + [''])

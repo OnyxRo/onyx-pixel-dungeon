@@ -354,6 +354,7 @@ public abstract class Scroll extends Item {
 			stones.put(ScrollOfUpgrade.class,       StoneOfEnchantment.class);
 			stones.put(ScrollOfDecay.class,         com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfBlight.class);
 			stones.put(ScrollOfTrauma.class,        StoneOfFlock.class); //elektro
+			stones.put(ScrollOfBlank.class,         com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfBlank.class); //greedy
 		}
 		
 		@Override
@@ -386,7 +387,15 @@ public abstract class Scroll extends Item {
 			} else {
 				s.identify();
 			}
-			
+
+			//greedy, Greedy PD drops a blank scroll out of the pot now and then. Its scroll copying
+			//system was not ported, the blank scroll's own use here is that it brews a blank runestone.
+			if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()
+					&& !(s instanceof ScrollOfBlank) && Random.Int(12) == 0){
+				new ScrollOfBlank().identify().collect();
+				GLog.i( Messages.get(ScrollOfBlank.class, "blank_get") );
+			}
+
 			return Reflection.newInstance(stones.get(s.getClass())).quantity(2);
 		}
 		
