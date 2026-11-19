@@ -231,6 +231,10 @@ Leftovers of mods already in
 - [x] Port Arknights PD's Sarkaz centurion, the floor 5 boss (key `arknights`). See the item above in the Arknights section.
 - [x] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.
 - [ ] Minecraft PD's retexture (key `minecraft`), the last piece of the 19 tiny mods task.
+- [ ] Greedy PD leftovers (key `greedy`). Its six hard boss arenas. The Shiva bangle and multi wielding are in as of 2026-11-19. See the Greedy items at the end of this file.
+- [ ] Fellow PD leftovers (key `fellow`). About 35 items, its two hero classes and its challenge.
+- [ ] Lustrous PD leftovers (key `lustrous`). Its six trap levels and its four reworked heroes.
+- [ ] Hollow Dungeon leftovers (key `hollow`). Its six worlds, the Geo currency and the map quest.
 
 New mods, smallest first
 
@@ -254,8 +258,6 @@ New mods, smallest first
 - [ ] Try Smashed Souls. On hero select open Game modes, pick Smashed Pixel Dungeon and switch on Smashed Souls, then open the Soul shop button. Souls drop from about one monster death in a hundred, so the shop is a long game. Tell Claude if that rate is too slow to bother with.
 - [x] Flashcard PD (andersenj/flashcard-pixel-dungeon, 4%). Done 2026-11-16 as the Flashcards game mode and the mystical card. Its reworked Tengu and prison boss levels are a later pass (see PORTING.md).
 - [ ] Try the Flashcards mode. On hero select open Game modes, switch on Flashcards, then find the mystical card on floor 1 and read it. It asks one of ten questions about the dungeon and a right answer lets you pick a reward. Tell Claude whether the questions are any good, and write him better ones if you like, they live in misc.properties under flashcard.flashdecks.
-- [ ] Fellow PD (xuyy21/fantong-pixel-dungeon, 4%)
-- [ ] Flashcard PD (andersenj/flashcard-pixel-dungeon, 4%)
 - [ ] Fellow PD (xuyy21/fantong-pixel-dungeon, 4%). Batch 1 done 2026-11-16, its four monsters
   (armed skeleton, hell chomper, fungal man, treant), its six NPCs (Momiji, Old Doge, Ling, Small
   Leaf, Yanmu, staff), the paw with rings, the dungeon barbecue, the bat corpse, the big eyeball
@@ -319,4 +321,6 @@ Cannot be ported. Source deleted from GitHub (Sprouted PD, Rivals PD, the older 
   - [x] Batch 3, the hall monsters and the mimic pieces (2026-11-18). 5 roster entries, 2 items, see PORTING.md. EnemyTome and MimicDocs are skipped.
   - [x] Add greedy to `scripts/mod-spawns.py` once its monsters are all in (2026-11-18)
   - [x] Batch 4, its potions and other items (2026-11-18). 17 items, see PORTING.md. TestChest and ShivaBangle are skipped.
-  - [ ] The MultiWielding hero and its six levels
+  - [x] Batch 5, the Shiva bangle and multi wielding (2026-11-19). Not a hero, see PORTING.md. Three extra weapon hands, the bangle that opens them and its berserker stance
+  - [ ] Batch 6, its six hard boss arenas in `custom/ch/boss` (hard Goo, hard Tengu, hard DM-300, hard DK, the new DK, the real Yog and its fists), about 10,300 lines. They need the mod's own `Boss` base
+- [ ] Try the Shiva bangle. In the sandbox item list give yourself a shiva bangle and wear it, then OUTFIT it and put a weapon in each of the three new hands. Attack something and watch every weapon swing. Try BERSERK with your hands empty, and press it again when it has charge. Tell Claude whether four weapons at once is too strong

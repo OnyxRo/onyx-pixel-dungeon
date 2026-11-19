@@ -256,6 +256,8 @@ public class Hero extends Char {
 	public boolean resting = false;
 	
 	public Belongings belongings;
+	//greedy, swings every weapon the hero holds. Only ever more than one with the Shiva bangle worn
+	public MultiWielding multiWielding = new MultiWielding( this );
 	
 	//Lovecraft PD sanity and knowledge. Mental health falls from horrors and rises from healing things.
 	//At 0 the hero is insane and sometimes hurts themself when walking. Knowledge only counts up and down,
@@ -413,7 +415,8 @@ public class Hero extends Char {
 		STR = STARTING_STR;
 		
 		belongings = new Belongings( this );
-		
+		multiWielding = new MultiWielding( this ); //greedy
+
 		visibleEnemies = new ArrayList<>();
 	}
 	
@@ -771,6 +774,11 @@ public class Hero extends Char {
 
 	@Override
 	public boolean blockSound(float pitch) {
+		//greedy, every hand helps turn a blow aside
+		if ( multiWielding.active() && multiWielding.weaponDefenseFactor(this) >= 4 ){
+			Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1, pitch);
+			return true;
+		}
 		if ( belongings.weapon() != null && belongings.weapon().defenseFactor(this) >= 4 ){
 			Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1, pitch);
 			return true;
@@ -1102,6 +1110,12 @@ public class Hero extends Char {
 			}
 		}
 
+		//greedy, the shiva bangle makes a bare handed hero harder to hit
+		if (buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.MultiArmBlows.class) != null
+				&& belongings.attackingWeapon() == null) {
+			evasion += buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.MultiArmBlows.class).evasionBonus();
+		}
+
 		//Ryuse's PD, armor worn in extra slots
 		for (Armor extra : belongings.extraArmorsWorn()) {
 			evasion = extra.evasionFactor(this, evasion);
@@ -1185,6 +1199,17 @@ public class Hero extends Char {
 				wepDr -= 2*(((Weapon)belongings.weapon()).STRReq() - STR());
 			}
 			if (wepDr > 0) dr += wepDr;
+		}
+		//greedy, a weapon held in one of the Shiva bangle's extra hands blocks as well
+		if (!RingOfForce.fightingUnarmed(this)) {
+			for (com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon extra : belongings.extraWeapons) {
+				if (extra == null) continue;
+				int wepDr = Random.NormalIntRange( 0 , extra.defenseFactor( this ) );
+				if (extra instanceof Weapon && STR() < ((Weapon)extra).STRReq()){
+					wepDr -= 2*(((Weapon)extra).STRReq() - STR());
+				}
+				if (wepDr > 0) dr += wepDr;
+			}
 		}
 
 		//Shittened PD's steadfast and protective weapons add a little armor
@@ -1449,7 +1474,10 @@ public class Hero extends Char {
 
 		if (!RingOfForce.fightingUnarmed(this)) {
 
-			float armed = delay * belongings.attackingWeapon().delayFactor( this );
+			//greedy, swinging several weapons in the turn costs the average of their delays
+			float armed = delay * (multiWielding.active()
+					? multiWielding.attackDelay()
+					: belongings.attackingWeapon().delayFactor( this ));
 			if ( buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Furor.class ) != null) armed /= 4f;
 			return com.shatteredpixel.shatteredpixeldungeon.Playstyles.attackDelay(armed); //radar
 			
@@ -1469,6 +1497,12 @@ public class Hero extends Char {
 			//and augments + brawler's stance! My goodness, so many options now compared to 2014!
 			if (RingOfForce.unarmedGetsWeaponAugment(this)){
 				delay = ((Weapon)belongings.weapon).augment.delayFactor(delay);
+			}
+
+			//greedy, the shiva bangle speeds up bare handed blows
+			if (buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.MultiArmBlows.class) != null
+					&& belongings.attackingWeapon() == null) {
+				delay = buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.MultiArmBlows.class).attackDelayBonus(delay);
 			}
 
 			return delay/speed;
@@ -2476,6 +2510,11 @@ public class Hero extends Char {
 			wep = belongings.attackingWeapon();
 		}
 
+		//greedy, the shiva bangle learns from every blow
+		if (buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.MultiArmBlows.class) != null) {
+			buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.MultiArmBlows.class).onAttack();
+		}
+
 		damage = Talent.onAttackProc( this, enemy, damage );
 		if (buff(com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.LeanyElixir.Lean.class) != null) damage *= 2; //Community PD
 		damage = dragonicOnAttackProc( enemy, damage );
@@ -2495,6 +2534,10 @@ public class Hero extends Char {
 			}
 			if (enemy.isAlive() && buff(Smite.SmiteTracker.class) != null) {
 				enemy.damage(Smite.bonusDmg(this, enemy), Smite.INSTANCE);
+			}
+			//greedy, the shiva bangle hits harder bare handed
+			if (buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.MultiArmBlows.class) != null) {
+				damage = buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.MultiArmBlows.class).damageBonus(damage);
 			}
 		}
 		
@@ -3652,7 +3695,10 @@ public class Hero extends Char {
 		boolean wasEnemy = attackTarget.alignment == Alignment.ENEMY
 				|| (attackTarget instanceof Mimic && attackTarget.alignment == Alignment.NEUTRAL);
 
-		boolean hit = attack(attackTarget);
+		//greedy, with the Shiva bangle worn every weapon in reach takes a swing
+		boolean hit = multiWielding.active()
+				? multiWielding.attack(attackTarget, 1f, 0f, 1f)
+				: attack(attackTarget);
 
 		Invisibility.dispel();
 		RearrangedRework.afterAttack(this, attackTarget, hit, wasEnemy); //rearranged

@@ -1842,6 +1842,9 @@ public enum Catalog {
 		POTIONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfBurning.class);
 		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.TendonHookSickle.class);
 
+		//items ported from Greedy PD
+		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.class);
+
 
 
 

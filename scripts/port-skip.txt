@@ -304,6 +304,4 @@ greedy:MimicDocs
 # a debug spawner. Using it hands the hero one of every Greedy item, identified and free. The mod
 # kept it for testing, it is not meant to be found in a run.
 greedy:TestChest
-# needs Belongings.weapon3 and weapon4, the two extra weapon slots the MultiWielding hero adds to
-# Shattered's Belongings, plus MeleeWeapon.isTwoHanded. Port it with that hero, not before.
-greedy:ShivaBangle
+

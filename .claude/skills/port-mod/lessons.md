@@ -563,3 +563,39 @@ One real failure came out of the same batch, and it is worth knowing by shape. A
 That is a bug in the ported code, not a headless limit, so do not baseline it. Wrap the bolt in
 `if (sprite != null && sprite.parent != null) { ... }` and leave everything the bolt's callback does
 to the visible case. Guard the cell too, `Dungeon.level.randomRespawnCell` returns -1 on a full floor.
+
+## What the task calls a thing is not what it is (2026-11-19, Greedy's MultiWielding)
+
+TASKS.md had "the MultiWielding hero" waiting as the last of Greedy PD. It is not a hero. It is a
+combat system, extra weapon fields on `Belongings` and an attack that swings all of them, and the
+file that carries the name is a 221 line helper in `actors/hero/`. Nine of the mod's files touch it
+and seven of those are Shattered's own.
+
+Spend the first three greps on what the thing actually is before planning anything:
+
+```
+grep -rln "<Name>" --include=*.java ~/mod-sources/<key>      how many files, and whose
+grep -rc  "<Name>" --include=*.java -r ~/mod-sources/<key>   where the weight sits
+grep -n "class <Name>\|extends\|public " ~/mod-sources/<key>/.../<Name>.java | head -30
+```
+
+A name that only shows up in Shattered's own classes is a system, not content, and a system needs a
+decision from Onyx before any code is written, because it changes every run. Ask it as one question
+with a recommendation. For this one the answer was to hang the whole thing on the mod's artifact,
+so a run plays exactly as before until that artifact is found.
+
+Second thing worth keeping. Before copying a mod's extra equipment fields, look for what this game
+already grew. Ryuse's PD left a whole extra slot framework in `Belongings` (`extraArmors`,
+`extraHelmets`, `extraRings`, `extraArtifacts`, `freeExtraX()`, `inExtraSlot`, `clearExtraSlot`,
+all gated on `ModsUnlock.locked()`, with the `WndBag` row and the Equipment Page reading them).
+Adding `extraWeapons` to it took one line in each of nine places and brought bundling, the lost
+inventory debuff and both windows with it. Copying the mod's own `weapon2/3/4` would have meant
+touching every one of those by hand.
+
+## Anchor an edit spec on grep output, never on what a tool result printed (2026-11-19)
+
+`tail` and `sed` output of a markdown file can reach you with bold markers the file does not have,
+so an anchor copied out of it fails with "old text not found" on a line you can see. The same goes
+for an anchor that skips a block in the middle, Shattered's own code often has one where the mod
+has none. `scripts/edit.py` now says which it was, so read its hint instead of grepping again. Take
+anchors from `grep -n` and check whitespace with `cat -A` when tabs are in play.

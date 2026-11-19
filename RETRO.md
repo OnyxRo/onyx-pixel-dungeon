@@ -534,3 +534,17 @@ PORTING entry while they run, instead of sitting in foreground waits.
   `base-strings.py` then leaves those keys alone, so the translated lines never land. Dropping the
   placeholders first took a throwaway script (`build/greedy/restrings4.py`). `base-strings.py` now
   treats a placeholder value as not there and drops the old line as it writes the real one.
+
+## 2026-11-19, Greedy PD batch 5, the Shiva bangle and multi wielding
+
+- The task line said "the MultiWielding hero". It is not a hero, it is a combat system that touches
+  seven of Shattered's own classes, and finding that out took eight greps before any plan could be
+  made. The port-mod lessons now open that case with the three greps that tell content from system,
+  and say to ask Onyx one question before writing code when it is a system.
+- Two edit specs failed with "old text not found" on lines that were plainly there. One anchor came
+  from a `tail` whose output carried bold markers the file does not have, the other skipped a block
+  Shattered has in the middle. `scripts/edit.py` now prints where the first line of a failed anchor
+  really is, and which of those two it was, so the spec is fixed in one go.
+- Nothing had to be written twice this time. The extra weapon hands went into the slot framework
+  Ryuse's PD left in `Belongings`, one line in nine places, instead of copying the mod's own
+  `weapon2/3/4` fields through every method that handles equipment.

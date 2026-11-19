@@ -103,8 +103,13 @@ abstract public class KindOfWeapon extends EquipableItem {
 
 	@Override
 	public boolean isEquipped( Hero hero ) {
-		return hero != null && (hero.belongings.weapon() == this || hero.belongings.secondWep() == this);
+		return hero != null && (hero.belongings.weapon() == this || hero.belongings.secondWep() == this
+				|| hero.belongings.inExtraSlot( this )); //greedy, a Shiva bangle hand
 	}
+
+	//greedy, set while the player is being asked which hand a weapon goes in
+	private transient boolean slotAsked = false;
+	private transient boolean holdExtra = false;
 
 	private static boolean isSwiftEquipping = false;
 
@@ -136,8 +141,46 @@ abstract public class KindOfWeapon extends EquipableItem {
 			return false;
 		}
 
+		//greedy, with the Shiva bangle worn and a hand free the player picks where this weapon goes
+		if (hero.belongings.weapon != null && hero.belongings.freeExtraWeapon() >= 0 && !slotAsked){
+			GameScene.show(new WndOptions(new ItemSprite(this),
+					Messages.titleCase(name()),
+					Messages.get(KindOfWeapon.class, "hand_message"),
+					Messages.get(KindOfWeapon.class, "hand_main"),
+					Messages.get(KindOfWeapon.class, "hand_extra")){
+				@Override
+				protected void onSelect(int index) {
+					slotAsked = true;
+					holdExtra = index == 1;
+					try {
+						doEquip(Dungeon.hero);
+					} finally {
+						slotAsked = false;
+						holdExtra = false;
+					}
+					updateQuickslot();
+				}
+			});
+			return false;
+		}
+
+		if (holdExtra && hero.belongings.freeExtraWeapon() >= 0){
+			detachAll( hero.belongings.backpack );
+			hero.belongings.extraWeapons[hero.belongings.freeExtraWeapon()] = this;
+			cursedKnown = true;
+			if (cursed) {
+				equipCursed( hero );
+				GLog.n( Messages.get(KindOfWeapon.class, "equip_cursed") );
+			}
+			activate( hero );
+			Talent.onItemEquipped(hero, this);
+			updateQuickslot();
+			hero.spendAndNext( timeToEquip(hero) );
+			return true;
+		}
+
 		detachAll( hero.belongings.backpack );
-		
+
 		if (hero.belongings.weapon == null || hero.belongings.weapon.doUnequip( hero, true )) {
 			
 			hero.belongings.weapon = this;
@@ -225,6 +268,15 @@ abstract public class KindOfWeapon extends EquipableItem {
 
 	@Override
 	public boolean doUnequip( Hero hero, boolean collect, boolean single ) {
+		//greedy, a weapon held in one of the Shiva bangle's extra hands just leaves that hand
+		if (hero.belongings.inExtraSlot( this )){
+			if (super.doUnequip( hero, collect, single )){
+				hero.belongings.clearExtraSlot( this );
+				return true;
+			}
+			return false;
+		}
+
 		boolean second = hero.belongings.secondWep == this;
 
 		if (second){

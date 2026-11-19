@@ -97,6 +97,9 @@ public class Belongings implements Iterable<Item> {
 	//the mod has five helmet slots, the main one plus these
 	public static final int EXTRA_HELMETS = 4;
 	public com.shatteredpixel.shatteredpixeldungeon.items.helmets.Helmet[] extraHelmets = new com.shatteredpixel.shatteredpixeldungeon.items.helmets.Helmet[EXTRA_HELMETS];
+	//Greedy PD, the extra hands the Shiva bangle gives. Without the bangle worn these stay empty
+	public static final int EXTRA_WEAPONS = 3;
+	public KindOfWeapon[] extraWeapons = new KindOfWeapon[EXTRA_WEAPONS];
 	//the mod wears at most five rings and five artifacts. Shattered's misc slot holds either, so it counts toward the five
 	public static final int MAX_RINGS = 5;
 	public static final int MAX_ARTIFACTS = 5;
@@ -121,6 +124,19 @@ public class Belongings implements Iterable<Item> {
 	public int freeExtraArtifact() { return com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked() || artifactsWorn() >= MAX_ARTIFACTS ? -1 : freeIn(extraArtifacts); }
 	public int freeExtraRing()     { return com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked() || ringsWorn() >= MAX_RINGS ? -1 : freeIn(extraRings); }
 	public int freeExtraHelmet()   { return com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked() ? -1 : freeIn(extraHelmets); }
+	//greedy, only while the Shiva bangle is worn
+	public int freeExtraWeapon()   { return com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()
+			|| !com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.multiArmed(owner) ? -1 : freeIn(extraWeapons); }
+
+	//greedy, every weapon the hero swings, the main hand first. The Duelist's second weapon is not one of these
+	public ArrayList<KindOfWeapon> allWeapons(){
+		ArrayList<KindOfWeapon> result = new ArrayList<>();
+		if (weapon() != null) result.add(weapon());
+		for (KindOfWeapon w : extraWeapons){
+			if (w != null && (!lostInventory() || w.keptThroughLostInventory())) result.add(w);
+		}
+		return result;
+	}
 
 	//every helmet worn, main slot first, leaving out what the lost inventory debuff hides
 	public ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.helmets.Helmet> allHelmets(){
@@ -137,6 +153,7 @@ public class Belongings implements Iterable<Item> {
 		for (Object o : extraArmors)    if (o == item && item != null) return true;
 		for (Object o : extraArtifacts) if (o == item && item != null) return true;
 		for (Object o : extraRings)     if (o == item && item != null) return true;
+		for (Object o : extraWeapons)   if (o == item && item != null) return true;
 		return false;
 	}
 
@@ -147,6 +164,7 @@ public class Belongings implements Iterable<Item> {
 		for (int i = 0; i < extraArmors.length; i++)   if (item != null && extraArmors[i] == item)    { extraArmors[i] = null; found = true; }
 		for (int i = 0; i < extraArtifacts.length; i++) if (item != null && extraArtifacts[i] == item) { extraArtifacts[i] = null; found = true; }
 		for (int i = 0; i < extraRings.length; i++)     if (item != null && extraRings[i] == item)     { extraRings[i] = null; found = true; }
+		for (int i = 0; i < extraWeapons.length; i++)   if (item != null && extraWeapons[i] == item)   { extraWeapons[i] = null; found = true; }
 		return found;
 	}
 
@@ -175,6 +193,7 @@ public class Belongings implements Iterable<Item> {
 		for (Item i : extraArmors)    if (i != null) result.add(i);
 		for (Item i : extraArtifacts) if (i != null) result.add(i);
 		for (Item i : extraRings)     if (i != null) result.add(i);
+		for (Item i : extraWeapons)   if (i != null) result.add(i);
 		return result;
 	}
 
@@ -309,6 +328,7 @@ public class Belongings implements Iterable<Item> {
 		for (int i = 0; i < EXTRA_ARTIFACTS; i++) if (extraArtifacts[i] != null) bundle.put( "extra_artifact" + i, extraArtifacts[i] );
 		for (int i = 0; i < EXTRA_RINGS; i++)     if (extraRings[i] != null)     bundle.put( "extra_ring" + i, extraRings[i] );
 		for (int i = 0; i < EXTRA_HELMETS; i++)   if (extraHelmets[i] != null)   bundle.put( "extra_helmet" + i, extraHelmets[i] );
+		for (int i = 0; i < EXTRA_WEAPONS; i++)   if (extraWeapons[i] != null)   bundle.put( "extra_weapon" + i, extraWeapons[i] );
 	}
 
 	public static boolean bundleRestoring = false;
@@ -355,6 +375,10 @@ public class Belongings implements Iterable<Item> {
 			extraHelmets[i] = bundle.contains("extra_helmet" + i) ? (com.shatteredpixel.shatteredpixeldungeon.items.helmets.Helmet) bundle.get("extra_helmet" + i) : null;
 			if (extraHelmets[i] != null) extraHelmets[i].activate(owner);
 		}
+		for (int i = 0; i < EXTRA_WEAPONS; i++) {
+			extraWeapons[i] = bundle.contains("extra_weapon" + i) ? (KindOfWeapon) bundle.get("extra_weapon" + i) : null;
+			if (extraWeapons[i] != null) extraWeapons[i].activate(owner);
+		}
 
 		bundleRestoring = false;
 	}
@@ -370,6 +394,7 @@ public class Belongings implements Iterable<Item> {
 		extraArmors = new Armor[EXTRA_ARMORS];
 		extraArtifacts = new Artifact[EXTRA_ARTIFACTS];
 		extraRings = new Ring[EXTRA_RINGS];
+		extraWeapons = new KindOfWeapon[EXTRA_WEAPONS];
 		extraHelmets = new com.shatteredpixel.shatteredpixeldungeon.items.helmets.Helmet[EXTRA_HELMETS];
 	}
 	
@@ -611,6 +636,7 @@ public class Belongings implements Iterable<Item> {
 			for (Item i : extraArtifacts) list.add(i);
 			for (Item i : extraRings)     list.add(i);
 			for (Item i : extraHelmets)   list.add(i);
+			for (Item i : extraWeapons)   list.add(i);
 			return list.toArray(new Item[0]);
 		}
 		private int backpackIndex = equipped.length;

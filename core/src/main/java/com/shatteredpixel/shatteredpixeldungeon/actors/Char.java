@@ -807,6 +807,11 @@ public abstract class Char extends Actor {
 				Sample.INSTANCE.play(Assets.Sounds.MISS);
 			}
 
+			//greedy, the shiva bangle charges off every blow it turns aside
+			if (enemy.buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.MultiArmBlows.class) != null) {
+				enemy.buff(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.MultiArmBlows.class).onEvade();
+			}
+
 			//Matt Edition, a miss ends the Sin of Pride streak
 			if (Dungeon.hero != null && Dungeon.hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Pride.class) != null) {
 				Dungeon.hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Pride.class).onMissedAttack();

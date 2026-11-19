@@ -29,6 +29,37 @@ import sys, os, io, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
+def near(text, old):
+    """Where the file does hold the first line of a failed anchor, so the spec can be fixed in one
+    go instead of another grep. Anchors taken from rendered output (bold markers, trimmed tabs) and
+    anchors with a block missing in the middle are the two ways this fails."""
+    first = ''
+    for line in old.split('\n'):
+        if line.strip():
+            first = line
+            break
+    if not first: return ''
+    lines = text.split('\n')
+    exact = [i + 1 for i, l in enumerate(lines) if l == first]
+    if exact:
+        out = ['', 'that first line IS in the file at line ' + ', '.join(str(n) for n in exact[:5]) + '. The lines after it there:']
+        for n in exact[:2]:
+            out.append('  --- from line %d ---' % n)
+            for l in lines[n - 1:n + 7]: out.append('  ' + l)
+        return '\n'.join(out)
+    loose = [i + 1 for i, l in enumerate(lines) if l.strip() == first.strip()]
+    if loose:
+        return '\n\nthat first line is in the file with different leading space, at line ' + \
+            ', '.join(str(n) for n in loose[:5]) + '. Copy it from grep -n, not from rendered output'
+    bare = first.strip().replace('**', '').replace('`', '')
+    if bare:
+        loose = [i + 1 for i, l in enumerate(lines) if bare and bare in l.replace('**', '').replace('`', '')]
+        if loose:
+            return '\n\nthat line is in the file but not word for word, at line ' + \
+                ', '.join(str(n) for n in loose[:5]) + '. Check for markdown markers the output added or dropped'
+    return '\n\nno line of that anchor is in the file at all, check the path'
+
+
 def read(path):
     return io.open(path, encoding='utf-8', newline='').read()
 
@@ -90,7 +121,7 @@ def main():
             if c == 0:
                 # a block that differs only in trailing spaces, or in blank lines that hold spaces, still counts if it is unique
                 fixed = fuzzy_replace(t, o, n)
-                if fixed is None: raise SystemExit('%s edit %d: old text not found:\n%s' % (rel, i + 1, o[:300]))
+                if fixed is None: raise SystemExit('%s edit %d: old text not found:\n%s%s' % (rel, i + 1, o[:300], near(t, o)))
                 t = fixed
                 continue
             if c > 1 and not every: raise SystemExit('%s edit %d: old text appears %d times, add more lines or ++ all' % (rel, i + 1, c))

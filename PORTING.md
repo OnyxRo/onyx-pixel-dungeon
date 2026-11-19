@@ -1526,3 +1526,45 @@ Seventeen items. The mod's own mini potion line, a wheelchair, two weapons, and 
 - Text. All translated from `items_zh.properties`, spec at `build/greedy/strings4-items.txt`, written into `items/items.properties` under `###greedy`. The placeholder lines `port-item.py` had written were removed first with `build/greedy/restrings4.py`.
 - Still to port. The MultiWielding hero and six levels. `GooHard`, the mod's `Boss` base, `EnemyTome`, `MimicDocs`, `TestChest` and (for now) `ShivaBangle` stay out.
 
+## Greedy PD, batch 5, the Shiva bangle and multi wielding (2026-11-19, key `greedy`)
+What TASKS.md called "the MultiWielding hero" is not a hero at all. It is the mod's combat system,
+extra weapon hands on `Belongings` and an attack that swings every weapon the hero holds. In Greedy
+every hero dual wields from the start and the Shiva bangle adds two hands on top. Onyx chose to
+hang the whole thing on the bangle instead, so a run plays exactly as before until the bangle is
+found and worn.
+
+- The hands. This game already had Ryuse's PD extra equipment slots (`extraArmors`,
+  `extraHelmets`, `extraRings`, `extraArtifacts`, each with a `freeExtraX()` gated on
+  `ModsUnlock.locked()`). The three new weapon hands are `Belongings.extraWeapons`, added the same
+  way, so bundling, the lost inventory debuff, the equipped list, `clearExtraSlot`, the Equipment
+  Page and the `WndBag` equipped row all picked them up with one line each. The mod's own
+  `weapon2`, `weapon3` and `weapon4` fields were not copied. `freeExtraWeapon()` returns -1 unless
+  `ShivaBangle.multiArmed(hero)` is true, which only happens while the bangle is worn.
+- Swinging. `actors/hero/MultiWielding.java` is the mod's class, rewritten. One attack action
+  swings every weapon that can reach, the main hand at 75% damage and each other hand at 50%, and
+  the turn costs the average of the weapons' delay factors (`Hero.attackDelayBase`). A thrown
+  weapon or the bow keeps all its damage, as in the mod. `multiWielding.active()` is false with one
+  weapon held, which is every run without the bangle, so `Hero.onAttackComplete` takes the normal
+  path. The mod's four weapon groups, its `weaponProc` multiplier and its two handed rules were
+  dropped, nothing in the mod ever sets `MeleeWeapon.twoHanded` to true so that branch was dead.
+- The bangle. `items/artifacts/ShivaBangle.java`, an artifact that levels to 5 off the blows it
+  takes and gives. Its OUTFIT action opens a window with one button per hand (the mod wrote its two
+  hands out twice, this does however many `Belongings.EXTRA_WEAPONS` says). Its BERSERK stance
+  counts the hero's blows as bare handed even with a weapon in hand, and can be pushed twice more
+  for a charge cost. Bare handed it adds evasion, damage and attack speed, and it charges when the
+  hero lands a blow or dodges one. In the artifact loot table at weight 1. It uses Shattered's
+  gauntlets sprite, which is what the mod used for it too.
+- Equipping. `KindOfWeapon.doEquip` asks main hand or extra hand when the main hand is full and
+  a bangle hand is free, the same `WndOptions` pattern Ryuse's armor uses. Taking the bangle off
+  empties every hand back into the pack or onto the floor.
+- Five hooks in Shattered's own code, all behind `buff(MultiArmBlows.class) != null`, which
+  cannot be true while the game is locked. Evasion and attack delay in `Hero`, the bangle's own
+  experience and its bare handed damage in `Hero.attackProc`, and the charge it takes from a dodge
+  in `Char`.
+- Text. The mod's bangle strings are all Chinese, translated into `items/items.properties`
+  under `###greedy`, spec at `build/greedy/edit5-strings.txt`. The berserker stance's three
+  descriptions and the hands window came across with them.
+- Still to port. Greedy's six hard boss arenas in `custom/ch/boss`, about 10,300 lines (hard
+  Goo, hard Tengu, hard DM-300, hard DK, the new DK and the real Yog with its fists), which need
+  the mod's own `Boss` base. `GooHard`, `EnemyTome`, `MimicDocs` and `TestChest` stay out.
+

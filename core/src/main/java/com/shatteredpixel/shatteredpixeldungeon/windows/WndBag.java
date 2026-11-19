@@ -292,6 +292,9 @@ public class WndBag extends WndTabbed {
 			if (stuff.freeExtraArtifact() >= 0) { placeItem( new Placeholder( ItemSpriteSheet.ARTIFACT_HOLDER ) ); equipped++; }
 			for (Ring r : stuff.extraRings) if (r != null) { placeItem(r); equipped++; }
 			if (stuff.freeExtraRing() >= 0) { placeItem( new Placeholder( ItemSpriteSheet.RING_HOLDER ) ); equipped++; }
+			//greedy, the hands the shiva bangle grows
+			for (com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon w : stuff.extraWeapons) if (w != null) { placeItem(w); equipped++; }
+			if (stuff.freeExtraWeapon() >= 0) { placeItem( new Placeholder( ItemSpriteSheet.WEAPON_HOLDER ) ); equipped++; }
 		}
 
 		//the container itself if it's not the root backpack
