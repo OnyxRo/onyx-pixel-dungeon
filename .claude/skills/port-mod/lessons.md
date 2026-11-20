@@ -599,3 +599,23 @@ so an anchor copied out of it fails with "old text not found" on a line you can 
 for an anchor that skips a block in the middle, Shattered's own code often has one where the mod
 has none. `scripts/edit.py` now says which it was, so read its hint instead of grepping again. Take
 anchors from `grep -n` and check whitespace with `cat -A` when tabs are in play.
+
+## A buff the mod never reads (2026-11-19, Greedy PD batch 5)
+
+Mods ship buffs whose effect lives only in the description. They are declared, given an icon, handed
+out all over a fight with `Buff.affect`, and nothing anywhere asks whether they are on. Greedy had
+five at once: `IgnoreArmor`, `ZeroAttack`, `PositiveBuffProhibition`, `ThornsShield` and the king's
+amulet buff `DamageCheater`. Grepping the name finds hits in half a dozen files, so they look wired
+up. Every hit was the buff being handed out.
+
+Run `python -I scripts/mod-unused.py <key> [Class ...]` on a batch's helper classes before porting
+them. It calls a class inert when every mention outside its own file is an import, a
+`Buff.affect`/`prolong`/`append`, or a `Buff.detach`.
+
+When one turns up, decide and write the decision into the file's header comment. Either wire it so
+it does what the description says, or leave it out. Shipping it as written means shipping a lie on
+the buff bar. Where the wearer is one of your own ported classes, do it there (an
+`attackIgnoresArmor` override, a check in the boss's own `damage`), with no change to Shattered.
+Only reach into Shattered's own code when there is nowhere else, and then it is one line behind
+`ModsUnlock.locked()`, the way `ZeroAttack.apply` sits in `Char.attack` and
+`PositiveBuffProhibition.blocks` in `Buff.attachTo`.

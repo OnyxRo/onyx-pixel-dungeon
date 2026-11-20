@@ -555,6 +555,7 @@ public abstract class Char extends Actor {
 				}
 			}
 
+			dmg = com.shatteredpixel.shatteredpixeldungeon.custom.buffs.ZeroAttack.apply(this, dmg); //greedy
 			dmg = dmg*dmgMulti;
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.mechanics.Cycles.damage( this );
 
@@ -1135,6 +1136,8 @@ public abstract class Char extends Actor {
 		if (dmg >= 0) dmg = com.shatteredpixel.shatteredpixeldungeon.TooCruel.incomingDamage(this, dmg, src); //toocruel
 		if (dmg < 0) return;
 		com.shatteredpixel.shatteredpixeldungeon.TormentPD.onDamage(this, dmg, src); //torment, electroshock
+		dmg = com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKItem.cheatDamage(this, dmg); //greedy, the king's amulet
+		if (dmg < 0) return;
 
 		if (!(src instanceof LifeLink || src instanceof Hunger) && buff(LifeLink.class) != null){
 			HashSet<LifeLink> links = buffs(LifeLink.class);

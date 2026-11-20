@@ -1022,6 +1022,16 @@ public class ModRoster {
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.TenguHard.class, 0, 10, 10 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.DM300Hard.class, 0, 15, 15 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.DwarfKingHard.class, 0, 20, 20 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.NewHardDK.class, 0, 20, 20 );
+		//the second floor 20 king's court, which only he ever puts on the floor (weight 0)
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.HDKStatue.class, 0, 20, 20 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.HDKGhoul.class, 0, 20, 20 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.SpeedyMonk.class, 0, 20, 20 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.EvasiveMonk.class, 0, 20, 20 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.TankMonk.class, 0, 20, 20 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.CurseWarlock.class, 0, 20, 20 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.DPSWarlock.class, 0, 20, 20 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.HealingWarlock.class, 0, 20, 20 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.CrystalMimicForChallenge.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.GoldenMimicForChallenge.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.MimicForChallenge.class, 1, 1, 99 );

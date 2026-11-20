@@ -1724,3 +1724,66 @@ The mod's hard Dwarf King and the throne room he is fought in. 1,576 lines in `c
   floor 20", which is what makes `BossArenaTest` fight him.
 - `HDKBuff`, `HDKItem` and `HDKSummon` were in this batch's list but belong to `NewHardDK`, the
   mod's second floor 20 fight, and will not compile without it. They move to batch 5.
+
+## Greedy PD, batch 10, the hard boss arenas, batch 5 of them (2026-11-19, key `greedy`)
+
+The mod's second floor 20 fight, the one it wrote after the throne room and kept alongside it.
+`NewHardDK`, `NewHDKLevel` and the three helpers only that fight uses, `HDKBuff`, `HDKItem` and
+`HDKSummon`. About 2,180 lines. Base commit 6d6290cb.
+
+- `NewHDKLevel` is a hand drawn map, 17 cells across and 51 down, read out of a code table. The
+  hero walks in at the bottom, the door shuts behind them, and the hall above holds six summoning
+  wells, four statue corners and two throne cells. The dwarf shop and the way out sit behind four
+  locked doors at the top, opened with the iron keys the king drops.
+- `NewHardDK` has 250 health and four phases, mending to full between them. Phase one is a shield
+  that mends itself every turn and nothing touches, held up by four statues in the corners, so the
+  only way through it is to pull the last statue down. Phase two swallows whatever hit him twice in
+  a row, melee or magic, and hauls a servant across the hall onto the hero whenever he is hurt.
+  Phase three raises four cursed statues on countdowns, each halving the damage he takes while it
+  stands, and a countdown that runs out kills the hero outright. Phase four sacrifices his whole
+  court every so often, healing himself and throwing a longer volley of curses for every servant he
+  burns. His third sacrifice puts a 20 turn death counter on him, and that is what finally kills
+  him.
+- `HDKSummon` is the court. One ghoul, three monks (swift, evasive, armoured) and three warlocks
+  (cursing, ruinous, mending), plus the statues. The monks and warlocks are Shattered's own with
+  reworked numbers and tinted sprites, so no new art was needed.
+- `HDKItem` is the pickaxe that shatters statues and the king's amulet, both left lying in the hall.
+- Registered as the game mode `greedy_new_hard_dk` in the group `GreedyHardBosses.FLOOR_20`, the
+  same group as the throne room fight, so picking one in the Game modes window switches the other
+  off and the window stays a plain list of checkboxes. `GreedyHardBosses.builds(20)` is now
+  `hardDk() || newHardDk()` and `level(20)` hands back whichever of the two is on.
+- Four buffs the mod wrote and never read. `IgnoreArmor`, `ZeroAttack`, `PositiveBuffProhibition`
+  and `ThornsShield` were all shown on the buff bar and nothing anywhere asked them anything, so
+  they did nothing at all. They do what their descriptions say now. `IgnoreArmor` is asked in each
+  servant's `attackIgnoresArmor` and `ThornsShield` in the king's own `damage` and `defenseProc`,
+  which needed no change to Shattered. `ZeroAttack` is one line in `Char.attack` and
+  `PositiveBuffProhibition` one line in `Buff.attachTo`, both behind `ModsUnlock.locked()`.
+- The amulet's `DamageCheater` was the same story, the rule that swallows a heavy blow and throws it
+  back at everything nearby was written and never called. `Char.damage` asks `HDKItem.cheatDamage`
+  now, behind the same gate.
+- Changes from the mod. The four statue cells were handed out as the level's own array and the king
+  shuffled it in place, so one fight scrambled the hall for the rest of the run. A copy goes out
+  now. Every cell he works out from the hall's own wells falls back to a cell beside him when he is
+  somewhere else, so the sandbox and `arena.sh` work. The ballistica step past the hero is checked
+  against the path length, and neighbour cells are bounds tested. Drawing is guarded all through for
+  the headless tests. Three kills named `NewHardDK.class` as their source and one named the summon's
+  class, so a death to them read wrong on the rankings screen. All of them name the king now. The
+  mending warlock compared a wounded ally against its own health instead of that ally's, so it would
+  mend a full monk and skip a hurt one. The mod's level had no music, it plays the city boss track
+  while sealed, the finale while the king is bleeding, and the ordinary city tracks otherwise. The
+  shop only spawns if the Imp quest earned it, as on Shattered's own city boss floor.
+- `SkeletonKey` is an artifact in this base, so the king calls `Dungeon.level.unseal()` in `die()`
+  and the level opens the door he came through. The way out stays behind four locked doors that the
+  four iron keys he drops open, and those keys are cut for the floor he actually died on now instead
+  of always for floor 20, so they work in the sandbox too.
+- `RepeatedCallback`, the mod's little render thread timer, came over with it. It hung itself off
+  `Dungeon.hero.sprite.parent` with no check, which is null in a headless run. Its callbacks do real
+  things, healing and curses and bolts, so when there is nowhere to draw they are simply run at once
+  and the game state ends up the same.
+- Registered in `ModRoster` at weight 0, depths 20 to 20, the king and his nine court classes, so
+  the bestiary, the sandbox and the tests reach them and nothing spawns them in a run.
+  `SpecialFloors` has "Hard Dwarf King boss arena, long hall, floor 20", which is what makes
+  `BossArenaTest` fight him. The throne room entry was renamed to "throne room" to match, since
+  floor 20 now has two arenas.
+- Left for batch 6, the last one. `YogReal`, `YogRealFist` and `YogRealLevel`, the floor 25 arena,
+  about 2,150 lines.

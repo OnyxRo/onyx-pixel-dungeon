@@ -21,6 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardDKLevel;
 import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardDM300Level;
 import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardGooLevel;
 import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardTenguLevel;
+import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.NewHDKLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 
 public class GreedyHardBosses {
@@ -45,11 +46,16 @@ public class GreedyHardBosses {
 	//bombs and into fresh bodies, and spends his whole second phase untouchable behind a shield
 	public static final String HARD_DK = "greedy_hard_dk";
 
+	//floor 20 again, the other Dwarf King the mod wrote. A long hall with four phases, each one
+	//hiding him behind something different, and a court he keeps feeding back to himself
+	public static final String NEW_HARD_DK = "greedy_new_hard_dk";
+
 	public static void register(){
 		GameModes.register(HARD_GOO, MOD, 1, null);
 		GameModes.register(HARD_TENGU, MOD, 1, null);
 		GameModes.register(HARD_DM300, MOD, 1, null);
 		GameModes.register(HARD_DK, MOD, 1, FLOOR_20);
+		GameModes.register(NEW_HARD_DK, MOD, 1, FLOOR_20);
 		//the last batch adds floor 25 here
 	}
 
@@ -69,6 +75,10 @@ public class GreedyHardBosses {
 		return GameModes.on(HARD_DK);
 	}
 
+	public static boolean newHardDk(){
+		return GameModes.on(NEW_HARD_DK);
+	}
+
 	/** Whether this floor is one of Greedy's hard arenas instead of its usual boss floor. */
 	public static boolean builds( int depth ){
 		//a locked copy of the game has no mod content at all, and the mode cannot be picked either
@@ -76,7 +86,7 @@ public class GreedyHardBosses {
 		if (depth == 5) return hardGoo();
 		if (depth == 10) return hardTengu();
 		if (depth == 15) return hardDm300();
-		if (depth == 20) return hardDk();
+		if (depth == 20) return hardDk() || newHardDk();
 		return false;
 	}
 
@@ -84,7 +94,8 @@ public class GreedyHardBosses {
 		if (depth == 5) return new HardGooLevel();
 		if (depth == 10) return new HardTenguLevel();
 		if (depth == 15) return new HardDM300Level();
-		if (depth == 20) return new HardDKLevel();
+		//floor 20 holds whichever of the two kings is switched on, never both
+		if (depth == 20) return newHardDk() ? new NewHDKLevel() : new HardDKLevel();
 		return null;
 	}
 
@@ -93,6 +104,7 @@ public class GreedyHardBosses {
 		return level instanceof HardGooLevel
 				|| level instanceof HardTenguLevel
 				|| level instanceof HardDM300Level
-				|| level instanceof HardDKLevel;
+				|| level instanceof HardDKLevel
+				|| level instanceof NewHDKLevel;
 	}
 }

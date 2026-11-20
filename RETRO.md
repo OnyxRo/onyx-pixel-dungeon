@@ -605,3 +605,24 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
   without a new window.
 - `scripts/arena.sh` saved an empty picture both runs again, the known hidden window noise.
   `BossArenaTest` and the arena log having no exception were what the batch was checked on.
+
+## 2026-11-19, Greedy hard boss arenas, batch 5 (the second hard Dwarf King, floor 20)
+
+- Cost time. Four of the mod's buffs (`IgnoreArmor`, `ZeroAttack`, `PositiveBuffProhibition`,
+  `ThornsShield`) and the king's amulet buff were written in full, applied all over the fight, and
+  never read by anything. A plain grep for each name finds them everywhere, so they look wired up.
+  It took a second pass to notice that every single hit was a `Buff.affect` handing the buff out.
+  Ported as written they would have been five descriptions that lie.
+- The change. `scripts/mod-unused.py <key> [Class ...]` now reports exactly that. A class counts as
+  inert when every mention of it outside its own file is an import, a `Buff.affect`/`prolong`/
+  `append` or a `Buff.detach`. On Greedy it names the four straight away. Run it on a batch's
+  helper classes before porting them.
+- `Flare.color(int)` returns void and only `color(int, boolean)` returns the Flare, so a helper
+  written as `flare(ch, new Flare(5, 32).color(c), t)` does not compile. Colour the flare after
+  `show`. It is in the batch 6 handoff.
+- The group trick from batch 4 worked. Two toggles, one `FLOOR_20` group, no new window, and the
+  two kings cannot both be on. `builds(20)` became `hardDk() || newHardDk()` and `level(20)` a
+  ternary, five lines in all.
+- The static array sweep paid off again. The level handed out its four statue cells as its own
+  array and the king shuffled it in place, which scrambled the hall for the rest of the run. One
+  `clone()`.

@@ -80,7 +80,12 @@ public class Buff extends Actor {
 		if (target.isImmune( getClass() )) {
 			return false;
 		}
-		
+
+		//greedy, nothing good sticks while the hard Dwarf King's prohibition is on
+		if (com.shatteredpixel.shatteredpixeldungeon.custom.buffs.PositiveBuffProhibition.blocks(target, this)) {
+			return false;
+		}
+
 		this.target = target;
 
 		if (target.add( this )){
