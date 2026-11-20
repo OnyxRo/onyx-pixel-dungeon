@@ -8,8 +8,7 @@
  * world the way other mods' boss floors are (see WorldShuffle.modBossVariants). Greedy has no world
  * of its own here. WorldShuffle.modLogo and modNameOf name the mod from the level instead.
  *
- * Floors 5, 10, 15 and 20 are done. The batch still to come adds one line to register() and a branch
- * to level() for floor 25, YogReal and YogRealLevel.
+ * All five floors are done, 5, 10, 15, 20 and 25.
  *
  * Floor 20 has two arenas, because the mod wrote the Dwarf King fight twice and kept both. They share
  * the group FLOOR_20, so picking one in the Game modes window switches the other off and the window
@@ -22,6 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardDM300Level;
 import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardGooLevel;
 import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardTenguLevel;
 import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.NewHDKLevel;
+import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogRealLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 
 public class GreedyHardBosses {
@@ -50,13 +50,18 @@ public class GreedyHardBosses {
 	//hiding him behind something different, and a court he keeps feeding back to himself
 	public static final String NEW_HARD_DK = "greedy_new_hard_dk";
 
+	//floor 25, the eye of Yog holds a four armed hall, cannot be touched while a fist of its own is
+	//still standing, sweeps the whole floor with rolling beams and tears the statues down for bodies
+	public static final String HARD_YOG = "greedy_hard_yog";
+
 	public static void register(){
 		GameModes.register(HARD_GOO, MOD, 1, null);
 		GameModes.register(HARD_TENGU, MOD, 1, null);
 		GameModes.register(HARD_DM300, MOD, 1, null);
 		GameModes.register(HARD_DK, MOD, 1, FLOOR_20);
 		GameModes.register(NEW_HARD_DK, MOD, 1, FLOOR_20);
-		//the last batch adds floor 25 here
+		//floor 25 holds one fight, so it needs no group
+		GameModes.register(HARD_YOG, MOD, 1, null);
 	}
 
 	public static boolean hardGoo(){
@@ -79,6 +84,10 @@ public class GreedyHardBosses {
 		return GameModes.on(NEW_HARD_DK);
 	}
 
+	public static boolean hardYog(){
+		return GameModes.on(HARD_YOG);
+	}
+
 	/** Whether this floor is one of Greedy's hard arenas instead of its usual boss floor. */
 	public static boolean builds( int depth ){
 		//a locked copy of the game has no mod content at all, and the mode cannot be picked either
@@ -87,6 +96,9 @@ public class GreedyHardBosses {
 		if (depth == 10) return hardTengu();
 		if (depth == 15) return hardDm300();
 		if (depth == 20) return hardDk() || newHardDk();
+		//floor 25 is the floor whose boss opens the mods in a copy from GitHub. The gate above
+		//already keeps this out of a locked copy, so that unlock always happens on Shattered's Yog
+		if (depth == 25) return hardYog();
 		return false;
 	}
 
@@ -96,6 +108,7 @@ public class GreedyHardBosses {
 		if (depth == 15) return new HardDM300Level();
 		//floor 20 holds whichever of the two kings is switched on, never both
 		if (depth == 20) return newHardDk() ? new NewHDKLevel() : new HardDKLevel();
+		if (depth == 25) return new YogRealLevel();
 		return null;
 	}
 
@@ -105,6 +118,7 @@ public class GreedyHardBosses {
 				|| level instanceof HardTenguLevel
 				|| level instanceof HardDM300Level
 				|| level instanceof HardDKLevel
-				|| level instanceof NewHDKLevel;
+				|| level instanceof NewHDKLevel
+				|| level instanceof YogRealLevel;
 	}
 }

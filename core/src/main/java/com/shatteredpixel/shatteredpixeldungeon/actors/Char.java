@@ -500,6 +500,7 @@ public abstract class Char extends Actor {
 			dr = modifyEnemyArmor(enemy, dr);
 			if (attackIgnoresArmor(enemy)) dr = 0;
 			if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.reactionShot(this)) dr = 0; //scorched, the Trailblazer
+			dr = com.shatteredpixel.shatteredpixeldungeon.custom.buffs.ZeroDefense.apply(enemy, dr); //greedy
 			
 			if (this instanceof Hero){
 				Hero h = (Hero)this;

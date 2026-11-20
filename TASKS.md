@@ -231,7 +231,7 @@ Leftovers of mods already in
 - [x] Port Arknights PD's Sarkaz centurion, the floor 5 boss (key `arknights`). See the item above in the Arknights section.
 - [x] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.
 - Blocked, out of the queue. Minecraft PD's retexture (key `minecraft`), the last piece of the 19 tiny mods task. Its tiles, items and UI art are copied straight from Mojang's Minecraft textures, which the mod's GPL license cannot cover, so none of it can ship here. The whole set has to be redrawn from scratch before there is anything to port. Checked 2026-11-13, confirmed and moved out of the queue 2026-11-19.
-- [ ] Greedy PD leftovers (key `greedy`). Its hard boss arenas. Batch 1 (the `Boss` base, hard Goo and its arena, and the Game modes toggle `GreedyHardBosses`), batch 2 (hard Tengu, its beam counter and its arena) and batch 3 (hard DM-300, its spell turrets and its arena) all landed 2026-11-19. Batch 4 (the hard Dwarf King and his throne room) and batch 5 (the mod's second floor 20 fight, NewHardDK and NewHDKLevel with the HDKBuff, HDKItem and HDKSummon helpers) both landed 2026-11-19. Left, the floor 25 arena (YogReal with YogRealFist and YogRealLevel), one batch. The Shiva bangle and multi wielding are in as of 2026-11-19. See the Greedy items at the end of this file.
+- [x] Greedy PD leftovers (key `greedy`). Its hard boss arenas. Batch 1 (the `Boss` base, hard Goo and its arena, and the Game modes toggle `GreedyHardBosses`), batch 2 (hard Tengu, its beam counter and its arena) and batch 3 (hard DM-300, its spell turrets and its arena) all landed 2026-11-19. Batch 4 (the hard Dwarf King and his throne room) and batch 5 (the mod's second floor 20 fight, NewHardDK and NewHDKLevel with the HDKBuff, HDKItem and HDKSummon helpers) both landed 2026-11-19. Left, the floor 25 arena (YogReal with YogRealFist and YogRealLevel), one batch. Batch 6, the last one (the floor 25 arena, YogReal, YogRealFist and YogRealLevel), landed 2026-11-19 and finishes the mod. The Shiva bangle and multi wielding are in as of 2026-11-19. See the Greedy items at the end of this file.
 - [ ] Fellow PD leftovers (key `fellow`). About 35 items, its two hero classes and its challenge.
 - [ ] Lustrous PD leftovers (key `lustrous`). Its six trap levels and its four reworked heroes.
 - [ ] Hollow Dungeon leftovers (key `hollow`). Its six worlds, the Geo currency and the map quest.
@@ -315,12 +315,12 @@ No license on GitHub. Onyx said on 2026-11-15 to include them if the queue goes 
 
 Cannot be ported. Source deleted from GitHub (Sprouted PD, Rivals PD, the older Touhou PD, Carbonized PD) or never published (Loot Dungeon Shattered, Plugin, Origins, Statistics, Frog, Raid, Embers, Whisky, Final, both Yoruitaru Touhou mods).
 
-- [ ] Port Greedy PD (key `greedy`, 43 monsters, 55 items, 1 hero, 6 levels). Batched.
+- [x] Port Greedy PD (key `greedy`, 43 monsters, 55 items, 1 hero, 6 levels). Batched. Finished 2026-11-19.
   - [x] Batch 1, the first 15 monsters (2026-11-16). 18 roster entries, see PORTING.md. GooHard and the mod's Boss base are skipped.
   - [x] Batch 2, the sewer and prison monsters (2026-11-17). 12 roster entries, see PORTING.md.
   - [x] Batch 3, the hall monsters and the mimic pieces (2026-11-18). 5 roster entries, 2 items, see PORTING.md. EnemyTome and MimicDocs are skipped.
   - [x] Add greedy to `scripts/mod-spawns.py` once its monsters are all in (2026-11-18)
   - [x] Batch 4, its potions and other items (2026-11-18). 17 items, see PORTING.md. TestChest and ShivaBangle are skipped.
   - [x] Batch 5, the Shiva bangle and multi wielding (2026-11-19). Not a hero, see PORTING.md. Three extra weapon hands, the bangle that opens them and its berserker stance
-  - [ ] Batch 6, its six hard boss arenas in `custom/ch/boss` (hard Goo, hard Tengu, hard DM-300, hard DK, the new DK, the real Yog and its fists), about 10,300 lines. They need the mod's own `Boss` base
+  - [x] Batch 6, its six hard boss arenas in `custom/ch/boss` (hard Goo, hard Tengu, hard DM-300, hard DK, the new DK, the awakened Yog and its fists), about 10,300 lines, done over six batches of their own and finished 2026-11-19. They are picked one at a time in the Game modes window, see `GreedyHardBosses`
 - [ ] Try the Shiva bangle. In the sandbox item list give yourself a shiva bangle and wear it, then OUTFIT it and put a weapon in each of the three new hands. Attack something and watch every weapon swing. Try BERSERK with your hands empty, and press it again when it has charge. Tell Claude whether four weapons at once is too strong

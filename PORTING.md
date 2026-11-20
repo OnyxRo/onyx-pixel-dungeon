@@ -1787,3 +1787,60 @@ The mod's second floor 20 fight, the one it wrote after the throne room and kept
   floor 20 now has two arenas.
 - Left for batch 6, the last one. `YogReal`, `YogRealFist` and `YogRealLevel`, the floor 25 arena,
   about 2,150 lines.
+
+## Greedy PD, batch 11, the hard boss arenas, batch 6 of them, the last (2026-11-19, key `greedy`)
+
+The floor 25 arena, which finishes Greedy PD. `YogReal`, `YogRealFist` and `YogRealLevel`, about
+2,150 lines, plus `ScanningBeam`, the sweeping beam effect the fight needs. Base commit d90f156e.
+
+- `YogRealLevel` is a hand drawn map, 41 by 41, read out of a code table. Four arms of water and
+  bone reach out from the eye in the middle, with eight space wells that throw the hero across the
+  hall and four locked chests in the corners holding a broken seal, a mage's staff, a cloak of
+  shadows and a spirit bow.
+- `YogReal` has 1600 health and five phases of 400 each. It cannot be hurt at all before it opens
+  its eye, or while one of its own fists is still standing. Each broken phase throws out one more
+  fist than the last, drawn from Shattered's six, and a fist beside the eye is untouchable and hits
+  far harder, so the fight is about dragging them off it. Between phases it rolls a wall of death
+  rays across the hall, spins a turning beam out of itself, or fires a tracking ray three turns
+  running, and it keeps larvae and ripper demons coming from the four pedestals. It tears the
+  statues around the hall down for fresh bodies as it goes. In the last phase every blow the hero
+  lands is capped at 25 damage and it summons almost every turn.
+- `YogRealFist` is the six fists, burning, soiled, rotting, rusted, bright and dark. They are the
+  mod's own rewrite of Shattered's fists on Shattered's own fist sheet, so no new art was needed.
+- `ScanningBeam` is the sweeping beam, which had not come over with the other visual effects.
+- Registered as the game mode `greedy_hard_yog`, with no group since floor 25 holds one fight.
+  `GreedyHardBosses.builds(25)`, `level(25)` and `isArena` all know it. `Dungeon.java` and
+  `WorldShuffle.java` needed no change, both reach it through `GreedyHardBosses`.
+- Floor 25 and the win. `builds` already returns false while `ModsUnlock.locked()` is true, so a
+  copy from GitHub never builds this floor and its unlock always comes from Shattered's own Yog.
+  `YogReal.die()` now does everything Shattered's `YogDzewa.die()` does, so a win still counts.
+  `GameScene.bossSlain()` for the badge and the banner, the boss challenge badge, `bossScores[4]`
+  for the rankings score, `Badges.validateTakingTheMick`, `ModsUnlock.unlock()` (a no-op here, it
+  is only reachable unlocked) and `Dungeon.level.unseal()`, which opens the way down to floor 26.
+  The mod's level never handled the Amulet, so a hero carrying it back up from floor 26 would have
+  walked past the ascension offer and the run could never have been won. `YogRealLevel` makes the
+  same offer Shattered's own halls boss floor makes.
+- Changes from the mod. The portal wells were built impassable, so the hero could never step on one
+  and none of the three portal maps ever fired. They are walkable now, and only mobs keep off them.
+  Its three summon tables were static arrays the fight counted down in place, so a second run of the
+  fight in one session started with them spent. They are copied. The chance to raise something from
+  a broken statue was worked out with integer division, so it came out as never or always. Six
+  kills named a class instead of the monster (the three beams and the two blinking fists named
+  their own class, the knockback named `YogReal.class`), which read wrong on the rankings screen,
+  so each one passes the eye or the fist itself. `ScanningBeam` kept its collision handler in one
+  static field, so two beams in the air at once both reported to whichever started last, and it is
+  an instance field now. The blink search for the bright and dark fists could not fail safely on a
+  small floor, so it gives up after a while. The cell the eye sits on was a fixed number, which is
+  nowhere on an ordinary floor, so `YogRealLevel.center()` looks it up and everything that depends
+  on it is range checked, which is what lets the sandbox and `arena.sh` place the fight anywhere.
+  Drawing is guarded all through for the headless tests. The mod's level had no music, it plays the
+  halls boss track while sealed, the finale while the eye is bleeding, and fades into the finale
+  theme once the eye falls, the same as Shattered's own halls boss floor.
+- `ZeroDefense` was the fifth buff the mod wrote, handed out and never read. It does what its
+  description says now, one line in `Char.attack` behind `ModsUnlock.locked()`, the same shape
+  `ZeroAttack` took in batch 5.
+- Registered in `ModRoster` at weight 0, depths 25 to 25, the eye, its larva, its three reskinned
+  demons and the six fists. `SpecialFloors` has "Hard Yog boss arena, floor 25", which is what
+  makes `BossArenaTest` fight it.
+- Greedy PD is finished. What stayed out of the mod as a whole is in `build/greedy/handoff-bosses.md`
+  and in docs/game-notes.md.

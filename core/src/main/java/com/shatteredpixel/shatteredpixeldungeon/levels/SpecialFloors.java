@@ -63,6 +63,7 @@ public class SpecialFloors {
 		add( "Greedy PD", "Hard DM-300 boss arena, floor 15", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardDM300Level::new );
 		add( "Greedy PD", "Hard Dwarf King boss arena, throne room, floor 20", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardDKLevel::new );
 		add( "Greedy PD", "Hard Dwarf King boss arena, long hall, floor 20", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.NewHDKLevel::new );
+		add( "Greedy PD", "Hard Yog boss arena, floor 25", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogRealLevel::new );
 
 		add( "Ryuse's PD", "Eye of Wisdom, the eye shaped chasm", EyeOfWisdomLevel::new );
 		add( "Re-Remixed Dungeon", "Town, the starting hub", TownLevel::new );

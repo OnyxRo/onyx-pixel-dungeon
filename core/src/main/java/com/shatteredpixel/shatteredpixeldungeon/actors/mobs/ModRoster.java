@@ -1032,6 +1032,18 @@ public class ModRoster {
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.CurseWarlock.class, 0, 20, 20 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.DPSWarlock.class, 0, 20, 20 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HDKSummon.HealingWarlock.class, 0, 20, 20 );
+		//floor 25, the eye and the six fists it throws out, with the bodies it raises from the statues
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogReal.class, 0, 25, 25 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogReal.Larva.class, 0, 25, 25 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogReal.YogRealRipper.class, 0, 25, 25 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogReal.YogRealScorpio.class, 0, 25, 25 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogReal.YogRealSuccubus.class, 0, 25, 25 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogRealFist.BurningFist.class, 0, 25, 25 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogRealFist.SoiledFist.class, 0, 25, 25 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogRealFist.RottingFist.class, 0, 25, 25 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogRealFist.RustedFist.class, 0, 25, 25 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogRealFist.BrightFist.class, 0, 25, 25 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogRealFist.DarkFist.class, 0, 25, 25 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.CrystalMimicForChallenge.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.GoldenMimicForChallenge.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.MimicForChallenge.class, 1, 1, 99 );
