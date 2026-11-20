@@ -52,6 +52,8 @@ RENAMES = [
     ('Moonshine precise aim setting, our Ballistica has no such argument', r',\s*SPDSettings\.preciseAim\(\)', ''),
     ('Moonshine engine helpers live in our utils', r'\bcom\.watabou\.utils\.(GameArrays|Storeable)\b', r'com.shatteredpixel.shatteredpixeldungeon.utils.\1'),
         ('food mods, our Food has no effect(Hero) to override', r'\n[ \t]*@Override[ \t]*\r?\n([ \t]*(?:public|protected) void effect\(\s*Hero )', r'\n\1'),
+    ('SkeletonKey moved to artifacts', r'\bitems\.keys\.SkeletonKey\b', 'items.artifacts.SkeletonKey'),
+    ('TargetedCell has no public constructor', r'new TargetedCell\(', 'TargetedCell.colored('),
 ('mod package name is not ours', r'com\.(?!shatteredpixel\.shatteredpixeldungeon|badlogic|watabou)\w+\.\w+\.(?=' + OWN_AREAS + r')', PKG + '.'),
     # Shattered before 0.8 kept every asset name flat in Assets
     ('old flat sound names moved to Assets.Sounds', r'\bAssets\.SND_(\w+)', r'Assets.Sounds.\1'),

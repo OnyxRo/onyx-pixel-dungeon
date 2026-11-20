@@ -568,3 +568,20 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
   that assumed the arena map (`Dungeon.level` casts in `act`, `damage` and `canUseAbility`, and two
   unbounded `solid[]` reads), which is the same shape batch 1 hit. The handoff now says to copy
   `TenguHard`'s `levelState()` helper rather than rediscover it per boss.
+
+
+## 2026-11-19, Greedy hard boss arenas, batch 3 (the hard DM-300, floor 15)
+
+- What cost time. Two API differences between the mod's base and ours, caught one compile at a
+  time. `SkeletonKey` moved from `items.keys` to `items.artifacts` and is an artifact now, so the
+  mod's "boss drops a key, level watches drop() for it" unseal never fires, and `TargetedCell` lost
+  its public constructor in favour of `TargetedCell.colored`. Both are now rename rows, so the next
+  copier run fixes them before javac ever sees them.
+- The unseal half is not a rename. The handoff for batch 4 says plainly that the boss has to call
+  `Dungeon.level.unseal()` itself and the level has to open its own `LOCKED_EXIT`, with DM-300 as
+  the worked example. Every remaining Greedy arena has the same shape.
+- What went right. The headless guards and the "does this assume the arena" sweep both came
+  straight off batch 2's handoff and cost almost nothing this time. `scripts/arena.sh` saved an
+  empty picture twice because the game window was hidden, which the known noise note already
+  covers. The run was checked from `BossArenaTest` and from the arena log having no exception
+  instead, and that was enough.

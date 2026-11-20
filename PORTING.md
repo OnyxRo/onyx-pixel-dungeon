@@ -1639,3 +1639,42 @@ is fought in. 2,060 lines in `custom/ch/boss`, `TenguHard`, `BackgroundBeamCount
   nothing spawns him in a run. `SpecialFloors` has "Hard Tengu boss arena, floor 10", which is what
   makes `BossArenaTest` fight him.
 
+
+## Greedy PD, batch 8, the hard boss arenas, batch 3 of them (2026-11-19, key `greedy`)
+The mod's hard DM-300, the four spell turrets it calls in, and the caves arena it is fought in.
+1,461 lines in `custom/ch/boss`, `DM300Hard`, `SpellCaster` and `HardDM300Level`.
+
+- The fight. 400 health and _eight_ phases rather than Shattered's two. Each phase blows apart the
+  turrets that were out and drops a fresh set, then throws the boss into a rage where it takes a
+  tenth of the damage you deal and lobs shells at a marked cell instead of closing in. It moves
+  slowly at first and speeds up a little with every phase. Rolling over a sprung trap still gives
+  it a shield and now also brings its next turret sooner.
+- The turrets. `SpellCaster` is four pylons, frost, disintegration, light and bounce. Each one aims
+  at the cell it last saw you in, fires a few turns later, and leaves a second burst on the turn
+  after. Disintegration and bounce leave a _mark_, which makes every turret's damage much worse,
+  and the light turret gains the most from it. They use Shattered's own `PylonSprite`, no new art.
+- Turning it on. "Hard DM-300, floor 15" in the Game modes window, one `GameModes.register` line
+  and one branch each in `GreedyHardBosses.builds`, `level` and `isArena`. `Dungeon.newLevel`
+  needed no change. The mod logo at the top left comes free from `isArena`.
+- The exit. The mod's boss dropped a `SkeletonKey` and the level watched for it being dropped to
+  unseal. In this base `SkeletonKey` is an artifact and bosses call `Dungeon.level.unseal()`
+  themselves, so the boss does that and the level opens its own locked exit in `unseal()`.
+- Music. Like both earlier arenas the mod's level had no `playLevelMusic()` and the floor would
+  have been silent. It plays the caves boss track while sealed and the ordinary caves tracks either
+  side of the fight, matching Shattered's own caves boss floor.
+- Off the arena. `DM300Hard` never cast `Dungeon.level`, but its even phases summon turrets into
+  four cells worked out from the arena's own width, which mean nothing anywhere else. An `arena()`
+  helper returns the level or null, and off the arena every turret is placed near the boss instead.
+  `summonCaster` now checks the cell is in range, open and empty before using it, and
+  `findRandomPlaceForCaster` bounds checks the cells `GME.rectBuilder` hands back and their
+  neighbours, so the sandbox can put the boss anywhere.
+- Headless. Beams, missiles, flares, target markers and status flashes all drew onto a sprite or a
+  sprite's parent group, both null in a headless run. Every one is guarded and the damage happens
+  either way.
+- Two bugs in the mod. The shell blast ran inside an anonymous `Callback` that passed itself as the
+  damage source, so a death to it was credited to the callback rather than to DM-300. It is a
+  method on the boss now. The turrets' follow up bursts passed their own `Class` as the source,
+  with the same effect, and pass the turret itself now.
+- Registered in `ModRoster` at weight 0, depths 15 to 15, so the sandbox and `BossArenaTest` can
+  reach it but nothing spawns it in a run. `SpecialFloors` has "Hard DM-300 boss arena, floor 15",
+  which is what makes `BossArenaTest` fight it.

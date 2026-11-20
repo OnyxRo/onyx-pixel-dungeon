@@ -1020,6 +1020,7 @@ public class ModRoster {
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.GooHard.class, 0, 5, 5 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.GooMini.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.TenguHard.class, 0, 10, 10 );
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.DM300Hard.class, 0, 15, 15 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.CrystalMimicForChallenge.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.GoldenMimicForChallenge.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.MimicForChallenge.class, 1, 1, 99 );
