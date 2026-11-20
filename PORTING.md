@@ -1366,8 +1366,18 @@ monsters came across, its own systems did not.
   the map item, and with the map gone, Cornifer, who sells it. The False Knight arena level, so the
   maggots no longer push a fight through its phases on their own. The mod's settings class and its
   quest trade window. All six are in `port-skip.txt` scoped to `hollow`.
-- **Not done.** The mod's six worlds. They need their own pass, and until one exists nothing adds
-  Hollow's monsters to a floor's spawn table, so they are bestiary and sandbox only for now.
+- **Worlds (2026-11-19).** The mod had four level classes but only three looks, so it gives three
+  worlds, all in the sewer region. The Forgotten Crossroads (`HollowCrossroadsLevel`, its
+  HallownestLevel), King's Pass (`HollowKingsPassLevel`) and Dirtmouth (`HollowDirtmouthLevel`).
+  The sheets are the mod's sewer and caves sheets rebuilt for the new grid by
+  `remap-oldsheets.py hollowsewers hollowcaves`. They are close to Shattered's own sewers, the mod
+  changed little besides the bench. `HallownestPainter` is the sewer painter with plain doors left
+  open, as the mod did. King's Pass and Dirtmouth were hand drawn maps in the mod, here they are
+  normal floors with the mod's water and colours. Spawns come from the mod's single rotation (two
+  Husks, a Vengefly, an Aspid), copied by `mod-spawns.py`, which now reads a default only table
+  for floors 1 to 4.
+- **Not done.** Geo, the map quest with Cornifer, and the False Knight arena (`FalseknightLevel`,
+  needs `Dungeon.bossShadeGeo`) as a floor 5 boss variant. Benches are a mod terrain and stay out.
 
 ## Flashcard PD (2026-11-16, key `flashcard`)
 

@@ -1,6 +1,7 @@
 """Rebuild world tile sheets that were drawn for Shattered 0.6 to 1.1 in this game's tile layout.
 
   python -I scripts/remap-oldsheets.py            rebuild every sheet in SHEETS from the mod's original
+  python -I scripts/remap-oldsheets.py a b        rebuild only the sheets named a and b (our names, like hollowsewers)
   python -I scripts/remap-oldsheets.py --detect   score every world sheet, old layout or new, and list the old ones
 
 Why this exists. Around Shattered 2.0 the tile grid was rearranged (DungeonTileSheet). Walls moved up a row, doors up
@@ -59,6 +60,7 @@ SHEETS = [
     ('lovecraft_overworld', 'lovecraft', 'overworld', 0), ('lovecraft_sewers', 'lovecraft', 'sewers', 0),
     ('lovecraft_prison', 'lovecraft', 'prison', 1), ('lovecraft_caves', 'lovecraft', 'caves', 2),
     ('lovecraft_city', 'lovecraft', 'city', 3), ('lovecraft_halls', 'lovecraft', 'halls', 4),
+    ('hollowsewers', 'hollow', 'sewers', 0), ('hollowcaves', 'hollow', 'caves', 2),
 ]
 
 def cell(im, i):
@@ -112,7 +114,9 @@ def detect():
 if __name__ == '__main__':
     if '--detect' in sys.argv:
         detect(); sys.exit(0)
+    only = [a for a in sys.argv[1:] if not a.startswith('-')]
     for ours, mod, name, stage in SHEETS:
+        if only and ours not in only: continue
         old = Image.open(find(mod, name)).convert('RGBA')
         ref = Image.open(os.path.join(ENV, 'tiles_%s.png' % STAGES[stage])).convert('RGBA')
         new, filled = remap(old, ref)

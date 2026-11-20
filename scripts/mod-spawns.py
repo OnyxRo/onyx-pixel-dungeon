@@ -31,7 +31,7 @@ MODS = OrderedDict([
     ("sps", ("sps", "Bestiary.java")), ("rkpd2", ("ratking", "MobSpawner.java")),
     ("bluearchive", ("bluearchive", "MobSpawner.java")), ("rebluearchive", ("rebluearchive", "MobSpawner.java")),
     ("combusted", ("combusted", "MobSpawner.java")), ("satori", ("satori", "Bestiary.java")),
-    ("greedy", ("greedy", "MobList.java")),
+    ("greedy", ("greedy", "MobList.java")), ("hollow", ("hollow", "Bestiary.java")),
 ])
 
 def find_file(folder, name):
@@ -86,6 +86,13 @@ def parse(path):
             if not names: continue
             entry = ("list", [(n, 1.0) for n in names])
         for d in depths: table.setdefault(d, entry)
+    if not table:
+        #a table with no floor numbers, only default (Hollow Dungeon keys its rotation by map place and only wrote
+        #default). Its whole map is early game, so it fills the sewer floors only
+        m = re.search(r"\bdefault\s*:(.*?)(?:\bcase\b|$)", body, re.S)
+        names = [a.split(".")[-1] for a in re.findall(r"([\w.]+)\.class", m.group(1))] if m else []
+        for d in range(1, 5):
+            if names: table[d] = ("list", [(n, 1.0) for n in names])
     return table
 
 #--- our classes, simple name -> full names

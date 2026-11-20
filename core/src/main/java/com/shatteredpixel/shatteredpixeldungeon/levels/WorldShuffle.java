@@ -227,7 +227,11 @@ public class WorldShuffle {
 			//Shattered Ice Dungeon
 			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.IceSewersLevel.class,
 			//Satori Pixel Dungeon
-			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.HallowLevel.class
+			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.HallowLevel.class,
+			//Hollow Dungeon
+			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.HollowCrossroadsLevel.class,
+			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.HollowKingsPassLevel.class,
+			com.shatteredpixel.shatteredpixeldungeon.levels.worlds.HollowDirtmouthLevel.class
 	};
 
 	/** A world that fits any region, used for Transformation's tower styles. */
@@ -298,7 +302,9 @@ public class WorldShuffle {
 			//Shattered Ice Dungeon, its snowy sewers sheet for floors 1 to 5
 			SEWERS,
 			//Satori Pixel Dungeon, the Hallow was its floors 27 to 30, past the Amulet
-			HALLS
+			HALLS,
+			//Hollow Dungeon. King's Pass, Dirtmouth and the Forgotten Crossroads were the first areas of its map, all on its sewer sheets
+			SEWERS, SEWERS, SEWERS
 	};
 
 	//the source mod's app icon for each world, in the same order as WORLDS. Null for Shattered's own
@@ -327,6 +333,7 @@ public class WorldShuffle {
 	private static final String REBLUEARCHIVE = "interfaces/mods/rebluearchive.png";
 	private static final String ICEDUNGEON = "interfaces/mods/icedungeon.png";
 	private static final String SATORI = "interfaces/mods/satori.png";
+	private static final String HOLLOW = "interfaces/mods/hollow.png";
 	//prismatic, the puzzle floors are not worlds, so their icon is not in LOGOS
 	private static final String PRISMATIC = "interfaces/mods/prismatic.png";
 	//greedy, the hard boss arenas are a game mode, not a world, so their icon is not in LOGOS either
@@ -387,7 +394,9 @@ public class WorldShuffle {
 			//Shattered Ice Dungeon
 			ICEDUNGEON,
 			//Satori Pixel Dungeon
-			SATORI
+			SATORI,
+			//Hollow Dungeon
+			HOLLOW, HOLLOW, HOLLOW
 	};
 
 	/** The asset path of the icon of the mod a floor's world comes from, or null for Shattered's own worlds. */

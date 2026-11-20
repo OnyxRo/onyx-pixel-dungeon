@@ -58,6 +58,7 @@ public class ModSpawns {
 		rebluearchive();
 		satori();
 		greedy();
+		hollow();
 		FrozenCavesLevel();
 		WaterChallengeLevel();
 		EarthChallengeLevel();
@@ -462,6 +463,13 @@ public class ModSpawns {
 		put( "greedy", 22, false, "custom.ch.mob.hall.SuccubusH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.RipperH", 1f );
 		put( "greedy", 23, false, "custom.ch.mob.hall.SuccubusH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.ScorpioH", 1f );
 		put( "greedy", 24, false, "custom.ch.mob.hall.SuccubusH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.EyeH", 1f, "custom.ch.mob.hall.ScorpioH", 1f, "custom.ch.mob.hall.ScorpioH", 1f, "custom.ch.mob.hall.ScorpioH", 1f );
+	}
+
+	private static void hollow(){
+		put( "hollow", 1, false, "actors.mobs.WanderingHusk", 1f, "actors.mobs.WanderingHusk", 1f, "actors.mobs.Vengefly", 1f, "actors.mobs.Aspid", 1f );
+		put( "hollow", 2, false, "actors.mobs.WanderingHusk", 1f, "actors.mobs.WanderingHusk", 1f, "actors.mobs.Vengefly", 1f, "actors.mobs.Aspid", 1f );
+		put( "hollow", 3, false, "actors.mobs.WanderingHusk", 1f, "actors.mobs.WanderingHusk", 1f, "actors.mobs.Vengefly", 1f, "actors.mobs.Aspid", 1f );
+		put( "hollow", 4, false, "actors.mobs.WanderingHusk", 1f, "actors.mobs.WanderingHusk", 1f, "actors.mobs.Vengefly", 1f, "actors.mobs.Aspid", 1f );
 	}
 
 	private static void FrozenCavesLevel(){
