@@ -1495,8 +1495,18 @@ Fifteen classes, the recipe book system and the first six dishes.
   already in the game under a name Windows cannot tell apart, and `ROSmallRation`, because
   Shattered 4.0.2 has no `SmallRation.Recipe` for it to point at. All three are in
   `port-skip.txt` scoped to `fellow`.
-- **Still to do.** About 35 items, among them the rest of the cooking chain (black pudding, sorbet,
-  the scorpion and larva dishes, the gland candy, the eye cake, the mandrake line), the ring of
+- **Batch 3 (2026-11-19).** Twelve foods and four recipe books. The raw parts are the crab claw,
+  the scorpio tail, the spider venom gland, the elemental core and the larva. The dishes are the
+  dark spirit pudding, elemental shaved ice, scorpio tail tempura, charcoal roast bat, spiced fried
+  larva, antidote candy and the stargazy dungeon pie. Books `ROBlackPudding`, `ROScorpioTempura`,
+  `ROLarva`, `ROGlandcandy`. English written from the `_zh` bundle. Three recipes were locked
+  behind the chief's `MORE_RECIPE` talent and the pudding used its `FAKE_EATING`. Those clauses
+  are gone, so the shaved ice, the pie and the roast bat need no booklet. The mod's crab claw
+  picture is `FELLOW_CRABCLAW`, because `CRABCLAW` was already Xun's PD's. In the mod the raw
+  parts drop from Shattered's crab, scorpio, spinner, elemental and swarm. Those drops are not
+  wired yet, so for now the parts only come from the sandbox.
+- **Still to do.** About 20 items, among them the rest of the cooking chain (the mandrake line,
+  the magic heart, the hulu), the ring of
   skill, the food bag, the goo stylus and `Cookware`, which needs `AlchemyScene.assignCookware`.
   Its two hero classes, its challenge and its change log screens stay out.
 ## Greedy PD, batch 1 of its monsters (2026-11-16, key `greedy`)
