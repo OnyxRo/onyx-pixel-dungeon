@@ -548,3 +548,11 @@ PORTING entry while they run, instead of sitting in foreground waits.
 - Nothing had to be written twice this time. The extra weapon hands went into the slot framework
   Ryuse's PD left in `Belongings`, one line in nine places, instead of copying the mod's own
   `weapon2/3/4` fields through every method that handles equipment.
+
+## 2026-11-19, Greedy PD's hard boss arenas, batch 1
+
+The mod's hard Goo, its arena and the game mode that turns it on. What cost time and the fix.
+
+- Working out how a mod floor with no world of its own gets the logo, the mod name and the mod info window. Three places read it, all keyed on a world number, and Prismatic had quietly been showing a blank name for weeks. Fix, `WorldShuffle.modNameOf(Level)` is now the one place that answers it, and `modLogo`, `modShortName` and `WndModInfo` all go through it.
+- Looking for a way to register a boss floor with the boss tests. `BossCrawl` and `BossArenaTest` both walk world numbers, so neither could take it. `BossArenaTest` already fights every `SpecialFloors` entry whose label says boss, so one line covered the sandbox and the test together. Noted in the handoff so the next five batches do not look again.
+- `scripts/arena.sh` saved an empty picture twice because the window was hidden. Known noise, but it costs a 90 second run each time to find out. Worth a check in `arena.sh` that says so before it starts the game.
