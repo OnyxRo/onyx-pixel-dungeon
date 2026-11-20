@@ -1603,3 +1603,39 @@ turns a hard arena on. 630 lines in `custom/ch/boss`.
   for the mod info window, which Greedy had never needed before. Spec at
   `build/greedy/strings-bosses1.py`.
 
+## Greedy PD, batch 7, the hard boss arenas, batch 2 of them (2026-11-19, key `greedy`)
+The mod's hard Tengu, the sweeping beam buff he turns on below 80 health, and the prison arena he
+is fought in. 2,060 lines in `custom/ch/boss`, `TenguHard`, `BackgroundBeamCounter` and
+`HardTenguLevel`.
+
+- The fight. Shattered's two phase Tengu with three additions. Blows landed on one target build a
+  count, and past the seventh every hit also poisons, chills or throws the target, with the count
+  cleared on each jump. The second half of the fight adds beam towers thrown down beside the hero
+  that fire crossing rays on a four turn cycle, next to the bombs and fire Shattered's Tengu has.
+  Below 80 health `BackgroundBeamCounter` starts sweeping whole rows and columns of the floor with
+  death rays every turn. He has 200 health and a 20 point damage bracket between jumps.
+- Turning it on. "Hard Tengu, floor 10" in the Game modes window, one `GameModes.register` line and
+  one branch each in `GreedyHardBosses.builds`, `level` and `isArena`. `Dungeon.newLevel` needed no
+  change, its branch already asks `GreedyHardBosses` for any depth. The mod logo at the top left
+  comes free, `WorldShuffle.modLogo` keys off `isArena`.
+- The arena is Shattered's prison boss level with Greedy's numbers, so it inherits the dart traps
+  filling Tengu's cell in phase 1 and the round arena in phase 2.
+- Music. Like `HardGooLevel` the mod's level had no `playLevelMusic()` and the floor would have
+  been silent. It now matches Shattered's prison boss floor, silence before the fight, the prison
+  boss track while it runs, and the prison tracks once Tengu is down.
+- Three places assumed the arena. `TenguHard` cast `Dungeon.level` to `HardTenguLevel` in `act`,
+  `damage` and `canUseAbility`, which the sandbox and `scripts/arena.sh` would have thrown on, so a
+  `levelState()` helper returns the phase or null. Off the arena he is at full power from the
+  start, and at zero health he dies the ordinary way instead of waiting for a level that is not
+  there to kill him. `throwBomb` and `throwBeamTower` read `Dungeon.level.solid` at `target.pos`
+  plus a neighbour offset with no bounds test.
+- A bug in the mod. `throwBeamTower` dropped the `targetCell == -1 ||` half of its distance test, so
+  with no cell picked yet it measured the distance to cell -1 and often found no spot at all.
+  Restored from Shattered's own `Tengu.throwShocker`.
+- Headless. The beams and the thrown bomb and tower drew straight onto the boss sprite's parent
+  group, which is null in a headless run. Each is guarded now, and the damage happens either way.
+- Sprites. Shattered's own `TenguSprite` and its bomb and beacon item icons, no new art.
+- Registered in `ModRoster` at weight 0, so the sandbox and `BossArenaTest` can reach him but
+  nothing spawns him in a run. `SpecialFloors` has "Hard Tengu boss arena, floor 10", which is what
+  makes `BossArenaTest` fight him.
+

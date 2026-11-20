@@ -59,6 +59,7 @@ public class SpecialFloors {
 
 		//greedy, its hard boss arenas. The mode that builds them in a run is GreedyHardBosses
 		add( "Greedy PD", "Hard Goo boss arena, floor 5", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardGooLevel::new );
+		add( "Greedy PD", "Hard Tengu boss arena, floor 10", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardTenguLevel::new );
 
 		add( "Ryuse's PD", "Eye of Wisdom, the eye shaped chasm", EyeOfWisdomLevel::new );
 		add( "Re-Remixed Dungeon", "Town, the starting hub", TownLevel::new );
