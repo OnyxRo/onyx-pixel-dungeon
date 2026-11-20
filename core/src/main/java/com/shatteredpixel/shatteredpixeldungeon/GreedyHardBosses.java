@@ -8,13 +8,16 @@
  * world the way other mods' boss floors are (see WorldShuffle.modBossVariants). Greedy has no world
  * of its own here. WorldShuffle.modLogo and modNameOf name the mod from the level instead.
  *
- * Floors 5, 10 and 15 are done. Batches still to come add one line each to register(), and a branch to
- * level():
- *   floor 20, DwarfKingHard and HardDKLevel (the mod also has NewHardDK with NewHDKLevel)
- *   floor 25, YogReal and YogRealLevel
+ * Floors 5, 10, 15 and 20 are done. The batch still to come adds one line to register() and a branch
+ * to level() for floor 25, YogReal and YogRealLevel.
+ *
+ * Floor 20 has two arenas, because the mod wrote the Dwarf King fight twice and kept both. They share
+ * the group FLOOR_20, so picking one in the Game modes window switches the other off and the window
+ * stays a plain list of checkboxes.
  */
 package com.shatteredpixel.shatteredpixeldungeon;
 
+import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardDKLevel;
 import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardDM300Level;
 import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardGooLevel;
 import com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardTenguLevel;
@@ -23,6 +26,9 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 public class GreedyHardBosses {
 
 	public static final String MOD = "Greedy Pixel Dungeon";
+
+	//the mod wrote the floor 20 fight twice and shipped both, so only one of them can be picked
+	public static final String FLOOR_20 = "greedy_floor_20";
 
 	//floor 5, Goo floods the arena and gets much faster and stronger once it is standing in open water
 	public static final String HARD_GOO = "greedy_hard_goo";
@@ -35,11 +41,16 @@ public class GreedyHardBosses {
 	//around the arena, and between phases it goes into a rage where it shrugs off blows and shells you
 	public static final String HARD_DM300 = "greedy_hard_dm300";
 
+	//floor 20, the Dwarf King holds a throne room of summoning pedestals, turns his own court into
+	//bombs and into fresh bodies, and spends his whole second phase untouchable behind a shield
+	public static final String HARD_DK = "greedy_hard_dk";
+
 	public static void register(){
 		GameModes.register(HARD_GOO, MOD, 1, null);
 		GameModes.register(HARD_TENGU, MOD, 1, null);
 		GameModes.register(HARD_DM300, MOD, 1, null);
-		//batches 4 to 6 add their floor here, one line each
+		GameModes.register(HARD_DK, MOD, 1, FLOOR_20);
+		//the last batch adds floor 25 here
 	}
 
 	public static boolean hardGoo(){
@@ -54,6 +65,10 @@ public class GreedyHardBosses {
 		return GameModes.on(HARD_DM300);
 	}
 
+	public static boolean hardDk(){
+		return GameModes.on(HARD_DK);
+	}
+
 	/** Whether this floor is one of Greedy's hard arenas instead of its usual boss floor. */
 	public static boolean builds( int depth ){
 		//a locked copy of the game has no mod content at all, and the mode cannot be picked either
@@ -61,6 +76,7 @@ public class GreedyHardBosses {
 		if (depth == 5) return hardGoo();
 		if (depth == 10) return hardTengu();
 		if (depth == 15) return hardDm300();
+		if (depth == 20) return hardDk();
 		return false;
 	}
 
@@ -68,6 +84,7 @@ public class GreedyHardBosses {
 		if (depth == 5) return new HardGooLevel();
 		if (depth == 10) return new HardTenguLevel();
 		if (depth == 15) return new HardDM300Level();
+		if (depth == 20) return new HardDKLevel();
 		return null;
 	}
 
@@ -75,6 +92,7 @@ public class GreedyHardBosses {
 	public static boolean isArena( Level level ){
 		return level instanceof HardGooLevel
 				|| level instanceof HardTenguLevel
-				|| level instanceof HardDM300Level;
+				|| level instanceof HardDM300Level
+				|| level instanceof HardDKLevel;
 	}
 }

@@ -1678,3 +1678,49 @@ The mod's hard DM-300, the four spell turrets it calls in, and the caves arena i
 - Registered in `ModRoster` at weight 0, depths 15 to 15, so the sandbox and `BossArenaTest` can
   reach it but nothing spawns it in a run. `SpecialFloors` has "Hard DM-300 boss arena, floor 15",
   which is what makes `BossArenaTest` fight it.
+
+
+## Greedy PD, batch 9, the hard boss arenas, batch 4 of them (2026-11-19, key `greedy`)
+The mod's hard Dwarf King and the throne room he is fought in. 1,576 lines in `custom/ch/boss`,
+`DwarfKingHard` and `HardDKLevel`.
+
+- The fight. 600 health and three phases. In the first he holds a throne room with four summoning
+  pedestals and keeps a court of ghouls, monks and warlocks on them, and every few turns he gives
+  the court one more order. He links his own life to a servant, drags one across the room onto you,
+  heals and strengthens the lot, hands out a _death rattle_ that calls in a replacement where a
+  servant falls, or arms every servant to _burst_ a few turns later for heavy damage all around it.
+  He never gives an order with nothing on the floor, and summons faster instead.
+- Phase two. Driven to 120 health he teleports to the throne, stops moving and goes untouchable
+  behind a 600 point shield that mends itself every turn, then sends eight scripted waves at you.
+  Nothing you do reaches the shield directly. Every servant he raises in this phase carries a
+  `KingDamager`, and the shield only drops when one of them dies, 30 a head, so the way through is
+  to clear the waves faster than the shield mends. Phase three starts when it breaks. He comes off
+  the throne enraged, and from
+  there every blow you land is spread out over several turns (Viscosity) instead of landing at once.
+- The floor. `HardDKLevel` is Shattered's own city boss floor with the throne room reshaped into a
+  diamond, four pedestals at its corners and the throne in the middle. The Imp's shop still opens
+  behind the top door once the king is down. He uses Shattered's own `KingSprite`, no new art.
+- Turning it on. "Hard Dwarf King, floor 20" in the Game modes window, one `GameModes.register`
+  line in `GreedyHardBosses` and one branch each in `builds`, `level` and `isArena`. It is
+  registered in the group `GreedyHardBosses.FLOOR_20`, because the mod wrote this fight twice and
+  the second version (`NewHardDK`) is still to be ported. Two modes in one group cannot be on
+  together, so picking one switches the other off and the window stays a plain list of checkboxes.
+- Changes from the mod. The roll table that picks his next order was a static array, so two kings
+  would share one table and it carried over between runs. It is an instance field now. The throne
+  cell and the summoning pedestals are cells of this floor's own map, so off the arena he stays
+  where he is in phase two and summons beside himself instead. Every cell worked out by hand is
+  bounds tested, and the ballistica step past the hero is checked against the path length. Drawing
+  is guarded all through for the headless tests, where there is no scene, no sprite parent and no
+  emitter, and the damage happens either way. Two kills named a `Class` as their source, the
+  sacrifice blast and the death it can cause, so a death to them showed wrong on the rankings
+  screen. Both name the king now. The mod's level had no music, it plays the city boss track while
+  sealed, the finale track while the king is bleeding, and the ordinary city tracks once the top
+  door opens, the same as Shattered's own floor. `Imp.Quest.isCompleted()` is `earnedShop()` here.
+- `SkeletonKey` is an artifact in this base and never lands on the floor, so the king calls
+  `Dungeon.level.unseal()` in `die()` and the level opens both of its locked doors in `unseal()`.
+  The mod already wrote it that way for this boss, nothing needed changing.
+- Registered in `ModRoster` at weight 0, depths 20 to 20, so the sandbox and `BossArenaTest` can
+  reach him but nothing spawns him in a run. `SpecialFloors` has "Hard Dwarf King boss arena,
+  floor 20", which is what makes `BossArenaTest` fight him.
+- `HDKBuff`, `HDKItem` and `HDKSummon` were in this batch's list but belong to `NewHardDK`, the
+  mod's second floor 20 fight, and will not compile without it. They move to batch 5.

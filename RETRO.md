@@ -585,3 +585,23 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
   empty picture twice because the game window was hidden, which the known noise note already
   covers. The run was checked from `BossArenaTest` and from the arena log having no exception
   instead, and that was enough.
+
+
+## 2026-11-19, Greedy hard boss arenas, batch 4 (the hard Dwarf King, floor 20)
+
+- What cost time. Nothing much, and that is the point. The batch brief named five classes, but
+  `HDKBuff`, `HDKItem` and `HDKSummon` turned out to belong to `NewHardDK`, the mod's second floor
+  20 fight, and will not compile without it. One `grep -rln` over the mod found that in a minute,
+  which is worth doing before copying any helper class whose name does not match the boss.
+- The copy compiled first time. The rename rows batch 3 added did the `SkeletonKey` and
+  `TargetedCell` work before javac ever saw the files, and this boss already called
+  `Dungeon.level.unseal()` itself, exactly as the batch 3 handoff predicted.
+- The real work was the same four sweeps every arena needs, all of them listed in the handoff
+  before I started. Guard drawing for headless, fall back off the arena's own cells, bounds test
+  computed cells, and find the damage sources that name a `Class` instead of the monster. A
+  handoff that lists the sweeps turns a port into a checklist.
+- One thing worth adding to the next handoff. `GameModes.register` already takes a group, and two
+  modes in a group cannot be on together. That is the cheap way to give one floor two arenas
+  without a new window.
+- `scripts/arena.sh` saved an empty picture both runs again, the known hidden window noise.
+  `BossArenaTest` and the arena log having no exception were what the batch was checked on.
