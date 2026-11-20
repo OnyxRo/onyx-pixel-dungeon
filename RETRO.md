@@ -556,3 +556,15 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
 - Working out how a mod floor with no world of its own gets the logo, the mod name and the mod info window. Three places read it, all keyed on a world number, and Prismatic had quietly been showing a blank name for weeks. Fix, `WorldShuffle.modNameOf(Level)` is now the one place that answers it, and `modLogo`, `modShortName` and `WndModInfo` all go through it.
 - Looking for a way to register a boss floor with the boss tests. `BossCrawl` and `BossArenaTest` both walk world numbers, so neither could take it. `BossArenaTest` already fights every `SpecialFloors` entry whose label says boss, so one line covered the sandbox and the test together. Noted in the handoff so the next five batches do not look again.
 - `scripts/arena.sh` saved an empty picture twice because the window was hidden. Known noise, but it costs a 90 second run each time to find out. Worth a check in `arena.sh` that says so before it starts the game.
+
+## 2026-11-19, Greedy's hard Tengu arena (batch 2 of its boss arenas)
+
+- What cost the time. `scripts/check.sh --new` ran about forty minutes and there was no single
+  thing to wait on, so I tailed `build/check.log` roughly twenty five times to see which test was
+  up. The fix, `check.sh` now writes `build/check.done` on exit, with the exit code in it, through
+  a trap so an early compile failure writes it too. Start the run in the background, wait on that
+  one file, read the log once. Noted in the skill beside the compile rule.
+- What went right. The mod's three classes compiled first try. The time went into the four places
+  that assumed the arena map (`Dungeon.level` casts in `act`, `damage` and `canUseAbility`, and two
+  unbounded `solid[]` reads), which is the same shape batch 1 hit. The handoff now says to copy
+  `TenguHard`'s `levelState()` helper rather than rediscover it per boss.

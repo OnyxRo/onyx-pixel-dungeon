@@ -28,6 +28,11 @@ done
 
 mkdir -p build
 LOG="$ROOT/build/check.log"; : > "$LOG"
+# build/check.done is written once, when the run ends however it ends, with the exit code in it.
+# Start a long run in the background and wait on this one file instead of polling build/check.log
+# (2026-11-19, an agent spent 25 tool calls tailing the log)
+DONE="$ROOT/build/check.done"; rm -f "$DONE"
+trap 'echo "check.sh finished, exit $?" > "$DONE"' EXIT
 SEP=":"; W() { printf '%s' "$1"; }
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) SEP=";"; W() { cygpath -w "$1"; } ;; esac
 
