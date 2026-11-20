@@ -234,7 +234,7 @@ Leftovers of mods already in
 - [x] Greedy PD leftovers (key `greedy`). All six hard boss arenas landed 2026-11-19, one batch each, which finishes the mod. Batch 1 the `Boss` base, hard Goo, his arena and the Game modes toggle `GreedyHardBosses`. Batch 2 hard Tengu, his beam counter and his arena. Batch 3 hard DM-300, its spell turrets and its arena. Batch 4 the hard Dwarf King and his throne room. Batch 5 the mod's second floor 20 fight, NewHardDK and NewHDKLevel with the HDKBuff, HDKItem and HDKSummon helpers. Batch 6 the floor 25 arena, YogReal with YogRealFist and YogRealLevel. The Shiva bangle and multi wielding went in the same day. See the Greedy items at the end of this file.
 - [ ] Fellow PD leftovers (key `fellow`). About 35 items, its two hero classes and its challenge.
 - [ ] Lustrous PD leftovers (key `lustrous`). Its six trap levels and its four reworked heroes.
-- [ ] Hollow Dungeon leftovers (key `hollow`). Its six worlds, the Geo currency and the map quest.
+- [ ] Hollow Dungeon leftovers (key `hollow`). Worlds done 2026-11-19 (the Forgotten Crossroads, King's Pass and Dirtmouth, the mod's only three looks). Still to do are the Geo currency, the map quest with Cornifer, and the False Knight arena as a floor 5 boss variant. Benches (a mod terrain) stay out.
 
 New mods, smallest first
 
@@ -278,8 +278,8 @@ New mods, smallest first
 - [ ] Try the Lustrous curses. In the sandbox take a weapon, curse it until you get chaotic or
   necromantic, and hit things with it. Chaotic should do something different on every hit and
   necromantic should leave a wraith behind. Tell Claude if chaotic ever locks the game up.
-- [ ] Hollow Dungeon (quasistellar/hollowdungeon, 5%). Monsters done 2026-11-16, thirteen of them including the False Knight and his maggots. Its six worlds, its Geo currency and its map quest are still to do (see PORTING.md).
-- [ ] Spawn the Hollow Dungeon monsters from the sandbox list (Aspid, Vengefly, Wandering Husk, Shade, and the False Knight, who fights in three phases) and tell Claude how they feel. They drop gold instead of the mod's Geo, and nothing spawns them in a normal run yet.
+- [ ] Hollow Dungeon (quasistellar/hollowdungeon, 5%). Monsters done 2026-11-16, thirteen of them including the False Knight and his maggots. Its three worlds came in 2026-11-19 and spawn its Aspids, Vengeflies and Husks on floors 2 and 3. Its Geo currency, its map quest and the False Knight arena are still to do (see PORTING.md).
+- [ ] Spawn the Hollow Dungeon monsters from the sandbox list (Aspid, Vengefly, Wandering Husk, Shade, and the False Knight, who fights in three phases) and tell Claude how they feel. They drop gold instead of the mod's Geo. The Aspid, Vengefly and Husk now also spawn on Hollow world floors.
 - [ ] DaiDuo Dungeon (badcw/DaiduoDungeon, 5%). Not on the list's code column, found by search.
 - [x] Added PD (addedpd-dev/added-pixel-dungeon, 6%). Done 2026-11-16 as the DM-301 hero, his mechanical body and his two ways. Its Cleric, Warden and Cleric talents were things Shattered itself grew later, so they were left out (see PORTING.md).
 - [ ] Play the DM-301 on screen. Pick him on hero select, check the mechanical body grows with his level, punch things bare handed, then take the Tracer way and use the teleport engine. Tell Claude what feels wrong.

@@ -654,3 +654,12 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
   Nothing clashes, but `arena.sh` and `MobArenaTest` match on the simple name, so both turn up and
   both warn. `missing-mobs.py` already reports clashes like this. Reading its output before naming
   a ported class would have been cheaper than finding out from a test log.
+
+## 2026-11-19, Hollow Dungeon worlds
+
+- The survey counted six worlds, but two of the six were a bench feature and a painter, and the four
+  levels only had three looks. Reading `Dungeon.switchLocation` and each level's `tilesTex` settled it
+  in two calls. Survey world counts are level shaped classes, not looks.
+- `remap-oldsheets.py` rebuilt all 35 sheets to add two. It now takes sheet names to rebuild only those.
+- `mod-spawns.py` skipped a table with only `default:` (Hollow keys its rotation by map place). It now
+  reads a default only table for floors 1 to 4.
