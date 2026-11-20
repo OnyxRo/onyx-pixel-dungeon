@@ -1,46 +1,36 @@
-# Fellow PD handoff, after batch 2 (2026-11-16)
+# Fellow PD handoff, after batch 3 (2026-11-19)
 
-Batch 1 left no handoff file, so batch 2 rebuilt the picture from PORTING.md's Fellow section and
-`build/mod-report-fellow.md` in the main checkout. Read those two, not a transcript.
+Read PORTING.md's Fellow section and `build/mod-report-fellow.md` (rerun mod-report if missing).
 
-## Batch 2, done
+## Batch 3, done
 
-Fifteen classes, the recipe book system and the first six dishes.
+Sixteen classes, all in `items/food/` and `items/recipes/`.
 
-- `items/recipes/` RecipeBook (abstract), RecipeFolder, ROCookit, ROHoneyMeat, ROTempura,
-  ROMushroomSoup, ROJuice, ROGoldenPudding.
-- `items/food/` Cookit, HoneyMeat, Tempura, MushroomSoup, Juice, GoldenPudding.
-- `items/SlimeBlob.java`, and `Honeypot.HalfPot` added as an inner class of our own Honeypot with
-  its splitting recipe.
-- Recipes registered in `items/Recipe.java` (one, two and three ingredient arrays). `findRecipes`
-  already strips non Shattered recipes while locked, so no extra ModsUnlock gate is needed.
-- English written by hand from the `_zh` bundle with `scripts/mod-lang-strings.py`. No placeholder
-  text is left for anything in this batch.
+- Raw parts. CrabClaw, ScorpioTail, Gland, ElementalCore, Larva (Larva came along as a dependency
+  of Cooked_larva).
+- Dishes. BlackPudding, Sorbet, ScorpioTempura, ToastBat, Cooked_larva, Glandcandy, EyeCake.
+- Books. ROBlackPudding, ROScorpioTempura, ROLarva, ROGlandcandy.
+- English written from the `_zh` bundle (`build/fellow/en.txt`). The RO* books need no strings of
+  their own, `RecipeBook.name()` builds them from the dish, so their placeholder lines were deleted.
+- New ItemSpriteSheet constants. BLACK_PUDDING, COOKED_LARVA, ELEMENTALCORE, EYE_CKAE, GLAND,
+  GLANDCANDY, SCORPIOTAIL, SCORPIOTEMPURA, SORBET, TOASTBAT, LARVA, FELLOW_CRABCLAW.
 
-New ItemSpriteSheet constants: COOKIT, FOLDER, Honey_MEAT, JUICE, MUSHROOMSOUP, TEMPURA,
-GOLDEN_PUDDING, SLIMEBLOB, HALFPOT.
+## Fixes made by hand
 
-## Traps found, worth knowing
+- `Talent.MORE_RECIPE` gates (EyeCake, Sorbet, ToastBat recipes) and `Talent.FAKE_EATING`
+  (BlackPudding) belong to the unported chief. The clauses were dropped.
+- CrabClaw called the mod's `Food.effect(Hero)`, which is empty in the mod. Call removed.
+- `CRABCLAW` was already Xun's PD's constant, so port-item silently used Xun's picture.
+  Copied Fellow's as `FELLOW_CRABCLAW`. port-item.py now warns about this case.
 
-- `port-item.py` silently drops a class whose name clashes case insensitively with one we already
-  have. `Icecream` hit Shittened PD's `IceCream` on Windows. The log line is "could not port".
-- The mod's food overrides `effect(Hero)`, which our Food does not have. The drift fixer adds the
-  `satisfy` override but leaves `@Override` on `effect`, so every food needs that one annotation
-  removed by hand.
-- Its recipes gate on `HeroSubClass.CHIEF`. The chief is not ported, so drop that clause.
-- `Honeypot.HalfPot` is a Fellow addition, not Shattered's `ShatteredPot`.
+## Left for batch 4 (about 20 items)
 
-## Left for batch 3 (about 35 items)
+MandrakeRoot, Mandrake_liquor, ROMandrake_liquor, PotionOfMandrake, MagicHeart, Hulu, ROBerryCake,
+RingOfSkill, FoodBag, GooStylus. `Cookware` is shim tier, it needs `AlchemyScene.assignCookware`.
+Check MandrakeRoot against Deep PD's Mandrake before porting (batch 1 dropped the mod's Mandrake mob).
 
-Rest of the cooking chain: BlackPudding, Sorbet, ScorpioTail, ScorpioTempura, ToastBat,
-Cooked_larva, Glandcandy, Gland, EyeCake, MandrakeRoot, Mandrake_liquor, PotionOfMandrake,
-MagicHeart, ElementalCore, CrabClaw, Hulu, plus their recipe books (ROBlackPudding, ROGlandcandy,
-ROIcecream is skipped, ROLarva, ROMandrake_liquor, ROScorpioTempura, ROTempura done, ROBerryCake).
-Then RingOfSkill, FoodBag, GooStylus. `Cookware` is shim tier, it needs
-`AlchemyScene.assignCookware`.
-
-In `scripts/port-skip.txt`, scoped to `fellow`: Feast, Magic_mark, MagicianImage,
-WndMagicianAbilities, Icecream, ROIcecream, ROSmallRation.
+Then the drops. In the mod, Shattered's Crab, Scorpio, Spinner, Elemental and Swarm drop the raw
+parts (see `actors/mobs/*.java` in the mod). Nothing drops them here yet. Any drop hook inside
+Shattered's own mobs needs a `ModsUnlock.locked()` gate.
 
 Never port: its two hero classes (chief, magician) and its CHAMPION_ENEMIES challenge.
-Nothing spawns Fellow's monsters in a normal run yet, they are bestiary and sandbox only.

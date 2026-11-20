@@ -136,6 +136,22 @@ need = set()
 for rel in new_java():
     for m in re.finditer(r'ItemSpriteSheet\.([A-Za-z0-9_]+)', rd(ROOT + '/' + PK + rel)):
         if not re.search(r'\b' + m.group(1) + r'\s*=', sheet): need.add(m.group(1))
+# A constant another mod already added (Xun's PD's CRABCLAW, 2026-11-19) was silently reused, so the new item showed
+# the other mod's picture. Warn when a used name is in our sheet, not in Shattered's own, and also drawn by this mod.
+try:
+    _base = subprocess.run(['git', 'show', '0e810728:' + PK + 'sprites/ItemSpriteSheet.java'], cwd=ROOT,
+                           capture_output=True, text=True).stdout
+    _modsheet = rd(os.path.join(MOD, 'core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/ItemSpriteSheet.java'))
+    for rel in new_java():
+        for m in set(re.findall(r'ItemSpriteSheet\.([A-Za-z0-9_]+)', rd(ROOT + '/' + PK + rel))):
+            if m in need or not _base: continue
+            pat = r'\b' + m + r'\s*='
+            if re.search(pat, sheet) and not re.search(pat, _base) and re.search(pat, _modsheet):
+                print('WARNING %s uses %s, which another mod already added. It will show that mod\'s picture. '
+                      'Copy this one with scripts/port-itemsprites.py . <mod> %s=<KEY>_%s and point the class at it'
+                      % (rel.split('/')[-1], m, m, m))
+except Exception as e:
+    print('sprite clash check skipped:', e)
 if need:
     print('copying item pictures', ', '.join(sorted(need)))
     run([sys.executable, '-I', 'scripts/port-itemsprites.py', '.', MOD] + sorted(need))

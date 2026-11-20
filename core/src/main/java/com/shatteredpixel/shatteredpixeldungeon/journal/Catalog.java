@@ -1845,6 +1845,23 @@ public enum Catalog {
 		//items ported from Greedy PD
 		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ShivaBangle.class);
 
+		//items ported from Fellow PD (fantong)
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.BlackPudding.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROBlackPudding.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.Sorbet.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.ScorpioTail.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.ScorpioTempura.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROScorpioTempura.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.ToastBat.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.Cooked_larva.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROLarva.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.Glandcandy.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.Gland.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROGlandcandy.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.EyeCake.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.CrabClaw.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.ElementalCore.class);
+
 
 
 

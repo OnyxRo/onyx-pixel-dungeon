@@ -265,8 +265,11 @@ New mods, smallest first
   Batch 2 done 2026-11-16, the cooking chain, the recipe book and folder, six recipe books and six
   dishes (mushroom cookie, honey roast, tempura, mushroom soup, flavoured juice, golden pudding),
   slime jelly and half a honeypot.
-  Still to do, about 35 more items (the rest of the cooking chain, ring of skill, food bag, goo
-  stylus, cookware), its two hero classes and its challenge.
+  Batch 3 done 2026-11-19, sixteen more foods and books (black pudding, elemental shaved ice,
+  scorpio tail and its tempura, roast bat, larva and fried larva, venom gland and antidote candy,
+  stargazy pie, crab claw, elemental core). Nothing drops the raw parts yet.
+  Still to do, about 20 more items (the mandrake line, magic heart, hulu, ring of skill, food bag,
+  goo stylus, cookware, ROBerryCake), the monster drops, its two hero classes and its challenge.
 - [ ] UNIST PD (mango-tree/unist-pixel-dungeon, 5%)
 - [x] Moonshine PD (juh9870/moonshine, 5%). Done 2026-11-16. Seven guns with bullets and attachments, three effect wands with their gases, the cast net, balls of steel and throwing club. Its test hero, its test level and its aiming rewrite were left out (see PORTING.md).
 - [ ] Decide whether Moonshine's guns should drop in normal runs. The mod never put them in a loot table, it only handed them to a test hero, so right now they are in the journal catalog and the sandbox only. Try a gun from the sandbox item list first (take a bullet stack too, and a barrel and a lock), then tell Claude which tiers they should drop at, or that they should stay sandbox only.

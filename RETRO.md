@@ -627,6 +627,11 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
   array and the king shuffled it in place, which scrambled the hall for the rest of the run. One
   `clone()`.
 
+## 2026-11-19, Fellow PD batch 3, sixteen foods
+- `port-item.py` reused Xun's PD's `CRABCLAW` picture for Fellow's crab claw without a word,
+  because it only copies pictures whose constant name is missing. It now warns when a used constant
+  is not Shattered's own, was added by another mod, and is also drawn by the mod being ported.
+
 ## 2026-11-19, Greedy PD batch 6, the hard Yog arena on floor 25 (the last one)
 
 - What cost time. Working out what a floor 25 arena owes the rest of the game. The mod's level
