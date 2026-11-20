@@ -329,6 +329,8 @@ public class WorldShuffle {
 	private static final String SATORI = "interfaces/mods/satori.png";
 	//prismatic, the puzzle floors are not worlds, so their icon is not in LOGOS
 	private static final String PRISMATIC = "interfaces/mods/prismatic.png";
+	//greedy, the hard boss arenas are a game mode, not a world, so their icon is not in LOGOS either
+	private static final String GREEDY = "interfaces/mods/greedy.png";
 	private static final String[] LOGOS = {
 			null, null, null, null, null,
 			COMBUSTED, COMBUSTED, COMBUSTED,
@@ -391,6 +393,8 @@ public class WorldShuffle {
 	/** The asset path of the icon of the mod a floor's world comes from, or null for Shattered's own worlds. */
 	public static String modLogo( Level level ){
 		if (level instanceof PuzzleLevel) return PRISMATIC; //prismatic, Prismatic PD's puzzle floors
+		//greedy, a hard boss arena shows Greedy's icon whatever world the rest of the run is in
+		if (com.shatteredpixel.shatteredpixeldungeon.GreedyHardBosses.isArena(level)) return GREEDY;
 		int world = modWorldOf(level);
 		return world >= 0 && world < LOGOS.length ? LOGOS[world] : null;
 	}
@@ -411,7 +415,19 @@ public class WorldShuffle {
 
 	/** The mod a ported world or mod boss floor comes from, without the "Pixel Dungeon" part, like "Devoted". */
 	public static String modShortName( Level level ){
-		return modName(modWorldOf(level)).replace(" Pixel Dungeon", "");
+		return modNameOf(level).replace(" Pixel Dungeon", "");
+	}
+
+	/**
+	 * The mod a built floor comes from. Usually the mod of its world, but a few mods supply a floor
+	 * without owning a world, Prismatic's puzzles and Greedy's hard boss arenas among them.
+	 */
+	public static String modNameOf( Level level ){
+		if (level instanceof PuzzleLevel) return "Prismatic Pixel Dungeon";
+		if (com.shatteredpixel.shatteredpixeldungeon.GreedyHardBosses.isArena(level)) {
+			return com.shatteredpixel.shatteredpixeldungeon.GreedyHardBosses.MOD;
+		}
+		return modName(modWorldOf(level));
 	}
 
 	/**

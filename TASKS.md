@@ -231,7 +231,7 @@ Leftovers of mods already in
 - [x] Port Arknights PD's Sarkaz centurion, the floor 5 boss (key `arknights`). See the item above in the Arknights section.
 - [x] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.
 - [ ] Minecraft PD's retexture (key `minecraft`), the last piece of the 19 tiny mods task.
-- [ ] Greedy PD leftovers (key `greedy`). Its six hard boss arenas. The Shiva bangle and multi wielding are in as of 2026-11-19. See the Greedy items at the end of this file.
+- [ ] Greedy PD leftovers (key `greedy`). Its hard boss arenas. Batch 1 (the `Boss` base, hard Goo and its arena, and the Game modes toggle `GreedyHardBosses`) landed 2026-11-19. Left, the floor 10, 15, 20 and 25 arenas, one batch each. The Shiva bangle and multi wielding are in as of 2026-11-19. See the Greedy items at the end of this file.
 - [ ] Fellow PD leftovers (key `fellow`). About 35 items, its two hero classes and its challenge.
 - [ ] Lustrous PD leftovers (key `lustrous`). Its six trap levels and its four reworked heroes.
 - [ ] Hollow Dungeon leftovers (key `hollow`). Its six worlds, the Geo currency and the map quest.

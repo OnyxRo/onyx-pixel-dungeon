@@ -292,8 +292,6 @@ fellow:WndMagicianAbilities
 fellow:Icecream
 fellow:ROIcecream
 fellow:ROSmallRation
-greedy:GooHard
-greedy:Boss
 # reads Statistics.elite_enemies, a field the mod added to Shattered's Statistics, and it only
 # switches the mod's own elite spawning on and off. ModSpawns decides that here, so the book
 # would sit in the pack doing nothing.

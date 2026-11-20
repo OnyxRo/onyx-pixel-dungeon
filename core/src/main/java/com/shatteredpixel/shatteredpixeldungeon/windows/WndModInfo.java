@@ -42,7 +42,7 @@ public class WndModInfo extends WndTitledMessage {
 	}
 
 	private static String mod( Level level ){
-		return WorldShuffle.modName(WorldShuffle.modWorldOf(level));
+		return WorldShuffle.modNameOf(level);
 	}
 
 	private static Image icon( Level level ){
@@ -65,8 +65,11 @@ public class WndModInfo extends WndTitledMessage {
 			}
 		}
 
-		return desc + "\n\n" + Messages.get(WndModInfo.class, "worlds", String.join(", ", names))
-				+ "\n\n" + Messages.get(WndModInfo.class, "source");
+		//a mod with no world of its own (Prismatic's puzzle floors, Greedy's hard boss arenas) skips the list
+		String worlds = names.isEmpty() ? ""
+				: "\n\n" + Messages.get(WndModInfo.class, "worlds", String.join(", ", names));
+
+		return desc + worlds + "\n\n" + Messages.get(WndModInfo.class, "source");
 	}
 
 }

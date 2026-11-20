@@ -1566,5 +1566,40 @@ found and worn.
   descriptions and the hands window came across with them.
 - Still to port. Greedy's six hard boss arenas in `custom/ch/boss`, about 10,300 lines (hard
   Goo, hard Tengu, hard DM-300, hard DK, the new DK and the real Yog with its fists), which need
-  the mod's own `Boss` base. `GooHard`, `EnemyTome`, `MimicDocs` and `TestChest` stay out.
+  the mod's own `Boss` base. `EnemyTome`, `MimicDocs` and `TestChest` stay out.
+
+## Greedy PD, batch 6, the hard boss arenas, batch 1 of them (2026-11-19, key `greedy`)
+The mod's `Boss` base, its hard Goo and the arena Goo is fought in, plus the Game modes toggle that
+turns a hard arena on. 630 lines in `custom/ch/boss`.
+
+- How a player turns it on. The mod sold a tome of bosses with a checkbox per boss floor, stored in
+  a field it added to `Statistics`. None of that is ported. `GreedyHardBosses.java` registers a game
+  mode instead, "Hard Goo, floor 5", picked on the hero select screen before a run starts. Batches
+  2 to 6 add one line each to its `register()` and one branch to its `level()`, for floors 10, 15,
+  20 and 25. The class names still to come are listed in its header comment.
+- Where the floor is built. A branch in `Dungeon.newLevel()` after the boss crawl branch and before
+  the sandbox ones. This is not `WorldShuffle.modBossVariants`. Other mods' boss floors hang off
+  that mod's world being rolled, but a Greedy arena is a player choice, so it replaces floor 5
+  whatever world the rest of the run is in. Greedy has no world here at all.
+- The mod logo. Greedy owns no world, so there was nothing in `WorldShuffle.LOGOS` to find it by.
+  `modLogo(Level)` now special cases the arena the way it already did Prismatic's puzzle floors, and
+  a new `WorldShuffle.modNameOf(Level)` names the mod from the level for `modShortName` and
+  `WndModInfo`. That fixed Prismatic too, which had been showing an empty mod name and an empty
+  list of worlds in its info window.
+- The `Boss` base. Its seven base stat fields were `static` in the mod, so two bosses alive at once
+  would have overwritten each other's damage and accuracy and a reloaded save would have read
+  whichever boss was built last. They are instance fields here. Each boss still fills them in its
+  own instance initializer, so one fight behaves exactly as it did, and a save and reload rebuilds
+  them with the monster.
+- Sandbox and tests. One line in `SpecialFloors`, "Hard Goo boss arena, floor 5", puts the arena in
+  the Floors panel. `BossArenaTest` already walks every special floor whose label says boss, so that
+  one line covers the test as well. `BossCrawl` is driven by world numbers and has no way to list a
+  boss floor without a world, so the hard arenas are not in the crawl.
+- Left out. `DR.java`, the mod's loader for stat tables kept in a properties file, is not needed.
+  `GooHard` sets its numbers in code. `BossTome` and `ChallengeItem` are replaced by the game mode.
+- Art. No new sprite. The mod's hard Goo uses Shattered's own `GooSprite`, pump up frames and all.
+- Text. All Chinese, translated into `actors/actors.properties` under `###greedy`, the mode's name
+  and description into `misc/misc.properties`, and a summary of the mod into `windows.properties`
+  for the mod info window, which Greedy had never needed before. Spec at
+  `build/greedy/strings-bosses1.py`.
 

@@ -1016,6 +1016,8 @@ public class ModRoster {
 		add( "fellow", StfNPC.class, 1, 1, 99 );
 		add( "fellow", Xuyy.class, 1, 1, 99 );
 		add( "fellow", Zako.class, 1, 1, 99 );
+		//the hard boss arenas build their own boss, so it never spawns by itself (weight 0)
+		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.GooHard.class, 0, 5, 5 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.GooMini.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.CrystalMimicForChallenge.class, 1, 1, 99 );
 		add( "greedy", com.shatteredpixel.shatteredpixeldungeon.custom.ch.mimic.GoldenMimicForChallenge.class, 1, 1, 99 );

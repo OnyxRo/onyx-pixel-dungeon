@@ -57,6 +57,9 @@ public class SpecialFloors {
 		add( "Devoted PD", "Shadow realm, the Void trap", VoidTrapLevel::new );
 		add( "Deep PD", "Caves Annex, Terminator's arena", DeepBossLevel.Annex::new );
 
+		//greedy, its hard boss arenas. The mode that builds them in a run is GreedyHardBosses
+		add( "Greedy PD", "Hard Goo boss arena, floor 5", com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.HardGooLevel::new );
+
 		add( "Ryuse's PD", "Eye of Wisdom, the eye shaped chasm", EyeOfWisdomLevel::new );
 		add( "Re-Remixed Dungeon", "Town, the starting hub", TownLevel::new );
 		add( "Re-Remixed Dungeon", "Very last floor, the real amulet", VeryLastLevel::new );

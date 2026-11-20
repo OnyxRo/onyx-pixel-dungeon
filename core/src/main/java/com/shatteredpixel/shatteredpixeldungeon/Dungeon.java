@@ -534,6 +534,9 @@ public class Dungeon {
 			level = WuWuWu.plainFloor(depth);
 		} else if (crawl != null) {
 			level = crawl;
+		} else if (branch == 0 && GreedyHardBosses.builds(depth)) {
+			//greedy, a hard boss arena picked in the Game modes window, in place of this floor's boss
+			level = GreedyHardBosses.level(depth);
 		} else if (branch == 0 && sandbox && forcedWorld != -1 && WorldShuffle.canForce(depth)) {
 			level = WorldShuffle.create(forcedWorld);
 		} else if (branch == 0 && sandbox && WorldShuffle.modBossLevel(forcedWorld, depth) != null) {
