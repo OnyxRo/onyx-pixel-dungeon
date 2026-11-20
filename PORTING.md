@@ -1414,8 +1414,17 @@ foods. Only seven of them hold content of their own.
   files it rewrote). `BlockingWeapon` and `Meat`, bases for Shattered's own weapons and foods. The
   mod's `Gas` and `ActiveBuff` bases, its settings class, its app class and its changes window. All
   are in `port-skip.txt` scoped to `lustrous`.
-- **Not done.** The mod's six trap levels and its four reworked hero classes, which live as entries
-  in `HeroClass.java` rather than as classes of their own. Both need their own pass.
+- **Traps (2026-11-19).** The task called them six trap levels, but the mod adds four trap classes
+  and only one holds content. `ArmageddonTrap` (in `levels/traps`, rewritten for the v4 API) calls
+  seven more monsters, teleports everyone onto grass, floods the floor with regrowth and starts
+  fires away from the hero. The mod put it in its Demon Halls list at a tiny weight and used it for
+  the cursed wand's forest fire. Here it is in `Bestiary.TRAP`, so it shows in the sandbox trap
+  list and the journal, and nothing places it in a normal run, because Lustrous has no worlds and
+  Shattered's own halls trap list was left alone. `DartTrap` is Shattered's worn dart trap under its
+  old name, and `AimingTrap` and `BlobTrap` are bases the mod slid under Shattered's own traps, so
+  all three are in `port-skip.txt`.
+- **Not done.** The mod's four reworked hero classes, which live as entries in `HeroClass.java`
+  rather than as classes of their own. They need their own pass.
 ## Fellow PD (2026-11-16, key `fellow`, batch 1 of several)
 
 Repo `~/mod-sources/fellow` (xuyy21, Shattered 2.5.4 base), a Chinese mod about food. Batch 1 took

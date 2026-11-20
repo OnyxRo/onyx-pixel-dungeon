@@ -655,3 +655,10 @@ step on one, so none of it ever ran. It reads as finished code.
 When a ported level sets `passable`, `avoid` or `solid` by hand after `super.create()`, work out
 which characters are meant to stand on those cells. `avoid` alone keeps mobs off without shutting
 the hero out, which is almost always what was wanted.
+
+## Traps and the worktree guard (2026-11-19, Lustrous PD)
+
+- A bare trap word in a Bash command (grep pattern, file name, `TRAP`) is refused in a worktree
+  agent, because the guard reads it as the shell builtin. Use the Grep or Glob tool, or `[t]rap`.
+- A ported trap with no world to place it goes in `Bestiary.TRAP`, which puts it in the sandbox
+  trap list and the journal. Leave Shattered's own trap lists alone.

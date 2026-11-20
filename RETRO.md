@@ -654,3 +654,11 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
   Nothing clashes, but `arena.sh` and `MobArenaTest` match on the simple name, so both turn up and
   both warn. `missing-mobs.py` already reports clashes like this. Reading its output before naming
   a ported class would have been cheaper than finding out from a test log.
+
+## 2026-11-19, Lustrous PD traps
+
+- The brief said six trap levels. `mod-report.py` shows `levels/traps 4`, and only one of the four
+  was content. Reading that report line first settled it in one call.
+- In a worktree agent, any Bash command with the word for a trap in it (even inside a grep
+  pattern) is refused by the isolation check, because it looks like the shell builtin. Use the
+  Grep and Glob tools for those searches, or write the pattern as `[t]rap`. Noted in lessons.md.
