@@ -626,3 +626,31 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
 - The static array sweep paid off again. The level handed out its four statue cells as its own
   array and the king shuffled it in place, which scrambled the hall for the rest of the run. One
   `clone()`.
+
+## 2026-11-19, Greedy PD batch 6, the hard Yog arena on floor 25 (the last one)
+
+- What cost time. Working out what a floor 25 arena owes the rest of the game. The mod's level
+  overrode `build`, `seal` and `unseal` and stopped there, so it had no music and, worse, no
+  `activateTransition`. Without that override a hero who beat this Yog, took the Amulet on floor 26
+  and walked back up would have gone to floor 24 with no ascension offer, and the run could never
+  have been won. Nothing in the tests catches that, it only shows up by reading Shattered's own
+  `HallsBossLevel` next to the mod's level.
+- The change. The batch 6 handoff now says, in one line, that any arena replacing floor 25 needs
+  the same `activateTransition` override, and `lessons.md` should grow the same note. The general
+  rule is worth keeping. Before replacing a floor, diff the mod's level against the Shattered level
+  it stands in for and account for every override Shattered has that the mod lacks.
+- The static array sweep paid off a third time. `destroySummon_1/2/3` were static `int[]` tables
+  that `actDestroy` counted down with `--toSummon[...]`, so a second fight in one session started
+  with them spent. One `clone()`. Three batches in a row now. This is the first thing to grep for
+  in any Greedy class.
+- `mod-unused.py` found the fifth inert buff (`ZeroDefense`) before a line of it was ported, which
+  is exactly what it was built for in batch 5. No change needed, it just worked.
+- The portal bug was the opposite shape, code that looked finished and never ran. `YogRealLevel`
+  built eight teleport wells, wrote three maps of where each one leads, then set
+  `passable[well] = false` in `create()`, so the hero could never step on one. Worth a habit. When
+  a level sets `passable` or `avoid` by hand after `super.create()`, check which characters are
+  meant to stand there.
+- There are now two classes named `YogReal` from two different mods, in different packages.
+  Nothing clashes, but `arena.sh` and `MobArenaTest` match on the simple name, so both turn up and
+  both warn. `missing-mobs.py` already reports clashes like this. Reading its output before naming
+  a ported class would have been cheaper than finding out from a test log.

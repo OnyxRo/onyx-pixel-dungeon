@@ -619,3 +619,39 @@ the buff bar. Where the wearer is one of your own ported classes, do it there (a
 Only reach into Shattered's own code when there is nowhere else, and then it is one line behind
 `ModsUnlock.locked()`, the way `ZeroAttack.apply` sits in `Char.attack` and
 `PositiveBuffProhibition.blocks` in `Buff.attachTo`.
+
+## Replacing a floor that the ending runs through (2026-11-19, Greedy PD batch 6, floor 25)
+
+Search words: floor 25, amulet, ascension, activateTransition, HallsBossLevel, win, ending.
+
+Greedy's hard Yog arena replaces floor 25. Its level class overrode `build`, `seal` and `unseal`
+and nothing else. Shattered's own `HallsBossLevel` also overrides `activateTransition`, and that
+override is the whole ending. It is what offers the ascent when a hero walks back up to the
+entrance carrying the Amulet, and without it the hero just goes to floor 24, never gets
+`AscensionChallenge`, and the run can never be won. No test catches this, and the arena passes
+`check.sh` and `BossArenaTest` without it.
+
+The rule. Before a ported level replaces one of Shattered's own, list every method Shattered's
+level overrides and account for each one the mod's level does not. `playLevelMusic` is the one
+that is merely missed. `activateTransition`, `restoreFromBundle` and anything that hands out a
+quest item or a win are the ones that break the game quietly.
+
+Floor 25 in particular owes:
+- `activateTransition`, copied from `HallsBossLevel`, for the ascent offer.
+- `playLevelMusic` with `HallsLevel.HALLS_TRACK_LIST`, `Assets.Music.HALLS_BOSS` and
+  `HALLS_BOSS_FINALE`, ending in `THEME_FINALE` after the boss falls.
+- A `die()` that does what `YogDzewa.die()` does. `GameScene.bossSlain()`, the boss challenge
+  badge, `Statistics.bossScores[4]`, `Badges.validateTakingTheMick(cause)` and
+  `Dungeon.level.unseal()`, which is what opens the way down to floor 26 and the Amulet.
+
+## A level that builds something it then makes unreachable (2026-11-19, Greedy PD batch 6)
+
+Search words: passable, avoid, create, portal, well, unreachable.
+
+`YogRealLevel` built eight teleport wells, wrote three full maps of where each one leads, handled
+them in `occupyCell`, and then set `passable[well] = false` in `create()`. The hero could never
+step on one, so none of it ever ran. It reads as finished code.
+
+When a ported level sets `passable`, `avoid` or `solid` by hand after `super.create()`, work out
+which characters are meant to stand on those cells. `avoid` alone keeps mobs off without shutting
+the hero out, which is almost always what was wanted.
