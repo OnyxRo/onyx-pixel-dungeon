@@ -231,7 +231,7 @@ Leftovers of mods already in
 - [x] Port Arknights PD's Sarkaz centurion, the floor 5 boss (key `arknights`). See the item above in the Arknights section.
 - [x] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.
 - Blocked, out of the queue. Minecraft PD's retexture (key `minecraft`), the last piece of the 19 tiny mods task. Its tiles, items and UI art are copied straight from Mojang's Minecraft textures, which the mod's GPL license cannot cover, so none of it can ship here. The whole set has to be redrawn from scratch before there is anything to port. Checked 2026-11-13, confirmed and moved out of the queue 2026-11-19.
-- [x] Greedy PD leftovers (key `greedy`). Its hard boss arenas. Batch 1 (the `Boss` base, hard Goo and its arena, and the Game modes toggle `GreedyHardBosses`), batch 2 (hard Tengu, its beam counter and its arena) and batch 3 (hard DM-300, its spell turrets and its arena) all landed 2026-11-19. Batch 4 (the hard Dwarf King and his throne room) and batch 5 (the mod's second floor 20 fight, NewHardDK and NewHDKLevel with the HDKBuff, HDKItem and HDKSummon helpers) both landed 2026-11-19. Left, the floor 25 arena (YogReal with YogRealFist and YogRealLevel), one batch. Batch 6, the last one (the floor 25 arena, YogReal, YogRealFist and YogRealLevel), landed 2026-11-19 and finishes the mod. The Shiva bangle and multi wielding are in as of 2026-11-19. See the Greedy items at the end of this file.
+- [x] Greedy PD leftovers (key `greedy`). All six hard boss arenas landed 2026-11-19, one batch each, which finishes the mod. Batch 1 the `Boss` base, hard Goo, his arena and the Game modes toggle `GreedyHardBosses`. Batch 2 hard Tengu, his beam counter and his arena. Batch 3 hard DM-300, its spell turrets and its arena. Batch 4 the hard Dwarf King and his throne room. Batch 5 the mod's second floor 20 fight, NewHardDK and NewHDKLevel with the HDKBuff, HDKItem and HDKSummon helpers. Batch 6 the floor 25 arena, YogReal with YogRealFist and YogRealLevel. The Shiva bangle and multi wielding went in the same day. See the Greedy items at the end of this file.
 - [ ] Fellow PD leftovers (key `fellow`). About 35 items, its two hero classes and its challenge.
 - [ ] Lustrous PD leftovers (key `lustrous`). Its six trap levels and its four reworked heroes.
 - [ ] Hollow Dungeon leftovers (key `hollow`). Its six worlds, the Geo currency and the map quest.
@@ -287,7 +287,7 @@ New mods, smallest first
 - [ ] Teller's PD (1015561267/pixel_dungeon_of_teller, 9%)
 - [ ] Pixel Dungeon Souls (smujb/pixel-dungeon-souls, 11%)
 - [ ] Star PD (invinciblestars/star-pixel-dungeon, 11%)
-- [ ] Greedy PD (borgfield/greedy-pixel-dungeon, 19%)
+- [x] Greedy PD (borgfield/greedy-pixel-dungeon, 19%). Finished 2026-11-19, the whole mod. See the Greedy lines above.
 - [ ] Custom PD 2 (gmax1010gh-create/custompixeldungeon2, 26%)
 - [ ] Legendary PD (AND-12/legendary-pixel-dungeon-Official-, 36%). Found by search, check it is the same mod first.
 - [ ] Tomorrows RogueNights (patriot-ball/ark_pd, 37%)
