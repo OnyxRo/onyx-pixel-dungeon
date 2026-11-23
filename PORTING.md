@@ -1433,8 +1433,20 @@ foods. Only seven of them hold content of their own.
   Shattered's own halls trap list was left alone. `DartTrap` is Shattered's worn dart trap under its
   old name, and `AimingTrap` and `BlobTrap` are bases the mod slid under Shattered's own traps, so
   all three are in `port-skip.txt`.
-- **Not done.** The mod's four reworked hero classes, which live as entries in `HeroClass.java`
-  rather than as classes of their own. They need their own pass.
+- **Heroes (2026-11-23).** The mod's four "reworked heroes" are Shattered 0.7.4d's own four with
+  small changes, no new subclasses or abilities. They are in as `LU_WARRIOR`, `LU_MAGE`, `LU_ROGUE`
+  and `LU_HUNTRESS` (helper `actors/hero/LustrousHeroes.java`). `HeroClass.is` counts each as its
+  Shattered hero, so every class check in the game treats them like the base, and every switch on
+  the four base heroes got the matching `case LU_X:` label (a regex in `build/lustrous/heroes.py`).
+  They borrow the base hero's subclasses, talents, class armor, abilities, sprite and splash, and
+  have their own mastery, first boss and victory badges. What is from the mod is the class bag at
+  the start (bandolier, scroll holder, holster, the Rogue's velvet pouch everyone already has here)
+  and the pre talent perks Lustrous kept (Mage knows a wand's level on its first zap, Rogue gets 0.6
+  more secret rooms per region, Huntress senses enemies within 2 tiles through walls and her thrown
+  weapons last 50% longer). Left out, the seal's fixed 1 shield per 30 turns (Shattered 4's seal
+  is a cooldown shield, nothing to fix the rate of), the 2 to 5 throwing stones, and the curse
+  spreading from the Mage's staff to its wand. Gladiator combo with items and thrown weapons and
+  the longer sniper's mark were already in Shattered 4. No sprites or splash art, the mod had none.
 ## Fellow PD (2026-11-16, key `fellow`, batch 1 of several)
 
 Repo `~/mod-sources/fellow` (xuyy21, Shattered 2.5.4 base), a Chinese mod about food. Batch 1 took

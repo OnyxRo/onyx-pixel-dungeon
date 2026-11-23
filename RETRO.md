@@ -667,6 +667,13 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
 - In a worktree agent, any Bash command with the word for a trap in it (even inside a grep
   pattern) is refused by the isolation check, because it looks like the shell builtin. Use the
   Grep and Glob tools for those searches, or write the pattern as `[t]rap`. Noted in lessons.md.
+## 2026-11-23, Lustrous PD heroes
+
+- The four "reworked heroes" were Shattered's own four with a bag and a perk each. Making them
+  count as their base through `HeroClass.is` and adding `case LU_X:` beside every base case with
+  one regex did the whole port in one compile with no errors. Use the same shape for any mod
+  whose heroes are Shattered's rebuilt.
+- `errsym.py` crashed when fastjavac left no log (a clean compile). It now says so and exits 0.
 ## 2026-11-19, Hollow Dungeon worlds
 
 - The survey counted six worlds, but two of the six were a bench feature and a painter, and the four

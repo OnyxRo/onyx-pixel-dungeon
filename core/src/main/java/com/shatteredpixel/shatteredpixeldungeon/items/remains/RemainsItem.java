@@ -80,13 +80,13 @@ public abstract class RemainsItem extends Item {
 
 	public static RemainsItem get(HeroClass cls){
 		switch (cls){
-			case WARRIOR: default:
+			case WARRIOR: case LU_WARRIOR: default:
 				return new SealShard();
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				return new BrokenStaff();
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				return new CloakScrap();
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				return new BowFragment();
 			case DUELIST:
 				return new BrokenHilt();

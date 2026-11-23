@@ -29,16 +29,16 @@ public class Zako extends StfNPC{
     public String interact_text() {
         String text = super.interact_text();
         switch (Dungeon.hero.heroClass){
-            case WARRIOR: default:
+            case WARRIOR: case LU_WARRIOR: default:
                 text += "\n\n" + Messages.get(this, "warrior");
                 break;
-            case MAGE:
+            case MAGE: case LU_MAGE:
                 text += "\n\n" + Messages.get(this, "mage");
                 break;
-            case ROGUE:
+            case ROGUE: case LU_ROGUE:
                 text += "\n\n" + Messages.get(this, "rouge");
                 break;
-            case HUNTRESS:
+            case HUNTRESS: case LU_HUNTRESS:
                 text += "\n\n" + Messages.get(this, "huntress");
                 break;
             case DUELIST:

@@ -372,6 +372,7 @@ Mods on Shattered 0.8 and older hit these. The first two are fixed by `port-mob.
 - Mods on the 0.6.5 base with a multi hit or reflect damage system (Arknights) override `multipleDamage`, `multipleDefenseProc`, `pretendDefenseFactor` and `magicalDamage`. Drop the first three (they only serve the mod's heroes) and turn `magicalDamage` into `damage` with an `AntiMagic.RESISTS.contains(src.getClass())` check. `onAttackComplete(rangeType)` becomes `onAttackComplete()`.
 - To rerun the rename table on files already copied, use `python -I scripts/renames.py File.java ...`, never a one off helper.
 - A mod whose heroes are Shattered's classes rebuilt in place (Chen is the Warrior, Exusiai the Huntress) and whose guns are hero skills, not items, has no hero class to port. Check `HeroClass` for new enum values before planning a hero batch.
+- When such a rework still has its own small rules worth keeping (Lustrous PD, 2026-11-23), add copies of the base heroes as new classes that count as the base through `HeroClass.is` (see `LustrousHeroes.base`), and add `case LU_X:` beside every base `case X:` with the regex in `build/lustrous/heroes.py`. Leave out `ModsUnlock`, `RearrangedRework`, `RemixedClassSkills` and the initHero, masteryBadge and isUnlocked switches, which need their own lines.
 - A mod whose `Assets` sprite constants were not copied (port-copier stops when the compile fails) needs them added by hand next to the last ported mod's constants, with the sheets copied to `sprites/<key>/`.
 
 ## Mods with their own package folder (2026-11-14, Expanded SPD)

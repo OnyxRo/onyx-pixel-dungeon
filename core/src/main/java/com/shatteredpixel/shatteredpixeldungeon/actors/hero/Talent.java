@@ -1618,19 +1618,19 @@ public enum Talent {
 			if (BATalents.heroicEnergyIcon(cls) >= 0) return BATalents.heroicEnergyIcon(cls); //bluearchive
 			if (RBAHero.isStudent(cls)) return RBATalents.heroicEnergyIcon(cls); //rebluearchive
 			switch (cls){
-				case WARRIOR: default:
+				case WARRIOR: case LU_WARRIOR: default:
 					return 26;
 				//xun, Xun's PD's sheet keeps 48 cells per hero, heroic energy is cell 41 of each
 				case EXPLORER: return 40000 + 6*48 + 41;
 				case WRAITH:   return 40000 + 7*48 + 41;
 				case ENGINEER: return 40000 + 8*48 + 41;
-				case MAGE:
+				case MAGE: case LU_MAGE:
 					return 58;
 				case NECROMANCER: //reremixed
-				case ROGUE:
+				case ROGUE: case LU_ROGUE:
 					return 90;
 				case ELF: //reremixed
-				case HUNTRESS:
+				case HUNTRESS: case LU_HUNTRESS:
 					return 122;
 				case DUELIST:
 					return 154;
@@ -3421,18 +3421,18 @@ public enum Talent {
 
 		//tier 1
 		switch (cls){
-			case WARRIOR: default:
+			case WARRIOR: case LU_WARRIOR: default:
 				Collections.addAll(tierTalents, HEARTY_MEAL, VETERANS_INTUITION, PROVOKED_ANGER, IRON_WILL);
 				break;
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				Collections.addAll(tierTalents, EMPOWERING_MEAL, SCHOLARS_INTUITION, LINGERING_MAGIC, BACKUP_BARRIER);
 				break;
 			case NECROMANCER: //reremixed
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				Collections.addAll(tierTalents, CACHED_RATIONS, THIEFS_INTUITION, SUCKER_PUNCH, PROTECTIVE_SHADOWS);
 				break;
 			case ELF: //reremixed
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				Collections.addAll(tierTalents, NATURES_BOUNTY, SURVIVALISTS_INTUITION, FOLLOWUP_STRIKE, NATURES_AID);
 				break;
 			case DUELIST:
@@ -3564,18 +3564,18 @@ public enum Talent {
 
 		//tier 2
 		switch (cls){
-			case WARRIOR: default:
+			case WARRIOR: case LU_WARRIOR: default:
 				Collections.addAll(tierTalents, IRON_STOMACH, LIQUID_WILLPOWER, RUNIC_TRANSFERENCE, LETHAL_MOMENTUM, IMPROVISED_PROJECTILES);
 				break;
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				Collections.addAll(tierTalents, ENERGIZING_MEAL, INSCRIBED_POWER, WAND_PRESERVATION, ARCANE_VISION, SHIELD_BATTERY);
 				break;
 			case NECROMANCER: //reremixed
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				Collections.addAll(tierTalents, MYSTICAL_MEAL, INSCRIBED_STEALTH, WIDE_SEARCH, SILENT_STEPS, ROGUES_FORESIGHT);
 				break;
 			case ELF: //reremixed
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				Collections.addAll(tierTalents, INVIGORATING_MEAL, LIQUID_NATURE, REJUVENATING_STEPS, HEIGHTENED_SENSES, DURABLE_PROJECTILES);
 				break;
 			case HACKER: //ringed
@@ -3705,18 +3705,18 @@ public enum Talent {
 
 		//tier 3
 		switch (cls){
-			case WARRIOR: default:
+			case WARRIOR: case LU_WARRIOR: default:
 				Collections.addAll(tierTalents, HOLD_FAST, STRONGMAN);
 				break;
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				Collections.addAll(tierTalents, DESPERATE_POWER, ALLY_WARP);
 				break;
 			case NECROMANCER: //reremixed
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				Collections.addAll(tierTalents, ENHANCED_RINGS, LIGHT_CLOAK);
 				break;
 			case ELF: //reremixed
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				Collections.addAll(tierTalents, POINT_BLANK, SEER_SHOT);
 				break;
 			case HACKER: //ringed

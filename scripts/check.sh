@@ -241,6 +241,10 @@ if [ $QUICK -eq 0 ]; then
   run "AddedHeroesTest" TransformationHeroesTest ADD_DM; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|LIMIT|SUMMARY Transformation)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #lustrous, Lustrous PD's four reworked heroes
+  run "LustrousHeroesTest" TransformationHeroesTest LU_WARRIOR LU_MAGE LU_ROGUE LU_HUNTRESS; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|LIMIT|SUMMARY Transformation)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #rescue, Pixel Dungeon Rescue's game modes
   run "RescueTest" RescueTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY rescue)" | tail -12 | sed 's/^/  /'

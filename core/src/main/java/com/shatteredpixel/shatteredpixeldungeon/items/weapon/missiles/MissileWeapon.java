@@ -586,6 +586,7 @@ abstract public class MissileWeapon extends Weapon {
 			usages *= 1.25f + (0.25f*Dungeon.hero.pointsInTalent(Talent.DURABLE_PROJECTILES));
 		}
 		usages *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHero.durability(); //bluearchive
+		usages *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.LustrousHeroes.thrownDurability(); //lustrous, the Huntress's thrown weapons last longer
 		if (holster) {
 			usages *= MagicalHolster.HOLSTER_DURABILITY_FACTOR;
 		}

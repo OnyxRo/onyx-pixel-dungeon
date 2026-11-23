@@ -445,10 +445,10 @@ public class GameModes {
 		if (on(KIT_CURSED)){
 			Artifact a;
 			switch (hero.heroClass){
-				case WARRIOR: a = new HornOfPlenty(); break;
-				case MAGE: a = new UnstableSpellbook(); break;
-				case ROGUE: a = new MasterThievesArmband(); break;
-				case HUNTRESS: a = new EtherealChains(); break;
+				case WARRIOR: case LU_WARRIOR: a = new HornOfPlenty(); break;
+				case MAGE: case LU_MAGE: a = new UnstableSpellbook(); break;
+				case ROGUE: case LU_ROGUE: a = new MasterThievesArmband(); break;
+				case HUNTRESS: case LU_HUNTRESS: a = new EtherealChains(); break;
 				case DUELIST: a = new ChaliceOfBlood(); break;
 				default:
 					a = (Artifact) Reflection.newInstance(Random.oneOf(HornOfPlenty.class, UnstableSpellbook.class,
@@ -474,13 +474,13 @@ public class GameModes {
 			give(hero, new ScrollOfUpgrade());
 			give(hero, new ScrollOfIdentify());
 			switch (hero.heroClass){
-				case WARRIOR: default:
+				case WARRIOR: case LU_WARRIOR: default:
 					give(hero, new RingOfMight()); give(hero, new PotionOfStrength()); give(hero, new Bomb().quantity(3)); break;
-				case MAGE:
+				case MAGE: case LU_MAGE:
 					give(hero, new RingOfEnergy()); give(hero, new PotionOfMindVision()); give(hero, new Firebomb().quantity(3)); break;
-				case ROGUE:
+				case ROGUE: case LU_ROGUE:
 					give(hero, new RingOfEvasion()); give(hero, new PotionOfInvisibility()); give(hero, new ShockBomb()); break;
-				case HUNTRESS:
+				case HUNTRESS: case LU_HUNTRESS:
 					give(hero, new RingOfAccuracy()); give(hero, new PotionOfHaste()); give(hero, new Flashbang()); break;
 				case DUELIST:
 					give(hero, new RingOfForce()); give(hero, new PotionOfExperience()); give(hero, new HolyBomb()); break;

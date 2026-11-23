@@ -3,6 +3,11 @@
 Prints count, symbol, location, and up to three files, most common first. Other errors are counted by message."""
 import re, sys, collections
 log = sys.argv[1] if len(sys.argv) > 1 else 'build/fc.log'
+import os
+if not os.path.exists(log):
+    #fastjavac writes no log when the compile is clean (2026-11-23, Lustrous heroes)
+    print('no log at %s, the last compile had no errors' % log)
+    sys.exit(0)
 t = open(log, encoding='utf-8', errors='replace').read().split('\n')
 syms = collections.OrderedDict()
 other = collections.Counter()

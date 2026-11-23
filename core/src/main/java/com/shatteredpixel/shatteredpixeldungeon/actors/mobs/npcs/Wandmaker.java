@@ -160,16 +160,16 @@ public class Wandmaker extends NPC {
 			//bluearchive, the students' own greetings, keyed by name without the BA_ in front
 			if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHeroes.isBA(Dungeon.hero.heroClass)) msg1 += Messages.get(this, "intro_" + Dungeon.hero.heroClass.name().substring(3).toLowerCase());
 			switch(Dungeon.hero.heroClass){
-				case WARRIOR:
+				case WARRIOR: case LU_WARRIOR:
 					msg1 += Messages.get(this, "intro_warrior");
 					break;
-				case ROGUE:
+				case ROGUE: case LU_ROGUE:
 					msg1 += Messages.get(this, "intro_rogue");
 					break;
-				case MAGE:
+				case MAGE: case LU_MAGE:
 					msg1 += Messages.get(this, "intro_mage", Messages.titleCase(Dungeon.hero.name()));
 					break;
-				case HUNTRESS:
+				case HUNTRESS: case LU_HUNTRESS:
 					msg1 += Messages.get(this, "intro_huntress");
 					break;
 				case DUELIST:

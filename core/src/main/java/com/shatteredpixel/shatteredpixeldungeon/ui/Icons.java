@@ -497,18 +497,18 @@ public enum Icons {
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHero.isStudent(cl)) return new ItemSprite(com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHeroes.icon(cl)); //rebluearchive
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHeroes.isBA(cl)) return com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHeroes.icon(cl); //bluearchive
 		switch (cl) {
-			case WARRIOR:
+			case WARRIOR: case LU_WARRIOR:
 				return new ItemSprite(ItemSpriteSheet.SEAL);
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				//mage's staff normally has 2 pixels extra at the top for particle effects, we chop that off here
 				Image result = new ItemSprite(ItemSpriteSheet.MAGES_STAFF);
 				RectF frame = result.frame();
 				frame.top += frame.height()/8f;
 				result.frame(frame);
 				return result;
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				return new ItemSprite(ItemSpriteSheet.ARTIFACT_CLOAK);
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				return new ItemSprite(ItemSpriteSheet.SPIRIT_BOW);
 			case DUELIST:
 				return new ItemSprite(ItemSpriteSheet.RAPIER);

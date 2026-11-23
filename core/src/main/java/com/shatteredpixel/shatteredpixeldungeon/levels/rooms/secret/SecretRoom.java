@@ -51,6 +51,7 @@ public abstract class SecretRoom extends SpecialRoom {
 	public static void initForRun(){
 		
 		float[] regionChances = baseRegionSecrets.clone();
+		for (int i = 0; i < regionChances.length; i++) regionChances[i] += com.shatteredpixel.shatteredpixeldungeon.actors.hero.LustrousHeroes.extraSecrets(); //lustrous, the Rogue finds more secret rooms
 		
 		for (int i = 0; i < regionSecretsThisRun.length; i++){
 			regionSecretsThisRun[i] = (int)regionChances[i];

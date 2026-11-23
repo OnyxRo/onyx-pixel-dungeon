@@ -595,6 +595,7 @@ public abstract class Wand extends Item {
 		}
 
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.SummoningHooks.fuelAfterZap(curUser, this); //summoning
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.LustrousHeroes.knowsWandOnZap(curUser)) levelKnown = true; //lustrous, the Mage sees a wand's level when zapping it
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.favoriteWorkCharge(this); //xun
 
 		//remove magic charge at a higher priority, if we are benefiting from it are and not the

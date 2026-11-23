@@ -102,16 +102,16 @@ abstract public class ClassArmor extends Armor {
 
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHero.isStudent(owner)) classArmor = com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHeroes.classArmor(owner.heroClass); //rebluearchive
 		else switch (owner.heroClass) {
-			case WARRIOR:
+			case WARRIOR: case LU_WARRIOR:
 				classArmor = new WarriorArmor();
 				break;
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				classArmor = new RogueArmor();
 				break;
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				classArmor = new MageArmor();
 				break;
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				classArmor = new HuntressArmor();
 				break;
 			case DUELIST:

@@ -404,13 +404,13 @@ public class OldAmulet extends Item {
         public boolean itemSelectable(Item item) {
             if (!item.isIdentified()) return false;
             switch (Dungeon.hero.heroClass) {
-                case WARRIOR: default:
+                case WARRIOR: case LU_WARRIOR: default:
                     return item instanceof BrokenSeal;
-                case MAGE:
+                case MAGE: case LU_MAGE:
                     return item instanceof MagesStaff;
-                case ROGUE:
+                case ROGUE: case LU_ROGUE:
                     return item instanceof Ring;
-                case HUNTRESS:
+                case HUNTRESS: case LU_HUNTRESS:
                     return item instanceof SpiritBow;
                 case DUELIST:
                 case SAMURAI:

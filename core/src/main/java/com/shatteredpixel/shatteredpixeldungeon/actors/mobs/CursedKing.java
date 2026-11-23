@@ -170,16 +170,16 @@ public class CursedKing extends Mob {
 		GameScene.bossSlain();
 		Item item;
 		switch (Dungeon.hero.heroClass) {
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				item = new MoltenEarth();
 				break;
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				item = new CursedSmokeBomb();
 				break;
-			case WARRIOR: default:
+			case WARRIOR: case LU_WARRIOR: default:
 				item = new CursedHeroicLeap();
 				break;
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				item = new CursedSpectralBlades();
 				break;
 			case CLERIC:

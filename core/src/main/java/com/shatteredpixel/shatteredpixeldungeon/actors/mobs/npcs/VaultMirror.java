@@ -70,19 +70,19 @@ public class VaultMirror extends NPC {
 		//we create a new generator here as some heroes call RNG here and some don't
 		Random.pushGenerator(Random.Long());
 			switch (cls) {
-				case WARRIOR:
+				case WARRIOR: case LU_WARRIOR:
 					reward = new BrokenSeal().upgrade().identify(false);
 					((BrokenSeal)reward).setGlyph(Armor.Glyph.random());
 					break;
-				case MAGE:
+				case MAGE: case LU_MAGE:
 					reward = new MagesStaff().upgrade(3).identify(false);
 					((MagesStaff)reward).enchant();
 					break;
-				case ROGUE:
+				case ROGUE: case LU_ROGUE:
 					reward = new CloakOfShadows().upgrade(8).identify(false);
 					((CloakOfShadows) reward).directCharge(8);
 					break;
-				case HUNTRESS:
+				case HUNTRESS: case LU_HUNTRESS:
 					reward = new SpiritBow().identify(false);
 					((SpiritBow)reward).enchant();
 					break;
@@ -108,16 +108,16 @@ public class VaultMirror extends NPC {
 
 						String sceneText = Messages.get(VaultMirror.class, "approach") + "\n\n";
 						switch (((Hero) c).heroClass){
-							case WARRIOR:
+							case WARRIOR: case LU_WARRIOR:
 								sceneText += Messages.get(VaultMirror.class, "scene_warrior");
 								break;
-							case MAGE:
+							case MAGE: case LU_MAGE:
 								sceneText += Messages.get(VaultMirror.class, "scene_mage");
 								break;
-							case ROGUE:
+							case ROGUE: case LU_ROGUE:
 								sceneText += Messages.get(VaultMirror.class, "scene_rogue");
 								break;
-							case HUNTRESS:
+							case HUNTRESS: case LU_HUNTRESS:
 								sceneText += Messages.get(VaultMirror.class, "scene_huntress");
 								break;
 							case DUELIST:

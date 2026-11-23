@@ -349,10 +349,10 @@ public class HalfRipper extends NPC {
         else if (!Quest.given) {
             String msg = "";
             switch (Dungeon.hero.heroClass){
-                case WARRIOR:   msg += Messages.get(HalfRipper.this, "intro_quest_warrior"); break;
-                case MAGE:      msg += Messages.get(HalfRipper.this, "intro_quest_mage"); break;
-                case ROGUE:     msg += Messages.get(HalfRipper.this, "intro_quest_rogue"); break;
-                case HUNTRESS:  msg += Messages.get(HalfRipper.this, "intro_quest_huntress"); break;
+                case WARRIOR: case LU_WARRIOR:   msg += Messages.get(HalfRipper.this, "intro_quest_warrior"); break;
+                case MAGE: case LU_MAGE:      msg += Messages.get(HalfRipper.this, "intro_quest_mage"); break;
+                case ROGUE: case LU_ROGUE:     msg += Messages.get(HalfRipper.this, "intro_quest_rogue"); break;
+                case HUNTRESS: case LU_HUNTRESS:  msg += Messages.get(HalfRipper.this, "intro_quest_huntress"); break;
                 case DUELIST:   msg += Messages.get(HalfRipper.this, "intro_quest_duelist"); break;
                 case CLERIC:    msg += Messages.get(HalfRipper.this, "intro_quest_cleric"); break;
                 default:        msg += Messages.get(HalfRipper.this, "intro_quest_warrior"); break;

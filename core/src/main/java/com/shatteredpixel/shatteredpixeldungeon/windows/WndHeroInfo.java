@@ -63,16 +63,16 @@ public class WndHeroInfo extends WndTabbed {
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHero.isStudent(cl)) tabIcon = new ItemSprite(com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHeroes.icon(cl), null); else //rebluearchive
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHeroes.isBA(cl)) tabIcon = com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHeroes.icon(cl); else //bluearchive
 		switch (cl){
-			case WARRIOR: default:
+			case WARRIOR: case LU_WARRIOR: default:
 				tabIcon = new ItemSprite(ItemSpriteSheet.SEAL, null);
 				break;
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				tabIcon = new ItemSprite(ItemSpriteSheet.MAGES_STAFF, null);
 				break;
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				tabIcon = new ItemSprite(ItemSpriteSheet.ARTIFACT_CLOAK, null);
 				break;
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				tabIcon = new ItemSprite(ItemSpriteSheet.SPIRIT_BOW, null);
 				break;
 			case PUSHER: //pushpull
@@ -202,17 +202,17 @@ public class WndHeroInfo extends WndTabbed {
 			if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHero.isStudent(cls)) icons = com.shatteredpixel.shatteredpixeldungeon.actors.hero.RBAHeroes.infoIcons(cls); else //rebluearchive
 			if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHeroes.isBA(cls)) icons = com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHeroes.infoIcons(cls, desc_entries.length); else //bluearchive
 			switch (cls){
-				case WARRIOR: default:
+				case WARRIOR: case LU_WARRIOR: default:
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.SEAL),
 							new ItemSprite(ItemSpriteSheet.WORN_SHORTSWORD),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
-				case MAGE:
+				case MAGE: case LU_MAGE:
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.MAGES_STAFF),
 							new ItemSprite(ItemSpriteSheet.WAND_MAGIC_MISSILE),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
-				case ROGUE:
+				case ROGUE: case LU_ROGUE:
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.ARTIFACT_CLOAK),
 							Icons.get(Icons.STAIRS),
 							new ItemSprite(ItemSpriteSheet.DAGGER),
@@ -224,7 +224,7 @@ public class WndHeroInfo extends WndTabbed {
 							new ItemSprite(ItemSpriteSheet.A_New_BloodvenomDartblade),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
-				case HUNTRESS:
+				case HUNTRESS: case LU_HUNTRESS:
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.SPIRIT_BOW),
 							Icons.GRASS.get(),
 							new ItemSprite(ItemSpriteSheet.GLOVES),

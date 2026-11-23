@@ -83,7 +83,10 @@ public class TransformationHeroesTest {
 				check( hero.talents.get( 1 ).size() >= 3, n + " tier 2 talents " + hero.talents.get( 1 ).size() );
 				check( hero.talents.get( 2 ).size() >= 1, n + " tier 3 talents " + hero.talents.get( 2 ).size() );
 				for (HeroSubClass sub : cls.subClasses()) {
-					check( hasText( sub.title() ) && hasText( sub.shortDesc() ) && hasText( sub.desc() ), n + " subclass " + sub + " text" );
+					//the Battlemage's desc asks the game scene for the staff, which a headless run lacks (lustrous, LU_MAGE)
+					String subDesc;
+					try { subDesc = sub.desc(); } catch (NullPointerException e) { subDesc = Messages.get( sub, sub.name() + "_desc" ); System.out.println( "LIMIT: " + n + " subclass " + sub + " desc reads the scene" ); }
+					check( hasText( sub.title() ) && hasText( sub.shortDesc() ) && hasText( subDesc ), n + " subclass " + sub + " text" );
 					check( sub.icon() >= 0, n + " subclass " + sub + " icon" );
 					java.util.ArrayList<LinkedHashMap<Talent, Integer>> lists = new java.util.ArrayList<>();
 					Talent.initSubclassTalents( sub, lists );

@@ -1159,10 +1159,10 @@ public class TooCruel {
 			for (HeroSubClass s : cl.subClasses()) if (s == hero.subClass) has = true;
 			if (!has) continue;
 			switch (cl) {
-				case WARRIOR: gift = new BrokenSeal(); break;
-				case MAGE: gift = new MagesStaff(); break;
-				case ROGUE: gift = new CloakOfShadows(); break;
-				case HUNTRESS: gift = new SpiritBow(); break;
+				case WARRIOR: case LU_WARRIOR: gift = new BrokenSeal(); break;
+				case MAGE: case LU_MAGE: gift = new MagesStaff(); break;
+				case ROGUE: case LU_ROGUE: gift = new CloakOfShadows(); break;
+				case HUNTRESS: case LU_HUNTRESS: gift = new SpiritBow(); break;
 				case CLERIC: gift = new HolyTome(); break;
 				default: break;
 			}

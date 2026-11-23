@@ -177,11 +177,17 @@ public enum HeroClass {
 	//pushpull, Pushpull PD's Pusher. See PusherHero
 	PUSHER( HeroSubClass.HEAVYGUNNER ),
 	//added, Added PD's DM hero, a walking DM-300. See AddedDM
-	ADD_DM( HeroSubClass.ADD_BREACHER, HeroSubClass.ADD_TRACER );
+	ADD_DM( HeroSubClass.ADD_BREACHER, HeroSubClass.ADD_TRACER ),
+	//lustrous, Lustrous PD's four reworked heroes, each counts as its Shattered hero. See LustrousHeroes
+	LU_WARRIOR( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
+	LU_MAGE( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK ),
+	LU_ROGUE( HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER ),
+	LU_HUNTRESS( HeroSubClass.SNIPER, HeroSubClass.WARDEN );
 
 	//deranged, the Rat King counts as the classes he shares, everyone else only as themselves
 	public boolean is( HeroClass cls ){
-		return this == cls || (this == RAT_KING && DerangedKing.sharesClass(cls));
+		return this == cls || (this == RAT_KING && DerangedKing.sharesClass(cls))
+				|| (cls != this && LustrousHeroes.base(this) == cls); //lustrous, its heroes count as Shattered's
 	}
 
 	//the Summoner has two pictures, one is chosen each time the game starts
@@ -343,6 +349,22 @@ public enum HeroClass {
 				break;
 			case ADD_DM: //added
 				AddedDM.init( hero );
+				break;
+			case LU_WARRIOR: //lustrous, the Shattered kit, then the mod's additions
+				initWarrior( hero );
+				LustrousHeroes.init( this, hero );
+				break;
+			case LU_MAGE: //lustrous
+				initMage( hero );
+				LustrousHeroes.init( this, hero );
+				break;
+			case LU_ROGUE: //lustrous
+				initRogue( hero );
+				LustrousHeroes.init( this, hero );
+				break;
+			case LU_HUNTRESS: //lustrous
+				initHuntress( hero );
+				LustrousHeroes.init( this, hero );
 				break;
 			case ECH_ADVENTURER: //ech
 				EchAdventurer.init( hero );
@@ -508,6 +530,14 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_TM_ARCHER;
 			case ADD_DM: //added
 				return Badges.Badge.MASTERY_ADD_DM;
+			case LU_WARRIOR: //lustrous
+				return Badges.Badge.MASTERY_LU_WARRIOR;
+			case LU_MAGE: //lustrous
+				return Badges.Badge.MASTERY_LU_MAGE;
+			case LU_ROGUE: //lustrous
+				return Badges.Badge.MASTERY_LU_ROGUE;
+			case LU_HUNTRESS: //lustrous
+				return Badges.Badge.MASTERY_LU_HUNTRESS;
 			case PUSHER: //pushpull
 				return Badges.Badge.MASTERY_PUSHER;
 			case ECH_ADVENTURER: //ech
@@ -923,13 +953,13 @@ public enum HeroClass {
 		if (BAHeroes.isBA(this)) return BAHeroes.armorAbilities(this); //bluearchive
 		if (RBAHero.isStudent(this)) return RBAHeroes.armorAbilities(this); //rebluearchive
 		switch (this) {
-			case WARRIOR: default:
+			case WARRIOR: case LU_WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				return new ArmorAbility[]{new SmokeBomb(), new DeathMark(), new ShadowClone()};
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				return new ArmorAbility[]{new SpectralBlades(), new NaturesPower(), new SpiritHawk()};
 			case DUELIST:
 				return new ArmorAbility[]{new Challenge(), new ElementalStrike(), new Feint()};
@@ -1033,13 +1063,13 @@ public enum HeroClass {
 		if (BAHeroes.isBA(this)) return BAHeroes.spritesheet(this); //bluearchive
 		if (RBAHero.isStudent(this)) return RBAHeroes.spritesheet(this); //rebluearchive
 		switch (this) {
-			case WARRIOR: default:
+			case WARRIOR: case LU_WARRIOR: default:
 				return Assets.Sprites.WARRIOR;
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				return Assets.Sprites.MAGE;
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				return Assets.Sprites.ROGUE;
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				return Assets.Sprites.HUNTRESS;
 			case DUELIST:
 				return Assets.Sprites.DUELIST;
@@ -1143,13 +1173,13 @@ public enum HeroClass {
 		if (BAHeroes.isBA(this)) return BAHeroes.splashArt(this); //bluearchive
 		if (RBAHero.isStudent(this)) return RBAHeroes.splashArt(this); //rebluearchive
 		switch (this) {
-			case WARRIOR: default:
+			case WARRIOR: case LU_WARRIOR: default:
 				return Assets.Splashes.WARRIOR;
-			case MAGE:
+			case MAGE: case LU_MAGE:
 				return Assets.Splashes.MAGE;
-			case ROGUE:
+			case ROGUE: case LU_ROGUE:
 				return Assets.Splashes.ROGUE;
-			case HUNTRESS:
+			case HUNTRESS: case LU_HUNTRESS:
 				return Assets.Splashes.HUNTRESS;
 			case DUELIST:
 				return Assets.Splashes.DUELIST;
@@ -1326,6 +1356,7 @@ public enum HeroClass {
 			case SR_CLERIC: //serenity, open from the start like the other ported heroes
 			case TM_ARCHER: //torment, open from the start like the other ported heroes
 			case ADD_DM: //added, open from the start like the other ported heroes
+			case LU_WARRIOR: case LU_MAGE: case LU_ROGUE: case LU_HUNTRESS: //lustrous, open from the start like the other ported heroes
 			case PUSHER: //pushpull, open from the start like the other ported heroes
 			case ECH_ADVENTURER: //ech, open from the start like the other ported heroes
 			case FLANDRE: //satori, open from the start like the other ported heroes
