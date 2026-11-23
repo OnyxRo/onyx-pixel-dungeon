@@ -688,3 +688,9 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
 - port-item copied a picture named "Icons" for the ring of skill and said nothing about the missing
   ring icon. It now skips `Icons` and warns with the fix, and lessons.md has a "Ring icons" section.
 - The batch took about 70 calls. Most went to wiring (shops, drops, alchemy) rather than compiling.
+
+## 2026-11-23, Hollow False Knight arena
+
+- The monster port had dropped the maggots' calls to the arena's `progress()` instead of guarding
+  them, so the arena port had to put them back by hand. `guard-casts.py` is the tool for that next
+  time, lessons.md already says to guard rather than delete. About 20 calls in all.

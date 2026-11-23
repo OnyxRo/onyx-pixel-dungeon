@@ -1215,13 +1215,17 @@ public class Generator {
 		
 		floorSet = (int)GameMath.gate(0, floorSet, floorSetTierProbs.length-1);
 
-		MissileWeapon w;
-		if (useDefaults){
-			w = (MissileWeapon)randomUsingDefaults(misTiers[Random.chances(tierProbs(floorSet))]);
-		} else {
-			w = (MissileWeapon)random(misTiers[Random.chances(tierProbs(floorSet))]);
-		}
-		return w;
+		//torment, a thrown weapon roll can come back as a bundle of arrows (TormentLoot.arrowsFor), roll again for a weapon
+		Item w;
+		int tries = 0;
+		do {
+			if (useDefaults){
+				w = randomUsingDefaults(misTiers[Random.chances(tierProbs(floorSet))]);
+			} else {
+				w = random(misTiers[Random.chances(tierProbs(floorSet))]);
+			}
+		} while (!(w instanceof MissileWeapon) && ++tries < 20);
+		return w instanceof MissileWeapon ? (MissileWeapon)w : new ThrowingStone();
 	}
 
 	//enforces uniqueness of artifacts throughout a run.

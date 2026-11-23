@@ -265,7 +265,7 @@ DarkSpellbook
 hollow:CityCrest
 hollow:HDSettings
 hollow:WndQuestTrade
-hollow:FalseknightLevel
+
 
 # Lustrous PD. Its app class, and the base classes it slid under Shattered's own mobs, weapons and
 # foods. On their own they hold no content, they only exist for the mod's reworks of Shattered

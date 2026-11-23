@@ -632,6 +632,10 @@ public class WorldShuffle {
 				default: return new Level[0];
 			}
 		}
+		if (world >= 0 && world < LOGOS.length && HOLLOW.equals(LOGOS[world])) {
+			//hollow, the False Knight's arena after the Forgotten Crossroads
+			return depth == 5 ? new Level[]{ new FalseknightLevel() } : new Level[0];
+		}
 		Level single = world >= 0 && world < LOGOS.length ? modBossLevel( world, depth ) : null;
 		return single == null ? new Level[0] : new Level[]{ single };
 	}
@@ -688,6 +692,10 @@ public class WorldShuffle {
 				case 10: return new DeepBossLevel.Gnoll();
 				default: return null;
 			}
+		}
+		if (world >= 0 && world < LOGOS.length && HOLLOW.equals(LOGOS[world])) {
+			//hollow, Hollow Dungeon's False Knight guards floor 5 after a Hollow world
+			return depth == 5 ? new FalseknightLevel() : null;
 		}
 		if (world >= 0 && world < LOGOS.length && DRAGONIC.equals(LOGOS[world])) {
 			//Dragonic's Dragon guards the floor 25 gate in place of Yog, it was the last floor of its own game

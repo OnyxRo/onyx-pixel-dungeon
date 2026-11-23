@@ -75,6 +75,9 @@ public class FalseKnightMaggot3 extends Mob {
     public void die(Object cause) {
         super.die(cause);
         Dungeon.level.unseal();
+        if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FalseknightLevel) {
+            ((com.shatteredpixel.shatteredpixeldungeon.levels.FalseknightLevel)Dungeon.level).progress();
+        }
         Badges.validateBossSlain();
         GameScene.bossSlain();
     }

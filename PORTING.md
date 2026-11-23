@@ -1384,9 +1384,18 @@ monsters came across, its own systems did not.
   window (`Cornifer.WndMapTrade`, the mod's WndQuestTrade cut down). The map gives the buff
   `FCMap.Mapped`, which draws the layout of every Hollow floor the hero enters. No Shattered file
   was touched, so no ModsUnlock gate was needed.
-- **Not done.** The False Knight arena (`FalseknightLevel`) as a floor 5 boss variant. The Shade
-  death mechanic (lose your Geo, respawn at a bench, win it back) needs benches and respawning,
-  left out. Benches are a mod terrain and stay out.
+- **False Knight arena (2026-11-23).** `levels/FalseknightLevel`, the mod's 20 by 20 map on the
+  Hollow sewer sheet, is the floor 5 boss after a Hollow world (`WorldShuffle.modBossVariants` and
+  `modBossLevelFor`, key `hollow`). Two Husks and two Vengeflies wait in the room. Walking deep into
+  it locks the four doors and drops the False Knight in the middle, and the Husks and Vengeflies
+  die. The first maggot opens a hidden shortcut toward the exit, the last one unseals the doors.
+  The maggots call `progress()` only when the floor is that arena, so they still work elsewhere.
+  Like every new mod boss it stays sandbox only until Onyx adds Hollow to `bossPlaytested`.
+  Dropped from the mod, the Shade that kept the hero's lost Geo here (`bossShadeGeo`,
+  `bossShadeLocation`), the city crest drop, and its surface music (Shattered's sewer boss track
+  plays instead).
+- **Not done.** The Shade death mechanic (lose your Geo, respawn at a bench, win it back) needs
+  benches and respawning, left out. Benches are a mod terrain and stay out.
 
 ## Flashcard PD (2026-11-16, key `flashcard`)
 

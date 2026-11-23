@@ -87,6 +87,10 @@ public class FalseKnightMaggot1 extends Mob {
         GameScene.add( falseKnight2 );
         Dungeon.level.occupyCell( falseKnight2 );
         Sample.INSTANCE.play(Assets.Sounds.MIMIC);
+        //hollow, the arena opens its shortcut once the first form falls
+        if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FalseknightLevel) {
+            ((com.shatteredpixel.shatteredpixeldungeon.levels.FalseknightLevel)Dungeon.level).progress();
+        }
     }
 
     @Override
