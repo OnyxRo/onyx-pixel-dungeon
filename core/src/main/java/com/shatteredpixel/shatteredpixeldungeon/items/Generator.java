@@ -1215,13 +1215,18 @@ public class Generator {
 		
 		floorSet = (int)GameMath.gate(0, floorSet, floorSetTierProbs.length-1);
 
-		MissileWeapon w;
-		if (useDefaults){
-			w = (MissileWeapon)randomUsingDefaults(misTiers[Random.chances(tierProbs(floorSet))]);
-		} else {
-			w = (MissileWeapon)random(misTiers[Random.chances(tierProbs(floorSet))]);
+		//torment, a roll can come back as a bundle of arrows while the hero has a bow (TormentLoot.arrowsFor),
+		//which is not a thrown weapon, so roll again
+		Item w = null;
+		for (int tries = 0; tries < 20 && !(w instanceof MissileWeapon); tries++) {
+			if (useDefaults){
+				w = randomUsingDefaults(misTiers[Random.chances(tierProbs(floorSet))]);
+			} else {
+				w = random(misTiers[Random.chances(tierProbs(floorSet))]);
+			}
 		}
-		return w;
+		if (!(w instanceof MissileWeapon)) w = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingStone();
+		return (MissileWeapon)w;
 	}
 
 	//enforces uniqueness of artifacts throughout a run.

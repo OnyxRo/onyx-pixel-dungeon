@@ -60,7 +60,7 @@ public class Sorbet extends Food{
                 }
             }
 
-            return juice && core;
+            return juice && core && com.shatteredpixel.shatteredpixeldungeon.FellowPD.moreRecipe(3); //the Chief's More Recipes talent, +3
         }
 
         @Override

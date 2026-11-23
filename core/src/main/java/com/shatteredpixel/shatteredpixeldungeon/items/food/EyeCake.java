@@ -56,7 +56,7 @@ public class EyeCake extends Food{
                 }
             }
 
-            return eye && food;
+            return eye && food && com.shatteredpixel.shatteredpixeldungeon.FellowPD.moreRecipe(3); //the Chief's More Recipes talent, +3
         }
 
         @Override

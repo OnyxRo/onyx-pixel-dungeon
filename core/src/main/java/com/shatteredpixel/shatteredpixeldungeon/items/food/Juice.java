@@ -72,7 +72,7 @@ public class Juice extends Food {
 
         @Override
         public boolean testIngredients(ArrayList<Item> ingredients){
-            if (!(Dungeon.hero.heroClass==HUNTRESS || RecipeBook.hasRecipe(ROJuice.class))) return false;
+            if (!(Dungeon.hero.heroClass==HUNTRESS || com.shatteredpixel.shatteredpixeldungeon.FellowPD.chief() || RecipeBook.hasRecipe(ROJuice.class))) return false;
 
             return super.testIngredients(ingredients);
         }

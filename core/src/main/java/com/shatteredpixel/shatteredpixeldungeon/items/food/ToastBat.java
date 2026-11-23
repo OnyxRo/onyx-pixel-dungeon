@@ -55,7 +55,8 @@ public class ToastBat extends Food{
         @Override
         public boolean testIngredients(ArrayList<Item> ingredients){
 
-            return super.testIngredients(ingredients);
+            //the Chief's More Recipes talent, +1
+            return com.shatteredpixel.shatteredpixeldungeon.FellowPD.moreRecipe(1) && super.testIngredients(ingredients);
         }
 
     }

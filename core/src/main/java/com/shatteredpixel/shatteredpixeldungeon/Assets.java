@@ -208,6 +208,8 @@ public class Assets {
 		public static final String ECH_TALENT_ICONS = "interfaces/ech/talent_icons.png"; //ech
 		public static final String PP_TALENT_ICONS = "interfaces/pushpull/talent_icons.png"; //pushpull
 		public static final String PP_HERO_ICONS = "interfaces/pushpull/hero_icons.png"; //pushpull
+		public static final String FELLOW_TALENT_ICONS = "interfaces/fellow/talent_icons.png"; //fellow
+		public static final String FELLOW_HERO_ICONS = "interfaces/fellow/hero_icons.png"; //fellow
 		public static final String RINGED_HERO_ICONS   = "interfaces/ringed/hero_icons.png"; //ringed
 		public static final String XUN_HERO_ICONS   = "interfaces/xun/hero_icons.png";
 		public static final String XUN_BUFFS_SMALL  = "interfaces/xun/buffs.png";

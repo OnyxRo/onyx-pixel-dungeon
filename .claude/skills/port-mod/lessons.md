@@ -674,3 +674,7 @@ the hero out, which is almost always what was wanted.
   by 0.05, so a mod override that returns a flat chance becomes `foodChance = flat / 0.05`.
 - A new ring in `Generator.Category.RING` needs a new gem in `Ring.gems` (and `items.rings.ring.<gem>` text),
   or every run start fails with IndexOutOfBounds in `ItemStatusHandler`. Copy the mod's `RING_<GEM>` picture.
+
+## Mod "hero classes" that are subclasses (2026-11-23, Fellow PD)
+
+Before planning a hero batch, read the mod's `HeroClass` enum lines. Fellow's chief and magician were a third subclass for the Warrior and Mage. Add them through one helper (`FellowPD.withSubclasses`, chained after `ElementBuff.withTraveler` in `HeroClass.subClasses`), not new classes. Tests that count subclasses (`RearrangedReworkTest`) must skip the extra ones. A mod challenge with no free bit goes in as a game mode. Check that every copied dish's `Recipe` is listed in `Recipe.java`, port-item does not register them.

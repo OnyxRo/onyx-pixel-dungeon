@@ -275,6 +275,12 @@ public class HeroIcon extends Image {
 	public static final int PP_HEAVYGUNNER     = PP + 12;
 	public static final int PP_FORGE_THE_ABYSS = PP + 35;
 	private static TextureFilm ppFilm;
+	//fellow, Fellow PD's icons, 120000 plus the cell on interfaces/fellow/hero_icons.png
+	public static final int FELLOW = 120000;
+	public static final int FELLOW_CHIEF = FELLOW + 10;
+	public static final int FELLOW_MAGICIAN = FELLOW + 11;
+	public static final int MAGICIAN_ABILITIES = FELLOW + 39;
+	private static TextureFilm fellowFilm;
 
 	public static final int RINGED = 70000;
 	private static TextureFilm ringedFilm;
@@ -459,6 +465,13 @@ public class HeroIcon extends Image {
 	}
 
 	private void pick( int icon ){
+		//fellow
+		if (icon >= FELLOW){
+			texture( Assets.Interfaces.FELLOW_HERO_ICONS );
+			if (fellowFilm == null) fellowFilm = new TextureFilm(texture, SIZE, SIZE);
+			safeFrame(fellowFilm.get(icon - FELLOW));
+			return;
+		}
 		//pushpull
 		if (icon >= PP){
 			texture( Assets.Interfaces.PP_HERO_ICONS );

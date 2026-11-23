@@ -63,7 +63,7 @@ public class HoneyMeat extends Food {
                 }
             }
 
-            return honey && meat && (Dungeon.hero.heroClass==ROGUE || RecipeBook.hasRecipe(ROHoneyMeat.class));
+            return honey && meat && (Dungeon.hero.heroClass==ROGUE || com.shatteredpixel.shatteredpixeldungeon.FellowPD.chief() || RecipeBook.hasRecipe(ROHoneyMeat.class));
         }
 
         @Override

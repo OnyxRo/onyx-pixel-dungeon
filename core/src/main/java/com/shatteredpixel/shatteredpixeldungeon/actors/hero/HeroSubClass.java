@@ -179,6 +179,9 @@ public enum HeroSubClass {
 	RR_SHAMAN(HeroIcon.WARDEN),
 	//ringed, Ringed PD's third Mage subclass
 	TRAVELER(HeroIcon.TRAVELER),
+	//fellow, Fellow PD's third Warrior subclass and its third Mage subclass
+	CHIEF(HeroIcon.FELLOW_CHIEF),
+	MAGICIAN(HeroIcon.FELLOW_MAGICIAN),
 	//ringed, the Hacker's two subclasses
 	TROJAN_MASTER(HeroIcon.RINGED + 10),
 	ARCHITECT(HeroIcon.RINGED + 11),

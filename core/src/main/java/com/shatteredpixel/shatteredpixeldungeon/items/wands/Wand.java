@@ -476,6 +476,7 @@ public abstract class Wand extends Item {
 				lvl += 2;
 			}
 			lvl += com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedTroll.wandBonus(charger.target); //scorched, Wand-Troll
+			lvl += com.shatteredpixel.shatteredpixeldungeon.FellowPD.wandBonus(charger.target); //fellow, the Magician's Wand Empower
 
 			if (curCharges == 1 && charger.target instanceof Hero && ((Hero)charger.target).hasTalent(Talent.DESPERATE_POWER)){
 				lvl += ((Hero)charger.target).pointsInTalent(Talent.DESPERATE_POWER);
@@ -612,6 +613,7 @@ public abstract class Wand extends Item {
 				empower.use();
 			}
 			com.shatteredpixel.shatteredpixeldungeon.actors.hero.RearrangedRework.useMagicalEmpower(curUser); //rearranged
+			com.shatteredpixel.shatteredpixeldungeon.FellowPD.useWandEmpower(curUser); //fellow
 		}
 
 		//If hero owns wand but it isn't in belongings it must be in the staff
@@ -653,7 +655,8 @@ public abstract class Wand extends Item {
 		updateQuickslot();
 
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.ClairvoyantHero.afterZap(curUser, this); //clairvoyant, the Channeller's overload
-		curUser.spendAndNext( com.shatteredpixel.shatteredpixeldungeon.actors.hero.ClairvoyantHero.zapTime(curUser, TIME_TO_ZAP) / com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.plagueSpeed(curUser, 2) ); //xun, Plague Eucharist //clairvoyant, Motivation
+		com.shatteredpixel.shatteredpixeldungeon.FellowPD.onZap(curUser, level()); //fellow, the Magician's marks
+		curUser.spendAndNext( com.shatteredpixel.shatteredpixeldungeon.FellowPD.zapTime(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.hero.ClairvoyantHero.zapTime(curUser, TIME_TO_ZAP) / com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.plagueSpeed(curUser, 2)) ); //xun, Plague Eucharist //clairvoyant, Motivation //fellow, Quick Zap
 	}
 	
 	@Override
@@ -815,6 +818,7 @@ public abstract class Wand extends Item {
 						}
 
 						com.shatteredpixel.shatteredpixeldungeon.actors.hero.XunTalents.magicalVent(curUser, target, false); //xun
+						com.shatteredpixel.shatteredpixeldungeon.FellowPD.onZap(curUser, curWand.level()); //fellow, the Magician's marks
 						float shield = curUser.HT * (0.04f*curWand.curCharges);
 						if (curUser.pointsInTalent(Talent.SHIELD_BATTERY) == 2) shield *= 1.5f;
 						Buff.affect(curUser, Barrier.class).setShield(Math.round(shield));
@@ -825,7 +829,7 @@ public abstract class Wand extends Item {
 						Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
 						ScrollOfRecharging.charge(curUser);
 						updateQuickslot();
-						curUser.spendAndNext(Actor.TICK);
+						curUser.spendAndNext(com.shatteredpixel.shatteredpixeldungeon.FellowPD.zapTime(curUser, Actor.TICK)); //fellow, Quick Zap
 						return;
 					}
 					GLog.i( Messages.get(Wand.class, "self_target") );

@@ -1544,7 +1544,37 @@ Fifteen classes, the recipe book system and the first six dishes.
   - Its picture of the ring is `Icons.RING_SKILL` at slot 13, its gem is jet (`RING_JET`, a new entry in
     `Ring.gems`), its food bag `FELLOW_FOODBAG`.
   - `Waterskin.volume` and `maxVolume()` are protected now, for the gourd.
-- **Left out.** Its two hero classes, its challenge and its change log screens.
+- **Batch 5, the heroes and the challenge (2026-11-23).** The mod's "two hero classes" were in
+  fact two subclasses, the Chief for the Warrior and the Magician for the Mage. Both are offered
+  beside the other mods' extra subclasses once the mods are unlocked (`FellowPD.withSubclasses`,
+  called from `HeroClass.subClasses`, after Ringed's Traveler). Icons come from the mod's own
+  sheets, `interfaces/fellow/talent_icons.png` (talents at 120000 plus the cell) and
+  `interfaces/fellow/hero_icons.png` (`HeroIcon.FELLOW`). English written from the `_zh` bundle.
+  - The Chief. Monsters' food drops use their full chance for him and a twentieth for everyone
+    else (`FellowPD.foodChanceFactor`). He can cook the honey roast, flavoured juice and tempura
+    without their booklets. Talents Imagined Meal (`FAKE_EATING`, the IMAGINE action on any food
+    with `canFakeEat`, `FellowPD.imagine` calls the food's `effect(Hero)`), Meal Energy (in
+    `Talent.onFoodEaten`) and More Recipes (salad and roast bat at +1, barbecue at +2, shaved ice
+    and stargazy pie at +3, through `FellowPD.moreRecipe`).
+  - Nine of the mod's dish recipes had never been registered, so those dishes could not be
+    cooked at all. Roast bat, scorpio tempura, salad, barbecue, black pudding, shaved ice,
+    stargazy pie, fried larva and antidote candy are all in `Recipe.java` now.
+  - Fixed on the way. `Generator.randomMissile` crashed when Torment's bow turned a thrown weapon
+    roll into arrows (seen with the Adaptive challenge in `ReforgedChallengeTest`). It rolls again now.
+  - The Magician. `Magic_mark`, `MagicianImage` and `WndMagicianAbilities` copied as they were.
+    Hooks in `Wand` (marks per zap, Quick Zap, Wand Empower) and `Armor` all go through
+    `FellowPD`. The mod had already switched off its Magic Armor trick, so it stays off. The buff
+    shows Shattered's recharging icon, the mod drew its own.
+  - The start kit. Every hero starts with the food bag, the recipe folder and one cookware
+    (`FellowPD.startKit`, in `initHero`), so the recipe folder is finally obtainable.
+  - Crazy Plants. The mod's own challenge (its CHAMPION_ENEMIES is Shattered's) went in as a game
+    mode, `fellow_crazy_plant`, since every challenge bit is taken. Chompers see and bite from two
+    tiles, fungal men run twice as fast, treants throw their vines (only in this mode now, as in
+    the mod). The mod's extra Halls chompers are left out.
+  - `FellowHeroesTest` in `check.sh` covers it. `RearrangedReworkTest` skips the two new
+    subclasses like the Traveler.
+- **Left out.** The Feast armor ability (a fourth Warrior ability, every hero test assumes three),
+  the bone soup (More Recipes +2 in the mod, never ported), and its change log screens.
 ## Greedy PD, batch 1 of its monsters (2026-11-16, key `greedy`)
 Repo borgfield/greedy-pixel-dungeon, base Shattered 3.2.0. The mod is a challenge mod. Its monsters are harder versions of Shattered's own, each with extra tricks. First batch of 15 classes, which came out as 18 roster entries because three of them are abstract bases with concrete kinds inside.
 

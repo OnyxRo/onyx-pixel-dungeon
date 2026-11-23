@@ -29,7 +29,7 @@ public class RearrangedReworkTest {
 	//Ringed PD's Traveler is another mod's extra Mage subclass, not part of this option
 	static HeroSubClass[] rearrangedSubs( com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass cls ) {
 		ArrayList<HeroSubClass> out = new ArrayList<>();
-		for (HeroSubClass s : cls.subClasses()) if (s != HeroSubClass.TRAVELER) out.add( s );
+		for (HeroSubClass s : cls.subClasses()) if (s != HeroSubClass.TRAVELER && s != HeroSubClass.CHIEF && s != HeroSubClass.MAGICIAN) out.add( s ); //fellow adds its own too
 		return out.toArray( new HeroSubClass[0] );
 	}
 

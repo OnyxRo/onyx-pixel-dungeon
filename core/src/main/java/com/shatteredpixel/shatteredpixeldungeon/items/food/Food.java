@@ -44,8 +44,7 @@ import java.util.ArrayList;
 
 public class Food extends Item {
 
-	//from Fellow PD, its chief hero could imagine eating these. The hero is not ported, so nothing
-	//reads this yet, but its food items set it in their constructors.
+	//from Fellow PD, its Chief can imagine eating these (the Imagined Meal talent, FellowPD.imagine)
 	public boolean canFakeEat = false;
 	public static final String AC_IMAGINE = "IMAGINE";
 
@@ -85,6 +84,7 @@ public class Food extends Item {
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
 		actions.add( AC_EAT );
+		if (com.shatteredpixel.shatteredpixeldungeon.FellowPD.canImagine(hero, this)) actions.add( AC_IMAGINE ); //fellow
 		return actions;
 	}
 	
@@ -92,6 +92,15 @@ public class Food extends Item {
 	public void execute( Hero hero, String action ) {
 
 		super.execute( hero, action );
+
+		if (action.equals( AC_IMAGINE ) && com.shatteredpixel.shatteredpixeldungeon.FellowPD.canImagine(hero, this)) { //fellow
+			com.shatteredpixel.shatteredpixeldungeon.FellowPD.imagine(hero, this);
+			hero.sprite.operate( hero.pos );
+			hero.busy();
+			SpellSprite.show( hero, SpellSprite.FOOD );
+			eatSFX();
+			hero.spend( eatingTime() );
+		}
 
 		if (action.equals( AC_EAT )) {
 			

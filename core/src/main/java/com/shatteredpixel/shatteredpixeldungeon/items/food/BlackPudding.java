@@ -59,7 +59,7 @@ public class BlackPudding extends Food{
             if (Dungeon.isChallenged(Challenges.NO_FOOD)){
                 foodVal /= 3f;
             }
-            foodVal *=  9f / 10f;
+            foodVal *= com.shatteredpixel.shatteredpixeldungeon.FellowPD.imagineCost();
             hero.buff(Hunger.class).affectHunger(-foodVal);
 
             hero.sprite.operate( hero.pos );

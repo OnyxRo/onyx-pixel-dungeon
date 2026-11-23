@@ -145,8 +145,9 @@ public class Treants extends Mob{
         public boolean act( boolean enemyInFOV, boolean justAlerted ) {
             enemySeen = enemyInFOV;
 
-            //the mod's crazy plant challenge is not ported, the treant still chains
-            if (chainsUsed<=0
+            //fellow, the treant only throws its vines with Crazy Plants, as in the mod
+            if (com.shatteredpixel.shatteredpixeldungeon.FellowPD.crazyPlant()
+                    && chainsUsed<=0
                     && enemyInFOV
                     && !isCharmedBy( enemy )
                     && !canAttack( enemy )

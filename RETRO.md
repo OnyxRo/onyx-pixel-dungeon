@@ -688,3 +688,9 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
 - port-item copied a picture named "Icons" for the ring of skill and said nothing about the missing
   ring icon. It now skips `Icons` and warns with the fix, and lessons.md has a "Ring icons" section.
 - The batch took about 70 calls. Most went to wiring (shops, drops, alchemy) rather than compiling.
+
+## 2026-11-23, Fellow PD batch 5, the Chief and the Magician
+
+- The handoff called them two hero classes, they were two subclasses (`WARRIOR( ..., CHIEF )`). Grepping the mod's `HeroClass` enum line first showed it in one call. lessons.md now says so.
+- The earlier batches copied nine dish recipes without registering them in `Recipe.java`. Nothing caught it. Worth a test that every `Recipe` subclass in `items/food` is listed.
+- A full check exposed an old crash (`Generator.randomMissile` casting Torment's arrows), fixed in place.
