@@ -682,3 +682,9 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
 - `remap-oldsheets.py` rebuilt all 35 sheets to add two. It now takes sheet names to rebuild only those.
 - `mod-spawns.py` skipped a table with only `default:` (Hollow keys its rotation by map place). It now
   reads a default only table for floors 1 to 4.
+
+## 2026-11-23, Fellow PD batch 4
+
+- port-item copied a picture named "Icons" for the ring of skill and said nothing about the missing
+  ring icon. It now skips `Icons` and warns with the fix, and lessons.md has a "Ring icons" section.
+- The batch took about 70 calls. Most went to wiring (shops, drops, alchemy) rather than compiling.

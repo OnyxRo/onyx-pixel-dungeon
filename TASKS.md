@@ -232,7 +232,7 @@ Leftovers of mods already in
 - [x] Port the original Too Cruel PD's 17 weapon curses (key `toocruelold`). See the item above in the Too Cruel section.
 - Blocked, out of the queue. Minecraft PD's retexture (key `minecraft`), the last piece of the 19 tiny mods task. Its tiles, items and UI art are copied straight from Mojang's Minecraft textures, which the mod's GPL license cannot cover, so none of it can ship here. The whole set has to be redrawn from scratch before there is anything to port. Checked 2026-11-13, confirmed and moved out of the queue 2026-11-19.
 - [x] Greedy PD leftovers (key `greedy`). All six hard boss arenas landed 2026-11-19, one batch each, which finishes the mod. Batch 1 the `Boss` base, hard Goo, his arena and the Game modes toggle `GreedyHardBosses`. Batch 2 hard Tengu, his beam counter and his arena. Batch 3 hard DM-300, its spell turrets and its arena. Batch 4 the hard Dwarf King and his throne room. Batch 5 the mod's second floor 20 fight, NewHardDK and NewHDKLevel with the HDKBuff, HDKItem and HDKSummon helpers. Batch 6 the floor 25 arena, YogReal with YogRealFist and YogRealLevel. The Shiva bangle and multi wielding went in the same day. See the Greedy items at the end of this file.
-- [ ] Fellow PD leftovers (key `fellow`). About 35 items, its two hero classes and its challenge.
+- [ ] Fellow PD leftovers (key `fellow`). All items done 2026-11-23. Its two hero classes (chief, magician) and its challenge are left.
 - [x] Lustrous PD leftovers (key `lustrous`). Its four reworked heroes are in as the Lustrous Warrior, Mage, Rogue and Huntress (2026-11-23, see PORTING.md). The traps were done 2026-11-19. The "six trap levels" turned out to be four trap classes, and only the armageddon trap is new content (see PORTING.md).
 - [ ] Try the four Lustrous heroes. On the hero select screen pick the Lustrous Warrior, Mage, Rogue or Huntress. Each plays like the Shattered hero of the same name with the class bag from the start. The Mage should see a wand's level after one zap, the Huntress should see enemies 2 tiles away through walls, and the Rogue should find more secret rooms. Tell Claude if any of them feels too close to the Shattered hero to be worth keeping.
 - [ ] Try the Lustrous armageddon trap. In the sandbox place it from the trap list on a deep floor and step on it. More monsters should arrive, everyone gets thrown onto grass, grass covers the floor and fires start away from you. Tell Claude whether it should also turn up on floors 22 to 24 like in the mod, it is sandbox only for now.
@@ -269,9 +269,12 @@ New mods, smallest first
   slime jelly and half a honeypot.
   Batch 3 done 2026-11-19, sixteen more foods and books (black pudding, elemental shaved ice,
   scorpio tail and its tempura, roast bat, larva and fried larva, venom gland and antidote candy,
-  stargazy pie, crab claw, elemental core). Nothing drops the raw parts yet.
-  Still to do, about 20 more items (the mandrake line, magic heart, hulu, ring of skill, food bag,
-  goo stylus, cookware, ROBerryCake), the monster drops, its two hero classes and its challenge.
+  stargazy pie, crab claw, elemental core).
+  Batch 4 done 2026-11-23, the last items (mandrake root, mandrake wine and its book, mandrake
+  draught, warlock heart, calabash gourd, ring of skill, food bag, goo stylus, camp cookware, the
+  berry cake book) and the drops. Crabs, scorpios, spinners, elementals, swarms, warlocks and
+  mandrakes now drop their parts, and shops sell cookware and the mod's recipe books.
+  Still open, its two hero classes (chief, magician) and its challenge.
 - [ ] UNIST PD (mango-tree/unist-pixel-dungeon, 5%)
 - [x] Moonshine PD (juh9870/moonshine, 5%). Done 2026-11-16. Seven guns with bullets and attachments, three effect wands with their gases, the cast net, balls of steel and throwing club. Its test hero, its test level and its aiming rewrite were left out (see PORTING.md).
 - [ ] Decide whether Moonshine's guns should drop in normal runs. The mod never put them in a loot table, it only handed them to a test hero, so right now they are in the journal catalog and the sandbox only. Try a gun from the sandbox item list first (take a bullet stack too, and a barrel and a lock), then tell Claude which tiers they should drop at, or that they should stay sandbox only.

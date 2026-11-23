@@ -3196,6 +3196,8 @@ public class Hero extends Char {
 
 		Berserk berserk = buff(Berserk.class);
 		if (berserk != null) berserk.recover(percent);
+		com.shatteredpixel.shatteredpixeldungeon.items.Hulu.Charger hulu = buff(com.shatteredpixel.shatteredpixeldungeon.items.Hulu.Charger.class); //fellow
+		if (hulu != null) hulu.gainExp(percent);
 		com.shatteredpixel.shatteredpixeldungeon.actors.CommunityHooks.onHeroExp(this, exp); //Community PD, Necklace of Ice
 		
 		if (source != PotionOfExperience.class) {

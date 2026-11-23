@@ -52,6 +52,11 @@ public class Swarm extends Mob {
 
 		loot = PotionOfHealing.class;
 		lootChance = 0.1667f; //by default, see lootChance()
+		//Fellow PD, its raw part for cooking, 30% of the time (Mob.foodChance() scales by 0.05)
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) {
+			food = new com.shatteredpixel.shatteredpixeldungeon.items.food.Larva();
+			foodChance = 6f;
+		}
 	}
 	
 	private static final float SPLIT_DELAY	= 1f;

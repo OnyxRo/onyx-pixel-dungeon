@@ -41,6 +41,11 @@ public class Crab extends Mob {
 		
 		loot = MysteryMeat.class;
 		lootChance = 0.167f;
+		//Fellow PD, its raw part for cooking. Mob.foodChance() scales by 0.05
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) {
+			food = new com.shatteredpixel.shatteredpixeldungeon.items.food.CrabClaw();
+			foodChance = 1f;
+		}
 	}
 	
 	@Override

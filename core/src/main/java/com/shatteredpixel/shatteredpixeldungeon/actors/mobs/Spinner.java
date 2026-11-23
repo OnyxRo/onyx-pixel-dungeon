@@ -51,6 +51,11 @@ public class Spinner extends Mob {
 
 		loot = MysteryMeat.class;
 		lootChance = 0.125f;
+		//Fellow PD, its raw part for cooking, half the time (Mob.foodChance() scales by 0.05)
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) {
+			food = new com.shatteredpixel.shatteredpixeldungeon.items.food.Gland();
+			foodChance = 10f;
+		}
 
 		HUNTING = new Hunting();
 		FLEEING = new Fleeing();

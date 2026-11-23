@@ -41,7 +41,7 @@ public class Waterskin extends Item {
 	private static final int MAX_VOLUME	= 20;
 
 	//transformation, Military Waterskin
-	private static int maxVolume(){
+	protected static int maxVolume(){
 		return MAX_VOLUME + com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.waterskinBonus();
 	}
 
@@ -59,7 +59,7 @@ public class Waterskin extends Item {
 		unique = true;
 	}
 
-	private int volume = 0;
+	protected int volume = 0; //protected for Fellow PD's Hulu
 
 	private static final String VOLUME	= "volume";
 

@@ -51,6 +51,11 @@ public class Scorpio extends Mob {
 		
 		loot = Generator.Category.POTION;
 		lootChance = 0.5f;
+		//Fellow PD, its raw part for cooking, half the time (Mob.foodChance() scales by 0.05)
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) {
+			food = new com.shatteredpixel.shatteredpixeldungeon.items.food.ScorpioTail();
+			foodChance = 10f;
+		}
 
 		properties.add(Property.DEMONIC);
 	}

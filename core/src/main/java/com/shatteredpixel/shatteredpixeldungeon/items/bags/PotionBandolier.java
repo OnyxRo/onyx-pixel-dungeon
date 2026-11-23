@@ -42,6 +42,33 @@ public class PotionBandolier extends Bag {
 		}
 	}
 
+	//Fellow PD, the hulu refills itself while it is carried, here too
+	@Override
+	public boolean collect( Bag container ) {
+		if (super.collect( container )) {
+			if (owner != null) {
+				for (Item item : items) {
+					if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.Hulu) {
+						((com.shatteredpixel.shatteredpixeldungeon.items.Hulu) item).charge(owner);
+					}
+				}
+			}
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	@Override
+	public void onDetach( ){
+		super.onDetach();
+		for (Item item : items){
+			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.Hulu) {
+				((com.shatteredpixel.shatteredpixeldungeon.items.Hulu) item).stopCharging();
+			}
+		}
+	}
+
 	public int capacity(){
 		return 19;
 	}

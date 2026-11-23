@@ -45,6 +45,10 @@ public class Mandrake extends Mob {
         EXP = Dungeon.depth/2;
 
         maxLvl = 25;
+
+        //Fellow PD, the mandrake root, every time (Mob.foodChance() scales by 0.05)
+        food = new com.shatteredpixel.shatteredpixeldungeon.items.food.MandrakeRoot();
+        foodChance = 20f;
     }
 
     private void scream() {

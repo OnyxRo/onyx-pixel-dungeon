@@ -492,6 +492,15 @@ public class ItemSpriteSheet {
 	public static final int DOGSTICK = xy(4, 60);
 	public static final int FISHSKELETON = xy(5, 60);
 	public static final int WOODEN_BOOMERANG = MOD_ITEMS+1;
+	public static final int RING_JET = xy(3, 86);
+	public static final int FELLOW_FOODBAG = xy(2, 86);
+	public static final int COOKWARE = xy(11, 85);
+	public static final int GOO_STYLUS = xy(12, 85);
+	public static final int HEART = xy(13, 85);
+	public static final int HULU = xy(14, 85);
+	public static final int MANDRAKE_LIQUOR = xy(15, 85);
+	public static final int POTION_MANDRAKE = xy(16, 85);
+	public static final int ROOT = xy(1, 86);
 	public static final int LARVA = xy(9, 85);
 	public static final int FELLOW_CRABCLAW = xy(10, 85);
 	public static final int BLACK_PUDDING = xy(15, 84);
@@ -1910,6 +1919,15 @@ public class ItemSpriteSheet {
 		assignItemRect(DOGSTICK, 11, 15);
 		assignItemRect(FISHSKELETON, 16, 16);
 		assignItemRect(WOODEN_BOOMERANG, 12, 12);
+		assignItemRect(RING_JET, 8, 10);
+		assignItemRect(FELLOW_FOODBAG, 15, 16);
+		assignItemRect(COOKWARE, 14, 13);
+		assignItemRect(GOO_STYLUS, 9, 10);
+		assignItemRect(HEART, 15, 16);
+		assignItemRect(HULU, 14, 14);
+		assignItemRect(MANDRAKE_LIQUOR, 13, 16);
+		assignItemRect(POTION_MANDRAKE, 16, 12);
+		assignItemRect(ROOT, 16, 14);
 		assignItemRect(LARVA, 15, 8);
 		assignItemRect(FELLOW_CRABCLAW, 16, 16);
 		assignItemRect(BLACK_PUDDING, 13, 14);
@@ -4099,8 +4117,10 @@ public class ItemSpriteSheet {
 		public static final int RING_TENACITY   = RINGS+10;
 		public static final int RING_WEALTH     = RINGS+11;
 		public static final int RING_VISION     = RINGS+12; //xun, Xun's PD
+		public static final int RING_SKILL      = RINGS+13; //fellow, Fellow PD
 		static {
 			assignIconRect( RING_VISION,        7, 5 );
+			assignIconRect( RING_SKILL,         7, 7 );
 			assignIconRect( RING_ACCURACY,      7, 7 );
 			assignIconRect( RING_ARCANA,        7, 7 );
 			assignIconRect( RING_ELEMENTS,      7, 7 );
