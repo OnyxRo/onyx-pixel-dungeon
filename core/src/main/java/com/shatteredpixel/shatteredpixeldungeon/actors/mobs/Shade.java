@@ -46,7 +46,7 @@ public class Shade extends Mob {
         super.die( cause );
 
         if (geo > 0) {
-            Dungeon.level.drop( new Gold(geo), pos ).sprite.drop();
+            Dungeon.level.drop( new com.shatteredpixel.shatteredpixeldungeon.items.Geo(geo), pos ).sprite.drop();
         }
     }
 
