@@ -35,6 +35,7 @@ legendary|Legendary Pixel Dungeon|54|https://github.com/OnyxRo/onyx-pixel-dungeo
 magicling|Magic Ling Pixel Dungeon|135|https://github.com/LingASDJ/Magic_Ling_Pixel_Dungeon/releases/download/0.9.7.2/V0.9.7.2.jar
 modded|Modded Pixel Dungeon|31|https://github.com/Hoto-Mocha-sub/Modded-Pixel-Dungeon/releases/download/v0.0.1/desktop-1.2.3_based_0.0.1.jar
 musicimplant|Music Implant Shattered Pixel Dungeon|20|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/musicimplant.jar
+watabou|Pixel Dungeon (the original)|10|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/watabou.jar
 reforged|Pixel Dungeon Reforged|46|https://github.com/nathanlink169/pixel-dungeon-reforged/releases/download/v0.3.4.0/pixel-dungeon-reforged-0-3-4-0.jar
 rescue|Pixel Dungeon Rescue|24|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/rescue.jar
 souls|Pixel Dungeon Souls|24|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/souls.jar
@@ -48,6 +49,7 @@ rebluearchive|Re Blue Archive Pixel Dungeon|56|https://github.com/Hoto-Mocha/New
 rearranged|Re-ARranged Pixel Dungeon|54|https://github.com/Hoto-Mocha/Re-ARranged-Pixel-Dungeon/releases/download/v3.2.0_based_v3.40.0-FINAL/v3.40.0-desktop.jar
 rerearranged|Re-ReARranged Pixel Dungeon|61|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/rerearranged.jar
 relic|Relic Pixel Dungeon|35|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/relic.jar
+remixed|Remixed Dungeon|41|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/remixed.jar
 ringed|Ringed Pixel Dungeon|51|https://github.com/yantianyv/ringed-pixel-dungeon/releases/download/v0.1.7/RingedPixelDungeon_v0.1.7.jar
 ryuse|Ryuse's Pixel Dungeon|24|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/ryuse.jar
 sandboxpd|Sandbox Pixel Dungeon|63|https://github.com/AlphaDraxonis/SandboxPixelDungeon/releases/download/v1.4.1/Sandbox-Pixel-Dungeon-PC-1.4.1.jar
@@ -59,6 +61,7 @@ lore|Shattered Pixel Lore|24|https://github.com/OnyxRo/onyx-pixel-dungeon/releas
 shittened|Shittened Pixel Dungeon|195|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/shittened.jar
 shorter|Shorter Pixel Dungeon|50|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/shorter.jar
 shutter|Shutter Pixel Dungeon|35|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/shutter.jar
+skillful|Skillful Pixel Dungeon|30|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/skillful.jar
 speedrun|Speedrun Pixel Dungeon|29|https://github.com/QuasiStellar/Speedrun-Pixel-Dungeon/releases/download/v1.1.0_1.1.1/SpeedrunPD_1.1.0_1.1.1.jar
 star|Star Pixel Dungeon|28|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/star.jar
 summoning|Summoning Pixel Dungeon Reincarnated|21|https://github.com/TrashboxBobylev/Summoning-Pixel-Dungeon/releases/download/latest_/desktop-1.2.5a-5ac5fcd.jar
@@ -71,3 +74,4 @@ tower|Tower Pixel Dungeon|71|https://github.com/FixAkaTheFix/Tower-Pixel-Dungeon
 transformation|Transformation Pixel Dungeon|74|https://github.com/dongyusangyu/transformation-pixel-dungeon-master/releases/download/0.3.0fix2/transformation-pixel-dungeon-0.3.0fix2.jar
 warped|Warped Pixel Dungeon|69|https://github.com/GabriWar/warpedpd/releases/download/v24.3.9-build11226/warped-pd-24.3.9-build11226-3aa7f4a64.jar
 xun|Xun's Pixel Dungeon|52|https://github.com/X-U-N-123/Xuns-Pixel-Dungeon/releases/download/xun2.1.1/desktop-2.1.1.jar
+yapd|Yet Another Pixel Dungeon|13|https://github.com/Ilya3point999K/YetAnotherPixelDungeon-gdx/releases/download/v1.0/desktop.jar

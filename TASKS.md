@@ -336,3 +336,16 @@ Cannot be ported. Source deleted from GitHub (Sprouted PD, Rivals PD, the older 
   - [x] Batch 5, the Shiva bangle and multi wielding (2026-11-19). Not a hero, see PORTING.md. Three extra weapon hands, the bangle that opens them and its berserker stance
   - [x] Batch 6, its six hard boss arenas in `custom/ch/boss` (hard Goo, hard Tengu, hard DM-300, hard DK, the new DK, the awakened Yog and its fists), about 10,300 lines, done over six batches of their own and finished 2026-11-19. They are picked one at a time in the Game modes window, see `GreedyHardBosses`
 - [ ] Try the Shiva bangle. In the sandbox item list give yourself a shiva bangle and wear it, then OUTFIT it and put a weapon in each of the three new hands. Attack something and watch every weapon swing. Try BERSERK with your hands empty, and press it again when it has charge. Tell Claude whether four weapons at once is too strong
+
+## Port the five famous mods (asked 2026-11-23)
+
+Each one gets two parts. The original goes in the Play an original mod list, and its new content is ported so it mixes with every other mod. Sources are cloned in ~/mod-sources (sprouted, remixed, yapd, skillful, watabou).
+
+- [x] Original Pixel Dungeon, Yet Another PD, Skillful PD and Remixed Dungeon added to the Play an original mod list (2026-11-23)
+- [ ] Sprouted PD in the Play an original mod list. It only exists for Android, and compiling it on the desktop engine Original PD uses gave 586 errors, so it needs an engine port
+
+- [ ] Original Pixel Dungeon (watabou)
+- [ ] Sprouted PD
+- [ ] Yet Another PD
+- [ ] Skillful PD
+- [ ] Remixed Dungeon

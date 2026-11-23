@@ -158,6 +158,7 @@ public class WndOriginalMods extends Window {
 				if (jar.exists() && !String.valueOf( jar.length() / 1048576 ).equals( size )) jar.delete();
 				if (!jar.exists()) {
 					download( dir, jar );
+					unpack( dir, jar );
 				}
 				File own = new File( dir, "own-window" );
 				if (inWindow != null && !own.exists()) {
@@ -228,6 +229,30 @@ public class WndOriginalMods extends Window {
 				}
 			}
 			if (!part.renameTo( jar )) throw new Exception( "rename failed" );
+		}
+
+		//some mods (Remixed) read their art from a folder beside the game instead of from the jar.
+		//Their jar carries that folder under onyx-unpack/, copied out once after the download,
+		//and an onyx-own-window entry, since a mod reading files from its folder cannot share this window.
+		private void unpack( File dir, File jar ) throws Exception {
+			try (java.util.zip.ZipFile z = new java.util.zip.ZipFile( jar )) {
+				if (z.getEntry( "onyx-own-window" ) != null) markOwnWindow( new File( dir, "own-window" ) );
+				String root = dir.getCanonicalPath() + File.separator;
+				java.util.Enumeration<? extends java.util.zip.ZipEntry> all = z.entries();
+				while (all.hasMoreElements()) {
+					java.util.zip.ZipEntry e = all.nextElement();
+					if (e.isDirectory() || !e.getName().startsWith( "onyx-unpack/" )) continue;
+					File out = new File( dir, e.getName().substring( "onyx-unpack/".length() ) );
+					if (!out.getCanonicalPath().startsWith( root )) continue;
+					out.getParentFile().mkdirs();
+					status = Messages.get( WndOriginalMods.class, "starting" );
+					try (InputStream in = z.getInputStream( e ); OutputStream o = new FileOutputStream( out )) {
+						byte[] buf = new byte[65536];
+						int n;
+						while ((n = in.read( buf )) > 0) o.write( buf, 0, n );
+					}
+				}
+			}
 		}
 
 		private Process launch( File dir, File jar ) throws Exception {

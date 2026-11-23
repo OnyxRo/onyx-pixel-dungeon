@@ -1948,3 +1948,7 @@ The floor 25 arena, which finishes Greedy PD. `YogReal`, `YogRealFist` and `YogR
   makes `BossArenaTest` fight it.
 - Greedy PD is finished. What stayed out of the mod as a whole is in `build/greedy/handoff-bosses.md`
   and in docs/game-notes.md.
+
+## Four more original mods (2026-11-23)
+
+Original Pixel Dungeon, Yet Another PD, Skillful PD and Remixed Dungeon are in `original-mods.txt` (79 entries). YAPD links straight to Ilya3point999K's libGDX port (`desktop.jar`, old LWJGL2 engine, opens in its own window by itself). Skillful's Windows zip ships the game jar and its libraries apart, merged into one jar. Original PD is Arcnor's libGDX port (`~/mod-sources/watabou-gdx`), compiled with javac against the libGDX inside the YAPD jar, with three display calls in `PixelDungeon.java` changed for the newer libGDX. Remixed was built with its own Gradle (`-c settings.desktop.gradle :RemixedDungeonDesktop:shadowJar`, after `git submodule update --init` for luaj and `python3` changed to `python` in its build file). Remixed reads its art from `mods/Remixed/` beside the game, so `WndOriginalMods.unpack` now copies anything under `onyx-unpack/` in a downloaded jar into the mod's folder, and an `onyx-own-window` entry opens it as its own program. Skillful, Original PD and Remixed are on the `original-mods` pre-release. None were launch tested (no windows on Onyx's screen). Sprouted is left out, it is Android only and gave 586 errors on the desktop engine. The jar merge script is in the session scratchpad, worth moving to `scripts/` if this comes up again.
