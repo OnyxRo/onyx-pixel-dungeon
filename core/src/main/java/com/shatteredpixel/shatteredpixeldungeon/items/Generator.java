@@ -783,8 +783,9 @@ public class Generator {
 					RingOfTenacity.class,
 					RingOfWealth.class,
 					//xun, Xun's PD
-					com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfVision.class};
-			RING.defaultProbs = new float[]{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 };
+					com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfVision.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfSkill.class}; //fellow
+			RING.defaultProbs = new float[]{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 };
 			RING.probs = RING.defaultProbs.clone();
 			
 			ARTIFACT.classes = new Class<?>[]{

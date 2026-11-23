@@ -40,6 +40,7 @@ public class ScrollHolder extends Bag {
 	public boolean canHold( Item item ) {
 		if (item instanceof Scroll || item instanceof Spell
 				|| item instanceof ArcaneResin || item instanceof Stylus
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.GooStylus //fellow
 				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.ancientrunes.AncientRune){ //elektro
 			return super.canHold(item);
 		} else {

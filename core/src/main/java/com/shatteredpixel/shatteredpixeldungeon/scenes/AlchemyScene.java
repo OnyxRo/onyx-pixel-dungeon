@@ -726,6 +726,14 @@ public class AlchemyScene extends PixelScene {
 
 		}
 
+		if (cookware != null && result != null){ //fellow
+			if (cookware.brew()) {
+				cookware = null;
+				onBackPressed();
+				return;
+			}
+		}
+
 		boolean foundItems = true;
 		for (Item i : lastIngredients){
 			Item found = Dungeon.hero.belongings.getSimilar(i);
@@ -1228,10 +1236,20 @@ public class AlchemyScene extends PixelScene {
 
 	public static void assignToolkit( ToolkitLike toolkit ){
 		AlchemyScene.toolkit = toolkit;
+		cookware = null;
 	}
 
 	public static void clearToolkit(){
 		AlchemyScene.toolkit = null;
+		cookware = null;
+	}
+
+	//Fellow PD, a cookware brews away from a pot and is used up one per brew.
+	//Every other way in clears it through clearToolkit or assignToolkit.
+	private static com.shatteredpixel.shatteredpixeldungeon.items.Cookware cookware;
+
+	public static void assignCookware( com.shatteredpixel.shatteredpixeldungeon.items.Cookware cookware ){
+		AlchemyScene.cookware = cookware;
 	}
 
 }

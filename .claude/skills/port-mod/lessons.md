@@ -662,3 +662,14 @@ the hero out, which is almost always what was wanted.
   agent, because the guard reads it as the shell builtin. Use the Grep or Glob tool, or `[t]rap`.
 - A ported trap with no world to place it goes in `Bestiary.TRAP`, which puts it in the sandbox
   trap list and the journal. Leave Shattered's own trap lists alone.
+
+## Ring icons (2026-11-23, Fellow batch 4)
+
+- A ported ring's `icon = ItemSpriteSheet.Icons.RING_X` lives on `sprites/item_icons.png` (8x8 cells,
+  16 per row, rings in row 0). port-itemsprites does not copy it. Find an empty cell in our sheet
+  with PIL (`crop(...).getbbox() is None`), paste the mod's cell there, and add the constant and its
+  `assignIconRect` to `ItemSpriteSheet.Icons`. Row 0 cell 12 is Xun's vision, 13 is Fellow's skill.
+- Mob raw part drops. `Mob.food` and `foodChance` exist (Fellow batch 1). Our `foodChance()` scales
+  by 0.05, so a mod override that returns a flat chance becomes `foodChance = flat / 0.05`.
+- A new ring in `Generator.Category.RING` needs a new gem in `Ring.gems` (and `items.rings.ring.<gem>` text),
+  or every run start fails with IndexOutOfBounds in `ItemStatusHandler`. Copy the mod's `RING_<GEM>` picture.

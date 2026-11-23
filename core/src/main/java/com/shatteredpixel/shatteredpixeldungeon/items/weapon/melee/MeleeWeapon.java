@@ -652,6 +652,8 @@ public class MeleeWeapon extends Weapon {
 						chargeToGain *= 0.50f;
 					}
 
+					chargeToGain *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfSkill.weaponChargeMultiplier(target); //fellow
+
 					partialCharge += chargeToGain;
 				}
 

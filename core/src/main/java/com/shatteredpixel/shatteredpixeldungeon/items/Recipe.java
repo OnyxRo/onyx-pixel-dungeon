@@ -285,6 +285,9 @@ public abstract class Recipe {
 		new StewedMeat.twoMeat(),
 		//Fellow PD, its cooking chain
 		new com.shatteredpixel.shatteredpixeldungeon.items.Honeypot.HalfPot.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.GooStylus.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.Cookware.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.Mandrake_liquor.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.Cookit.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.HoneyMeat.Recipe(),
 		//Clover PD, two stones of enchantment make a stone of double enchantment
@@ -350,6 +353,7 @@ public abstract class Recipe {
 
 	private static Recipe[] threeIngredientRecipes = new Recipe[]{
 		//Fellow PD, its cooking chain
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.MandrakeRoot.MandrakeToPotion(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.MushroomSoup.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.GoldenPudding.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.TriWand.CraftingRecipe(), //toocruelold, basis wand and two seeds

@@ -152,6 +152,14 @@ try:
                       % (rel.split('/')[-1], m, m, m))
 except Exception as e:
     print('sprite clash check skipped:', e)
+# Ring icons live in ItemSpriteSheet.Icons on sprites/item_icons.png, which port-itemsprites does not copy
+# (2026-11-23, Fellow's RING_SKILL came through as a picture called "Icons").
+need.discard('Icons')
+for rel in new_java():
+    for m in sorted(set(re.findall(r'ItemSpriteSheet\.Icons\.([A-Za-z0-9_]+)', rd(ROOT + '/' + PK + rel)))):
+        if not re.search(r'\b' + m + r'\s*=', sheet):
+            print('WARNING %s uses Icons.%s, which we lack. Paste its 8x8 cell from the mod\'s sprites/item_icons.png into a free '
+                  'cell of ours and add it to ItemSpriteSheet.Icons (lessons.md, search "ring icon")' % (rel.split('/')[-1], m))
 if need:
     print('copying item pictures', ', '.join(sorted(need)))
     run([sys.executable, '-I', 'scripts/port-itemsprites.py', '.', MOD] + sorted(need))

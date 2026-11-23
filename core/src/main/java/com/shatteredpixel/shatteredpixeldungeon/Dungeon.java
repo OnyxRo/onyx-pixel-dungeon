@@ -207,7 +207,9 @@ public class Dungeon {
 		FOOD_POCKET,
 		XUN_PARA_MISSILE,
 		//expanded, Expanded SPD's soul pact room chance, saved up floor by floor
-		EXPANDED_PACT_CHANCE;
+		EXPANDED_PACT_CHANCE,
+		//fellow, Fellow PD's food bag
+		FELLOW_FOOD_BAG;
 
 		public int count = 0;
 

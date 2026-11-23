@@ -386,6 +386,7 @@ public class ShopRoom extends SpecialRoom {
 		Random.pushGenerator(Random.Long());
 			itemsToSpawn.addAll(com.shatteredpixel.shatteredpixeldungeon.MusicImplant.shopItems()); //musicimplant, torches and wax
 			itemsToSpawn.addAll(com.shatteredpixel.shatteredpixeldungeon.PoweredPD.shopItems()); //powered, beer or whiskey
+			itemsToSpawn.addAll(com.shatteredpixel.shatteredpixeldungeon.FellowPD.shopItems(Dungeon.depth)); //fellow, cookware and recipe books
 			Random.shuffle(itemsToSpawn);
 			com.shatteredpixel.shatteredpixeldungeon.actors.XunHooks.improveShopItems(itemsToSpawn); //xun, gold member card
 		Random.popGenerator();
@@ -402,6 +403,7 @@ public class ShopRoom extends SpecialRoom {
 		if (!Dungeon.LimitedDrops.POTION_BANDOLIER.dropped()) bags.put(new PotionBandolier(), 0);
 		if (!Dungeon.LimitedDrops.MAGICAL_HOLSTER.dropped()) bags.put(new MagicalHolster(), 0);
 		if (!Dungeon.LimitedDrops.FOOD_POCKET.dropped() && !com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) bags.put(new com.shatteredpixel.shatteredpixeldungeon.items.bags.FoodPocket(), 0); //xun
+		if (!Dungeon.LimitedDrops.FELLOW_FOOD_BAG.dropped() && !com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) bags.put(new com.shatteredpixel.shatteredpixeldungeon.items.bags.FoodBag(), 0); //fellow
 
 		if (bags.isEmpty()) return null;
 
@@ -434,6 +436,8 @@ public class ShopRoom extends SpecialRoom {
 			Dungeon.LimitedDrops.MAGICAL_HOLSTER.drop();
 		} else if (bestBag instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.FoodPocket){
 			Dungeon.LimitedDrops.FOOD_POCKET.drop(); //xun
+		} else if (bestBag instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.FoodBag){
+			Dungeon.LimitedDrops.FELLOW_FOOD_BAG.drop(); //fellow
 		}
 
 		return bestBag;

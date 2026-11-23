@@ -55,6 +55,11 @@ public class Warlock extends Mob {
 		
 		loot = Generator.Category.POTION;
 		lootChance = 0.5f;
+		//Fellow PD, the magic heart. Mob.foodChance() scales by 0.05
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) {
+			food = new com.shatteredpixel.shatteredpixeldungeon.items.food.MagicHeart();
+			foodChance = 0.5f;
+		}
 
 		properties.add(Property.UNDEAD);
 	}

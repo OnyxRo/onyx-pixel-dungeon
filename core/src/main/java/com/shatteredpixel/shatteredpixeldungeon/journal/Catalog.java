@@ -1862,6 +1862,19 @@ public enum Catalog {
 		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.CrabClaw.class);
 		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.ElementalCore.class);
 
+		//items ported from Fellow PD (fantong)
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.MandrakeRoot.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.Mandrake_liquor.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROMandrake_liquor.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.PotionOfMandrake.class);
+		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.MagicHeart.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.Hulu.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.recipes.ROBerryCake.class);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfSkill.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.bags.FoodBag.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.GooStylus.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.Cookware.class);
+
 
 
 

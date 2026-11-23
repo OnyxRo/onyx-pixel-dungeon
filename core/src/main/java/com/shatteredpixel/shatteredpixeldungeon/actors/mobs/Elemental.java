@@ -80,6 +80,12 @@ public abstract class Elemental extends Mob {
 		maxLvl = 20;
 		
 		flying = true;
+
+		//Fellow PD, its raw part for cooking. Mob.foodChance() scales by 0.05
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) {
+			food = new com.shatteredpixel.shatteredpixeldungeon.items.food.ElementalCore();
+			foodChance = 0.25f;
+		}
 	}
 
 	protected boolean summonedALly;

@@ -67,6 +67,7 @@ public class Ring extends KindofMisc {
 			put("agate",ItemSpriteSheet.RING_AGATE);
 			put("diamond",ItemSpriteSheet.RING_DIAMOND);
 			put("jade",ItemSpriteSheet.RING_JADE); //xun, a gem for Xun's PD's ring of vision
+			put("jet",ItemSpriteSheet.RING_JET); //fellow, a gem for Fellow PD's ring of skill
 		}
 	};
 	

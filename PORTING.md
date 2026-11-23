@@ -1505,10 +1505,25 @@ Fifteen classes, the recipe book system and the first six dishes.
   picture is `FELLOW_CRABCLAW`, because `CRABCLAW` was already Xun's PD's. In the mod the raw
   parts drop from Shattered's crab, scorpio, spinner, elemental and swarm. Those drops are not
   wired yet, so for now the parts only come from the sandbox.
-- **Still to do.** About 20 items, among them the rest of the cooking chain (the mandrake line,
-  the magic heart, the hulu), the ring of
-  skill, the food bag, the goo stylus and `Cookware`, which needs `AlchemyScene.assignCookware`.
-  Its two hero classes, its challenge and its change log screens stay out.
+- **Batch 4 (2026-11-23).** The mandrake root, mandrake wine, mandrake draught, warlock heart,
+  calabash gourd (`Hulu`, a waterskin that refills itself), ring of skill, food bag, goo stylus,
+  camp cookware and the books `ROMandrake_liquor` and `ROBerryCake`. English from the `_zh` bundle.
+  - Drops. Shattered's crab, scorpio, spinner, elemental, swarm and warlock and Deep PD's mandrake
+    set `food` in their initializers, each behind `ModsUnlock.locked()`. The mod's flat chance
+    overrides became `foodChance` values divided by 0.05, because our `Mob.foodChance()` scales.
+  - Shops. `FellowPD.shopItems(depth)` adds a cookware and the mod's recipe books per depth, and
+    `ShopRoom.ChooseBag` can offer the food bag (`LimitedDrops.FELLOW_FOOD_BAG`). In the mod every
+    hero started with the bag, the folder and a cookware. That start kit was not ported, and the
+    recipe folder still comes from nowhere.
+  - Cookware. `AlchemyScene.assignCookware`, cleared by `clearToolkit` and `assignToolkit`, and
+    one cookware is used up per brew. Recipes for the goo stylus, the cookware, the mandrake wine
+    and three roots into a potion of healing.
+  - The ring of skill only speeds up weapon ability charge (`MeleeWeapon`). The mod also raised
+    ability levels through edits to 61 abilities, which was left out, and its text says so.
+  - Its picture of the ring is `Icons.RING_SKILL` at slot 13, its gem is jet (`RING_JET`, a new entry in
+    `Ring.gems`), its food bag `FELLOW_FOODBAG`.
+  - `Waterskin.volume` and `maxVolume()` are protected now, for the gourd.
+- **Left out.** Its two hero classes, its challenge and its change log screens.
 ## Greedy PD, batch 1 of its monsters (2026-11-16, key `greedy`)
 Repo borgfield/greedy-pixel-dungeon, base Shattered 3.2.0. The mod is a challenge mod. Its monsters are harder versions of Shattered's own, each with extra tricks. First batch of 15 classes, which came out as 18 roster entries because three of them are abstract bases with concrete kinds inside.
 
