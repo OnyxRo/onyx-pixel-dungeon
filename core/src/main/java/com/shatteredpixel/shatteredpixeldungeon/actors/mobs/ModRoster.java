@@ -1002,6 +1002,7 @@ public class ModRoster {
 		add( "hollow", Vengefly.class, 1, 1, 99 );
 		add( "hollow", WanderingHusk.class, 1, 1, 99 );
 		add( "hollow", Elderbug.class, 1, 1, 99 );
+		add( "hollow", com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Cornifer.class, 1, 1, 99 );
 		add( "hollow", TabletFocus.class, 1, 1, 99 );
 		add( "hollow", TabletSearch.class, 1, 1, 99 );
 		add( "fellow", ArmedSkeleton.class, 1, 1, 99 );

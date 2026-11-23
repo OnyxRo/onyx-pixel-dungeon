@@ -34,6 +34,7 @@ public class WanderingHusk extends Mob {
 
         HP = HT = 15;
 
-        loot = new Gold(3);
+        loot = new com.shatteredpixel.shatteredpixeldungeon.items.Geo(3);
+        lootChance = 1f; //the mod's monsters always dropped their Geo
     }
 }

@@ -1376,8 +1376,17 @@ monsters came across, its own systems did not.
   normal floors with the mod's water and colours. Spawns come from the mod's single rotation (two
   Husks, a Vengefly, an Aspid), copied by `mod-spawns.py`, which now reads a default only table
   for floors 1 to 4.
-- **Not done.** Geo, the map quest with Cornifer, and the False Knight arena (`FalseknightLevel`,
-  needs `Dungeon.bossShadeGeo`) as a floor 5 boss variant. Benches are a mod terrain and stay out.
+- **Geo and the map (2026-11-23).** `items/Geo` is its own stack in the backpack, not a second
+  counter in Dungeon. Hollow monsters drop it on every kill (lootChance 1 as in the mod), and
+  `WorldLevel.createItems` turns gold piles into Geo on Hollow world floors (`Geo.convertGold`).
+  Shopkeepers buy it for gold one to one (`value()` is the quantity). `npcs/Cornifer` stands by the
+  entrance of every Crossroads floor and sells `items/FCMap` for 100 Geo through his own small trade
+  window (`Cornifer.WndMapTrade`, the mod's WndQuestTrade cut down). The map gives the buff
+  `FCMap.Mapped`, which draws the layout of every Hollow floor the hero enters. No Shattered file
+  was touched, so no ModsUnlock gate was needed.
+- **Not done.** The False Knight arena (`FalseknightLevel`) as a floor 5 boss variant. The Shade
+  death mechanic (lose your Geo, respawn at a bench, win it back) needs benches and respawning,
+  left out. Benches are a mod terrain and stay out.
 
 ## Flashcard PD (2026-11-16, key `flashcard`)
 

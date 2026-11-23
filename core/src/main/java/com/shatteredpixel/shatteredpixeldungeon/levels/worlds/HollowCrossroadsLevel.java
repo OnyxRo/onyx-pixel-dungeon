@@ -48,6 +48,13 @@ public class HollowCrossroadsLevel extends WorldLevel {
 	}
 
 	@Override
+	protected void createMobs() {
+		super.createMobs();
+		//the mod put Cornifer the mapmaker by the entrance of Forgotten Crossroads
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Cornifer.place( this );
+	}
+
+	@Override
 	protected MusicSet musicSet() {
 		return MusicSet.SEWERS;
 	}

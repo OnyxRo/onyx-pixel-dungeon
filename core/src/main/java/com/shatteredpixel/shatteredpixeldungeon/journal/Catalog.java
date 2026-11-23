@@ -1862,6 +1862,10 @@ public enum Catalog {
 		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.CrabClaw.class);
 		FOOD.addItems(com.shatteredpixel.shatteredpixeldungeon.items.food.ElementalCore.class);
 
+		//items ported from Hollow Dungeon
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.Geo.class);
+		MISC_CONSUMABLES.addItems(com.shatteredpixel.shatteredpixeldungeon.items.FCMap.class);
+
 
 
 

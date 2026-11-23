@@ -57,7 +57,8 @@ public class Aspid extends Mob {
         viewDistance = 5;
 
         flying = true;
-        loot = new Gold(6);
+        loot = new com.shatteredpixel.shatteredpixeldungeon.items.Geo(6);
+        lootChance = 1f; //the mod's monsters always dropped their Geo
 
         HUNTING = new Hunting();
     }

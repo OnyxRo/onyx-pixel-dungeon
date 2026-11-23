@@ -106,6 +106,8 @@ public abstract class WorldLevel extends RegularLevel implements ModWorld {
 	@Override
 	protected void createItems() {
 		super.createItems();
+		//Hollow Dungeon floors have Geo where other floors have gold
+		com.shatteredpixel.shatteredpixeldungeon.items.Geo.convertGold( this );
 		//Lovecraft PD floors lie about with the mod's own weapons, guns and tools
 		if ("lovecraft".equals( WorldShuffle.modKey( this ) )) {
 			com.shatteredpixel.shatteredpixeldungeon.items.Item extra = com.shatteredpixel.shatteredpixeldungeon.items.LovecraftLoot.forFloor();

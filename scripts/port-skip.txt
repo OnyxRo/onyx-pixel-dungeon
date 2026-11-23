@@ -262,8 +262,6 @@ WandHolster
 DarkSpellbook
 
 # Hollow Dungeon's own systems: its map window, its Geo currency and the Dungeon fields behind them
-hollow:FCMap
-hollow:Geo
 hollow:CityCrest
 hollow:HDSettings
 hollow:WndQuestTrade
