@@ -1,36 +1,37 @@
-# Fellow PD handoff, after batch 3 (2026-11-19)
+# Fellow PD handoff, after batch 4 (2026-11-23, commit 4796bcc2)
 
-Read PORTING.md's Fellow section and `build/mod-report-fellow.md` (rerun mod-report if missing).
+Read PORTING.md's Fellow section first (search "Batch 4").
 
-## Batch 3, done
+## Batch 4, done
 
-Sixteen classes, all in `items/food/` and `items/recipes/`.
+All the mod's items are ported now.
 
-- Raw parts. CrabClaw, ScorpioTail, Gland, ElementalCore, Larva (Larva came along as a dependency
-  of Cooked_larva).
-- Dishes. BlackPudding, Sorbet, ScorpioTempura, ToastBat, Cooked_larva, Glandcandy, EyeCake.
-- Books. ROBlackPudding, ROScorpioTempura, ROLarva, ROGlandcandy.
-- English written from the `_zh` bundle (`build/fellow/en.txt`). The RO* books need no strings of
-  their own, `RecipeBook.name()` builds them from the dish, so their placeholder lines were deleted.
-- New ItemSpriteSheet constants. BLACK_PUDDING, COOKED_LARVA, ELEMENTALCORE, EYE_CKAE, GLAND,
-  GLANDCANDY, SCORPIOTAIL, SCORPIOTEMPURA, SORBET, TOASTBAT, LARVA, FELLOW_CRABCLAW.
+- MandrakeRoot, Mandrake_liquor, ROMandrake_liquor, PotionOfMandrake, MagicHeart, Hulu (a waterskin
+  that refills itself), ROBerryCake, RingOfSkill, FoodBag, GooStylus, Cookware. English from `_zh`.
+- Drops. Crab, Scorpio, Spinner, Elemental, Swarm, Warlock (Shattered) and Mandrake (Deep PD) set
+  `food` in their initializers behind `ModsUnlock.locked()`.
+- `FellowPD.shopItems(depth)` puts a cookware and the mod's recipe books in shops. `ShopRoom.ChooseBag`
+  can offer the food bag (`LimitedDrops.FELLOW_FOOD_BAG`).
+- `AlchemyScene.assignCookware`. A cookware is used up per brew, cleared by clearToolkit and assignToolkit.
+- Recipes added. GooStylus, Cookware, Mandrake_liquor, MandrakeRoot.MandrakeToPotion.
 
-## Fixes made by hand
+## Simplified on purpose
 
-- `Talent.MORE_RECIPE` gates (EyeCake, Sorbet, ToastBat recipes) and `Talent.FAKE_EATING`
-  (BlackPudding) belong to the unported chief. The clauses were dropped.
-- CrabClaw called the mod's `Food.effect(Hero)`, which is empty in the mod. Call removed.
-- `CRABCLAW` was already Xun's PD's constant, so port-item silently used Xun's picture.
-  Copied Fellow's as `FELLOW_CRABCLAW`. port-item.py now warns about this case.
+- RingOfSkill only speeds weapon ability charge. The mod also raised ability levels through 61 edits
+  (`abilityLvl()`), not ported. The ring text only promises the charge speed.
+- The mod's start kit (food bag, recipe folder, cookware for every hero) is not ported. The recipe
+  folder is still not obtainable anywhere. A gated shop entry for it would be a small follow up.
+- Hulu was test only in the mod. It is in the catalog and sandbox only.
+- The food bag shows the backpack icon in the inventory tabs, like the other mods' bags.
 
-## Left for batch 4 (about 20 items)
+## Left
 
-MandrakeRoot, Mandrake_liquor, ROMandrake_liquor, PotionOfMandrake, MagicHeart, Hulu, ROBerryCake,
-RingOfSkill, FoodBag, GooStylus. `Cookware` is shim tier, it needs `AlchemyScene.assignCookware`.
-Check MandrakeRoot against Deep PD's Mandrake before porting (batch 1 dropped the mod's Mandrake mob).
-
-Then the drops. In the mod, Shattered's Crab, Scorpio, Spinner, Elemental and Swarm drop the raw
-parts (see `actors/mobs/*.java` in the mod). Nothing drops them here yet. Any drop hook inside
-Shattered's own mobs needs a `ModsUnlock.locked()` gate.
-
-Never port: its two hero classes (chief, magician) and its CHAMPION_ENEMIES challenge.
+- Its two hero classes, the chief and the magician, with `Feast`, `Magic_mark`, `MagicianImage`,
+  `WndMagicianAbilities` (all in `port-skip.txt`), plus the talents `MORE_RECIPE` and `FAKE_EATING`
+  that earlier batches dropped from recipes. A hero class is a long list of touchpoints, search
+  lessons.md for "hero class".
+- Its CHAMPION_ENEMIES challenge.
+- Its change log screens stay out.
+- `check.sh --new` was stopped by low memory after WorldShuffleTest passed (150 seeds, 0 failures).
+  Rerun it. The first run failed every run start because the 14th ring had no gem, fixed with jet.
+- The full `scripts/check.sh` run for the whole mod has not been done yet. arena.sh not run.
