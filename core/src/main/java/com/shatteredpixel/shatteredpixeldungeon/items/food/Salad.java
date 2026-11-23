@@ -82,8 +82,8 @@ public class Salad extends Food{
                 }
             }
 
-            //the mod locked this recipe behind its chief hero's talent, which is not ported
-            return mushromm && seed1 && seed2;
+            //the Chief's More Recipes talent, +1
+            return mushromm && seed1 && seed2 && com.shatteredpixel.shatteredpixeldungeon.FellowPD.moreRecipe(1);
         }
 
         @Override

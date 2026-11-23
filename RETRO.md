@@ -694,3 +694,8 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
 - The monster port had dropped the maggots' calls to the arena's `progress()` instead of guarding
   them, so the arena port had to put them back by hand. `guard-casts.py` is the tool for that next
   time, lessons.md already says to guard rather than delete. About 20 calls in all.
+## 2026-11-23, Fellow PD batch 5, the Chief and the Magician
+
+- The handoff called them two hero classes, they were two subclasses (`WARRIOR( ..., CHIEF )`). Grepping the mod's `HeroClass` enum line first showed it in one call. lessons.md now says so.
+- The earlier batches copied nine dish recipes without registering them in `Recipe.java`. Nothing caught it. Worth a test that every `Recipe` subclass in `items/food` is listed.
+- A full check exposed an old crash (`Generator.randomMissile` casting Torment's arrows), fixed in place.

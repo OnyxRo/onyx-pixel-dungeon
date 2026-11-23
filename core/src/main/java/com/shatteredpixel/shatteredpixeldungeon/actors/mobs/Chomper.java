@@ -51,7 +51,7 @@ public class Chomper extends Mob{
 
     @Override
     protected boolean canAttack(Char enemy) {
-        //the mod's crazy plant challenge is not ported
+        if (com.shatteredpixel.shatteredpixeldungeon.FellowPD.crazyPlant()) return super.canAttack(enemy) || canReach(enemy.pos); //fellow, Crazy Plants
         return super.canAttack(enemy);
     }
 
@@ -109,6 +109,6 @@ public class Chomper extends Mob{
     }
 
     public static int viewDistance() {
-        return 1;
+        return com.shatteredpixel.shatteredpixeldungeon.FellowPD.crazyPlant() ? 2 : 1; //fellow, Crazy Plants
     }
 }

@@ -191,6 +191,8 @@ public abstract class Recipe {
 		new com.shatteredpixel.shatteredpixeldungeon.items.Honeypot.HalfPot.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.Juice.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.Tempura.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.ToastBat.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.ScorpioTempura.Recipe(),
 		//deranged, three red crystals make a potion of strength (one stack, so a one ingredient recipe)
 		new com.shatteredpixel.shatteredpixeldungeon.items.quest.RedCrystal.StrengthRecipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.RatBeacon1.Recipe(), //trap dungeon
@@ -269,6 +271,11 @@ public abstract class Recipe {
 	
 	private static Recipe[] twoIngredientRecipes = new Recipe[]{
 		new Blandfruit.CookFruit(),
+		//Fellow PD, its two ingredient dishes
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.Sorbet.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.EyeCake.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.Cooked_larva.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.Glandcandy.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.TriWand.ClearAugment(), //toocruelold
 		new com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfTrapSkill.Recipe(), //trap dungeon
 		new Bomb.EnhanceBomb(),
@@ -356,6 +363,9 @@ public abstract class Recipe {
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.MandrakeRoot.MandrakeToPotion(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.MushroomSoup.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.food.GoldenPudding.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.Salad.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.BBQ.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.items.food.BlackPudding.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.TriWand.CraftingRecipe(), //toocruelold, basis wand and two seeds
 		new com.shatteredpixel.shatteredpixeldungeon.items.wands.tcpd.TriWand.Augmentation(), //toocruelold
 		new Potion.SeedToPotion(),

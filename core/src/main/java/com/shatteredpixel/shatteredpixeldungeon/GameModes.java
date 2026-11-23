@@ -167,6 +167,7 @@ public class GameModes {
 		RescuePD.register(); //rescue, Bashable Bookshelves, Rescue Supplies
 		ThiefPD.register(); //thief, Thieves Only
 		GreedyHardBosses.register(); //greedy, its hard boss arenas
+		FellowPD.register(); //fellow, Crazy Plants
 	}
 
 	//other ports add their modes here, Too Cruel's modifiers among them

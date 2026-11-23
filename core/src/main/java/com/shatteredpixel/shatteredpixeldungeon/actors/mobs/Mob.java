@@ -1492,13 +1492,12 @@ public abstract class Mob extends Char {
 
 	}
 	
-	//Fellow PD's food drops. The mod multiplied the chance by 20 for its chief hero, who is not
-	//ported, so the plain chance is what every hero sees.
+	//Fellow PD's food drops. Its Chief gets the full chance, every other hero a twentieth of it.
 	protected Object food = null;
 	protected float foodChance = 0;
 
 	public float foodChance(){
-		return foodChance * 0.05f;
+		return foodChance * com.shatteredpixel.shatteredpixeldungeon.FellowPD.foodChanceFactor();
 	}
 
 	public Item createFood(){

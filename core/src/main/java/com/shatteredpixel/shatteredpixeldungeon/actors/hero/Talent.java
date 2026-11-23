@@ -1318,6 +1318,9 @@ public enum Talent {
 	WATER_GUN_DEFENCE(110201, 2), WATER_GUN_ATTACK(110202, 3),
 	SACRIFICE_HOSE(110203, 3), GUN_STUN(110204, 3), ECHO_OF_HOSE(110205, 4),
 	MYSTIC_BYPASS_ARMOR(110209, 4), KINDRED_STRIKE(110210, 4), SERENE_SUMMONS(110211, 4),
+	//fellow, the Chief's and the Magician's tier 3 talents, icons from Fellow PD's sheet
+	FAKE_EATING(120027, 3), MEAL_ENERGY(120028, 3), MORE_RECIPE(120029, 3),
+	EMPOWERED_MAGIC(120059, 3), BASIC_MAGIC(120060, 3), MAGICMARK_MEAL(120061, 3),
 	//added, the DM hero's three talents, on Shattered's icons. His fourth did nothing in the mod
 	ADD_REINFORCING_MEAL(100), ADD_ARTIFICIALS_INTUITION(97), ADD_MACHINE_LEARNING(109);
 
@@ -2749,6 +2752,13 @@ public enum Talent {
 			//3/5 turns of recharging
 			artifactChargeTurns += 1 + 2*hero.pointsInTalent(MYSTICAL_MEAL);
 		}
+		//fellow, the Chief's Meal Energy
+		if (hero.pointsInTalent(MEAL_ENERGY) >= 1) wandChargeTurns += (hero.hasTalent(ENERGIZING_MEAL) ? 0 : 2) + 3;
+		if (hero.pointsInTalent(MEAL_ENERGY) >= 2) artifactChargeTurns += (hero.hasTalent(MYSTICAL_MEAL) ? 0 : 1) + 2;
+		if (hero.pointsInTalent(MEAL_ENERGY) >= 3){
+			Buff.affect( hero, MeleeWeapon.Charger.class ).gainCharge(2f/3f);
+			ScrollOfRecharging.charge( hero );
+		}
 		if (hero.hasTalent(INVIGORATING_MEAL)){
 			//effectively 1/2 turns of haste
 			Buff.prolong( hero, Haste.class, 0.67f+hero.pointsInTalent(INVIGORATING_MEAL));
@@ -3892,6 +3902,12 @@ public enum Talent {
 			case RR_LICH: //reremixed
 			case WARLOCK:
 				Collections.addAll(tierTalents, SOUL_EATER, SOUL_SIPHON, NECROMANCERS_MINIONS);
+				break;
+			case CHIEF: //fellow
+				Collections.addAll(tierTalents, FAKE_EATING, MEAL_ENERGY, MORE_RECIPE);
+				break;
+			case MAGICIAN: //fellow
+				Collections.addAll(tierTalents, EMPOWERED_MAGIC, BASIC_MAGIC, MAGICMARK_MEAL);
 				break;
 			case TRAVELER: //ringed
 				Collections.addAll(tierTalents, ELEMENTAL_TRANSMUTATION, ELEMENTAL_MASTERY, ELEMENTAL_RECHARGE);

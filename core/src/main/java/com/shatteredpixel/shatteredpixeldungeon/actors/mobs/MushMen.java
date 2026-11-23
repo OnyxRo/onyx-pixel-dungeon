@@ -45,7 +45,7 @@ public class MushMen extends Mob{
     @Override
     public float speed() {
         float speed = super.speed();
-        //the mod's crazy plant challenge is not ported
+        if (com.shatteredpixel.shatteredpixeldungeon.FellowPD.crazyPlant()) speed *= 2f; //fellow, Crazy Plants
         return speed;
     }
 

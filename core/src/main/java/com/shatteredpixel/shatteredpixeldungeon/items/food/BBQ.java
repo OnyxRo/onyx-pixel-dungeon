@@ -61,7 +61,7 @@ public class BBQ extends Food{
             if (Dungeon.isChallenged(Challenges.NO_FOOD)){
                 foodVal /= 3f;
             }
-            foodVal *= 0.9f;
+            foodVal *= com.shatteredpixel.shatteredpixeldungeon.FellowPD.imagineCost();
             hero.buff(Hunger.class).affectHunger(-foodVal);
 
             hero.sprite.operate( hero.pos );
@@ -101,8 +101,8 @@ public class BBQ extends Food{
                 }
             }
 
-            //the mod locked this recipe behind its chief hero's talent, which is not ported
-            return salad && meat1 && meat2;
+            //the Chief's More Recipes talent, +2
+            return salad && meat1 && meat2 && com.shatteredpixel.shatteredpixeldungeon.FellowPD.moreRecipe(2);
         }
 
         @Override

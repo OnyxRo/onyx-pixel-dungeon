@@ -564,6 +564,7 @@ public class Armor extends EquipableItem {
 			}
 			lvl += hero.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.CRAFTMANS_SKILLS);
 			lvl += com.shatteredpixel.shatteredpixeldungeon.actors.hero.PusherHero.armorBonus(hero, this); //pushpull, Water Gun Defence
+			lvl += com.shatteredpixel.shatteredpixeldungeon.FellowPD.armorBonus(hero); //fellow, the Magician's Magic Armor
 		}
 		return lvl;
 	}

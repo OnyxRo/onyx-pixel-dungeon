@@ -188,6 +188,10 @@ if [ $QUICK -eq 0 ]; then
   run "TravelerTest" TravelerTest; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY traveler)" | tail -12 | sed 's/^/  /'
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #fellow, Fellow PD's Chief and Magician, their talents, the start kit and Crazy Plants
+  run "FellowHeroesTest" FellowHeroesTest; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY fellow)" | tail -12 | sed 's/^/  /'
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
   #ringed, Ringed PD's Hacker, its hacks, subclasses, Broadcast Storm and the Threshold Line challenge
   run "HackerHeroesTest" TransformationHeroesTest HACKER; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|LIMIT|SUMMARY Transformation)" | tail -12 | sed 's/^/  /'

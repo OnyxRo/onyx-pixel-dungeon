@@ -222,6 +222,7 @@ public enum HeroClass {
 		waterskin.collect();
 
 		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) new com.shatteredpixel.shatteredpixeldungeon.items.bags.EquipmentPage().collect(); //ryuse, every hero starts with it as in the mod
+		com.shatteredpixel.shatteredpixeldungeon.FellowPD.startKit(); //fellow, food bag, recipe folder and cookware for every hero
 
 		new ScrollOfIdentify().identify();
 
@@ -946,7 +947,8 @@ public enum HeroClass {
 
 	public HeroSubClass[] subClasses() {
 		HeroSubClass[] subs = RearrangedRework.subClasses(this, subClasses); //rearranged
-		return com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.withTraveler(this, subs); //ringed
+		subs = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ElementBuff.withTraveler(this, subs); //ringed
+		return com.shatteredpixel.shatteredpixeldungeon.FellowPD.withSubclasses(this, subs); //fellow
 	}
 
 	public ArmorAbility[] armorAbilities(){

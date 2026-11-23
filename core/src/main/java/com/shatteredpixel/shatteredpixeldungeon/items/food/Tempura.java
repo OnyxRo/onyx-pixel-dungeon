@@ -60,7 +60,7 @@ public class Tempura extends Food {
 
         @Override
         public boolean testIngredients(ArrayList<Item> ingredients){
-            if (!(Dungeon.hero.heroClass==DUELIST || RecipeBook.hasRecipe(ROTempura.class))) return false;
+            if (!(Dungeon.hero.heroClass==DUELIST || com.shatteredpixel.shatteredpixeldungeon.FellowPD.chief() || RecipeBook.hasRecipe(ROTempura.class))) return false;
 
             return super.testIngredients(ingredients);
         }
