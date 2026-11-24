@@ -73,11 +73,11 @@ public class PotionOfShockwave extends Potion implements Hero.Doom
 					if(Dungeon.level.water[falling_rock_cell])
 						GameScene.ripple(falling_rock_cell);
 
-					Dungeon.level.occupyCell( null );
-
+					//occupyCell( null ) crashed every time the potion shattered (2026-11-23)
 					Char ch = Actor.findChar(falling_rock_cell);
 					if(ch != null)
 					{
+						Dungeon.level.occupyCell( ch );
 						Buff.prolong(ch, Paralysis.class, 8);
 						ch.damage(Random.Int(1, Dungeon.depth), this);
 					}

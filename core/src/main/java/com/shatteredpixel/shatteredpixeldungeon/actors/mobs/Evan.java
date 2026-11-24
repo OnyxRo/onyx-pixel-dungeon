@@ -439,7 +439,7 @@ public class Evan extends Mob {
 				try {
 					output = (MeleeWeapon) ScrollOfTransmutation.changeItem(input);
 				} catch (Exception ignored) {
-					output = (MeleeWeapon) Generator.random(Generator.wepTiers[((MeleeWeapon) input).tier]);
+					output = (MeleeWeapon) Generator.random(Generator.wepTierAt(((MeleeWeapon) input).tier));
 				}
 
 			} else {

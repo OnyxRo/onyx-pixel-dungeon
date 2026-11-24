@@ -97,7 +97,7 @@ public class Artifact extends KindofMisc {
 			passiveBuff = null;
 		}
 		passiveBuff = passiveBuff();
-		passiveBuff.attachTo(ch);
+		if (passiveBuff != null) passiveBuff.attachTo(ch); //the broken hourglass and rose seed have none, equipping them crashed (2026-11-23)
 	}
 
 	@Override

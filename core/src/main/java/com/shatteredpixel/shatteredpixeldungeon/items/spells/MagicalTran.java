@@ -80,27 +80,16 @@ public class MagicalTran extends InventorySpell{
 
     @Override
     protected void onItemSelected(Item item) {
-        boolean isSimilar;
-        Item result1 = changeItem(item);
-        Item result2;
-        do {
-            result2 = changeItem(item);
-            if (item instanceof MagesStaff){
-                isSimilar = ((MagesStaff)result1).wandClass() == ((MagesStaff)result2).wandClass();
-            } else {
-                isSimilar = result1.getClass() == result2.getClass();
-            }
-        } while (isSimilar);
-        Item result3;
-        do {
-            result3 = changeItem(item);
-            if (item instanceof MagesStaff){
-                isSimilar = ((MagesStaff)result3).wandClass() == ((MagesStaff)result2).wandClass()
-                || ((MagesStaff)result3).wandClass() == ((MagesStaff)result1).wandClass();
-            } else {
-                isSimilar = result3.getClass() == result2.getClass() || result3.getClass() == result1.getClass();
-            }
-        } while (isSimilar);
+        //a staff is changed in place by changeStaff, so all three picks were the same staff and the loops below never ended.
+        //Each pick now changes its own copy, and a pool too small for three different picks stops trying (2026-11-23)
+        Item result1 = changeCopy(item);
+        if (result1 == null) return;
+        Item result2 = changeCopy(item);
+        for (int tries = 0; tries < 100 && result2 != null && isSimilar(result1, result2); tries++) result2 = changeCopy(item);
+        Item result3 = changeCopy(item);
+        for (int tries = 0; tries < 100 && result3 != null && (isSimilar(result3, result1) || isSimilar(result3, result2)); tries++) result3 = changeCopy(item);
+        if (result2 == null) result2 = result1;
+        if (result3 == null) result3 = result2;
 
         Item Result2 = result2;
         Item Result3 = result3;
@@ -167,6 +156,21 @@ public class MagicalTran extends InventorySpell{
                 //do nothing
             }
         });
+    }
+
+    private static Item changeCopy( Item item ){
+        if (item instanceof MagesStaff) {
+            Item copy = item.duplicate();
+            return copy == null ? null : changeItem(copy);
+        }
+        return changeItem(item);
+    }
+
+    private static boolean isSimilar( Item a, Item b ){
+        if (a instanceof MagesStaff && b instanceof MagesStaff) {
+            return ((MagesStaff)a).wandClass() == ((MagesStaff)b).wandClass();
+        }
+        return a.getClass() == b.getClass();
     }
 
     public static Item changeItem( Item item ){

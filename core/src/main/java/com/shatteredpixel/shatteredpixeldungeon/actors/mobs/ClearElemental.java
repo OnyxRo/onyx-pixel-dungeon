@@ -108,10 +108,10 @@ public class ClearElemental extends Mob {
 
     @Override
     public Item createLoot() {
-        MissileWeapon drop = (MissileWeapon)super.createLoot();
-        //half quantity, rounded up
-        drop.quantity((drop.quantity()+1)/2);
-        return drop;
+        Item loot = super.createLoot();
+        //half quantity, rounded up. The loot roll can come back empty or as another kind of item, that crashed here (2026-11-23)
+        if (loot instanceof MissileWeapon) loot.quantity((loot.quantity()+1)/2);
+        return loot;
     }
 
     private static final String COMBO = "combo";

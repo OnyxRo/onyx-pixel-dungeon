@@ -361,7 +361,7 @@ public class EscapeCrystal extends Item {
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
-		bundle.put(STORED_ITEMS, storedItems);
+		if (storedItems != null) bundle.put(STORED_ITEMS, storedItems); //an unused crystal has none, saving it crashed (2026-11-23)
 	}
 
 	@Override

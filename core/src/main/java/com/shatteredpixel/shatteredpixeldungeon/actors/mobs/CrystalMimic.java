@@ -68,7 +68,7 @@ public class CrystalMimic extends Mimic {
 	public String description() {
 		if (alignment == Alignment.NEUTRAL){
 			String desc = null;
-			for (Item i : items){
+			for (Item i : (items == null ? new java.util.ArrayList<Item>() : items)){
 				if (i instanceof Artifact){
 					desc = Messages.get(Heap.class, "crystal_chest_desc", Messages.get(Heap.class, "artifact"));
 					break;
@@ -161,6 +161,7 @@ public class CrystalMimic extends Mimic {
 			}
 			item.updateQuickslot();
 
+			if (items == null) items = new java.util.ArrayList<>(); //a mimic made without its chest items (sandbox, summons) crashed when it stole
 			if (item instanceof Honeypot){
 				items.add(((Honeypot)item).shatter(this, this.pos));
 				item.detach( hero.belongings.backpack );

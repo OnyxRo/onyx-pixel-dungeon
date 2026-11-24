@@ -1147,6 +1147,16 @@ public class Generator {
 		return com.shatteredpixel.shatteredpixeldungeon.TrapDungeon.armorVariant(a); //trap dungeon
 	}
 
+	//weapons from mods have tiers 0, 6 and 7, outside these tables. Indexing the tables with their tier crashed
+	//transmutation and the other tier lookups for 161 weapons (2026-11-23), these clamp to the nearest tier
+	public static Category wepTierAt( int index ){
+		return wepTiers[Math.max(0, Math.min(wepTiers.length - 1, index))];
+	}
+
+	public static Category misTierAt( int index ){
+		return misTiers[Math.max(0, Math.min(misTiers.length - 1, index))];
+	}
+
 	public static final Category[] wepTiers = new Category[]{
 			Category.WEP_T1,
 			Category.WEP_T2,

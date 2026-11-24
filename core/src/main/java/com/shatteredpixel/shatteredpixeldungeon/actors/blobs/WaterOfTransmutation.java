@@ -113,7 +113,7 @@ public class WaterOfTransmutation extends WellWater {
 	private Weapon changeWeapon( MeleeWeapon w ) {
 		
 		Weapon n;
-		Category c = Generator.wepTiers[w.tier-1];
+		Category c = Generator.wepTierAt(w.tier-1);
 
 		do {
 			n = (MeleeWeapon)Reflection.newInstance(c.classes[Random.chances(c.probs)]);

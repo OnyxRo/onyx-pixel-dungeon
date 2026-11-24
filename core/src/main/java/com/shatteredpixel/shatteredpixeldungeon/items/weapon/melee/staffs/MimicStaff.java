@@ -34,6 +34,12 @@ public class MimicStaff extends Staff {
         tier = 3;
     }
 
+    //it had no balance table and no minimum, its description crashed (2026-11-23)
+    @Override
+    public int minionMin(int lvl) {
+        return  6 + lvl;
+    }
+
     @Override
     public int minionMax(int lvl) {
         return  17 +    //17, from 16

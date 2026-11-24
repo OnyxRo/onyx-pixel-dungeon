@@ -225,9 +225,9 @@ public class TransmutationTrap extends Trap {
 		Weapon n;
 		Generator.Category c;
 		if (w instanceof MeleeWeapon) {
-			c = Generator.wepTiers[((MeleeWeapon)w).tier - 1];
+			c = Generator.wepTierAt(((MeleeWeapon)w).tier - 1);
 		} else {
-			c = Generator.misTiers[((MissileWeapon)w).tier - 1];
+			c = Generator.misTierAt(((MissileWeapon)w).tier - 1);
 		}
 
 		do {

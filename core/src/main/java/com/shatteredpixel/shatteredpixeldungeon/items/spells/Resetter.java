@@ -40,7 +40,8 @@ public class Resetter extends Spell {
 
 	@Override
 	protected void onCast(Hero hero) {
-		new DistortionTrap().activate();
+		//the trap went off at cell 0, its corner neighbours are outside the map, every cast crashed (2026-11-23)
+		new DistortionTrap().set(hero.pos).activate();
 		detach( curUser.belongings.backpack );
 	}
 

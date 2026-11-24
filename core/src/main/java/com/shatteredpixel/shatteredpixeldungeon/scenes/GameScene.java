@@ -1898,7 +1898,12 @@ public class GameScene extends PixelScene {
 	}
 
 	public static WndBag selectItem( WndBag.ItemSelector listener ) {
+	//headless tests only (scripts/test/InteractionTest), they catch the prompts an item opens. Always null in the game.
+	public static java.util.function.Consumer<CellSelector.Listener> testCellHook;
+	public static java.util.function.Consumer<WndBag.ItemSelector> testItemHook;
+
 		cancel();
+		if (testCellHook != null) { testCellHook.accept(listener); return; }
 
 		if (scene != null) {
 			//TODO can the inventory pane work in these cases? bad to fallback to mobile window
@@ -1925,6 +1930,7 @@ public class GameScene extends PixelScene {
 		super.saveWindows();
 		if (scene != null && scene.inventory != null && scene.inventory.getSelector() != null){
 			savedSelector = scene.inventory.getSelector();
+		if (testItemHook != null) { testItemHook.accept(listener); return null; }
 		} else {
 			for (Gizmo g : members.toArray(new Gizmo[0])){
 				if (g instanceof WndBag){

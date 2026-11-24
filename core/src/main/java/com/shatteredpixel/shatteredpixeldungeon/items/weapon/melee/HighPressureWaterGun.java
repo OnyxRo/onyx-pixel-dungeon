@@ -199,7 +199,7 @@ public class HighPressureWaterGun extends Weapon {
             if(weapon instanceof Gloves){
                 lvl=Math.min(weapon.level()-degrade_by_sacrifice_hose, 10-shatter_lvl);
             }
-            else if(weapon!=null){
+            else if(weapon!=null && weapon!=this){ //equipped itself, its level asked for its own level forever (2026-11-23)
                 lvl= Math.min((int)(weapon.level()/1.5)-degrade_by_sacrifice_hose, 10-shatter_lvl);
             }
 

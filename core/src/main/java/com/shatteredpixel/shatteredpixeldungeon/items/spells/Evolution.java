@@ -121,15 +121,15 @@ public class Evolution extends InventorySpell {
         Generator.Category c;
         if (Random.Float() < 0.25f) {
             if (((MeleeWeapon)w).tier >= 4){
-                c = Generator.wepTiers[4];
+                c = Generator.wepTierAt(4);
             } else {
-                c = Generator.wepTiers[((MeleeWeapon)w).tier];
+                c = Generator.wepTierAt(((MeleeWeapon)w).tier);
             }
         } else {
             if (((MeleeWeapon)w).tier >= 5){
-                c = Generator.wepTiers[4];
+                c = Generator.wepTierAt(4);
             } else {
-                c = Generator.wepTiers[((MeleeWeapon)w).tier-1];
+                c = Generator.wepTierAt(((MeleeWeapon)w).tier-1);
             }
         }
 

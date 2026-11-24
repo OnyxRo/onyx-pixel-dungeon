@@ -205,7 +205,7 @@ public class NablaAncientRune extends AncientRuneInventory {
 			tier = 1;
 		}
 
-		newTier = Generator.wepTiers[tier - 1];
+		newTier = Generator.wepTierAt(tier - 1);
 
 		do {
 			changedWeapon = (Weapon) Generator.randomUsingDefaults(newTier);

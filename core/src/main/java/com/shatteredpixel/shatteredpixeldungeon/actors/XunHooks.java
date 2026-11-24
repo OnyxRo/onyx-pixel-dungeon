@@ -148,7 +148,7 @@ public class XunHooks {
 				&& com.watabou.utils.Random.Float() < metal){
 			int tier = Math.max(1, Math.min(5, ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon) item).tier));
 			com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon m = (com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon)
-					com.shatteredpixel.shatteredpixeldungeon.items.Generator.random(com.shatteredpixel.shatteredpixeldungeon.items.Generator.misTiers[tier - 1]);
+					com.shatteredpixel.shatteredpixeldungeon.items.Generator.random(com.shatteredpixel.shatteredpixeldungeon.items.Generator.misTierAt(tier - 1));
 			if (m != null) {
 				m.quantity(m.quantity() + Math.max(0, item.level()));
 				m.cursed = item.cursed;
