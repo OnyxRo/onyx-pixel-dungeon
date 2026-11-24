@@ -43,7 +43,7 @@ import java.util.TreeSet;
  * table, a thief taking a mod item, a scroll of transmutation meeting a ported weapon.
  *
  *   InteractionTest                 everything
- *   InteractionTest --only=phase    one phase: basic, transmute, heap, thief, thieves, buffs, burn, bags, alchemy, actions, matrix, generator, loot
+ *   InteractionTest --only=phase    one phase: basic, transmute, heap, thief, thieves, buffs, floor, burn, bags, alchemy, actions, matrix, generator, loot
  *   InteractionTest Name ...        just those item classes (simple names), every phase
  *   -Dskip=Name.action,...          steps to leave out (a hang found earlier)
  *
@@ -59,6 +59,7 @@ public class InteractionTest {
 	static int headless = 0, steps = 0;
 	static final Map<String, Integer> HEADLESS = new java.util.TreeMap<>();
 	static final List<Class<? extends Buff>> BUFFS = new ArrayList<>();
+	static final List<Class<?>> FLOOR = new ArrayList<>();
 	static String only = null;
 	static String skip = "," + System.getProperty( "skip", "" ) + ",";
 
@@ -103,6 +104,7 @@ public class InteractionTest {
 		if (on( "loot" )) loot();
 		if (only != null && only.equals( "thieves" )) { thieves(); ALL.clear(); }
 		if (only != null && only.equals( "buffs" )) { buffs(); ALL.clear(); }
+		if (only != null && only.equals( "floor" )) { floor(); ALL.clear(); }
 		int n = 0;
 		for (Class<? extends Item> c : ALL) {
 			if (++n % 40 == 0) freshLevel();
@@ -156,6 +158,8 @@ public class InteractionTest {
 			if (Item.class.isAssignableFrom( c )) { if (named) ALL.add( (Class<? extends Item>) c ); }
 			else if (Mob.class.isAssignableFrom( c )) MOBS.add( (Class<? extends Mob>) c );
 			else if (Buff.class.isAssignableFrom( c )) BUFFS.add( (Class<? extends Buff>) c );
+			else if (com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap.class.isAssignableFrom( c ) || com.shatteredpixel.shatteredpixeldungeon.plants.Plant.class.isAssignableFrom( c )
+					|| com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob.class.isAssignableFrom( c )) FLOOR.add( c );
 		}
 	}
 
@@ -753,6 +757,65 @@ public class InteractionTest {
 					bb.put( "ch", ch );
 					trip( bb ).get( "ch" );
 					if (b.target != null) b.detach();
+				} );
+			}
+		}
+	}
+
+	//every trap, plant and blob, set off on the hero, on a rat and on a pile of items, then a few turns and a level save
+	@SuppressWarnings("unchecked")
+	static void floor() {
+		System.out.println( "floor things: " + FLOOR.size() );
+		int n = 0;
+		for (Class<?> c : FLOOR) {
+			if (++n % 25 == 0) freshLevel();
+			for (String on : new String[]{ "hero", "rat", "heap" }) {
+				step( c.getSimpleName(), "on " + on, () -> {
+					Hero h = freshHero();
+					if (Dungeon.level.heroFOV == null || Dungeon.level.heroFOV.length != Dungeon.level.length())
+						Dungeon.level.heroFOV = new boolean[Dungeon.level.length()];
+					java.util.Arrays.fill( Dungeon.level.heroFOV, true );
+					Dungeon.level.blobs.clear();
+					int cell = h.pos;
+					Char ch = h;
+					if (on.equals( "rat" )) { Rat rt = place( new Rat() ); if (rt == null) return; cell = rt.pos; ch = rt; }
+					if (on.equals( "heap" )) {
+						cell = freeCell( h.pos ); if (cell < 0) return; ch = null;
+						for (Generator.Category gc : new Generator.Category[]{ Generator.Category.SCROLL, Generator.Category.POTION,
+								Generator.Category.SEED, Generator.Category.WEAPON, Generator.Category.ARMOR, Generator.Category.FOOD, Generator.Category.MISSILE }) {
+							Item it = Generator.random( gc );
+							if (it != null) Dungeon.level.drop( it, cell );
+						}
+					}
+					Object o = Reflection.newInstance( c );
+					if (o == null) return;
+					if (o instanceof com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap) {
+						com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap t = (com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap) o;
+						t.set( cell );
+						t.activate();
+					} else if (o instanceof com.shatteredpixel.shatteredpixeldungeon.plants.Plant) {
+						com.shatteredpixel.shatteredpixeldungeon.plants.Plant pl = (com.shatteredpixel.shatteredpixeldungeon.plants.Plant) o;
+						pl.pos = cell;
+						pl.activate( ch );
+					} else {
+						com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob.seed( cell, 60, (Class<? extends com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob>) c );
+					}
+					for (int k = 0; k < 5; k++) {
+						current = c.getSimpleName() + " on " + on + " turn " + k;
+						since = System.currentTimeMillis();
+						for (com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob bl : new ArrayList<>( Dungeon.level.blobs.values() )) {
+							try { ACT.invoke( bl ); } catch (InvocationTargetException e) { throw e.getCause(); }
+						}
+						for (Mob m : new ArrayList<>( Dungeon.level.mobs )) {
+							if (m.isAlive() && Actor.all().contains( m )) {
+								try { ACT.invoke( m ); } catch (InvocationTargetException e) { throw e.getCause(); }
+							}
+						}
+					}
+					Bundle bb = new Bundle();
+					bb.put( "level", Dungeon.level );
+					bb.put( "hero", h );
+					trip( bb ).get( "hero" );
 				} );
 			}
 		}
