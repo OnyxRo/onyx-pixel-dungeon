@@ -97,3 +97,26 @@ Fix options are to scale their damage to the floor, move them deeper, or drop th
 ### Monsters that never hurt the hero
 
 Most of the 28 are shopkeepers, quest characters and sheep. These five are fighting monsters and look wrong: Hollow Dungeon's vengefly and wandering husk, Matt's elder gnoll, the Gold Collector and Summoning's Slime. On the task list.
+
+## Items, 2026-11-23
+
+`scripts/test/ItemReport.java` reads every catalog item at +0 (1,786 made, 150 could not be made headless) and `python -I scripts/item-report.py` compares weapons, thrown weapons, armor and wands with Shattered's own of the same tier, and prices with Shattered's items of the same kind. Each item was also checked for how a player gets it (found on floors in the 100 seeded runs, or handed out by a recipe, monster, quest, shop or starting kit). 487 ported items are sandbox only and never reach a normal run. Nothing here is changed until Onyx says so.
+
+### Too good, and reachable in a normal run
+
+- Zhouyi (Xun's PD, tier 3 book). Hits 4 to 38 against a sword's 3 to 20, about 1.8 times a sword. Every hit on a normal monster has up to a 40% chance to swap health percentages with it, so a nearly dead hero hitting a full health monster goes to full and the monster to nearly dead. About 1 in 200 floors. The worst item found.
+- Wand of plasma (Torment PD). 4 to 16 at +0 and 7 to 43 at +3, about 1.7 times a wand of lightning, and as a Mage's staff it can kill outright (the Grim proc) and chain explosions. It does hurt the user a little each zap. About 1 in 75 floors.
+- Kpinga (Chancel PD, tier 5 thrown). 10 to 35 with double accuracy, comes 3 at a time. About 1.5 to 2 times Shattered's tier 5 thrown weapons.
+- Short Katana (Re-ARranged, tier 2). 1 to 20, about 1.5 times a quarterstaff. Its minimum is always 1, so it is swingy more than broken.
+
+### Not worth it
+
+- Elixir of crash course (Xun's PD recipe). Costs a potion of strength, a goo blob, 10 energy, 80% of a level of experience and 80 turns of weakness, and gives +5 max health. Drinking the strength potion is better.
+- The bows and crossbows from Torment PD hit 0.15 to 0.4 times a melee weapon of their tier, by design, their arrows do the work.
+- Bible, Kitchen Knife and tendon hook sickle hit 0.4 to 0.5 times their tier but each has a trade (healing, reach that grows with strength).
+
+### Wild but sandbox only
+
+The Mega Strength Potion (+10 strength, Cursed PD), the potion of infinite manpower (+7 strength, Deranged PD, needs a Kromer coin that nothing in a normal run hands out), the rice dumpling bottle (+1 strength every time it is eaten, no cap), the thief's stabber (+90 upgrades on a weapon), The Debugger, Outer God Flute, greatsword of the New Era, starlight smasher and other test items. They cannot be found in a normal run, so they only matter if one is ever added to a loot table, shop or recipe.
+
+The Strawberry Cream Cake's strength (+1 on a 9% roll, two at most) and the potion of might (+1 strength and +5 health, like Shattered's own elixir of might) are in line.
