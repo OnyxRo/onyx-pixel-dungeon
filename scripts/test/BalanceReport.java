@@ -18,7 +18,7 @@ import java.util.Map;
  *   java BalanceReport <seeds> <out.tsv> [last floor, default 26]
  *
  * Lines are MOB depth world mod class name hp attackSkill defense avgDmg maxDmg, and
- * ITEM depth world class name. Damage is 400 rolls of damageRoll at that depth, it leaves out
+ * ITEM depth world class name, TRAP depth world mod class name visible. Damage is 400 rolls of damageRoll at that depth, it leaves out
  * special attacks like zaps and explosions. Mob lines end with the sprite class, item lines with the
  * picture number on items.png and the weapon's min and max damage (-1 when not a weapon).
  */
@@ -29,6 +29,12 @@ public class BalanceReport {
 		String out = args.length > 1 ? args[1] : "balance.tsv";
 		int maxDepth = args.length > 2 ? Integer.parseInt(args[2]) : 26;
 		TestBoot.boot();
+		//-Dbalance.shattered=true builds plain Shattered floors (the locked copy), the baseline the mods are compared with (2026-11-23)
+		if (Boolean.getBoolean("balance.shattered")) {
+			com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.dev = false;
+			com.shatteredpixel.shatteredpixeldungeon.SPDSettings.put("onyx_mods_unlocked", false);
+			if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) throw new IllegalStateException("could not lock the game to plain Shattered");
+		}
 		HeroClass[] classes = {HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.ROGUE, HeroClass.HUNTRESS, HeroClass.DUELIST, HeroClass.CLERIC};
 		Map<String, String> stats = new HashMap<>();
 		int fails = 0;
@@ -59,6 +65,12 @@ public class BalanceReport {
 							stats.put(key, st);
 						}
 						w.println("MOB\t" + d + "\t" + world + "\t" + mod + "\t" + st);
+					}
+					//traps are damage too (2026-11-23), TRAP depth world mod class name visible
+					for (com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap t : l.traps.valueList()) {
+						String tn;
+						try { tn = t.name(); } catch (Throwable e) { tn = t.getClass().getSimpleName(); }
+						w.println("TRAP	" + d + "	" + world + "	" + mod + "	" + t.getClass().getName() + "	" + tn + "	" + t.visible);
 					}
 					for (Heap h : l.heaps.valueList()) {
 						for (Item i : h.items) {

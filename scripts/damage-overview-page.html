@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damage Overview</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f1d1a;--soft:#6b665e;--line:#e3dfd6;--accent:#7a4cc2;--hot:#c2410c;--hotbg:#fdebe2;--cool:#1d6fa5;--coolbg:#e2eff8;--ok:#2f7d4a}
+@media (prefers-color-scheme:dark){:root{--bg:#17161a;--card:#211f25;--ink:#ece9f1;--soft:#a39fab;--line:#34313a;--accent:#b48cf0;--hot:#fb923c;--hotbg:#3a2418;--cool:#60b0e8;--coolbg:#172a38;--ok:#6cc58a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:28px;margin:0 0 6px}
+h2{font-size:20px;margin:34px 0 10px}
+p.lead{color:var(--soft);margin:0 0 20px;max-width:780px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:20px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .k{color:var(--soft);font-size:13px}
+.card .v{font-size:24px;font-weight:650;margin-top:2px}
+.card .s{color:var(--soft);font-size:13px}
+.up{color:var(--hot)} .down{color:var(--cool)}
+.worlds{color:var(--soft);font-size:13px;margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 10px}
+.bar input[type=search]{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;min-width:220px}
+.bar label{color:var(--soft);font-size:14px;cursor:pointer}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);cursor:pointer;user-select:none;font-weight:600;color:var(--soft)}
+th:hover{color:var(--ink)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.w{white-space:normal;color:var(--soft);font-size:13px;min-width:140px}
+tr.flag td{background:var(--hotbg)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin:1px 3px 1px 0;background:var(--hot);color:#fff}
+.tag.cool{background:var(--cool)}
+.sh{color:var(--soft)}
+.note{color:var(--soft);font-size:13px;margin:8px 0 0}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Damage overview</h1>
+<p class="lead" id="lead"></p>
+<div class="tabs" id="tabs"></div>
+<div class="cards" id="cards"></div>
+<div class="worlds" id="worlds"></div>
+
+<h2>Monsters</h2>
+<div class="bar"><input type="search" id="qm" placeholder="Search monster or mod"><label><input type="checkbox" id="fm"> Flagged only</label><label><input type="checkbox" id="om"> Mods only</label></div>
+<div class="wrap"><table id="tm"></table></div>
+<p class="note" id="nm"></p>
+
+<h2>Traps</h2>
+<div class="bar"><input type="search" id="qt" placeholder="Search trap"><label><input type="checkbox" id="ft"> Flagged only</label></div>
+<div class="wrap"><table id="tt"></table></div>
+<p class="note">Damage per trigger is everything the hero lost in the 10 turns after the trap went off under him, at the usual level for the floor, with no armor and healed every turn. Traps that do no damage (teleports, alarms, frost) show 0. The guardian trap could not be tested without a game screen.</p>
+</main>
+<script>
+const D=/*DATA*/null;
+let sec=0;const sort={m:["flagsN",-1],t:["m",-1]};
+const $=id=>document.getElementById(id);
+const pct=(a,b)=>b?Math.round((a/b-1)*100):null;
+function delta(a,b){const p=pct(a,b);if(p===null||Math.abs(p)<10)return'<span class="sh">about the same as Shattered</span>';return'<span class="'+(p>0?'up':'down')+'">'+(p>0?p+'% more':(-p)+'% less')+' than Shattered</span>'}
+$("lead").textContent=`Every monster and trap seen when building every floor of ${D.seeds} seeded runs, compared with the same seeds built as plain Shattered. Pick a stage below. Rows marked in orange are worth a look. A monster is too strong at ${D.strong} times Shattered's usual hit for its floor or more, and too weak at ${D.weak} times or less.`;
+function tabs(){$("tabs").innerHTML=D.stages.map((s,i)=>`<button class="${i==sec?'on':''}" onclick="sec=${i};draw()">${s.name} (floors ${s.first} to ${s.last})</button>`).join("")}
+function cards(){const s=D.stages[sec];const c=(k,v,sub)=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
+$("cards").innerHTML=c("Monsters per floor",s.mobsM,"Shattered "+s.mobsS+", "+delta(s.mobsM,s.mobsS))+c("Monster damage per turn, floor total",s.pressM,"Shattered "+s.pressS+", "+delta(s.pressM,s.pressS))+c("Traps per floor",s.trapsM,"Shattered "+s.trapsS+", "+delta(s.trapsM,s.trapsS))+c("Trap damage per floor if all set off",s.trapDmgM,"Shattered "+s.trapDmgS+", "+delta(s.trapDmgM,s.trapDmgS));
+$("worlds").innerHTML="Worlds this stage was built in. "+s.worlds.map(w=>w[0]+" "+w[1]+"%").join(", ")+`. Pictures of each monster are on the <a href="${D.pages[sec]}">${s.name} page</a>.`}
+function table(kind){const rows=(kind=="m"?D.mobs:D.traps).filter(r=>r.sec==sec);const q=$("q"+kind).value.toLowerCase();const f=$("f"+kind).checked;const o=kind=="m"&&$("om").checked;
+let rs=rows.filter(r=>(!f||r.flags.length)&&(!o||!r.shattered)&&(!q||(r.name+" "+r.mod+" "+r.cls).toLowerCase().includes(q)));rs.forEach(r=>r.flagsN=r.flags.length);
+const [k,d]=sort[kind];rs.sort((a,b)=>{const x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return(typeof x=="string"?x.localeCompare(y):x-y)*d});
+const cols=kind=="m"?[["name","Monster"],["mod","Mod"],["floors","Floors"],["m","Per 100 floors"],["s","In Shattered"],["hit","Average hit"],["top","Biggest hit"],["ratio","Times Shattered"],["flagsN","Flags"],["worlds","Seen in"]]
+:[["name","Trap"],["mod","Mod"],["floors","Floors"],["m","Per 100 floors"],["s","In Shattered"],["dmg","Damage per trigger"],["top","Biggest single hit"],["flagsN","Flags"]];
+const num=new Set(["m","s","hit","top","ratio","dmg"]);
+let h="<tr>"+cols.map(c=>`<th onclick="srt('${kind}','${c[0]}')">${c[1]}${sort[kind][0]==c[0]?(sort[kind][1]>0?" ▲":" ▼"):""}</th>`).join("")+"</tr>";
+h+=rs.map(r=>`<tr class="${r.flags.length?'flag':''}">`+cols.map(c=>{const v=r[c[0]];if(c[0]=="flagsN")return"<td>"+r.flags.map(t=>`<span class="tag ${/weak|rarer/.test(t)?'cool':''}">${t}</span>`).join("")+"</td>";if(c[0]=="worlds")return`<td class="w">${v||""}</td>`;if(c[0]=="mod")return`<td class="${r.shattered?'sh':''}">${v}</td>`;return`<td class="${num.has(c[0])?'n':''}">${v==null?"":v}</td>`}).join("")+"</tr>").join("");
+$("t"+kind).innerHTML=h;if(kind=="m")$("nm").textContent=rs.length+" monsters shown. Per 100 floors counts how many stand on 100 freshly built floors of this stage. Average hit is from a real fight, so zaps, poison and summons count.";}
+function srt(kind,k){sort[kind]=sort[kind][0]==k?[k,-sort[kind][1]]:[k,(k=="name"||k=="mod"||k=="floors")?1:-1];table(kind)}
+function draw(){tabs();cards();table("m");table("t")}
+["qm","fm","om"].forEach(i=>$(i).addEventListener("input",()=>table("m")));["qt","ft"].forEach(i=>$(i).addEventListener("input",()=>table("t")));
+draw();
+</script>
+</body>
+</html>

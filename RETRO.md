@@ -699,3 +699,6 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
 - The handoff called them two hero classes, they were two subclasses (`WARRIOR( ..., CHIEF )`). Grepping the mod's `HeroClass` enum line first showed it in one call. lessons.md now says so.
 - The earlier batches copied nine dish recipes without registering them in `Recipe.java`. Nothing caught it. Worth a test that every `Recipe` subclass in `items/food` is listed.
 - A full check exposed an old crash (`Generator.randomMissile` casting Torment's arrows), fixed in place.
+
+## 2026-11-23 damage overview
+The balance tools from 2026-11-01 only compared monsters against a fitted curve. A plain Shattered run of the same seeds (`-Dbalance.shattered=true`) gives a direct baseline for how often things appear, and found the missing Halls demon spawners in one pass. Trap fights need the game screen off when a trap redraws the map.

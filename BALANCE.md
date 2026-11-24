@@ -54,3 +54,15 @@ Nothing out of line in any section. The biggest weapons (a greataxe at 63, a war
 - Too strong. Move the frozen worlds (Frozen Caves, Snowfield, SPS's snowy caves) to floors 16 to 20, and Deep's gnolls to floors 4 and 5, or cut their damage by about half.
 - Too weak. Raise their damage two to three times.
 - Test improvements. Give the hero armor for the floor and have him fight back, so monsters that react to being hurt are measured.
+
+## Damage overview, 2026-11-23
+
+`build/damage-overview.html` compares 100 seeded runs of the game against the same seeds as plain Shattered, monsters and traps both. Nothing here is changed until Onyx says so.
+
+- Caves floors have 10 monsters each against Shattered's 7.3. Damage per turn from them stays about the same because many are weak.
+- Traps per floor are higher from the Prison down (9.4 against 7.1 in the Prison, 13.6 against 8.0 in the Caves). The City figure (28.8 against 9.7) comes almost all from Prismatic's floor 18 puzzle, about 580 fleecing traps on one floor.
+- Demon spawners are missing from the Halls. Shattered has about 67 per 100 Halls floors, the game has close to none, since shuffled Halls floors are built in mod worlds.
+- Prison summoning traps show up twice as often as in Shattered, chilling traps nearly three times.
+- Reforged's pressure plate and corrosive vent have no name text (shows as NO TEXT FOUND).
+- The same too strong monsters as before (Deep's gnolls on floors 1 to 5, Unleashed wolves, SPS's Caves and City monsters, Reforged's Ballista), plus Powered's jellyfish, Unleashed's Assassin ninja and SPS's Troll Warrior in the Prison, and SPS's Dwarf Musketeer and Dragon rider and Unleashed's Scavenger in the City.
+- Too weak, Community's wind spirit on every stage, Matt's elder gnoll in the Caves, Devoted's abyss vessel in the Halls.

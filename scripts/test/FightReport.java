@@ -61,7 +61,7 @@ public class FightReport {
 			String line;
 			while ((line = r.readLine()) != null) {
 				String[] p = line.split("\t");
-				if (p[0].equals("MOB")) todo.computeIfAbsent(Integer.parseInt(p[1]), k -> new LinkedHashSet<>()).add(p[4]);
+				if (p[0].equals("MOB") || p[0].equals("TRAP")) todo.computeIfAbsent(Integer.parseInt(p[1]), k -> new LinkedHashSet<>()).add(p[4]);
 			}
 		}
 
@@ -170,6 +170,24 @@ public class FightReport {
 						&& !level.solid[i] && Actor.findChar(i) == null) { cell = i; break; }
 			}
 		}
+		//a trap is set off under the hero, then everything it leaves behind (gas, fire, summoned monsters) runs its turns (2026-11-23)
+		Class<?> tc = Class.forName(clsName);
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap.class.isAssignableFrom(tc)) {
+			//with the test screen first, so summoned monsters get sprites. A trap that redraws the map (fire, explosions)
+			//needs tiles the test screen lacks, it runs again with no screen, where the game skips the redraws
+			try {
+				return trapFight(level, hero, tc, turns, STUB);
+			} catch (NullPointerException e) {
+				if (!String.valueOf(e.getMessage()).matches("(?s).*(tiles|fog|visualGrid|occlusion|wallBlocking|terrainFeatures).*")) throw e;
+				Actor.clear();
+				level.mobs.clear();
+				level.blobs.clear();
+				for (Buff b : hero.buffs().toArray(new Buff[0])) b.detach();
+				hero.HP = hero.HT;
+				Actor.add(hero);
+				return trapFight(level, hero, tc, turns, null);
+			}
+		}
 		if (cell < 0) return null;
 		Mob mob = (Mob) Reflection.newInstance(Class.forName(clsName));
 		if (mob == null) return null;
@@ -215,5 +233,45 @@ public class FightReport {
 			if (lost > 0) { hits++; total += lost; max = Math.max(max, lost); }
 		}
 		return new int[]{hits, total, max, KILLS};
+	}
+
+	static int[] trapFight(Level level, Hero hero, Class<?> tc, int turns, com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene scene) throws Throwable {
+			level.traps.clear();
+		com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap trap = (com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap) Reflection.newInstance(tc);
+		if (trap == null) return null;
+		//straight into the list, Level.setTrap redraws the map and there is no screen here
+		trap.set(hero.pos);
+		level.traps.put(hero.pos, trap);
+		for (Actor a : Actor.all()) TIME.setFloat(a, 0);
+		NOW.setFloat(null, 0);
+		KILLS = 0;
+		int before0 = hero.HP;
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.scene = scene;
+		try {
+		trap.activate();
+		int total = KILLS > 0 ? before0 : Math.max(0, before0 - hero.HP);
+		int hits = total > 0 ? 1 : 0, max = total;
+		//10 turns after the trap, enough for gas and fire to burn out, short enough that summoned monsters do not dominate
+		int tturns = Math.min(turns, 10);
+		int steps = 0;
+		while (steps++ < tturns * 40) {
+			Actor next = null;
+			for (Actor a : Actor.all()) if (next == null || TIME.getFloat(a) < TIME.getFloat(next)) next = a;
+			if (next == null) break;
+			float t = TIME.getFloat(next);
+			if (t >= tturns) break;
+			NOW.setFloat(null, t);
+			if (next == hero) { TIME.setFloat(hero, t + 1); continue; }
+			hero.HP = hero.HT;
+			int before = hero.HP, kb = KILLS;
+			try { ACT.invoke(next); } catch (java.lang.reflect.InvocationTargetException e) { throw e.getCause(); }
+			if (TIME.getFloat(next) <= t && Actor.all().contains(next)) TIME.setFloat(next, t + 1);
+			int lost = KILLS > kb ? before : before - hero.HP;
+			if (lost > 0) { hits++; total += lost; max = Math.max(max, lost); }
+		}
+		return new int[]{hits, total, max, KILLS};
+		} finally {
+			com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.scene = STUB;
+		}
 	}
 }
