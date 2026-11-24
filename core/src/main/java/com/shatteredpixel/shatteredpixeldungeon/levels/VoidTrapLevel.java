@@ -462,15 +462,19 @@ public class VoidTrapLevel extends Level {
                     int startpos = -1;
                     int endpos = -1;
 
+                    //capped, a hero who sees the whole floor (or none of it) used to hang the game here
+                    int tries = 0;
                     do {
                         startpos = Random.Int(0, Dungeon.level.length);
                     }
-                    while (Dungeon.hero.fieldOfView[startpos]);
+                    while (Dungeon.hero.fieldOfView[startpos] && ++tries < 500);
 
+                    tries = 0;
                     do {
                         endpos = Random.Int(0, Dungeon.level.length);
                     }
-                    while (!Dungeon.hero.fieldOfView[endpos]);
+                    while (!Dungeon.hero.fieldOfView[endpos] && ++tries < 500);
+                    if (startpos == endpos) continue;
 
                     Ballistica b = new Ballistica(startpos, endpos, Ballistica.WONT_STOP);
                     for (int f : b.path)

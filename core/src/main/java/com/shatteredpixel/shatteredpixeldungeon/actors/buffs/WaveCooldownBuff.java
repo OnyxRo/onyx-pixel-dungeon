@@ -16,6 +16,8 @@ public class WaveCooldownBuff extends FlavourBuff {
 
     @Override
     public String desc() {
+        //the buff can outlast the arena floor (leaving by stairs or a teleport), the text used to crash then
+        if (!(Dungeon.level instanceof Arena)) return Messages.get(this, "descnomax", Dungeon.level.wave + 1, dispTurns());
         if (((Arena)Dungeon.level).maxWaves > 1000) return Messages.get(this, "descnomax", Dungeon.level.wave + 1, this.dispTurns());
         return Messages.get(this, "desc", Dungeon.level.wave + 1, ((Arena)Dungeon.level).maxWaves, this.dispTurns());
     }

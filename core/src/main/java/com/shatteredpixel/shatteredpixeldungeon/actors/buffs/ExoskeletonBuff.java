@@ -97,11 +97,14 @@ public class ExoskeletonBuff extends Buff {
 
     @Override
     public void detach() {
-        ((Hero)target).belongings.armor.tier = armorTier;
+        //only the armor that cast this, taking it off or swapping armor used to crash or retier the new armor
+        if (target instanceof Hero && ((Hero)target).belongings.armor instanceof ScorchedAlchemistArmor) {
+            ((Hero)target).belongings.armor.tier = armorTier;
+        }
         Sample.INSTANCE.play( Assets.Sounds.GAS );
         CellEmitter.get(target.pos).burst(Speck.factory(Speck.STEAM), 10);
         super.detach();
-        ((HeroSprite)target.sprite).updateArmor();
+        if (target.sprite instanceof HeroSprite) ((HeroSprite)target.sprite).updateArmor();
     }
 
     @Override

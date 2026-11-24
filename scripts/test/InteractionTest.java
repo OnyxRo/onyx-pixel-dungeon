@@ -43,7 +43,7 @@ import java.util.TreeSet;
  * table, a thief taking a mod item, a scroll of transmutation meeting a ported weapon.
  *
  *   InteractionTest                 everything
- *   InteractionTest --only=phase    one phase: basic, transmute, heap, thief, burn, bags, alchemy, actions, matrix, generator, loot
+ *   InteractionTest --only=phase    one phase: basic, transmute, heap, thief, thieves, buffs, burn, bags, alchemy, actions, matrix, generator, loot
  *   InteractionTest Name ...        just those item classes (simple names), every phase
  *   -Dskip=Name.action,...          steps to leave out (a hang found earlier)
  *
@@ -58,6 +58,7 @@ public class InteractionTest {
 	static final Map<String, List<String>> SIGS = new LinkedHashMap<>();
 	static int headless = 0, steps = 0;
 	static final Map<String, Integer> HEADLESS = new java.util.TreeMap<>();
+	static final List<Class<? extends Buff>> BUFFS = new ArrayList<>();
 	static String only = null;
 	static String skip = "," + System.getProperty( "skip", "" ) + ",";
 
@@ -101,6 +102,7 @@ public class InteractionTest {
 		if (on( "generator" )) generator();
 		if (on( "loot" )) loot();
 		if (only != null && only.equals( "thieves" )) { thieves(); ALL.clear(); }
+		if (only != null && only.equals( "buffs" )) { buffs(); ALL.clear(); }
 		int n = 0;
 		for (Class<? extends Item> c : ALL) {
 			if (++n % 40 == 0) freshLevel();
@@ -153,6 +155,7 @@ public class InteractionTest {
 			} catch (NoSuchMethodException e) { continue; }
 			if (Item.class.isAssignableFrom( c )) { if (named) ALL.add( (Class<? extends Item>) c ); }
 			else if (Mob.class.isAssignableFrom( c )) MOBS.add( (Class<? extends Mob>) c );
+			else if (Buff.class.isAssignableFrom( c )) BUFFS.add( (Class<? extends Buff>) c );
 		}
 	}
 
@@ -713,6 +716,43 @@ public class InteractionTest {
 					back.get( "mob" );
 					m.description();
 					m.die( null );
+				} );
+			}
+		}
+	}
+
+	static final Method ACT;
+	static {
+		try { ACT = Actor.class.getDeclaredMethod( "act" ); ACT.setAccessible( true ); } catch (Exception e) { throw new RuntimeException( e ); }
+	}
+
+	static Bundle trip( Bundle b ) throws java.io.IOException {
+		return Bundle.read( new java.io.ByteArrayInputStream( b.toString().getBytes( java.nio.charset.StandardCharsets.UTF_8 ) ) );
+	}
+
+	//every buff on the hero and on a rat, ticked, shown, saved inside its owner, loaded and removed
+	static void buffs() {
+		System.out.println( "buffs: " + BUFFS.size() );
+		int n = 0;
+		for (Class<? extends Buff> c : BUFFS) {
+			if (++n % 100 == 0) freshLevel();
+			for (String who : new String[]{ "hero", "rat" }) {
+				step( c.getSimpleName(), "on " + who, () -> {
+					Hero h = freshHero();
+					Char ch = h;
+					if (who.equals( "rat" )) { ch = place( new Rat() ); if (ch == null) return; }
+					Buff b = Buff.affect( ch, c );
+					if (b == null) return;
+					b.icon(); b.name(); b.desc(); b.iconFadePercent(); b.iconTextDisplay(); b.fx( true );
+					for (int k = 0; k < 3 && b.target != null; k++) {
+						current = c.getSimpleName() + " on " + who + " act " + k;
+						since = System.currentTimeMillis();
+						try { ACT.invoke( b ); } catch (InvocationTargetException e) { throw e.getCause(); }
+					}
+					Bundle bb = new Bundle();
+					bb.put( "ch", ch );
+					trip( bb ).get( "ch" );
+					if (b.target != null) b.detach();
 				} );
 			}
 		}

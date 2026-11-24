@@ -421,6 +421,11 @@ public class TendonHookSickle extends MeleeWeapon {
             minTurnsLeft--;
             if (active) {
                 // 每回合减少10点能量
+                //the stance can outlast the sickle in hand (Champion swap, stolen), casting used to crash
+                if (!(target instanceof Hero) || !(((Hero) target).belongings.weapon instanceof TendonHookSickle)) {
+                    detach();
+                    return true;
+                }
                 TendonHookSickle weapon = (TendonHookSickle) ((Hero) target).belongings.weapon;
                 if (weapon != null) {
                     addEnergy(-10);
@@ -446,6 +451,7 @@ public class TendonHookSickle extends MeleeWeapon {
         }
 
         private void refreshRCH() {
+            if (!(target instanceof Hero) || !(((Hero) target).belongings.weapon instanceof TendonHookSickle)) return;
             PredatorStance stance = target.buff(PredatorStance.class);
             if (stance != null && stance.active) {
                 ((TendonHookSickle) ((Hero) target).belongings.weapon).RCH = 4;

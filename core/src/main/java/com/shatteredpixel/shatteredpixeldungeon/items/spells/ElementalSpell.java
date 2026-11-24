@@ -665,14 +665,14 @@ public class ElementalSpell extends TargetedSpell {
 			Item item = hero.belongings.getItem(ElementalSpellFire.class);
 			int bonus = 1+(hero.pointsInTalent(Talent.ELEMENTAL_MASTER));
 			if (!hero.hasTalent(Talent.ELEMENTAL_MASTER)) bonus = 0;
-			return 2+(int)(0.8f*item.buffedLvl())+(2*bonus);
+			return 2+(int)(0.8f*(item == null ? 0 : item.buffedLvl()))+(2*bonus);
 		}
 		public static int max() {
 			Hero hero = Dungeon.hero;
 			Item item = hero.belongings.getItem(ElementalSpellFire.class);
 			int bonus = 1 + (hero.pointsInTalent(Talent.ELEMENTAL_MASTER));
 			if (!hero.hasTalent(Talent.ELEMENTAL_MASTER)) bonus = 0;
-			return 4+(int)(1.6f*item.buffedLvl())+(2+(2*bonus));
+			return 4+(int)(1.6f*(item == null ? 0 : item.buffedLvl()))+(2+(2*bonus));
 		}
 
 		public static int damageRoll() { return Random.NormalIntRange( min(), max() ); }
@@ -761,14 +761,14 @@ public class ElementalSpell extends TargetedSpell {
 			Item item = hero.belongings.getItem(ElementalSpellIce.class);
 			int bonus = 1+(hero.pointsInTalent(Talent.ELEMENTAL_MASTER));
 			if (!hero.hasTalent(Talent.ELEMENTAL_MASTER)) bonus = 0;
-			return 1+(int)(0.4f*item.buffedLvl())+(2*bonus);
+			return 1+(int)(0.4f*(item == null ? 0 : item.buffedLvl()))+(2*bonus);
 		}
 		public static int max() {
 			Hero hero = Dungeon.hero;
 			Item item = hero.belongings.getItem(ElementalSpellIce.class);
 			int bonus = 1 + (hero.pointsInTalent(Talent.ELEMENTAL_MASTER));
 			if (!hero.hasTalent(Talent.ELEMENTAL_MASTER)) bonus = 0;
-			return 2+(int)(1.25f*item.buffedLvl())+(2+(2*bonus));
+			return 2+(int)(1.25f*(item == null ? 0 : item.buffedLvl()))+(2+(2*bonus));
 		}
 		public static int damageRoll() { return Random.NormalIntRange( min(), max() ); }
 
@@ -875,14 +875,14 @@ public class ElementalSpell extends TargetedSpell {
 			Item item = hero.belongings.getItem(ElementalSpellElec.class);
 			int bonus = 1+(hero.pointsInTalent(Talent.ELEMENTAL_MASTER));
 			if (!hero.hasTalent(Talent.ELEMENTAL_MASTER)) bonus = 0;
-			return 3+(int)(1.5f*item.buffedLvl())+(2*bonus);
+			return 3+(int)(1.5f*(item == null ? 0 : item.buffedLvl()))+(2*bonus);
 		}
 		public static int max() {
 			Hero hero = Dungeon.hero;
 			Item item = hero.belongings.getItem(ElementalSpellElec.class);
 			int bonus = 1+(hero.pointsInTalent(Talent.ELEMENTAL_MASTER));
 			if (!hero.hasTalent(Talent.ELEMENTAL_MASTER)) bonus = 0;
-			return 8+(3*item.buffedLvl())+(2+(2*bonus));
+			return 8+(3*(item == null ? 0 : item.buffedLvl()))+(2+(2*bonus));
 		}
 		public static int damageRoll() { return Random.NormalIntRange( min(), max() ); }
 

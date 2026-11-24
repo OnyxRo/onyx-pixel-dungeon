@@ -104,7 +104,7 @@ public class InfusionCD extends FlavourBuff {
 
 	@Override
 	public String desc() {
-		return Messages.get(this, "desc", cooldown(), ToGiveBack.name());
+		return Messages.get(this, "desc", cooldown(), ToGiveBack == null ? "?" : ToGiveBack.name());
 	}
 
     private static final String ITEMTOGIVE = "item_to_give";

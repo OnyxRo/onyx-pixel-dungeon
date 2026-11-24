@@ -100,11 +100,14 @@ public class MetamorphosisBuff extends Buff {
 
     @Override
     public void detach() {
-        ((Hero)target).belongings.armor.tier = armorTier;
+        //only the armor that cast this, taking it off or swapping armor used to crash or retier the new armor
+        if (target instanceof Hero && ((Hero)target).belongings.armor instanceof HereticArmor) {
+            ((Hero)target).belongings.armor.tier = armorTier;
+        }
         Sample.INSTANCE.play( Assets.Sounds.BADGE );
         GameScene.flash(0x404040);
         super.detach();
-        ((HeroSprite)target.sprite).updateArmor();
+        if (target.sprite instanceof HeroSprite) ((HeroSprite)target.sprite).updateArmor();
     }
 
     @Override
