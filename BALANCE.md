@@ -120,3 +120,32 @@ Most of the 28 are shopkeepers, quest characters and sheep. These five are fight
 The Mega Strength Potion (+10 strength, Cursed PD), the potion of infinite manpower (+7 strength, Deranged PD, needs a Kromer coin that nothing in a normal run hands out), the rice dumpling bottle (+1 strength every time it is eaten, no cap), the thief's stabber (+90 upgrades on a weapon), The Debugger, Outer God Flute, greatsword of the New Era, starlight smasher and other test items. They cannot be found in a normal run, so they only matter if one is ever added to a loot table, shop or recipe.
 
 The Strawberry Cream Cake's strength (+1 on a 9% roll, two at most) and the potion of might (+1 strength and +5 health, like Shattered's own elixir of might) are in line.
+
+## Traps, 2026-11-23
+
+From the same 100 seeded runs (`build/balance-all.tsv` against `build/balance-shpd.tsv`), each trap set off under the hero in the fight test. Nothing here is changed until Onyx says so.
+
+| Stage | Traps per floor | Plain Shattered | Damage per floor if all go off | Plain Shattered |
+| --- | --- | --- | --- | --- |
+| Sewers | 6.7 | 6.1 | 72 | 66 |
+| Prison | 9.4 | 7.1 | 203 | 157 |
+| Caves | 13.6 | 8.0 | 244 | 260 |
+| City | 28.8 | 9.7 | 524 | 451 |
+| Halls | 9.6 | 8.8 | 564 | 507 |
+
+- No ported trap hits harder than Shattered's strongest trap of its stage. The venom gas trap in the Halls (about 102 a trigger) is the strongest mod trap, under Shattered's 193.
+- The high counts come from a few worlds. Prismatic's puzzle floors (about 580 fleecing traps on a City floor, 160 on a Caves floor) make the City and Caves numbers. Fleecing traps do no damage.
+- Hollow's Forgotten Crossroads puts about 22 summoning traps on each floor 2 or 3 it builds.
+- Tower's Oozy Sewers puts about 24 burning traps on each floor 2 or 3. Burning traps are not on Shattered's sewer list, which breaks the rule that ported worlds use their floor's usual traps.
+- Devoted's Coldhouse boss arena on floor 10 has about 56 traps (32 chilling, 14 summoning, 10 geyser). It is most of why Prison summoning, chilling and geyser traps look two to three times as common as in Shattered.
+- Gripping traps in the Sewers and disintegration traps in the Caves are half as common as in Shattered.
+- More traps are in plain sight than in Shattered (16 to 45% hidden against about 48%), so the extra traps are easier to avoid.
+- Reforged's pressure plate trap and corrosive vent still show "NO TEXT FOUND" as their name.
+
+## What else to watch, 2026-11-23
+
+1. Healing potions. A run finds about 10.4 on its floors against Shattered's 15.4, a third fewer, while strength potions (9.6 against 9.9) and upgrade scrolls (14.4 against 14.9) match. Mod items take a share of the potion pool. Together with the damage spikes this is the biggest survival worry.
+2. Demon spawners are missing from the Halls (see the damage overview above).
+3. Gold piles are about a quarter more common (69 a run against 55), so shops are easier.
+4. Not measured yet. Mod boss fights (only the bosses standing on a built floor were fought), monster summons and boss helpers, monsters that arrive over time, world hazards and level feelings, hero classes and talents, enchantments, glyphs and curses, game modes and challenges, ring, artifact and scroll effects, and the 150 items that could not be built headless.
+5. Five fighting monsters never hurt the hero (vengefly, wandering husk, elder gnoll, Gold Collector, Summoning's Slime).
