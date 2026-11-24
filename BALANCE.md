@@ -457,10 +457,126 @@ File paths are under `core/src/main/java/com/shatteredpixel/shatteredpixeldungeo
 
 Nothing here is changed until Onyx says so.
 
+## Journal completion, 2026-11-24
+
+The last journal badge (Researcher 5) needs every catalog, bestiary and document entry seen. An entry is marked seen when the game passes its class to `Catalog.setSeen`, which happens when an item is picked up or identified, and for enchantments and glyphs when the weapon or armor carrying one is identified. Enchantments filed in item catalogs (the five relic enchantments, Buggy, Backfiring, Low Energy, Misfiring) are found through that path too, since `setSeen` looks in every catalog.
+
+Fourteen entries can never be seen. They are not items and nothing ever passes them to `setSeen`, so the badge cannot be earned while the mods are unlocked.
+- The 9 gun attachments (Attachment, Barrel, Lock and their six kinds).
+- Icy core armor and weapon augments.
+- Elemental resistance (a ring's inner helper class).
+- Loot chest prize and rare ghost shard.
+
+Items that only the sandbox gives (the Mega Strength Potion and others from the Items section) can never be seen either, because `setSeen` does nothing in a sandbox run. A plain Shattered copy is not affected, it only counts Shattered's entries.
+
+Fix when Onyx wants it: take the 14 helper classes out of the catalog lists, and either count sandbox-only items as not needed for the badge or leave them out of the catalogs. Nothing here is changed until Onyx says so.
+
+## Bosses with animated attacks, 2026-11-24
+
+These numbers replace the Tengu, DM-720 and Yog-Zot estimates in "Bosses the first checks could not measure".
+
+The earlier checks could not measure every Tengu version, DM-720 and Yog-Zot's beams, so their numbers were estimates from code. This check measures them. The test sprites skip their own setup, so a boss whose attack waits for its animation (Old, Cursed and New Tengu always do, DM-720 at range, Yog-Zot's beams) waited forever and never hit. The new test gives every sprite stand-in animations, ends each one the moment it starts and flies missiles and beams to their target, the way the game does a moment later. Placement was not the problem. Once the animations finished, Old Tengu hit from 2 or 3 cells away as he should.
+
+Alone means the earlier boss check (boss by himself, hero beside him, 30 turns, 6 seeds). Whole fight means the helper check (every monster kept, hero hits back once a turn, 4 seeds, up to 300 turns). The yardsticks come from this same run so both sides are measured the same way. They are Shattered's Tengu 6.0 alone, DM-300 12.3 alone and 9.1 a turn over a 32 turn whole fight, about 22 alone for floor 25 and Yog-Dzewa's 20.0 a turn whole fight. None of these bosses appear in normal runs, only in the boss crawl and the sandbox.
+
+| Boss | Mod | Floor | Normal run | Damage per turn alone | Times Shattered's alone | Whole fight | Times Shattered's whole fight | Biggest hit | Health |
+|---|---|---|---|---|---|---|---|---|---|
+| Old Tengu | Combusted | 10 | no | 4.9 | 0.8 | 1.8 a turn, 6 turns, then he leaves | 0.15 (first half only) | 20 | 120 |
+| Old Tengu | Abyssalnite | 10 | no | 4.2 | 0.7 | 2.4 a turn, 6 turns, then he leaves | 0.2 (first half only) | 18 | 120 |
+| Cursed Tengu | Cursed | 10 | no | 7.8 | 1.3 | 3.4 a turn, 13 turns, then he leaves | 0.65 (first half only) | 29 | 240 |
+| New Tengu | Abyssalnite | 10 | no | 3.1 | 0.5 | 0.65 a turn, 39 turns, then he leaves | 0.4 (first half only) | 11 | 160 |
+| DM-720 | Magicling | 15 | no | 9.3 | 0.75 | 11.9 a turn, beaten in 61 turns | 1.3 a turn, 2.4 whole fight | 47 | 270 |
+| Yog-Zot | Magicling | 25 | no | 19.0 | 0.9 | 23.8 a turn, not beaten in 300 turns | 1.2 a turn | 56 | 1000 plus fists |
+
+Every number in the table is measured. What is still an estimate is listed in finding 6.
+
+### Findings
+
+1. The old estimates were too high for the Tengu versions. Old Tengu was put at 1.4 times Shattered's Tengu and measures 0.7 to 0.8. Cursed Tengu was put at 2.5 times and measures 1.3. New Tengu was put at 1.0 and measures 0.5. Cursed Tengu still hits up to 29 on floor 10, against Shattered Tengu's 12.
+2. The reason is a quirk in how these three were ported. Old, Cursed and New Tengu pay for each attack twice, once when the throw starts and again when it lands, so they attack once every 2 turns where Shattered's Tengu attacks every turn. This happens in the game as well as in the test. If they are meant to attack every turn, their danger is about double the numbers above (Old Tengu about 1.5, Cursed Tengu about 2.6, New Tengu about 1.0 times Shattered's).
+3. Yog-Zot's beams now land. By himself he does 19 a turn, close to floor 25's yardstick, where before the test saw nothing. With his fists, larvae and summons he does 23.8 a turn, 1.2 times Yog-Dzewa, and like Yog-Dzewa he was never beaten in 300 turns. That matches the low end of the old estimate (1.0 to 1.5). In one seed an effect with no name, most likely a beam, did 475. Most of the damage came from fists, larvae, ooze, gas, scorpios and succubi.
+4. DM-720 is softer than DM-300 by himself (0.75 times) but his whole fight is the heavier one. It lasts 61 turns against DM-300's 32, and two thirds of his damage comes from his Molotov helpers and the fire they start. Over the whole fight he costs about 2.4 times what DM-300 does. His biggest hit, 47, is almost twice DM-300's 25.
+5. Sanity check on Shattered's own bosses. Alone, Shattered's Tengu measures 6.0 a turn with the fix and 6.1 without it, and DM-300 12.3 with and 13.3 without (his gas and rock abilities now finish and take up turns he used to spend hitting). Both are close to the earlier 6.4 and 12.5. The whole DM-300 fight is different. Without the fix the test got stuck in his pylon phase and he was never beaten in 300 turns, which is what the helper check reported. With animations finished he is beaten in about 32 turns, doing 9.1 a turn and about 296 damage in all. That puts the Furnace golem's whole fight at about 0.35 times DM-300's (105 against 296) instead of the 0.05 the helper check gave. Shattered's Tengu over his first half matches the helper check (1.6 a turn, 41 turns).
+6. Still estimates. Every Tengu leaves for his second room at half health and the test cannot follow him, so the second half of each Tengu fight is not measured. That includes New Tengu's bombs, fire and shockers. Code.E was not rerun. Yog-Dzewa's whole fight was not rerun with the fix, so its 20.0 may be off the way DM-300's was. The hero stands still in every check, so attacks a player would step away from always land.
+
+Made by `scripts/test/AgentCBossFight.java` (alone) and `scripts/test/AgentCWholeFight.java` (whole fight), both using `scripts/test/AgentCAnim.java` to finish animations. `-Dagentc.fix=false` turns the fix off for comparison. Raw numbers are in `build/agentC-*.tsv`.
+
+Nothing here is changed until Onyx says so.
+
+## Subclass and armor ability fights, 2026-11-24
+
+`scripts/test/AgentDFightReport.java` builds a floor, puts the hero beside one standard Shattered monster and runs the game's own turns. The monster's health is raised to 100000 so it never dies, and the hero cannot die (a killing blow puts him back to full and counts as a death). Every hero class and every subclass it can pick was fought, 300 turns each, in two setups.
+
+- Floor 12, hero level 12, no talents, against a Brute (defense 15, hits 5 to 25). Raw numbers in `build/agentD-sub12.tsv`.
+- Floor 19, hero level 20, every tier 1 to 3 talent at full points, against a Ghoul (defense 20). This is a ceiling, no actual run has every talent maxed. Raw numbers in `build/agentD-sub20.tsv`.
+
+In both the hero keeps his own starting weapon and armor at +3, with 4 or 6 extra strength. Each subclass is chosen the way Tengu's mask does it. Damage is measured with the hero's health held at 100%, 50% and 10% (monster standing still), then in a normal fight where the monster hits back, which also gives damage taken and healing per turn. The hero only swings in melee. Guns, bows, wands, spells and other active skills are not used, so classes built around them show up weak and that says nothing about them.
+
+Shattered's 12 subclasses on the same test give 4.3 to 6.7 damage a turn on floor 12 and 6.1 to 11.0 on floor 19. They take 5.8 to 6.5 a turn on floor 12 and 12.7 to 15.1 on floor 19, and heal only from normal regeneration (0.08 a turn). Picking a Shattered subclass changes plain melee by 0.9 to 1.1 times, except the Berserker's rage (1.8 times in a fight on floor 12). Outliers are above 1.5 times the best Shattered number or below 0.6 times the worst.
+
+| Hero and subclass | Setup | Damage a turn (Shattered best) | Taken a turn (Shattered) | Heal a turn | Note |
+|---|---|---|---|---|---|
+| Flandre, Destroyer | 12 | 1.6 full, 23.6 at half, 43.6 at 10% (6.7) | 6.1 (5.8 to 6.5) | 0.11 | 33 times her own class at 10% health |
+| Flandre, Destroyer | 19 | 8.4 full, 60 at half, 90 at 10% (11.0) | 7.9 | 0.11 | grows with lost health, no cap |
+| Flandre, Devil | 12 | 7.1 at half, 13.6 at 10%, 9.5 in a fight | 6.5 | 3.36 (0.08) | heals about 35% of what she deals |
+| Flandre, Devil | 19 | 27.6 at 10%, 16.2 in a fight | 7.5 (12.7 to 15.1) | 7.33 | never died in 300 turns |
+| Viking, Druid | 12 | not meaningful, see below | 0.9 (5.8 to 6.5) | 0.10 | the monster turned into an ally |
+| Serenity Cleric, any | 12 | 15.7 to 17.1 (6.7) | 6.0 | 0.08 | the class itself, 2.5 times |
+| Serenity Priest | 19 | 24.9 (11.0) | 6.1 | 3.85, plus 0.6 shield | Blessing of Power heals on every hit |
+| Serenity Monk | 19 | 26 to 29 (11.0) | 1.3 (12.7) | 0.30 | |
+| Samurai, all three | 19 | 17.9 to 19.1 (11.0) | 10.6 to 11.0 | 0.09 | 1.6 to 1.8 times |
+| Re-Remixed Gnoll, any | 12 | 10.0 to 10.3 (6.7) | 8.3 to 8.8 | 0.08 | the class, 1.5 times, takes more |
+| Tank, any | 12 | 7.4 to 7.8 | 2.2 to 2.3 (5.8) | 0.09 | 0.4 times the damage taken |
+| Knight, any | 19 | 8.4 to 12.1 | 1.5 to 1.9 (12.7) | 0.10 | also without a subclass |
+| Troll, Warsmith | 19 | 9.8 | 0.6 (12.7), Troll without subclass 5.2 | 0.10 | |
+| Friar, Pious | 19 | 6.9 | 0.5, other Friars 27 | 0.10 | the other Friars take twice Shattered's |
+| Rat King, King | 19 | 47.7 (11.0) | 0.0 | 0.00 | 4 times his own class |
+| Hacker, any | 19 | 57 (11.0) | 0.1 | 0.06 | the target is enthralled and stops fighting |
+| Aris (both Blue Archive mods) | 19 | 8 to 9 | 0.0 to 0.2 (12.7) | 0.10 | |
+| DM-400, AU-400 | 19 | 12.4 in a fight, 4.3 times his class | 7.1 | | |
+| Adventurer, Researcher | 19 | 13.4 to 14.4, 1.75 times his class | | | |
+
+Low on melee, as expected from the kit: DM-400 (0.4 a turn on floor 12), Scorched Alchemist and Elementalist (0.2 to 0.5), Transformation's Archer and Re-ARranged's Archer (1 to 2.6), the Added DM (1.1), the Hacker on floor 12 (2.0) and Flandre without a subclass (1.2, her staff is weak in melee). None of these were tested with their guns or spells.
+
+### Armor abilities
+
+Each ability was fired once at level 20 on floor 19 with 100 charge, at five monsters of 1000 health standing around the hero, and its effects ran for 10 turns (`build/agentD-abil.tsv`). Shattered's Shockwave did 69 damage over the five for 35 charge (about 2 per charge), Elemental Blast 51, the Shadow Clone 59. Most other Shattered abilities (Endure, Nature's Power, Challenge, Ascended Form) only give a buff, so their worth was not measured.
+
+- Dragon Knight, Deafening Roar. 3807 damage over the five, 109 per charge, 50 times Shockwave. It gives every visible non boss a bleed worth 2/7 of its current health, which then takes about three quarters of that health over 10 turns. Minibosses are not left out. On a normal Ghoul it would still do most of the Ghoul's health.
+- DM-400, Discharge Gas, 328 damage (9 per charge) and Elemental PD's Purity, 291 (8 per charge). Four times Shockwave.
+- Flandre, Scarlet Night, 155 damage and heals her 29.
+- Zealot, Calling Beyond, 137 to 160 for 60 charge.
+- About 90 ability and target pairs showed no charge used and no damage. Nearly all of these wait for a menu, a second click, a wand or an animation the test cannot give, so they stay a code read.
+
+### The code read claims
+
+| Claim | Result |
+|---|---|
+| Flandre's Destroyer adds lost health to every hit with no cap | Confirmed. 1.6 a turn at full health, 43.6 at 10% on floor 12 and 90 on floor 19, against Shattered's best of 6.7 and 11. |
+| Flandre's Devil is lifesteal on every hit | Confirmed. 3.4 healing a turn on floor 12 and 7.3 on floor 19, about 35% of her damage. Shattered heroes heal 0.08 a turn in the same fight. |
+| Hoshino's Chase kills a boss at 25% in one dash | Partly. It set Goo's health to 0 and Goo died. DM-300 came out at 200 of 300, the Dwarf King at 50 and Tengu at 0 but still alive, because their own phase changes catch the kill. At 30% nothing died. Ordinary monsters die as the code says. It reaches 2 cells, plus 1 per talent point. |
+| Yuzu's Cabinet costs no charge | Confirmed. Five uses in a row from 40 charge, the time stasis went on all five times and the charge stayed at 40. The armor only checks that 35 charge is there. |
+| Yog Ray, 1 to 5 rays of 40 to 80 every 20 turns | Confirmed, but each monster is hit only once. One target takes 50, 54 or 59 per ray burst at 1, 2 or 3 points. A crowd of 7 took 151, 264 and 345. It fires from a wand zap, at most every 20 turns, so it is about 3 damage a turn on one target. |
+| Wolfish Gaze never misses at +2 | Confirmed. 100% hits even against defense 200, where a plain hero hits 4%. At +1 it is 90% against a Brute (plain 63%) and 64% against defense 60 (plain 18%). |
+| Pump Attack is about +40% melee | Measured +62% with the monster still and +32% in a fight, so about +40% to +60%. |
+| King Protect at +2 turns every hit into delayed damage | Confirmed in the code, but it only delays. Damage taken over 400 turns went from 6.5 to 5.8 a turn (11% less) at +1 and +2. Weaker than the code read suggested. |
+
+### Other things the fights showed
+
+- The 11 Re Blue Archive students all fight with a mage's staff. This confirms the missing `break` in `HeroClass.initHero` from the hero classes section.
+- Viking's Druid turns the target into an ally on 8% of hits, for good, with no item or charge. That is the wand of corruption on every hit. Its damage number in the table is the corruption drain on the 100000 health test monster and means nothing. On floor 19 the corrupted Ghoul crashed the test when it died (`die` animation missing), which looks like a test limit only.
+- Every class had 75 health at level 12 and 115 at level 20 here, including the Conjurer and the Slime Girl, whose start of run health is different. Worth checking in the game whether their own health per level survives a level up.
+
+### What stayed a code read
+
+Ranged weapons, guns, wands, spells, summons and every active skill of a subclass (Gladiator finishers, Warlock soul marks, Sniper shots, Champion's two weapons). Buff abilities with no direct damage. Talents were tested only as all maxed together, except the five checked one by one above. Invincible Meal, Hero Name, Kill Spree, Sea of People, Bloodthirsty Berserk, Abacus, Troll Skin, Pact of Knot and Lullaby were not fought.
+
+Nothing here is changed until Onyx says so.
+
 ## Still to check
 
 Kept up to date after every balance step.
 
-1. Fight tests for subclasses and armor abilities (so far read from the code only).
-2. Bosses whose attacks need animations the test cannot play (every Tengu version, DM-720, Yog-Zot's beams), measured in the game itself.
-3. Whether the 150 catalog entries that cannot be drawn stop the journal from ever showing as complete.
+1. Hero skills the melee test cannot use (guns, bows, wands, spells, summons, active subclass skills, about 90 abilities that need a menu or second click) and nine unfought talents.
+2. Whether the Conjurer's and Slime Girl's own health per level survives a level up (both had the usual 75 at level 12).
+3. The second half of every ported Tengu fight, Code.E, and Yog-Dzewa's whole fight rerun with the animation fix (DM-300's whole fight figure turned out to be a test artifact).
