@@ -209,15 +209,258 @@ Only Devoted's and Reforged's boss floors appear in normal runs. Every other mod
 
 Nothing here is changed until Onyx says so.
 
+## Boss fights with helpers, 2026-11-24
+
+Every boss floor was built again, 4 seeds each, and this time every monster was kept, so helpers, summons and later phases all count. The hero stood beside the boss, was healed before every other actor acted and never died. He hit once a turn for a set amount by depth (7 on floor 5, 12 on 10, 18 on 15, 23 on 20, 28 on 25), an adjacent helper first, then the boss. The fight ended when no boss was left or at 200 turns (400 on floor 25). "Times Shattered" compares against Shattered's own boss fought the same way. Made by `scripts/test/WholeBossFight.java` and `scripts/agentA-whole-report.py`, numbers in `build/agentA-whole-report.md`.
+
+The hero stands still, so attacks a player would step out of (Vel-Taleth's sniper shot and bombard, DM-300's rocks) always land. These numbers are the worst case for each boss.
+
+### Bosses in normal runs
+
+| Floor | Boss | Mod | Damage per turn | Turns | From helpers | Times Shattered a turn | Times Shattered whole fight | Biggest hit |
+|---|---|---|---|---|---|---|---|---|
+| 5 | Goo | Shattered | 3.9 | 19 | 3% | 1.0 | 1.0 | 23 |
+| 5 | Rat Usurper | Reforged | 6.8 | 57 | 18% | 1.7 | 4.9 | 10 |
+| 5 | Gnoll Emperor | Devoted | 4.4 | 18 | 0% | 1.1 | 1.0 | 17 |
+| 10 | Tengu | Shattered | 1.5 | 41, then he leaves | 0% | 1.0 | 1.0 | 11 |
+| 10 | Rat Beast | Devoted | 6.4 | 42 | 36% | 1.0 against Tengu alone | 4.3 | 14 |
+| 15 | DM-300 | Shattered | 11.3 | 200, not beaten | 15% | 1.0 | 1.0 | 25 |
+| 15 | Furnace golem | Devoted | 3.4 | 31 | 32% | 0.3 | 0.05 | 26 |
+| 20 | King of Dwarves | Shattered | 15.9 | 84 | 76% | 1.0 | 1.0 | 25 |
+| 20 | Thymor | Devoted | 11.5 | 82 | 36% | 0.7 | 0.7 | 105 |
+| 25 | Yog-Dzewa | Shattered | 20.0 | 400, not beaten | 88% | 1.0 | 1.0 | 44 |
+| 25 | Vel-Taleth | Devoted | 24.1 | 77 | 100% | 1.2 | 0.2 | 43 |
+
+Shattered's Tengu leaves for his arena at half health and the test cannot follow him, so on floor 10 the fair yardstick is still the 6.4 a turn from the earlier check. Against that the Rat Beast is level with Tengu.
+
+### Boss crawl and sandbox only, the far outliers
+
+| Floor | Boss | Mod | Damage per turn | From helpers | Times Shattered a turn | Times Shattered whole fight |
+|---|---|---|---|---|---|---|
+| 5 | Fruit of Cleves | Magicling | 9.3 | 0% | 2.4 | 24 (never beaten in 200 turns) |
+| 5 | Slime Prince | Magicling | 6.6 | 5% | 1.7 | 9.4 |
+| 5 | Skygoo | Magicling | 7.1 | 77% | 1.8 | 6.2 |
+| 10 | Oz Full | Magicling | 17.9 | 47% | 2.8 against Tengu alone | 57 (beaten once in 4) |
+| 15 | Cursed DM-300 | Cursed | 29.5 | 13% | 2.6 | 0.8 |
+| 15 | ONM-8620 | Abyssalnite | 28.0 | 0% | 2.5 | 2.5 |
+| 15 | Roger | Magicling | 47.7 | 0% | 4.2 | 0.6 |
+| 20 | Dwarf General (master) | Magicling | 137.0 | 100% | 8.6 | 20.6 |
+| 20 | Dwarf General | Magicling | 45.1 | 100% | 2.8 | 6.8 |
+| 20 | King of Dwarves | Cursed | 15.5 | 92% | 1.0 | 2.3 (never beaten) |
+| 25 | Rebel Leader | Rearranged | 165.3 | 86% | 8.3 | 8.3 |
+
+### Findings
+
+1. Thymor is a little easy, not slow. Alone he did 0.3 times the old King because a third of his damage comes from his helpers Yuria and Wendar. With them he does 0.7 times Shattered's King a turn, over a fight of the same length (82 turns against 84). One seed had a void bomb hit for 105, which is a one shot on floor 20, so the fight is softer on average with a rare spike.
+2. Vel-Taleth is neither too easy nor slow. She never attacks herself, every point comes from her five essences (ram, snipe, restrain, bombard, unearth). With them she does 1.2 times Yog a turn. Her fight ended in about 77 turns where Yog never fell in 400, so the whole fight costs less. Part of her damage is telegraphed and a player can dodge it, so in play she is likely a bit under Yog.
+3. The Rat Usurper stays the hardest normal run boss for its floor. Helpers add 18% and its fight is three times longer than Goo's, so it costs 4.9 times Goo's whole fight.
+4. The Furnace golem hit far less here (0.3 times DM-300) because DM-300's pylon phase drags on for 200 turns while the golem falls in 31. It is a short fight with one big swing (26 here, 58 alone).
+5. Summoning bosses in the boss crawl are the worst outliers in the game. Magicling's Dwarf General master version does 137 a turn, all from its summons, and Rearranged's Rebel Leader 165 a turn. Both are 8 times Shattered's boss for their floor.
+
+Nothing here is changed until Onyx says so.
+
+## Monsters that arrive over time, 2026-11-24
+
+138 seeded floors from depth 2 to 24 were played for 300 turns with every monster kept and the floor's respawner running. The hero stood at the entrance, was healed before every act and killed the nearest monster every 10 turns, like a hero clearing the floor. Every monster that appeared was counted with whatever brought it. 14 more floors could not run headless (a missing gas emitter). Made by `scripts/test/FloorPressure.java`, numbers in `build/agentA-pressure.tsv`.
+
+| Mod | Floors | Monsters at the start | Arrived in 300 turns | Brought by |
+|---|---|---|---|---|
+| Shattered | 31 | 11.1 | 4.7 | respawner |
+| Abyssalnite | 4 | 8.0 | 7.5 | respawner, Ghoul |
+| Combusted | 2 | 6.0 | 7.5 | respawner, Ghoul |
+| Rearranged | 2 | 6.5 | 7.0 | respawner, Ghoul |
+| SPS | 13 | 7.2 | 7.0 | respawner, Ghoul, Skeleton, Ice bug, Mini sand |
+| Lovecraft | 3 | 6.7 | 6.3 | respawner, Ghoul |
+| Devoted | 7 | 7.1 | 5.9 | respawner, Grub, Cultist |
+| Magicling | 10 | 6.4 | 5.6 | respawner, Ghoul |
+| Tower, Dragonic, Deep, Transformation, Spacebase, Unleashed and the rest | 1 to 13 each | 6 to 9 | 5.0 to 5.5 | respawner |
+| Prismatic puzzle floors | 9 | 1.3 | 0 | nothing |
+
+### Findings
+
+1. Every ported world uses Shattered's own respawner, one monster every 50 turns (every 33 on dark floors). No shuffled world spawns faster than Shattered.
+2. Ported worlds start with fewer monsters than Shattered's floors, about 7 against 11, so a floor is a little emptier overall.
+3. Ghoul arrivals on floors 16 to 18 are Shattered's own Ghoul getting back up, not a mod change.
+4. The only mod monsters that bring more monsters are SPS's Surprise Caves (ice bugs and mini sand, up to 12 arrivals in 300 turns, more than twice Shattered), Devoted's Gardens (grubs, 2 or 3 extra) and the Dwarven Citadel (one cultist).
+5. Prismatic's puzzle floors never respawn, as meant.
+6. Faster or slower respawns are only on special floors and game modes, read from the code. Matt's ice caves 75 turns, the Thieves' guild 110 turns with a monster cap 1.5 times higher, Cursed's grinding level every 5 to 25 turns (sandbox), and Too Cruel's Resurrection every turn, Repopulation faster, Infertility never.
+
+Nothing here is changed until Onyx says so.
+
+## World hazards and level feelings, 2026-11-24
+
+The same 138 floors were played again with every monster taken off and no respawner. The hero walked one cell a turn for 300 turns, new cells first, stepping around traps, and every point he lost was counted by source. Traps were measured on their own earlier, see Traps.
+
+### Findings
+
+1. No floor hurt the hero, ported or Shattered. Terrain, gases and level actors dealt 0 damage on all 138 floors.
+2. The code agrees. No shuffled world adds a damaging hazard, the world only sets the look (tiles, water, decoration, ambient effects and music) and its floor's usual trap list.
+3. Level feelings are Shattered's eight (chasm, water, grass, dark, large, traps, secrets, none) and they appeared at Shattered's rates. Transformation's three tower feelings (sky island, barren, chaos) are declared but never used.
+4. Floors that do hurt by themselves are special floors in the sandbox, such as Devoted's Void trap and Hollow's mini levels. They do not appear in normal runs.
+
+Nothing here is changed until Onyx says so.
+
+## Bosses the first checks could not measure, 2026-11-24
+
+| Boss | Mod | Measured or estimated | Damage per turn | Times Shattered's boss | Health |
+|---|---|---|---|---|---|
+| Old Tengu | Combusted, Abyssalnite | estimate from code | about 9 | about 1.4 | 120 |
+| Cursed Tengu | Cursed | estimate from code | about 16 | about 2.5 | 240 |
+| New Tengu | Abyssalnite | estimate from code | about 6.4 | about 1.0 | 160 |
+| DM-720 | Magicling | estimate from code | about 12 | about 1.0 | 270 |
+| Code.E | Abyssalnite | estimate from code | about 10 | about 0.5 | 500 |
+| Yog-Zot | Magicling | partly measured, rest estimated | 5.1 measured, at least 20 in play | 0.3 measured, about 1.0 to 1.5 in play | 6 fists and summons |
+| Cthulhu | Abyssalnite final arena | measured, 3 seeds | 45 to 57 in phase 1, 58 to 69 in phase 2, 1 to 5 in phase 3 | 2.0 to 3.1 in phases 1 and 2 | 1200 in phase 3 |
+
+The yardsticks are Tengu 6.4, DM-300 12.5 and about 22 for floor 25 from the earlier boss check.
+
+### How each was worked out
+
+1. Old Tengu is Shattered's Tengu from before 0.8. He hits for 6 to 20 against Shattered's 6 to 12, with better aim, and has 120 health instead of 200. Headless his throws wait for an animation that never ends, so he never hit, and the "wins" in the data are his half health jump to the second room.
+2. Cursed Tengu is the same old Tengu with doubled numbers, 15 to 30 a hit and 240 health. When he dies he drops 2 to 4 scrolls of upgrade and a potion of strength, a large reward for floor 10.
+3. New Tengu is Shattered's current Tengu with 160 health instead of 200, the same hits and the same bomb, fire and shocker abilities. The test lost him at his half health jump, as with Shattered's own Tengu.
+4. DM-720 has DM-300's hit (15 to 25, same aim), 270 health, and uses gas or falling rocks every 5 to 9 turns, then pylons supercharge it. Headless it never attacked in 200 turns.
+5. Code.E (Abyssalnite's old Yog) has 500 health, heals 2 a turn, hits for 5 to 25, teleports every 100 health it loses, fires a random cursed wand zap every 3 to 5 turns, and any hit over 20 is cut down (85 becomes 30). It has no fists or larvae, so its fight is about half of Yog-Dzewa's. The cursed zaps are random and can be anything from harmless to a big spike. Headless it did no damage and died in 24 turns.
+6. Yog-Zot was measured for 400 turns but only its larvae ever reached the hero (5.1 a turn), because it stays shielded while a fist is alive and its sweeping beams are screen effects the test cannot run. From the code its beams hit for 30 to 50, 40 to 70 and 50 to 80 a touch, every 20 to 30 turns and every few turns in the last phase, against Shattered's gaze of 20 to 30. It also summons ripper demons, succubi and scorpios. It should be at least Yog-Dzewa's level and likely higher once the beams land.
+7. Cthulhu was measured over its whole script, with the hero on his normal floor 25 health and healed every act. In the first two phases 96% of the damage comes from the horde, and at 45 to 69 a turn a hero with 130 health would last two or three turns standing in it. The last phase, with the horde cut to 6, is mild.
+
+Nothing here is changed until Onyx says so.
+
+## Hero classes and talents, 2026-11-24
+
+`scripts/test/AgentBHeroReport.java` starts a run as each of the 71 hero classes and writes its starting health, strength, accuracy, weapon, armor, average hit, turns to kill a rat (8 health) and kit (`build/agentB-heroes.tsv`). Shattered's Warrior hits for 5.5 a turn and kills a rat in about 2 turns. Nothing here is changed until Onyx says so.
+
+### Looks like a bug
+
+- The 11 Re Blue Archive students start with the Rat King's whole kit. In `HeroClass.initHero` the `case RBA_...` line has no `break`, so after `RBAHeroes.init` it falls into `DerangedKing.init` and then `XunHeroes.init`. Every student ends up with a mage's staff in place of their own weapon, a cloak of shadows, a holy tome, a spirit bow, a broken seal and all of Re-ARranged's starting items (gun, katana sheath, knight's shield, gamma ray gun, medic kit, machete, shovel, bow). The Rat King itself also falls into `XunHeroes.init`, which does nothing for it.
+
+### Too strong at the start
+
+- Serenity's Cleric (SR_CLERIC). Her handwraps roll the top half of 1 to 10 plus 0 to half her strength, at double speed. That is about 10.5 a hit and 21 a turn, almost 4 times a Warrior, and it grows with strength. She also starts with a spirit bow and a potion of healing. Rat in about 1 turn.
+- The Tank. 13 strength, a +1 round shield and leather armor at the start, 9 a hit (1.6 times a Warrior) and double the Warrior's armor, plus a potion of shielding.
+- Re-Remixed's Gnoll. 15 strength and a hand axe, 8.5 a hit, but no armor at all.
+- The Ech Adventurer gets a cloak of shadows, a spirit bow, all three bags and thrown weapons, with 13 health.
+- The Added DM starts with a potion of mastery and 5 stones of shock, but no weapon.
+
+### Weak at the start
+
+- Scorched Elementalist. 8 strength, no weapon, worse cloth armor, 1 damage a hit and 16 turns to kill a rat. Her three elemental spells do the work, so this is only a problem if they run dry.
+- Scorched Alchemist and DM-400 punch for 1.5 (8 turns a rat), they rely on a pistol and thrown gears.
+- The Hacker's dagger hits for 1 to 2, about 3 a turn, with a +1 ring of evasion to make up for it.
+- Re-ARranged's Archer swings a bow for 1 to 3 in melee (5.7 turns a rat), the guns and arrows do the work.
+- The Conjurer has 13 health and 3 more a level (100 at level 30 against Shattered's 165). The Slime Girl gets 25 and 6 a level (199 at level 30).
+
+Everyone else starts within a third of Shattered's heroes.
+
+## Enchantments, glyphs and curses, 2026-11-24
+
+Judged from each `proc` in the code. A weapon enchantment rolls common 50%, uncommon 40%, rare 10%. With the ported ones added, each common is now 7% of enchanted weapons (Shattered 10%), each uncommon 2.5% and each rare 1.1%. For armor each common glyph is 7%, uncommon 3.3%, rare 1.1%. Nothing here is changed until Onyx says so.
+
+### Busted
+
+- Time Freezing (Lovecraft, rare weapon). On (level+1)/(level+3) of hits, half the time, it stops time for 2 turns per weapon level. At +5 that is 10 free turns on 37% of hits, and hits made while time is stopped can roll it again, so from about +3 it can chain into near endless stopped time. At +0 it gives 0 turns and does nothing.
+- Deflection (Lovecraft, common glyph). 20% of hits at +0 and 60% at +10 are fully blocked and the whole hit goes back to the attacker. No Shattered glyph comes close, and it is one of the most common.
+- Exploding (Lovecraft, uncommon weapon). One hit in 6 at +0 sets off a bomb sized blast on the target (depth+5 to 10+twice the depth), plus 1 to level+2 extra on a third of hits. On a floor 10 tier 3 weapon that is about a third more damage at +0. It also blows up items lying in the blast and hurts allies.
+- Stealth (Lovecraft, common glyph). Half of all hits taken make the wearer invisible for 1 turn plus the armor level, so 11 turns at +10.
+- Teleport (Lovecraft, rare glyph). 20% to 60% of hits are blocked and the attacker is teleported away.
+
+### Bugs
+
+- Cloning glyph (Lovecraft) casts the wearer to a hero (`Cloning.java:63`). Armored statues roll random glyphs, so a statue with Cloning crashes the game on about 1 hit in 40 the hero lands on it (5%, then 50%). Anything else that procs armor for a non hero (the Rogue's shadow clone, allies under the Cleric's aura) would crash the same way.
+- Explosion glyph (Lovecraft) blows up the 3x3 around the attacker but leaves out the attacker, so it hurts the wearer standing next to it and not the monster. About 1 hit in 10 at +0.
+- Freeze Time glyph (Lovecraft) only stops time when the attacker is the hero, which never happens on the hero's own armor. What is left hurts the wearer for 1 to level+2 on a third or more of hits, so it works as a curse. On an armored statue it does the opposite and stops time for the hero.
+- Hunting (Lovecraft, uncommon weapon) only drops meat when one hit does the animal's full health, so it almost never fires.
+- Midas (Lovecraft) checks `HUMAN || not a Monk`, which is true for nearly everything. Harmless, it pays gold equal to the killing blow 20% of the time.
+
+### Useless
+
+- Glowing and Sting (Lovecraft, uncommon weapons) only give light or mind vision. They take an uncommon slot without adding any fighting power.
+- Holy (Lovecraft, rare weapon) doubles damage on 20% of hits against undead and demons only.
+- Satisfying (Re-ARranged, rare glyph) feeds 1 hunger point at +0.
+- Holy Providence (Lustrous, rare glyph) gives a random buff on 5% of hits taken at +0.
+- Afterimage and Freezingglyph have empty procs. Their effects live elsewhere (`RearrangedWeapons`, `XunHooks`), so that is fine.
+
+### Curses
+
+- Volatility (Lustrous armor curse). 1 hit in 20 sets off a bomb on the wearer and destroys the armor for good, with all its upgrades. The harshest curse in the game.
+- Menacing (Lovecraft weapon curse). 1 hit in 10 doubles the current health of every enemy in sight, which can go past their maximum.
+- Clumsy (Lovecraft armor curse) helps the wearer. On a quarter of hits taken the hero takes nothing. Half the time the attacker takes half the hit back, otherwise the attacker gains that much maximum health.
+- Blowback, Cowardice and Dizziness are mild, like Shattered's own curses.
+
+Stunning (Lovecraft, common) paralyses for 1 to level+1.5 turns on 1 hit in 8 at +0 and 61% at +10. Strong late, but Shattered's paralysis breaks on damage. Impulse, Soporific, Peaceful, Corroding, Alienating, Better Blocking, Mirror Image, Vengeance and Vitality are in line.
+
+## Game modes and challenges, 2026-11-24
+
+`scripts/test/AgentBModeReport.java` builds 20 whole runs for each dungeon layout and counts what lies on the floors. Nothing here is changed until Onyx says so.
+
+| Layout | Floors | Upgrade scrolls | Strength potions | Healing potions | Styli | Monster experience |
+|---|---|---|---|---|---|---|
+| Normal | 26 | 14.6 | 9.8 | 10.6 | 7.0 | 1067 |
+| Half PD | 16 | 15.0 | 9.9 | 8.0 | 7.3 | 560 |
+| Shorter PD | 21 | 15.0 | 10.0 | 8.9 | 7.2 | 794 |
+| Even Shorter PD | 11 | 5.8 | 3.9 | 3.7 | 2.7 | 227 |
+
+- Half PD and Shorter PD give the full count of upgrades, strength and styli, so the top up works. Healing potions are not topped up, a quarter fewer in Half PD, which is fair for fewer floors. Half PD levels faster (3 plus 3 a level), so the hero keeps pace.
+- Even Shorter PD goes from floor 10 to floor 26, so the run gets only the first two regions' loot, about 6 upgrades and 4 strength potions. With half healing, half food and Faith is my Armor armor it is hard but short, as the mod meant. Level is capped at 12.
+- Radar's playstyles have no limit on how many can be on at once. Flailing Maniac, Heavy Hitter, Physically Fit and Steelskin all at level 3 give 13 times melee damage and 2.35 times health, for 0.46 times accuracy, 0.35 times evasion and 0.8 times speed. That is about 6 times the damage that lands.
+- Run trivial by design: Custom PD's kits (Facts gives all 12 artifacts at the start, Roxx gives 20 throwing stones at +20, Rocc one at +16), Easier Sprouted's modes (+200 health, +100 accuracy or evasion, +10 strength, upgrades worth 10 levels, 1 gold shops), WuWuWu's million gold that refills on every floor, Modded PD's +100 plate armor, and Too Cruel's Loot Paradise (30 to 50 extra random items a floor, upgrade scrolls and strength potions are not among them).
+- Close to impossible by design: Too Cruel's Hydra, Resurrection, Fractal Hive, Certainty of Steel, Thunderstruck (9001 arrowhead stacks), Ech's harsh rules and Greedy's hard bosses.
+- The Superman challenge triples damage and evasion and doubles accuracy, but locks health at 10. Swingy, not broken.
+- Smashed's soul stones go into a wallet that outlives the run, the only mode that carries anything between runs.
+
+## The 150 items ItemReport could not build, 2026-11-24
+
+`scripts/test/AgentBItemReport2.java` is a copy of ItemReport that writes why each one failed (`build/agentB-itemfails2.tsv`). None of the 150 is an item, so there is nothing to price or compare. Nothing here is changed until Onyx says so.
+
+- 127 are the enchantments, glyphs and curses in the journal's enchantment and glyph lists. They are reviewed in the section above.
+- 9 are enchantments sitting in item lists. The five relic weapon enchantments (Damning, Drawing, Ethereal, Vicious, Voltage) are under melee weapons, and Buggy, Backfiring, Low Energy and Misfiring are under equipment.
+- 14 are helper classes that are not items but are listed in item catalogs. These are the 9 gun attachments (barrels and locks), the loot chest prize, the rare ghost shard, the icy core armor and weapon augments, and the ring helper ElementalResistance.
+- None of them crashes the game. The journal checks the type and skips any entry it cannot draw. They may stop the journal's catalog from ever showing as complete, which was not checked.
+
+## Talents and armor abilities, 2026-11-24
+
+
+File paths are under `core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/hero/`.
+
+#### Looks like a bug
+
+- Yuzu (Re-ARranged Blue Archive), armor ability Cabinet. `activate` never takes armor charge (`abilities/yuzu/RBACabinet.java:40`), unlike every other ability, which runs `armor.charge -= chargeUse(hero)`. So the 20 turn stasis is free and can be used again at once. Each use also fills 20 hunger (`RBACabinet.java:66`) and with the Armor2_1 talent heals 3 per point and fills 25 hunger per point (`RBACabinet.java:105`). The result is endless free food and free healing.
+- Hoshino (Re-ARranged Blue Archive), armor ability Chase. It kills any target at or below 25% of max HP plus 5 per talent point (`abilities/hoshino/RBAChase.java:100`) with no boss or miniboss check. The class's other execute in `RBAHero.java:564` does skip bosses, so this one most likely should too. As it stands a boss at 25% dies in one dash.
+- Eleven talents are offered in talent trees but nothing in the code ever reads them, so points spent there do nothing. Conjurer has Eldritch Energy and Tag Team (`Talent.java:220`). Slime Girl has Liquid Armor (`Talent.java:265`). Ninja has Xia (`Talent.java:284`). Dwarf Princess has Rune Expert and More Ring (`Talent.java:321`). Elementalist has Debilitating Defence (`Talent.java:1236`). Rearranged's Medic has Diet and Archer has Survival Technique (`RearrangedTalents.java:125` and `:135`).
+- Three armor ability talents are listed on their ability but never read. These are Efficient Healing on the slime's Spring Spell (`abilities/slime/SpringSpell.java:82`), FMJ on the Alchemist's Mount n' Load (`abilities/alchemist/MountNLoad.java:124`) and Miyu's Armor3_2 on the Anti Material Rifle (`abilities/miyu/RBAAntiMaterialRifle.java:124`). Hunting Intuition, Qianfa Throwing, Over Meal, Ring Bond, Inelement and Run Attack also show up only in lists, and Over Code is not in any list at all.
+- Rearranged Paladin, Holy Shield. When a barrier already exists it calls `setShield(maxShield - current)` (`RearrangedTalents.java:600`). `setShield` only raises a shield to the given value, so the extra healing almost never adds shield once any barrier is up. It should most likely be `incShield`. This makes the talent weaker than its description.
+
+#### Too strong
+
+- Flandre (Satori), Destroyer subclass. Every hit adds 110% to 130% of the HP she has lost (`SatoriFlandre.java:181`), plus a 25% to 49% chance to double the hit first (`:180`). At 100 missing HP that is over 100 extra damage per swing, with no cap. Shattered's Berserker tops out at roughly +50% damage while raging.
+- Flandre (Satori), Devil subclass. Each hit heals 40% to 70% of the damage dealt (`SatoriFlandre.java:189`) and also adds a quarter of lost HP to damage. That is lifesteal on every hit, far above anything Shattered gives outside the Vampiric enchant on a lucky roll.
+- Transformation, King Protect (boss talent). At +2 every hit taken turns into delayed damage (`TransformationBossTalents.java:263`), and at +1 three hits in four do. Shattered's Viscosity glyph does the same thing only on a small chance. The description matches the code, so this is intended by the mod but much stronger than Shattered.
+- Transformation, Wolfish Gaze (boss talent). At +2 accuracy is infinite, so the hero never misses (`TransformationBossTalents.java:163`). At +1 accuracy is 4x. Shattered has no always hit talent.
+- Transformation, Yog Ray (boss talent). A staff spell fires 1 to 5 rays for 40 to 80 flat damage each, every 20 turns (`TransformationBossTalents.java:325`). The damage does not depend on hero level or wand level, so it one shots most monsters from floor 1 to about floor 15.
+- Transformation, Pump Attack (boss talent). Melee has a 20% chance to deal 2x or 3x damage (`TransformationBossTalents.java:206`). That is about +40% average damage at +2, while Shattered's tier 3 talents give around +30% of one narrow thing.
+- Transformation, Invincible Meal. Each meal gives 2 to 4 turns of invulnerability (`TransformationTalents.java:460`), with a limit of 100 meals per run. Shattered's meal talents give 2 to 3 HP or a few turns of a minor buff.
+- Transformation, Bloodthirsty Berserk. While raging, melee heals 25% to 50% of the damage dealt (`TransformationTalents.java:696`). Shattered's Berserker gets no lifesteal at all.
+- Transformation, Hero Name. Each level up heals 20%, 40% or 60% of max HP (`TransformationTalents.java:425`). Shattered has no level up healing talent.
+- Serenity Priest, Blessing of Power. Every melee hit deals +1 to +3 damage and also heals that much (`SerenityCleric.java:136`). Shattered's on hit talents add 1 to 2 damage and never heal on every hit.
+- Serenity Monk, Empower. Every hit gets +2 damage per point, so +6 at +3 (`SerenityCleric.java:138`). This is three times Shattered's usual on hit bonus and works on every attack.
+- Xun's Incubus, Lullaby. At +3 every monster that spawns over time is asleep (`XunTalents.java:845`), and the Incubus deals 145% to 175% damage to sleepers (`XunTalents.java:333`). Together they make the late part of each floor almost free.
+- Scorched Troll, Troll Skin (class trait). Every hit taken gives back 30% of it as shield, rising to 80% with Geomancy at 9 stacks (`ScorchedTroll.java:240`). It uses `incShield`, so it stacks without a cap. Shattered's Warrior seal gives a capped shield that recharges slowly.
+- Transformation, Kill Spree (boss talent). Each kill heals 5% to 7.5% of the slain monster's max HP and adds artifact charge (`TransformationBossTalents.java:272`). Free repeatable healing on kill is far above Shattered's 2 to 3 HP meal heals.
+- Transformation, Sea of People (boss talent). Speed rises 30% to 45% per visible enemy (`TransformationBossTalents.java:194`) with no cap, so a crowd of five gives more than double speed.
+- Scorched Heretic, Pact of Knot. At +3 a summon dies in place of the hero once per 100 turns and the hero is set to 1 HP (`ScorchedHeretic.java:221`). Shattered only has this from an Ankh, and only once.
+- Transformation, Abacus. At +3 every physical hit adds 2 shield with no cap (`TransformationTalents.java:658`). The description says 50%, 75% and 100%, which matches the code, but it is still a free shield on every hit.
+
+#### Too weak or does nothing
+
+- Transformation, Hand Destruction. It only kills non bosses under 5% to 15% of max HP (`TransformationTalents.java:674`), which is the same as Grim at its lowest and often below one normal hit. It mostly does nothing.
+- Rearranged Paladin, Holy Shield. See the bug above. In practice it gives a shield only the first time.
+
+Nothing here is changed until Onyx says so.
+
 ## Still to check
 
 Kept up to date after every balance step.
 
-1. Monster summons and boss helpers (also decides whether Devoted's Thymor and Vel-Taleth are too easy).
-2. Monsters that arrive over time.
-3. World hazards and level feelings.
-4. Hero classes and talents.
-5. Enchantments, glyphs and curses.
-6. Game modes and challenges.
-7. The 150 items that could not be built headless.
-8. The boss fights the test could not measure (three Tengu versions, Cthulhu, Yog-Zot, DM-720, Code.E).
+1. Fight tests for subclasses and armor abilities (so far read from the code only).
+2. Bosses whose attacks need animations the test cannot play (every Tengu version, DM-720, Yog-Zot's beams), measured in the game itself.
+3. Whether the 150 catalog entries that cannot be drawn stop the journal from ever showing as complete.
