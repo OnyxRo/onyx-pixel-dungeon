@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monster Master List</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f3f1ee; --panel: #fbfaf8; --fg: #23201d; --muted: #6c655e; --line: #dcd6cf; --accent: #b86b1c; --base: #3b6fa8; --bar: #8f857a; --tile: #2b2724;
+  --display: "Pixelify Sans", "Courier New", monospace; --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
+  --too: oklch(0.6 0.19 25); --strong: oklch(0.72 0.16 60); --normal: oklch(0.64 0.13 150); --weak: oklch(0.82 0.09 150);
+}
+@media (prefers-color-scheme: dark) { :root { --bg: #1a1816; --panel: #23201d; --fg: #ece6df; --muted: #a39a90; --line: #3a3530; --accent: #e39a4a; --base: #7fb0e8; --bar: #8a8076; --tile: #110f0e; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); }
+.wrap { max-width: 1500px; margin: 0 auto; padding: 28px 16px 64px; display: grid; gap: 16px; }
+h1 { font-family: var(--display); font-size: 2.2rem; margin: 0; line-height: 1.15; }
+p { margin: 0; max-width: 90ch; }
+.muted { color: var(--muted); } .small { font-size: 0.85rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.controls input, .controls select { font: 0.95rem var(--body); padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--fg); }
+.controls label { display: flex; gap: 6px; align-items: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
+.tablebox { overflow: auto; max-height: 80vh; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 5px 9px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { position: sticky; top: 0; z-index: 2; background: var(--panel); cursor: pointer; white-space: nowrap; font-weight: 700; user-select: none; }
+th small { display: block; font-weight: 400; color: var(--muted); font-size: 0.75rem; }
+td.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pic { width: 44px; height: 44px; display: grid; place-items: center; background: var(--tile); border-radius: 4px; }
+.pic img { image-rendering: pixelated; max-width: 40px; max-height: 40px; }
+.who b { display: block; } .who span { font: 0.72rem var(--mono); color: var(--muted); } .who em { display: block; font-style: normal; font-size: 0.75rem; color: var(--accent); }
+.mod { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; white-space: nowrap; }
+.mod img { width: 22px; height: 22px; image-rendering: pixelated; }
+.lab { font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+.lab.too { background: var(--too); color: #fff; } .lab.strong { background: var(--strong); color: #1b1a18; }
+.lab.normal { background: var(--normal); color: #fff; } .lab.weak { background: var(--weak); color: #1b1a18; }
+.lab.shattered, .lab.none { color: var(--muted); font-weight: 400; padding: 0; }
+.cell { display: flex; align-items: center; gap: 6px; min-width: 110px; }
+.cell b { font: 600 0.88rem var(--mono); width: 48px; text-align: right; flex: none; }
+.cell .tr { position: relative; flex: 1; height: 10px; min-width: 50px; }
+.cell .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 3px 3px 0; min-width: 2px; }
+.sw { display: inline-block; width: 12px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Monster master list</h1>
+  <p class="muted" id="lead"></p>
+  <div class="legend" id="legend"></div>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search monster" aria-label="Search">
+    <select id="mod" aria-label="Mod"></select>
+    <select id="stage" aria-label="Stage"></select>
+    <select id="label" aria-label="Strength"><option value="">Every strength</option><option value="too">Too strong</option><option value="strong">Strong</option><option value="normal">Normal</option><option value="weak">Too weak</option><option value="shattered">Shattered's own</option><option value="none">Not measured</option></select>
+    <span class="muted small" id="count"></span>
+  </div>
+  <div class="tablebox"><table id="t"><thead></thead><tbody></tbody></table></div>
+</div>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const modName = k => D.mods[k][0];
+function band(r){
+  if (r.shattered) return {k: "shattered", label: "Shattered's own", col: "var(--bar)"};
+  if (r.ratio === null) return {k: "none", label: "Not measured", col: "var(--bar)"};
+  if (r.ratio >= D.strong) return {k: "too", label: "Too strong", col: "var(--too)"};
+  if (r.ratio >= 1.4) return {k: "strong", label: "Strong", col: "var(--strong)"};
+  if (r.ratio <= D.weak) return {k: "weak", label: "Too weak", col: "var(--weak)"};
+  return {k: "normal", label: "Normal", col: "var(--normal)"};
+}
+D.rows.forEach(r => { r.band = band(r); r.bandK = ["too", "strong", "normal", "weak", "none", "shattered"].indexOf(r.band.k); });
+$("lead").textContent = `Every monster in the game, ${D.rows.length} of them. Where they stand and how often comes from building every floor of ${D.seeds} seeded runs. Damage comes from fights on those same floors, run by the game itself. Every other monster was taken off the floor, the hero was put right beside the monster and hit it once so it was angry, then the game played its turns. If it never hurt him from beside it, the fight was run again from 4 steps away. The hero is the usual level for the floor, wears no armor and does not fight back after the first hit. Every point of health he lost counts, bites, bolts, poison, fire, traps and summons. Click a column to sort.`;
+$("legend").innerHTML = [["too", "Too strong", D.strong + " times as hard as Shattered's own monsters on the same floors, or more"], ["strong", "Strong", "1.4 times or more"], ["normal", "Normal", "about the same"], ["weak", "Too weak", D.weak + " times or less"]]
+  .map(([k, l, d]) => `<span><span class="lab ${k}">${l}</span> ${d}</span>`).join("");
+const mods = [...new Set(D.rows.map(r => r.mod))].sort((a, b) => modName(a).localeCompare(modName(b)));
+$("mod").innerHTML = `<option value="">Every mod</option>` + mods.map(k => `<option value="${k}">${esc(modName(k))}</option>`).join("");
+$("stage").innerHTML = `<option value="">Every stage</option>` + D.stages.map((s, i) => `<option value="${i}">${s}</option>`).join("");
+const cols = [["", "", ""], ["name", "Monster", ""], ["mod", "Mod", ""], ["first", "Floors", ""], ["bandK", "Strength", "against Shattered"], ["ratio", "Times Shattered", "same floors"],
+  ["hit", "Average hit", "in a fight"], ["top", "Biggest hit", ""], ["turn", "Damage per turn", "over 30 turns"], ["hp", "Health", ""], ["dth", "Hit to health", "average hit over health"],
+  ["per", "Per 100 floors", "on its floors"], ["perS", "In Shattered", "per 100 floors"], ["dxc", "Damage times chance", "average hit times per floor"], ["kills", "Killed the hero", "full health, in one turn"]];
+const MAX = {};
+//bars are scaled to the 97th highest percent, so one odd monster does not flatten the rest (longer ones are capped)
+["hit", "turn", "dth", "per", "dxc"].forEach(k => { const v = D.rows.map(r => r[k] || 0).sort((a, b) => a - b); MAX[k] = Math.max(v[Math.floor(v.length * 0.97)], 0.001); });
+let st = {k: "dxc", d: -1};
+const bar = (v, k, col, fmt) => v === null || v === undefined ? "" : `<div class="cell"><b>${fmt(v)}</b><div class="tr"><i class="f" style="width:${Math.min(100, 100 * v / MAX[k]).toFixed(1)}%;background:${col}"></i></div></div>`;
+function draw(){
+  const q = $("q").value.trim().toLowerCase(), m = $("mod").value, s = $("stage").value, l = $("label").value;
+  const rs = D.rows.filter(r => (!q || (r.name + " " + r.cls).toLowerCase().includes(q)) && (!m || r.mod === m) && (s === "" || r.stages.includes(+s)) && (!l || r.band.k === l));
+  const val = r => { const v = r[st.k]; return v === null || v === undefined ? -Infinity : v; };
+  rs.sort((a, b) => st.k === "mod" ? modName(a.mod).localeCompare(modName(b.mod)) * st.d : typeof a[st.k] === "string" ? a[st.k].localeCompare(b[st.k]) * st.d : (val(a) - val(b)) * st.d);
+  $("t").tHead.innerHTML = "<tr>" + cols.map(([k, l, sub]) => `<th data-k="${k}">${l}${k && st.k === k ? (st.d < 0 ? " &#9660;" : " &#9650;") : ""}${sub ? `<small>${sub}</small>` : ""}</th>`).join("") + "</tr>";
+  [...$("t").tHead.querySelectorAll("th")].forEach(th => { if (th.dataset.k) th.onclick = () => { const k = th.dataset.k; st = st.k === k ? {k, d: -st.d} : {k, d: (k === "name" || k === "mod" || k === "first" || k === "bandK") ? 1 : -1}; draw(); }; });
+  $("t").tBodies[0].innerHTML = rs.map(r => `<tr title="Seen in ${esc(r.worlds)}">
+    <td><div class="pic">${r.pic ? `<img src="${r.pic}" alt="">` : ""}</div></td>
+    <td class="who"><b>${esc(r.name)}</b><span>${esc(r.cls)}</span>${r.how ? `<em>${r.how}</em>` : ""}${r.onlyShattered ? `<em>only in plain Shattered</em>` : ""}</td>
+    <td><div class="mod"><img src="${D.mods[r.mod][1]}" alt="">${esc(modName(r.mod))}</div></td>
+    <td class="small">${r.floors}</td>
+    <td><span class="lab ${r.band.k}">${r.band.label}</span></td>
+    <td class="n">${r.ratio === null ? "" : r.ratio.toFixed(2)}</td>
+    <td>${bar(r.hit, "hit", r.band.col, v => v.toFixed(1))}</td>
+    <td class="n">${r.top}</td>
+    <td>${bar(r.turn, "turn", r.band.col, v => v.toFixed(2))}</td>
+    <td class="n">${r.hp}</td>
+    <td>${bar(r.dth, "dth", "var(--base)", v => v.toFixed(2))}</td>
+    <td>${bar(r.per, "per", "var(--base)", v => v.toFixed(1))}</td>
+    <td class="n muted">${r.perS ? r.perS.toFixed(1) : ""}</td>
+    <td>${bar(r.dxc, "dxc", r.band.col, v => v.toFixed(2))}</td>
+    <td class="n">${r.kills ? r.kills + " of " + r.fights : ""}</td></tr>`).join("");
+  $("count").textContent = rs.length + " shown";
+}
+["q", "mod", "stage", "label"].forEach(id => $(id).addEventListener("input", draw));
+draw();
+</script>
+</body>
+</html>

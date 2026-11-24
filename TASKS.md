@@ -6,3 +6,4 @@ The cloud routine does the first unchecked task and checks it off. Ports of Summ
 
 - [ ] Onyx looks at the damage overview (`build/damage-overview.html`, findings in BALANCE.md) and says which differences from Shattered to fix
 - [ ] Give Reforged's pressure plate trap and corrosive vent their name text
+- [ ] Check why Hollow's vengefly and wandering husk, Matt's elder gnoll, the Gold Collector and Summoning's Slime never hurt the hero in the game fights (build/monster-list.html)
