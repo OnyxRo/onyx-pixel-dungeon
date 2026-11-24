@@ -110,6 +110,8 @@ public class Cthulhu extends Mob {
 	private static final int HORDE_EVERY = 2, HORDE_MAX = 18, ROAR_EVERY = 12;
 	private int spawnCD = 3, roarCD = ROAR_EVERY, fileCD = 2, fileWait = 0;
 	private final CthulhuFiles files = new CthulhuFiles( this );
+	//the final test arena (Gallery "final") can play the boss alone, nothing is called or spawned
+	public static boolean noMonsters = false;
 	private int slamPending = -1;
 
 	public int phase(){
@@ -381,7 +383,7 @@ public class Cthulhu extends Mob {
 	}
 
 	public boolean callHorde( int near, int min, int max, Mob m ){
-		if (CthulhuHorde.count( this ) >= HORDE_MAX) return false;
+		if (noMonsters || CthulhuHorde.count( this ) >= HORDE_MAX) return false;
 		int cell = CthulhuHorde.spot( near, min, max );
 		if (cell < 0) return false;
 		if (m == null) m = CthulhuHorde.random();
@@ -457,6 +459,7 @@ public class Cthulhu extends Mob {
 	//Calls one of the arena's monsters (FinalLevel.arenaMob) up out of the dark, a few cells from the hero and hunting them,
 	//the way the Dwarf King and Yog call theirs. False when the arena is full or no cell is free
 	private boolean summon(){
+		if (noMonsters) return false;
 		Char h = Dungeon.hero;
 		if (h == null || !h.isAlive()) return false;
 		int count = 0;

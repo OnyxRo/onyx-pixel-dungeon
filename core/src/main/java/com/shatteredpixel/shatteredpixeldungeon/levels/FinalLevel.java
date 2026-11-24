@@ -298,7 +298,7 @@ public class FinalLevel extends Level{
             roundCounter = 0; // 重置计数器
             /** 避免养蛊 限制在20以下 */
             // 生成一个随机怪物
-            if (count < 21 && Statistics.killcount > 0) {
+            if (count < 21 && Statistics.killcount > 0 && !Cthulhu.noMonsters) {
                 Mob mob = arenaMob();
                 mob.state = mob.WANDERING;
                 mob.pos = Dungeon.level.randomRespawnCell(mob);

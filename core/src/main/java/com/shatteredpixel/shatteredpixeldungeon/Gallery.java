@@ -213,20 +213,32 @@ public class Gallery {
 				com.shatteredpixel.shatteredpixeldungeon.levels.SpecialFloors.travel(
 						com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel::new );
 			}
-			//Onyx plays it with 200 strength, a +30 spirit bow and invisibility that comes back at once whenever it breaks
+			//Onyx plays it visible, with 200 strength, 2000 health and a +30 spirit bow. The fight starts at phase 2,
+			//the pillars already broken and no monsters at all (Cthulhu.noMonsters), so the boss alone can be watched
 			if (stayDone && Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel
 					&& Dungeon.hero != null && Dungeon.hero.isAlive()) {
+				com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel l = (com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel) Dungeon.level;
 				if (!finalBuffed && Dungeon.hero.ready) {
 					finalBuffed = true;
+					com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu.noMonsters = true;
 					Dungeon.hero.STR = 200;
+					Dungeon.hero.HT = Dungeon.hero.HP = 2000;
 					com.shatteredpixel.shatteredpixeldungeon.items.Item bow =
 							new com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow().upgrade( 30 );
 					bow.identify();
 					if (!bow.collect()) Dungeon.level.drop( bow, Dungeon.hero.pos );
+					//walk in, seal the arena, break every pillar, he wakes into phase 2
+					if (l.pro() == com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.State.Default) l.progress();
+					com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear( Dungeon.hero, 41 * 27 + 20 );
+					for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : new ArrayList<>( l.mobs ))
+						if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SeptiumPillar) m.die( Dungeon.hero );
+					Dungeon.observe();
 				}
-				if (Dungeon.hero.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility.class ) == null) {
-					com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( Dungeon.hero,
-							com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility.class, 5000f );
+				//nothing but Cthulhu, anything else that turns up is removed
+				if (finalBuffed) for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : new ArrayList<>( l.mobs )) {
+					if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu || m.alignment != com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ENEMY) continue;
+					m.destroy();
+					if (m.sprite != null) m.sprite.killAndErase();
 				}
 			}
 			return;
