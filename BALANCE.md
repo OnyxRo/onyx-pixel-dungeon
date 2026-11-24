@@ -149,3 +149,27 @@ From the same 100 seeded runs (`build/balance-all.tsv` against `build/balance-sh
 3. Gold piles are about a quarter more common (69 a run against 55), so shops are easier.
 4. Not measured yet. Mod boss fights (only the bosses standing on a built floor were fought), monster summons and boss helpers, monsters that arrive over time, world hazards and level feelings, hero classes and talents, enchantments, glyphs and curses, game modes and challenges, ring, artifact and scroll effects, and the 150 items that could not be built headless.
 5. Five fighting monsters never hurt the hero (vengefly, wandering husk, elder gnoll, Gold Collector, Summoning's Slime).
+
+## Rings, artifacts and scrolls, 2026-11-23
+
+67 ported rings, artifacts and scrolls can be reached in a normal run (found on floors, or handed out by a quest, monster, shop, recipe or starting kit). They were judged from their descriptions and their code, since they have no damage number. Nothing here is changed until Onyx says so.
+
+- Scroll of magic upgrade (Matt Edition) is the big one. Two drop in every set of 5 floors on top of the usual upgrade scrolls, about 10 a run (37 per 100 floors). On a wand it is a full normal upgrade, so wands get about 10 extra levels a run and the Mage is much stronger than in Shattered. On armor it raises a separate magic defense level.
+- Ring of time traveler (Ringed PD) makes every action faster but weakens when you deal damage. Ring of discount pays out cashback and wears down. Ring of take out hands out free meals. All have a drawback that keeps them in line.
+- Wedding ring (about 4 per 100 floors, on one set floor) heals hurt allies now and then. Mild.
+- Scrolls of decay, trauma and attunement turn up 6 to 9 times per 100 floors, at Shattered scroll prices. In line.
+- Exotic scrolls from other mods (polymorph, midas, damnation, petrification) do about what Shattered's own exotic scrolls do.
+- Items with no description, Spectronomicon (Expanded, about 1 per 100 floors).
+
+## Still to check
+
+Kept up to date after every balance step.
+
+1. Mod boss fights (only bosses standing on a built floor were fought).
+2. Monster summons and boss helpers.
+3. Monsters that arrive over time.
+4. World hazards and level feelings.
+5. Hero classes and talents.
+6. Enchantments, glyphs and curses.
+7. Game modes and challenges.
+8. The 150 items that could not be built headless.
