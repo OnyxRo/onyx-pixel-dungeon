@@ -63,6 +63,7 @@ shorter|Shorter Pixel Dungeon|50|https://github.com/OnyxRo/onyx-pixel-dungeon/re
 shutter|Shutter Pixel Dungeon|35|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/shutter.jar
 skillful|Skillful Pixel Dungeon|30|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/skillful.jar
 speedrun|Speedrun Pixel Dungeon|29|https://github.com/QuasiStellar/Speedrun-Pixel-Dungeon/releases/download/v1.1.0_1.1.1/SpeedrunPD_1.1.0_1.1.1.jar
+sprouted|Sprouted Pixel Dungeon|11|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/sprouted.jar
 star|Star Pixel Dungeon|28|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/star.jar
 summoning|Summoning Pixel Dungeon Reincarnated|21|https://github.com/TrashboxBobylev/Summoning-Pixel-Dungeon/releases/download/latest_/desktop-1.2.5a-5ac5fcd.jar
 thief|Thief Pixel Dungeon|35|https://github.com/OnyxRo/onyx-pixel-dungeon/releases/download/original-mods/thief.jar
