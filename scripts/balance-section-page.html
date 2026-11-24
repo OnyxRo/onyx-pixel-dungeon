@@ -65,6 +65,30 @@ tr.flag .bar .fill { background: var(--danger); }
 .bar .tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); }
 .bar .ln { position: absolute; top: -5px; bottom: -5px; width: 2px; }
 .bar b { font: 600 0.9rem var(--mono); width: 44px; text-align: right; }
+.heatkey { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
+.heatkey i { display: inline-block; width: 220px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, oklch(0.64 0.15 145), oklch(0.8 0.15 90), oklch(0.6 0.19 25)); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; display: grid; gap: 2px; }
+.tile span { font-size: 0.85rem; color: var(--muted); }
+.tile b { font: 600 1.7rem var(--mono); }
+.tile em { font-style: normal; font-size: 0.85rem; }
+.chart { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; display: grid; gap: 3px; }
+.crow { display: grid; grid-template-columns: 30px minmax(120px, 210px) 1fr 70px; align-items: center; gap: 10px; padding: 2px 4px; border-radius: 4px; }
+.crow:hover { background: var(--line); }
+.crow .mini img { width: 28px; height: 28px; object-fit: contain; image-rendering: pixelated; display: block; }
+.crow .nm { font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crow .nm small { color: var(--muted); }
+.crow .tr { position: relative; height: 16px; }
+.crow .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; min-width: 2px; }
+.crow .gh { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); opacity: .55; }
+.crow .v { font: 600 0.88rem var(--mono); text-align: right; }
+.hbar { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+.hbar .tr { position: relative; flex: 1; height: 12px; }
+.hbar .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 3px 3px 0; min-width: 2px; }
+.hbar b { font: 600 0.88rem var(--mono); width: 44px; text-align: right; }
+.chip { display: inline-block; min-width: 46px; text-align: center; padding: 1px 8px; border-radius: 10px; color: #1b1a18; font: 600 0.85rem var(--mono); }
+#tip { position: fixed; pointer-events: none; background: var(--fg); color: var(--bg); padding: 8px 10px; border-radius: 6px; font-size: 0.85rem; max-width: 300px; display: none; z-index: 10; line-height: 1.35; }
+@media (max-width: 640px) { .crow { grid-template-columns: 26px 110px 1fr 54px; gap: 6px; } }
 </style>
 </head>
 <body>
@@ -75,6 +99,15 @@ tr.flag .bar .fill { background: var(--danger); }
     <p class="muted"><span id="range"></span> of <span id="nseeds"></span> seeded runs, built the way a normal game builds them. Each monster and item counted was on the floor when it was made. Monster damage comes from real fights. Each monster was put on a plain Shattered floor of the same depth, 3 steps from a hero who stands still, and played its own turns for 50 turns, 6 times. The hero is the usual level for the floor (level 3 with 30 health at floor 5, level 23 with 130 at floor 25) with no armor, healed to full before every turn. Every point of health he lost counts, from bites, zaps, bolts, poison, acid, fire or anything else. A hit is one loss of health, so a poisoned hero takes many small hits. Every monster is made to attack, even ones like statues that in the game wait until you disturb them.</p>
     <div class="stats" id="stats"></div>
   </header>
+
+  <h2>Where the damage comes from</h2>
+  <p class="muted small">Each monster's average hit in a fight, times how many of it stand on a floor. Added up, that is the damage a floor holds. Colour shows how hard the monster hits for its floors compared with Shattered's own monsters. Green is softer, yellow is about the same, red is harder. The dark tick is the same number in plain Shattered on the same seeds. Hover a bar for details.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="heatkey"><span>Softer than Shattered</span><i></i><span>Harder than Shattered</span><span id="heatnums"></span></div>
+  <div class="chart" id="dchart"></div>
+  <h2>By mod</h2>
+  <div class="chart" id="mchart"></div>
+  <div id="tip"></div>
 
   <h2>Monsters</h2>
   <div class="legend">
@@ -147,28 +180,76 @@ function sortable(table, cols, rows, state, draw){
   });
 }
 
+
+//--- green to red by how hard a monster hits for its floors compared with Shattered (times Shattered, on a log scale)
+const LIM = 2.5;
+function heat(r){
+  if (r === null || r === undefined) return "var(--bar)";
+  const t = Math.max(-1, Math.min(1, Math.log(r) / Math.log(LIM)));
+  const h = t < 0 ? 90 - t * 55 : 90 - t * 65, l = t < 0 ? 0.8 + t * 0.16 : 0.8 - t * 0.2, c = 0.15 + Math.max(0, t) * 0.04;
+  return `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`;
+}
+const tip = $("tip");
+function tipOn(el, html){
+  el.onmousemove = e => { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 320) + "px"; tip.style.top = (e.clientY + 14) + "px"; };
+  el.onmouseleave = () => { tip.style.display = "none"; };
+}
+function drawDanger(){
+  $("heatnums").textContent = "(the scale runs from " + (1 / LIM).toFixed(2) + " to " + LIM + " times Shattered)";
+  const diff = DATA.shpdDanger ? Math.round((DATA.danger / DATA.shpdDanger - 1) * 100) : null;
+  const fromMods = DATA.mobs.filter(m => m.mod !== "shattered").reduce((a, m) => a + m.weighted, 0);
+  const perFloor = DATA.mobs.reduce((a, m) => a + m.perFloor, 0), shpdPer = DATA.mobs.reduce((a, m) => a + (m.shpdPerFloor || 0), 0);
+  const strongList = DATA.mobs.filter(m => m.worry === "Too strong");
+  const strong = strongList.reduce((a, m) => a + m.weighted, 0);
+  const tileH = (label, value, sub, col) => `<div class="tile"><span>${label}</span><b>${value}</b><em style="color:${col || "var(--muted)"}">${sub}</em></div>`;
+  $("tiles").innerHTML =
+    tileH("Damage a floor holds", DATA.danger.toFixed(1), DATA.shpdDanger ? `Shattered ${DATA.shpdDanger.toFixed(1)}, ${diff === 0 ? "the same" : Math.abs(diff) + "% " + (diff > 0 ? "more" : "less")}` : "") +
+    tileH("Monsters per floor", perFloor.toFixed(1), shpdPer ? "Shattered " + shpdPer.toFixed(1) : "") +
+    tileH("Share of that damage from mods", Math.round(100 * fromMods / DATA.danger) + "%", "the rest is Shattered's own monsters") +
+    tileH("Share from too strong monsters", Math.round(100 * strong / DATA.danger) + "%", strongList.length + " monsters marked too strong");
+  const ghost = m => m.shpdPerFloor ? m.avg * m.shpdPerFloor : 0;
+  const rows = DATA.mobs.filter(m => m.weighted > 0 || ghost(m) > 0).sort((a, b) => b.weighted - a.weighted);
+  const top = Math.max(...rows.map(m => Math.max(m.weighted, ghost(m))));
+  $("dchart").innerHTML = rows.map((m, i) => `<div class="crow" data-i="${i}">
+    <div class="mini">${m.pic ? `<img src="${m.pic}" alt="">` : ""}</div>
+    <div class="nm">${esc(m.name)} <small>${esc(modName(m.mod))}</small></div>
+    <div class="tr"><i class="f" style="width:${(100 * m.weighted / top).toFixed(2)}%;background:${heat(m.ratio)}"></i>${ghost(m) ? `<i class="gh" style="left:${(100 * ghost(m) / top).toFixed(2)}%"></i>` : ""}</div>
+    <div class="v">${m.weighted.toFixed(2)}</div></div>`).join("");
+  [...$("dchart").children].forEach(el => { const m = rows[+el.dataset.i];
+    tipOn(el, `<b>${esc(m.name)}</b> (${esc(modName(m.mod))})<br>Hit in a fight ${m.avg}, top hit ${m.max}<br>${per100(m.perFloor)} per 100 floors${m.shpdPerFloor !== null && m.shpdPerFloor !== undefined ? ", Shattered " + per100(m.shpdPerFloor || 0) : ""}<br>Damage times chance ${m.weighted.toFixed(2)}, ${(100 * m.weighted / DATA.danger).toFixed(1)}% of the floor's ${DATA.danger.toFixed(1)}<br>${m.ratio === null ? "Not compared with Shattered" : m.ratio.toFixed(2) + " times Shattered for its floors"}`); });
+  //by mod, the summed damage, coloured by the mod's average strength weighted by its damage
+  const by = {};
+  DATA.mobs.forEach(m => { const b = by[m.mod] = by[m.mod] || {w: 0, lr: 0, lw: 0, n: 0, per: 0}; b.w += m.weighted; b.n++; b.per += m.perFloor; if (m.ratio) { b.lr += Math.log(m.ratio) * m.weighted; b.lw += m.weighted; } });
+  const mods = Object.entries(by).sort((a, b) => b[1].w - a[1].w), mtop = Math.max(mods[0][1].w, 0.001);
+  $("mchart").innerHTML = mods.map(([k, b], i) => `<div class="crow" data-i="${i}"><div class="mini"><img src="${DATA.mods[k][1]}" alt=""></div><div class="nm">${esc(modName(k))} <small>${b.n} kinds</small></div>
+    <div class="tr"><i class="f" style="width:${(100 * b.w / mtop).toFixed(2)}%;background:${heat(b.lw ? Math.exp(b.lr / b.lw) : null)}"></i></div><div class="v">${b.w.toFixed(2)}</div></div>`).join("");
+  [...$("mchart").children].forEach(el => { const [k, b] = mods[+el.dataset.i];
+    tipOn(el, `<b>${esc(modName(k))}</b><br>${b.n} kinds of monster, ${per100(b.per)} per 100 floors<br>${(100 * b.w / DATA.danger).toFixed(1)}% of the damage a floor holds<br>${b.lw ? Math.exp(b.lr / b.lw).toFixed(2) + " times Shattered on average" : ""}`); });
+}
+drawDanger();
 const mobState = {key: "avg", dir: -1};
 const HOW = {near: "standing next to it, it does not move", harmless: "never hurt the hero", melee: "could not be put in a fight, normal attack only"};
+const WMAX = Math.max(...DATA.mobs.map(m => m.weighted), 0.001);
 const xmax = Math.max(...DATA.mobs.map(m => m.max), DATA.heroHp) * 1.02;
 function drawMobs(){
   const q = $("mobq").value.trim().toLowerCase(), fo = $("mobflag").checked, ms = $("mobmod").value;
   const rows = DATA.mobs.filter(m => (!fo || m.worry === "Too strong" || m.worry === "Too weak") && (!ms || m.mod === ms) && (!q || (m.name + " " + m.cls).toLowerCase().includes(q)));
-  const cols = [["", ""], ["name", "Monster"], ["worry", "Compared with Shattered"], ["ratio", "Times Shattered"], ["mod", "Mod"], ["avg", "Hit in a fight"], ["max", "Top hit"], ["perTurn", "Damage per turn"], ["kills", "Killed a full health hero"], ["melee", "Normal attack"], ["hp", "Health"], ["perFloor", "Per 100 floors"], ["weighted", "Damage times chance"], ["", "Floors"]];
+  const cols = [["", ""], ["name", "Monster"], ["worry", "Compared with Shattered"], ["ratio", "Times Shattered"], ["mod", "Mod"], ["avg", "Hit in a fight"], ["max", "Top hit"], ["perTurn", "Damage per turn"], ["kills", "Killed a full health hero"], ["melee", "Normal attack"], ["hp", "Health"], ["perFloor", "Per 100 floors"], ["shpdPerFloor", "In Shattered"], ["weighted", "Damage times chance"], ["", "Floors"]];
   sortable($("mobtable"), cols, rows, mobState, drawMobs);
   const pct = v => (100 * v / xmax).toFixed(2) + "%";
   $("mobtable").tBodies[0].innerHTML = rows.map(m => `<tr class="${m.worry === "Too strong" ? "flag" : m.worry === "Too weak" ? "watch" : ""}" title="Worlds ${esc(m.worlds.join(", "))}">
     <td>${pic(m.pic)}</td>
     <td class="who"><b>${esc(m.name)}</b><span>${esc(m.cls)}</span>${HOW[m.how] ? `<em class="how">${HOW[m.how]}</em>` : ""}${m.note ? `<span class="note">${esc(m.note)}</span>` : ""}</td>
     <td>${m.worry === "Too strong" ? `<span class="worry">Too strong</span>` : m.worry === "Too weak" ? `<span class="watchtxt">Too weak</span>` : m.worry ? `<span class="muted">${m.worry}</span>` : ""}</td>
-    <td class="n">${m.ratio === null ? "" : m.ratio.toFixed(2)}</td>
+    <td class="n">${m.ratio === null ? "" : `<span class="chip" style="background:${heat(m.ratio)}">${m.ratio.toFixed(2)}</span>`}</td>
     <td>${mod(m.mod)}</td>
     <td><div class="bar"><b>${m.avg}</b><div class="track">
       <i class="ln" style="left:${pct(DATA.base)};background:var(--base)"></i><i class="ln" style="left:${pct(DATA.heroHp)};background:var(--accent)"></i>
       <i class="fill" style="width:${pct(m.avg)}"></i><i class="tick" style="left:${pct(m.max)}"></i></div></div></td>
     <td class="n">${m.max}</td><td class="n">${m.perTurn === null ? "" : m.perTurn.toFixed(2)}</td>
     <td class="n">${m.kills ? `<b class="flagtxt">${m.kills} times</b><br><span class="muted small">in ${m.fights} fights</span>` : ""}</td><td class="n muted">${m.melee}</td>
-    <td class="n">${m.hp}</td><td class="n">${per100(m.perFloor)}</td><td class="n">${m.weighted.toFixed(2)}</td>
-    <td class="small">${floorsTxt(m.floors)}</td></tr>`).join("") || `<tr><td colspan="14" class="muted">No monsters match.</td></tr>`;
+    <td class="n">${m.hp}</td><td class="n">${per100(m.perFloor)}</td><td class="n muted">${m.shpdPerFloor === null || m.shpdPerFloor === undefined ? "" : per100(m.shpdPerFloor)}</td><td><div class="hbar"><b>${m.weighted.toFixed(2)}</b><div class="tr"><i class="f" style="width:${(100 * m.weighted / WMAX).toFixed(2)}%;background:${heat(m.ratio)}"></i></div></div></td>
+    <td class="small">${floorsTxt(m.floors)}</td></tr>`).join("") || `<tr><td colspan="15" class="muted">No monsters match.</td></tr>`;
 }
 
 const itemState = {key: "perFloor", dir: -1};

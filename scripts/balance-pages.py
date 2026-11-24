@@ -270,8 +270,31 @@ for cls, it in items.items():
                   "max": round(mean(it["max"]), 1) if it["max"] else None, "weighted": round(dmg * per, 3) if dmg is not None else None,
                   "floors": sorted(it["depths"]), "where": [h.lower().replace("_", " ") for h, _ in it["heaps"].most_common(2)]})
 
+#--- plain Shattered on the same seeds (BalanceReport -Dbalance.shattered=true), how often each monster stands on a
+#floor there, and the expected damage per floor (average fight hit times monsters per floor) for both (2026-11-23)
+SHPD = os.path.join(ROOT, "build/balance-shpd.tsv")
+shpd_floors, shpd_mobs = 0, defaultdict(Counter)
+if os.path.exists(SHPD):
+    for line in open(SHPD, encoding="utf-8"):
+        p = line.rstrip("\n").split("\t")
+        if not LOW <= int(p[1]) <= HIGH: continue
+        if p[0] == "FLOOR": shpd_floors += 1
+        elif p[0] == "MOB": shpd_mobs[p[4]][int(p[1])] += 1
+def fight_hit(c, ds):
+    t = w = 0
+    for d, n in ds.items():
+        f = FIGHT.get((c, d))
+        if f and f[0] > 0: t += f[2] * n; w += n
+    return t / w if w else None
+for x in out_m:
+    x["shpdPerFloor"] = round(sum(shpd_mobs[x["full"]].values()) / shpd_floors, 4) if shpd_floors else None
+danger = sum(x["weighted"] for x in out_m)
+shpd_danger = 0
+for c, ds in shpd_mobs.items():
+    h = fight_hit(c, ds)
+    if h: shpd_danger += h * sum(ds.values()) / shpd_floors
 for x in out_m: del x["full"]
-data = {"strong": round(STRONG, 2), "weak": round(WEAK, 2), "curve": [round(curve(d), 1) for d in range(LOW, HIGH + 1)], "seeds": seeds, "floors": floors, "heroHp": HERO_HP, "base": base, "name": NAME, "first": LOW, "last": HIGH,
+data = {"danger": round(danger, 2), "shpdDanger": round(shpd_danger, 2) if shpd_floors else None, "shpdFloors": shpd_floors, "strong": round(STRONG, 2), "weak": round(WEAK, 2), "curve": [round(curve(d), 1) for d in range(LOW, HIGH + 1)], "seeds": seeds, "floors": floors, "heroHp": HERO_HP, "base": base, "name": NAME, "first": LOW, "last": HIGH,
         "regular": SHATTERED_REGULAR, "pages": [[sec[0], sec[1], sec[2], page_name(i), i == SECTION] for i, sec in enumerate(SECTIONS)], "mods": {k: [MODS.get(k, k), v] for k, v in icons.items()},
         "mobs": sorted(out_m, key=lambda x: -x["avg"]), "items": sorted(out_i, key=lambda x: -x["perFloor"])}
 page = open(os.path.join(ROOT, "scripts/balance-section-page.html"), encoding="utf-8").read().replace("Sewers Balance Check", NAME + " Balance Check").replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))

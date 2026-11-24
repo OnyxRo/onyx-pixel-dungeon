@@ -6,3 +6,4 @@ The cloud routine does the first unchecked task and checks it off. Ports of Summ
 
 - [ ] Onyx looks at the damage overview (`build/damage-overview.html`, findings in BALANCE.md) and says which differences from Shattered to fix
 - [ ] Give Reforged's pressure plate trap and corrosive vent their name text
+- [ ] Check why Satori's unknown presence stands on most floor 1 and floor 4 levels (86 per 100 floors), those are meant to be plain Shattered floors
