@@ -32,12 +32,7 @@ public class MimicStaff extends Staff {
         image = ItemSpriteSheet.MIMIC_STAFF;
         minionType = Mimic.class;
         tier = 3;
-    }
-
-    //it had no balance table and no minimum, its description crashed (2026-11-23)
-    @Override
-    public int minionMin(int lvl) {
-        return  6 + lvl;
+        table = MinionBalanceTable.MIMIC;
     }
 
     @Override

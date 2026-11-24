@@ -190,14 +190,14 @@ public class AlchemicalAkrafena extends MeleeWeapon {
                 if (PathFinder.distance[i] < Integer.MAX_VALUE && i != hero.pos) {
                     Char ch = Char.findChar(i);
                     if (ch != null && ch.alignment == Char.Alignment.ENEMY){
-                        ColoredWound.hit(ch, SandalsOfNature.seedColors.get(effectSeed));
+                        ColoredWound.hit(ch, SandalsOfNature.seedColors.getOrDefault(effectSeed, 0x44CC44));
                         TippedDart effect = TippedDart.getTipped((Plant.Seed) Reflection.newInstance(effectSeed), 100);
                         ch.damage(Math.round(damageRoll(hero) * (0.4f + 0.075f * buffedLvl()) + effect.proc(hero, ch, effect.damageRoll(hero))), hero);
                         if (!ch.isAlive()){
                             onAbilityKill(hero, ch);
                         }
                     } else {
-                        ColoredWound.hit(i, SandalsOfNature.seedColors.get(effectSeed));
+                        ColoredWound.hit(i, SandalsOfNature.seedColors.getOrDefault(effectSeed, 0x44CC44));
                     }
                 }
             }
@@ -231,7 +231,7 @@ public class AlchemicalAkrafena extends MeleeWeapon {
 
         @Override
         public boolean itemSelectable(Item item) {
-            return item instanceof Potion && !(item instanceof ExoticPotion);
+            return item instanceof Potion && !(item instanceof ExoticPotion) && seedFor(item) != null;
         }
 
         @Override
@@ -242,12 +242,9 @@ public class AlchemicalAkrafena extends MeleeWeapon {
                     return;
                 }
 
-                for (Map.Entry<Class<?extends Plant.Seed>, Class<?extends Potion>> entry : Potion.SeedToPotion.types.entrySet()) {
-                    if (Objects.equals(item.getClass(), entry.getValue())) {
-                        effectSeed = entry.getKey();
-                        break;
-                    }
-                }
+                Class<? extends Plant.Seed> seed = seedFor(item);
+                if (seed == null) return;
+                effectSeed = seed;
 
                 effectDuration = effectDuration();
 
@@ -263,6 +260,19 @@ public class AlchemicalAkrafena extends MeleeWeapon {
             }
         }
     };
+
+    //only potions whose seed has a tipped dart and a colour. The mods' potions (ketchup, fuel, steam, acceleration)
+    //were taken with a seed that has neither, and the weapon's ability crashed (2026-11-23)
+    static Class<? extends Plant.Seed> seedFor(Item potion){
+        for (Map.Entry<Class<?extends Plant.Seed>, Class<?extends Potion>> entry : Potion.SeedToPotion.types.entrySet()) {
+            if (Objects.equals(potion.getClass(), entry.getValue())
+                    && TippedDart.types.containsKey(entry.getKey())
+                    && SandalsOfNature.seedColors.containsKey(entry.getKey())) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
 
     protected static final HashMap<Class<? extends Plant.Seed>, ItemSprite.Glowing> glowings = new HashMap<>();
 

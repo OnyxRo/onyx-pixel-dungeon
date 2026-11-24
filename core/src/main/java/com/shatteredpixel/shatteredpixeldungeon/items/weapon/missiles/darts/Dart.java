@@ -277,7 +277,8 @@ public class Dart extends MissileWeapon {
 
 		@Override
 		public boolean itemSelectable(Item item) {
-			return item instanceof Plant.Seed;
+			//only seeds with a tipped dart, the seeds from the mods have none and crashed the tipping (2026-11-23)
+			return item instanceof Plant.Seed && TippedDart.types.containsKey(item.getClass());
 		}
 
 		@Override

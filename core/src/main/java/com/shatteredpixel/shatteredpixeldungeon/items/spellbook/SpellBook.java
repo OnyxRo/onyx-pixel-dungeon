@@ -318,7 +318,9 @@ public class SpellBook extends Item {
         public boolean testIngredients(ArrayList<Item> ingredients) {
             ArrayList<Class<?>> itemClass = new ArrayList<>();
             Collections.addAll(itemClass, Generator.Category.WAND.classes);
-            if (ingredients.size() == 1 && itemClass.contains(ingredients.get(0).getClass())){
+            //eight wands from the mods have no spellbook, putting one in crashed the pot (2026-11-23)
+            if (ingredients.size() == 1 && itemClass.contains(ingredients.get(0).getClass())
+                    && spellTypes.containsKey(ingredients.get(0).getClass())){
                 return true;
             }
 

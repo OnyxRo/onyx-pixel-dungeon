@@ -242,6 +242,9 @@ public class Blandfruit extends Food {
 		//also sorts ingredients if it can
 		public boolean testIngredients(ArrayList<Item> ingredients) {
 			if (ingredients.size() != 2) return false;
+			//seeds from the mods have no potion to give the fruit, putting one in crashed the pot (2026-11-23)
+			Item seedItem = ingredients.get(0) instanceof Seed ? ingredients.get(0) : ingredients.get(1);
+			if (seedItem instanceof Seed && !Potion.SeedToPotion.types.containsKey(seedItem.getClass())) return false;
 			
 			if (ingredients.get(0) instanceof Blandfruit){
 				if (!(ingredients.get(1) instanceof Seed)){

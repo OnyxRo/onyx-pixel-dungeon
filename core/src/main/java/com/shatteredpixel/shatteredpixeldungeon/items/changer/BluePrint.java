@@ -102,7 +102,8 @@ public class BluePrint extends Item {
     public void execute(Hero hero, String action) {
         super.execute(hero, action);
 
-        if (action.equals(AC_USE)) {
+        //a blank blueprint (from the catalog or sandbox) has no weapon to give, using it crashed (2026-11-23)
+        if (action.equals(AC_USE) && newWeapon != null) {
             GameScene.selectItem( itemSelector );
         }
     }

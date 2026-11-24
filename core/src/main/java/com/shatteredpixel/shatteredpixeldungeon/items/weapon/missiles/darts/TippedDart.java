@@ -50,6 +50,7 @@ import com.shatteredpixel.shatteredpixeldungeon.plants.Swiftthistle;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
@@ -240,7 +241,9 @@ public abstract class TippedDart extends Dart {
 	}
 	
 	public static TippedDart getTipped( Plant.Seed s, int quantity ){
-		return (TippedDart) Reflection.newInstance(types.get(s.getClass())).quantity(quantity);
+		Class<? extends TippedDart> cls = types.get(s.getClass());
+		if (cls == null) cls = Random.element(types.values()); //a seed from a mod, any tipped dart rather than a crash
+		return (TippedDart) Reflection.newInstance(cls).quantity(quantity);
 	}
 	
 	public static TippedDart randomTipped( int quantity ){

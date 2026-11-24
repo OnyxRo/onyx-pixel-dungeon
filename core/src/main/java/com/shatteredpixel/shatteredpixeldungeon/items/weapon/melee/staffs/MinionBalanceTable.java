@@ -25,6 +25,8 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.staffs;
 
 public enum MinionBalanceTable {
+    //the mimic staff had no table, its description and attunement crashed (2026-11-23)
+    MIMIC(48, 4, 6, 1, 17, 4),
     FROGGIT(15, 3, 8, 1.0f,
             20, 4, 9, 1.5f,
             25, 6, 11, 2.0f),

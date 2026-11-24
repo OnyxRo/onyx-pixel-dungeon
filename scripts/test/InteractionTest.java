@@ -57,6 +57,7 @@ public class InteractionTest {
 	static List<Class<? extends Mob>> MOBS = new ArrayList<>();
 	static final Map<String, List<String>> SIGS = new LinkedHashMap<>();
 	static int headless = 0, steps = 0;
+	static final Map<String, Integer> HEADLESS = new java.util.TreeMap<>();
 	static String only = null;
 	static String skip = "," + System.getProperty( "skip", "" ) + ",";
 
@@ -119,6 +120,7 @@ public class InteractionTest {
 			List<String> v = e.getValue();
 			System.out.println( "SIG x" + v.size() + " " + e.getKey() + "  <-  " + String.join( ", ", v.subList( 0, Math.min( 8, v.size() ) ) ) + (v.size() > 8 ? " ..." : "") );
 		}
+		for (Map.Entry<String, Integer> e : HEADLESS.entrySet()) System.out.println( "HEADLESS x" + e.getValue() + " " + e.getKey() );
 		System.out.println( "SUMMARY steps: " + steps + ", crash kinds: " + kinds + ", failing steps: " + total + ", headless only: " + headless );
 		Runtime.getRuntime().halt( kinds == 0 ? 0 : 1 );
 	}
@@ -202,7 +204,13 @@ public class InteractionTest {
 	}
 
 	static void fail( String who, String what, Throwable t ) {
-		if (headlessLimit( t )) { headless++; return; }
+		if (headlessLimit( t )) {
+			headless++;
+			String hw = "?";
+			for (StackTraceElement e : t.getStackTrace()) if (e.getClassName().startsWith( "com.shatteredpixel" )) { hw = e.getClassName().replaceAll( ".*\\.", "" ) + "." + e.getMethodName() + ":" + e.getLineNumber(); break; }
+			HEADLESS.merge( what.replaceAll( " .*", "" ) + " at " + hw, 1, Integer::sum );
+			return;
+		}
 		String where = "?";
 		for (StackTraceElement e : t.getStackTrace()) {
 			if (e.getClassName().startsWith( "com.shatteredpixel" )) { where = e.getClassName().replaceAll( ".*\\.", "" ) + "." + e.getMethodName() + ":" + e.getLineNumber(); break; }
