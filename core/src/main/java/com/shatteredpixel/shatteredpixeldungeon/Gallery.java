@@ -199,8 +199,8 @@ public class Gallery {
 			return;
 		}
 
-		//-Donyx.gallery.only=cthulhu walks the Cthulhu fight through its three phases, the cleanse and the death,
-		//pictures each one, [CTHU] lines give his HP, phase and the void holes
+		//-Donyx.gallery.only=cthulhu walks the Cthulhu fight, the pillars, the purple roar and its horde, the split head,
+		//each of the nine file attacks and the death with its credits, pictures each one, [CTHU] lines give his HP and phase
 		if ("cthulhu".equals(System.getProperty("onyx.gallery.only"))) {
 			cthulhu();
 			return;
@@ -718,6 +718,9 @@ public class Gallery {
 	}
 
 	private static int cthuStep = 0;
+	private static float cthuFileAt = 0;
+	private static final com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuFiles.File[] FILES =
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuFiles.File.values();
 	private static com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob cthuWnd;
 
 	private static com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu cthuBoss(){
@@ -728,7 +731,7 @@ public class Gallery {
 
 	private static void cthuShot( String name ){
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu b = cthuBoss();
-		System.out.println( "[CTHU] " + name + (b == null ? " no boss" : " HP " + b.HP + "/" + b.HT + " phase " + b.phase() + " awake " + b.awake()
+		System.out.println( "[CTHU] " + name + (b == null ? " no boss" : " HP " + b.HP + "/" + b.HT + " phase " + b.phase() + " awake " + b.awake() + " " + b.debug()
 				+ " sprite " + (b.sprite == null ? "null" : b.sprite.x + "," + b.sprite.y + " " + b.sprite.width() + "x" + b.sprite.height()))
 				+ " hero " + Dungeon.hero.pos + " buffs " + Dungeon.hero.buffs() );
 		capture( name );
@@ -747,8 +750,8 @@ public class Gallery {
 		if (!(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel)) { time = 0; return; }
 		com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel l = (com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel) Dungeon.level;
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu b = cthuBoss();
-		//no turns pass while the beam and the mind blast are pictured, so the boss does not fire them first
-		boolean still = cthuStep >= 10 && cthuStep <= 12;
+		//no turns pass while the file attacks are pictured, so the boss does not fire his own first
+		boolean still = cthuStep >= 100;
 		if (cthuStep >= 2 && !still && Dungeon.hero.ready) Dungeon.hero.rest( false );
 		try {
 			if (cthuStep == 1 && time > 2f) {
@@ -756,53 +759,70 @@ public class Gallery {
 				l.progress();
 				com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear( Dungeon.hero, 41 * 27 + 20 );
 				Dungeon.observe();
-				cthuShot( "cthu_0_asleep" );
-			} else if (cthuStep == 2 && time > 3.5f) {
+				cthuShot( "cthu_00_asleep" );
+			} else if (cthuStep == 2 && time > 6f) {
+				//phase 1, the pillars stand and his monsters come
 				cthuStep = 3;
-				cthuShot( "cthu_00_sleeping" );
+				cthuShot( "cthu_01_pillars" );
 				for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : new ArrayList<>( l.mobs ))
 					if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SeptiumPillar) m.die( Dungeon.hero );
-			} else if (cthuStep == 3 && time > 4.5f) {
-				cthuStep = 4; cthuShot( "cthu_01_phase1" );
-			} else if (cthuStep == 4 && time > 5.5f) {
-				cthuStep = 5; cthuShot( "cthu_02_phase1b" );
+			} else if (cthuStep == 3 && time > 6.6f) {
+				//phase 2, the purple roar
+				cthuStep = 4; cthuShot( "cthu_02_roar" );
+			} else if (cthuStep == 4 && time > 9f) {
+				cthuStep = 5; cthuShot( "cthu_03_horde" );
 				cthuWnd = new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob( b );
 				com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show( cthuWnd );
-			} else if (cthuStep == 5 && time > 6.2f) {
-				cthuStep = 6; cthuShot( "cthu_03_info" );
+			} else if (cthuStep == 5 && time > 9.7f) {
+				cthuStep = 6; cthuShot( "cthu_04_info" );
 				if (cthuWnd != null) cthuWnd.hide();
-				if (b != null) b.damage( b.HP - 2 * b.HT / 3 + 1, Dungeon.hero );
-			} else if (cthuStep == 6 && time > 7f) {
-				cthuStep = 7; cthuShot( "cthu_04_scream" );
-			} else if (cthuStep == 7 && time > 10.5f) {
-				cthuStep = 8; if (b != null) b.mindBlast();
-			} else if (cthuStep == 8 && time > 11.3f) {
-				cthuStep = 9; cthuShot( "cthu_05_mind" );
-			} else if (cthuStep == 9 && time > 12.5f) {
-				cthuStep = 90;
-				if (b != null) b.damage( b.HP - b.HT / 3 + 1, Dungeon.hero );
-			} else if (cthuStep == 90 && time > 13.5f) {
-				cthuStep = 10; cthuShot( "cthu_06_eye" );
-			} else if (cthuStep == 10 && time > 16f) {
-				cthuStep = 11; if (b != null) b.chargeBeam( Dungeon.hero.pos );
-			} else if (cthuStep == 11 && time > 16.6f) {
-				cthuStep = 12; cthuShot( "cthu_07_charge" );
-				if (b != null) b.fireBeam();
-			} else if (cthuStep == 12 && time > 16.75f) {
-				cthuStep = 13; cthuShot( "cthu_08_beam" );
-				if (b != null) {
-					com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( b, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison.class ).set( 5 );
-					com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( b, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness.class, 50f );
+				if (b != null) b.roar( false );
+			} else if (cthuStep == 6 && time > 10.4f) {
+				cthuStep = 7; cthuShot( "cthu_05_roar2" );
+			} else if (cthuStep == 7 && time > 13f) {
+				cthuStep = 8; cthuShot( "cthu_06_horde2" );
+				System.out.println( "[CTHU] horde " + l.mobs.size() + " mobs" );
+				if (b != null) b.mindBlast();
+			} else if (cthuStep == 8 && time > 13.8f) {
+				cthuStep = 9; cthuShot( "cthu_07_mind" );
+				if (b != null) b.damage( b.HP - b.HT / 2 + 1, Dungeon.hero );
+			} else if (cthuStep == 9 && time > 17f) {
+				//phase 3, the eye tears open and the head splits
+				cthuStep = 10; cthuShot( "cthu_08_eye" );
+			} else if (cthuStep == 10 && time > 23.5f) {
+				cthuStep = 11; cthuShot( "cthu_09_splitting" );
+			} else if (cthuStep == 11 && time > 25f) {
+				cthuStep = 100; cthuShot( "cthu_10_split" );
+				//clear the horde so the file attacks show plainly
+				for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : new ArrayList<>( l.mobs ))
+					if (m != b && m.alignment == com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ENEMY) m.die( Dungeon.hero );
+				cthuFileAt = time + 0.5f;
+			} else if (cthuStep >= 100 && cthuStep < 100 + 3 * FILES.length && time > cthuFileAt) {
+				//each file attack, started, pictured, landed and pictured again
+				int k = (cthuStep - 100) / 3, stage = (cthuStep - 100) % 3;
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuFiles.File f = FILES[k];
+				String name = "cthu_f" + k + "_" + f.name().toLowerCase();
+				if (stage == 0){
+					if (b != null) b.files().start( f, Dungeon.hero );
+					cthuFileAt = time + 0.45f;
+				} else if (stage == 1){
+					cthuShot( name + "_a" );
+					if (b != null) b.files().resolve();
+					cthuFileAt = time + (f == com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuFiles.File.STRINGS ? 0.5f : 0.4f);
+				} else {
+					cthuShot( name + "_b" );
+					cthuFileAt = time + 1.6f;
 				}
-			} else if (cthuStep == 13 && time > 18.5f) {
-				cthuStep = 14; cthuShot( "cthu_09_fight" );
-			} else if (cthuStep == 14 && time > 20f) {
-				cthuStep = 15; cthuShot( "cthu_10_fight" );
+				cthuStep++;
+			} else if (cthuStep == 100 + 3 * FILES.length && time > cthuFileAt) {
+				cthuStep = 200; cthuShot( "cthu_20_fight" );
 				if (b != null) b.die( Dungeon.hero );
-			} else if (cthuStep == 15 && time > 21.5f) {
-				cthuStep = 16; cthuShot( "cthu_11_dying" );
-			} else if (cthuStep == 16 && time > 28f) {
-				cthuStep = 17; cthuShot( "cthu_12_dead" );
+			} else if (cthuStep == 200 && time > cthuFileAt + 1.5f) {
+				cthuStep = 201; cthuShot( "cthu_21_credits" );
+			} else if (cthuStep == 201 && time > cthuFileAt + 3.2f) {
+				cthuStep = 202; cthuShot( "cthu_22_credits2" );
+			} else if (cthuStep == 202 && time > cthuFileAt + 9f) {
+				cthuStep = 203; cthuShot( "cthu_23_dead" );
 				LevelTransition ex = l.getTransition( LevelTransition.Type.REGULAR_EXIT );
 				System.out.println( "[CTHU] exit " + l.exit + " locked " + l.locked + " to depth " + (ex == null ? "none" : ex.destDepth) );
 				System.out.println( "[CTHU] all done" );

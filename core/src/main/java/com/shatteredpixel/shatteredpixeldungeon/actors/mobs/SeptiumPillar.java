@@ -174,7 +174,7 @@ public abstract class SeptiumPillar extends Mob {
 
     public void activate(){
         alignment = Alignment.ENEMY;
-        ((PillarSprite) sprite).activate();
+        if (sprite instanceof PillarSprite) ((PillarSprite) sprite).activate();
     }
 
     @Override

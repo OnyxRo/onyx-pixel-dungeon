@@ -153,6 +153,11 @@ public abstract class Actor implements Bundlable {
 	private static HashSet<Char> chars = new HashSet<>();
 	private static volatile Actor current;
 
+	//for the screenshot tour's log, which actor the turn is waiting on
+	public static Actor current(){
+		return current;
+	}
+
 	private static SparseArray<Actor> ids = new SparseArray<>();
 	private static int nextID = 1;
 

@@ -85,6 +85,11 @@ run() { # name, class, args...
   return $rc
 }
 
+#the final fight, pillars, purple roar and horde, split head and every file attack, saves and the death
+run "CthulhuFightTest" CthulhuFightTest; rc=$?
+tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|HORDE|SUMMARY cthulhu|\[seed)" | tail -30 | sed 's/^/  /'
+[ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+
 #every catalog item has a picture on the item sheet, a missing one crashes the journal
 run "ItemSpriteTest" ItemSpriteTest; rc=$?
 tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY item)" | tail -12 | sed 's/^/  /'

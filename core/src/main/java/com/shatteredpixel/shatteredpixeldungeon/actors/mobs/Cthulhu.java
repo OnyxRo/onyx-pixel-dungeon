@@ -28,7 +28,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChaosTime;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
@@ -59,9 +61,12 @@ import com.watabou.utils.Random;
 import java.util.ArrayList;
 
 //Abyssalnite's final boss. Abyssalnite left him as a rat with 999999 health, the fight here follows Onyx's animation page.
-//He sleeps in the pit until every septium pillar is broken, calling monsters and slamming meanwhile. He picks his targets
-//the way every monster does (chooseEnemy), and nothing of his touches an invisible char. Phase 1 has the slam,
-//the scream starts phase 2 and adds the mind blast and Void Grasp, the third eye opens phase 3 and adds the eye beam.
+//Phase 1, he sleeps in the pit until every septium pillar is broken, calling monsters and slamming meanwhile.
+//Phase 2, the last pillar wakes him with the purple roar. Every monster he can see turns into a random monster from
+//anywhere in the game (CthulhuHorde), he roars again every few turns and keeps calling more, and he has the slam,
+//the mind blast and the Void Grasp. Phase 3, at half health his head splits open and he pulls the game's own files out
+//of it to use on the hero (CthulhuFiles), along with the eye beam from inside the split.
+//He picks his targets the way every monster does (chooseEnemy), and nothing of his touches an invisible char.
 //All through the fight he crushes the first debuff on himself now and then. Beating him opens the way to the Yendor hall.
 public class Cthulhu extends Mob {
 
@@ -100,12 +105,24 @@ public class Cthulhu extends Mob {
 	private int[] strikes = new int[0];
 	private int beamTarget = -1;
 	//while the pillars stand he calls a monster every few turns, up to a limit
-	private static final int SPAWN_EVERY = 6, SPAWN_MAX = 6;
-	private int spawnCD = 3;
+	private static final int SPAWN_EVERY = 4, SPAWN_MAX = 10;
+	//awake in phase 2 the horde from the whole game keeps coming, far more of them
+	private static final int HORDE_EVERY = 2, HORDE_MAX = 18, ROAR_EVERY = 12;
+	private int spawnCD = 3, roarCD = ROAR_EVERY, fileCD = 2, fileWait = 0;
+	private final CthulhuFiles files = new CthulhuFiles( this );
 	private int slamPending = -1;
 
 	public int phase(){
 		return phase;
+	}
+
+	//for the screenshot tour's log
+	public String debug(){
+		return "busy " + busy + " paralysed " + paralysed + " time " + cooldown() + " now " + Actor.now() + " ready " + (Dungeon.hero != null && Dungeon.hero.ready) + " waiting on " + (Actor.current() == null ? "none" : Actor.current().getClass().getSimpleName());
+	}
+
+	public CthulhuFiles files(){
+		return files;
 	}
 
 	public boolean awake(){
@@ -116,13 +133,41 @@ public class Cthulhu extends Mob {
 		if (awake) return;
 		awake = true;
 		state = HUNTING;
+		phase = 2;
+		busy = 2;
+		slamPending = -1;
 		BossHealthBar.assignBoss( this );
 		yell( Messages.get( this, "notice" ) );
 		Music.INSTANCE.play( Assets.Music.HALLS_BOSS, true );
-		if (sprite != null){
-			Sample.INSTANCE.play( Assets.Sounds.CHALLENGE );
-			Camera.main.shake( 2, 0.5f );
+		if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()){
+			fieldOfView = new boolean[Dungeon.level.length()];
 		}
+		Dungeon.level.updateFieldOfView( this, fieldOfView );
+		roar( true );
+	}
+
+	//The purple roar. Every monster he can see turns into a random one from anywhere in the game, and more come.
+	//The first roar, when he wakes, calls a whole crowd
+	public void roar( boolean first ){
+		if (sprite instanceof CthulhuSprite && onScreen()){
+			((CthulhuSprite) sprite).scream();
+			Camera.main.shake( 3, 1.5f );
+			ring( 16, 0xA040FF, 0.3f );
+			ring( 16, 0xC070FF, 0.6f );
+			ring( 16, 0x8030E0, 0.9f );
+			ring( 16, 0xA040FF, 1.2f );
+			GameScene.flash( 0x3A0E5A );
+			Sample.INSTANCE.play( Assets.Sounds.CHALLENGE );
+		}
+		yell( Messages.get( this, first ? "roar_first" : "roar" ) );
+		int changed = 0;
+		for (Mob m : CthulhuHorde.onScreen( this )){
+			if (CthulhuHorde.transform( m )) changed++;
+		}
+		Char h = Dungeon.hero;
+		int extra = first ? 8 : 3;
+		for (int i = 0; i < extra && h != null; i++) callHorde( h.pos, 3, 8 );
+		if (changed > 0) GLog.w( Messages.get( this, "roar_change", changed ) );
 	}
 
 	private boolean onScreen(){
@@ -147,7 +192,7 @@ public class Cthulhu extends Mob {
 			return true;
 		}
 
-		strikeCD--; graspCD--; mindCD--; beamCD--; cleanseCD--; slamCD--;
+		strikeCD--; graspCD--; mindCD--; beamCD--; cleanseCD--; slamCD--; fileCD--;
 
 		//attacks already marked land even if their target has hidden since
 		if (strikes.length > 0) return resolveStrikes();
@@ -156,6 +201,14 @@ public class Cthulhu extends Mob {
 			fireBeam();
 			spend( TICK );
 			return true;
+		}
+		if (files.pending()){
+			spend( TICK );
+			if (fileWait > 0){
+				fileWait--;
+				return true;
+			}
+			return files.resolve();
 		}
 
 		//While the pillars stand he cannot be hurt, but he calls monsters of the depth into the arena and slams
@@ -176,6 +229,22 @@ public class Cthulhu extends Mob {
 			return true;
 		}
 
+		//phase 2, the horde from the whole game keeps coming and he roars again now and then
+		if (phase == 2){
+			spawnCD--;
+			roarCD--;
+			if (roarCD <= 0){
+				roar( false );
+				roarCD = ROAR_EVERY;
+				spend( TICK );
+				return true;
+			}
+			if (spawnCD <= 0 && Dungeon.hero != null){
+				callHorde( Dungeon.hero.pos, 3, 8 );
+				spawnCD = HORDE_EVERY;
+			}
+		}
+
 		if (cleanseCD <= 0 && firstDebuff() != null){
 			cleanse();
 			cleanseCD = 10;
@@ -193,7 +262,11 @@ public class Cthulhu extends Mob {
 		}
 
 		int slam = slamFor( enemy.pos );
-		if (phase >= 3 && beamCD <= 0){
+		if (phase >= 3 && fileCD <= 0){
+			fileCD = 3;
+			spend( TICK );
+			return files.start( enemy );
+		} else if (phase >= 3 && beamCD <= 0){
 			chargeBeam( enemy.pos );
 			beamCD = 6;
 		} else if (phase >= 2 && mindCD <= 0){
@@ -247,6 +320,63 @@ public class Cthulhu extends Mob {
 		Ballistica trajectory = new Ballistica( ch.pos, ch.pos + dir, Ballistica.MAGIC_BOLT );
 		if (trajectory.dist <= 0) return false;
 		WandOfBlastWave.throwChar( ch, trajectory, power );
+		return true;
+	}
+
+	//used by the file attacks of phase 3 (CthulhuFiles)
+	public void markCell( int c, int color ){
+		target( c, color );
+	}
+
+	public void markCell( int c, int color, int turns ){
+		if (!onScreen()) return;
+		TargetedCell t = new TargetedCell();
+		t.reset( c, Actor.now() + turns );
+		if (color != -1) t.hardlight( color );
+		sprite.parent.add( t );
+	}
+
+	//a file attack in flight has landed, his turn can end
+	public void resume(){
+		next();
+	}
+
+	public void hurtBy( Char ch, int dmg ){
+		hurt( ch, dmg );
+	}
+
+	public void throwFrom( Char ch, int from, int power ){
+		knockBack( ch, from, power );
+	}
+
+	//the banner waits one more turn before it lands
+	public void delayFiles( int turns ){
+		fileWait = turns;
+	}
+
+	//he reels and does nothing for a few turns, and can be hurt all the while
+	public void stagger( int turns ){
+		busy = 0;
+		Buff.prolong( this, Paralysis.class, turns );
+		if (sprite != null && onScreen()) sprite.showStatus( CharSprite.WARNING, Messages.get( this, "reel" ) );
+	}
+
+	//calls one monster of the whole game's horde near a cell, or the given monster, up to the horde's limit
+	public boolean callHorde( int near, int min, int max ){
+		return callHorde( near, min, max, null );
+	}
+
+	public boolean callHorde( int near, int min, int max, Mob m ){
+		if (CthulhuHorde.count( this ) >= HORDE_MAX) return false;
+		int cell = CthulhuHorde.spot( near, min, max );
+		if (cell < 0) return false;
+		if (m == null) m = CthulhuHorde.random();
+		if (m == null) return false;
+		m.pos = cell;
+		m.state = m.HUNTING;
+		GameScene.add( m );
+		Dungeon.level.occupyCell( m );
+		if (onScreen()) ScrollOfTeleportation.appear( m, m.pos );
 		return true;
 	}
 
@@ -367,7 +497,7 @@ public class Cthulhu extends Mob {
 		final int k = slamPending;
 		slamPending = -1;
 		spend( TICK );
-		if (!(sprite instanceof CthulhuSprite) || !onScreen()){
+		if (!(sprite instanceof CthulhuSprite) || !onScreen() || ((CthulhuSprite) sprite).splitting()){
 			slamHits( k );
 			return true;
 		}
@@ -557,33 +687,21 @@ public class Cthulhu extends Mob {
 		LockedFloor lock = Dungeon.hero.buff( LockedFloor.class );
 		if (lock != null) lock.addTime( before - HP );
 
-		if (phase == 1 && HP <= 2 * HT / 3){
-			HP = Math.max( HP, 2 * HT / 3 );
-			phase = 2;
-			busy = 3;
-			strikes = new int[0];
-			slamPending = -1;
-			yell( Messages.get( this, "scream" ) );
-			if (sprite instanceof CthulhuSprite && onScreen()){
-				((CthulhuSprite) sprite).scream();
-				Camera.main.shake( 3, 2f );
-				ring( 14, 0xB0A0C6, 0.5f );
-				ring( 14, 0xB0A0C6, 0.8f );
-				ring( 14, 0xB0A0C6, 1.1f );
-				ring( 14, 0xB0A0C6, 1.4f );
-				Sample.INSTANCE.play( Assets.Sounds.CHALLENGE );
-			}
-		} else if (phase == 2 && HP <= HT / 3){
-			HP = Math.max( HP, HT / 3 );
+		if (phase <= 2 && HP <= HT / 2){
+			HP = Math.max( HP, HT / 2 );
 			phase = 3;
 			busy = 4;
+			fileCD = 1;
 			strikes = new int[0];
 			slamPending = -1;
-			yell( Messages.get( this, "eye" ) );
+			yell( Messages.get( this, "split" ) );
 			if (sprite instanceof CthulhuSprite && onScreen()){
 				((CthulhuSprite) sprite).phase( 3 );
-				((CthulhuSprite) sprite).openEye();
-				Camera.main.shake( 1, 2f );
+				((CthulhuSprite) sprite).splitHead();
+				Camera.main.shake( 2, 3f );
+				ring( 16, CthulhuFiles.CODE, 1.0f );
+				ring( 16, CthulhuFiles.CODE, 1.4f );
+				Sample.INSTANCE.play( Assets.Sounds.CHALLENGE );
 			}
 		}
 	}
@@ -591,6 +709,7 @@ public class Cthulhu extends Mob {
 	@Override
 	public void die( Object cause ) {
 		super.die( cause );
+		CthulhuFiles.credits( this );
 		GameScene.bossSlain();
 		yell( Messages.get( this, "defeated" ) );
 		if (Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).cthulhuDefeated();
@@ -626,6 +745,8 @@ public class Cthulhu extends Mob {
 		bundle.put( BEAM, beamTarget );
 		bundle.put( SLAM, slamPending );
 		bundle.put( SPAWN, spawnCD );
+		bundle.put( "horde_cds", new int[]{ roarCD, fileCD, fileWait } );
+		files.store( bundle );
 	}
 
 	@Override
@@ -649,6 +770,11 @@ public class Cthulhu extends Mob {
 		beamTarget = bundle.getInt( BEAM );
 		slamPending = bundle.contains( SLAM ) ? bundle.getInt( SLAM ) : -1;
 		if (bundle.contains( SPAWN )) spawnCD = bundle.getInt( SPAWN );
+		int[] h = bundle.contains( "horde_cds" ) ? bundle.getIntArray( "horde_cds" ) : null;
+		if (h != null && h.length >= 3){ roarCD = h[0]; fileCD = h[1]; fileWait = h[2]; }
+		files.restore( bundle );
+		//saves from before the roar had an awake first phase, he goes straight to the second now
+		if (awake && phase < 2) phase = 2;
 		if (awake) BossHealthBar.assignBoss( this );
 	}
 }

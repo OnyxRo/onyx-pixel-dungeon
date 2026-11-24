@@ -702,3 +702,8 @@ The mod's hard Goo, its arena and the game mode that turns it on. What cost time
 
 ## 2026-11-23 damage overview
 The balance tools from 2026-11-01 only compared monsters against a fitted curve. A plain Shattered run of the same seeds (`-Dbalance.shattered=true`) gives a direct baseline for how often things appear, and found the missing Halls demon spawners in one pass. Trap fights need the game screen off when a trap redraws the map.
+
+## 2026-11-23 Cthulhu three phase fight
+- Another session had an unfinished `InteractionTest.java` in scripts/test, so check.sh's test compile failed for everyone. I compiled and ran my one test by hand (`javac ... TestBoot.java CthulhuFightTest.java`, then java with build/cp-run.args). Worth a check.sh option to compile only named tests.
+- Headless fight tests need a `TestBoot.sprite()` on the boss and on every spawned monster, or buffs like Paralysis crash on `sprite.showStatus`. Monster deaths that drop items still crash headless (`Level.drop(...).sprite`), so kills go through a try that removes the monster.
+- Effects that render text (RenderedTextBlock) or make textures must be built on the render thread (`Game.runOnRenderThread`), the actor thread is where boss code runs.

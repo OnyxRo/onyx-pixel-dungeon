@@ -1,0 +1,221 @@
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuFiles;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuHorde;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SeptiumPillar;
+import com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
+import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
+import com.watabou.utils.Bundle;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.TreeMap;
+
+/**
+ * Walks the final fight headless. Phase 1 (pillars and their monsters), the purple roar that wakes him and turns
+ * every monster into one from anywhere in the game, phase 2 with the horde, the head split, every file attack of
+ * phase 3, a save and reload of the boss and the level, and the death. Fails on any crash in Cthulhu's own code.
+ * A horde monster that crashes on its own turn is listed but not counted, that is the monster's own problem.
+ */
+public class CthulhuFightTest {
+
+	static int failures = 0;
+	static final TreeMap<String, String> mobCrashes = new TreeMap<>();
+
+	public static void main( String[] args ) throws Exception {
+		TestBoot.boot();
+		TestBoot.stubWindow();
+		GamesInProgress.selectedClass = HeroClass.WARRIOR;
+		Dungeon.seed = 1234567L;
+		Dungeon.sandbox = true;
+		Dungeon.init();
+
+		Thread watchdog = new Thread( () -> {
+			try { Thread.sleep( 120000 ); } catch (InterruptedException e) { return; }
+			System.out.println( "FAIL: the fight did not finish in 2 minutes, it loops or hangs" );
+			Runtime.getRuntime().halt( 1 );
+		} );
+		watchdog.setDaemon( true );
+		watchdog.start();
+
+		for (int seed = 0; seed < 3; seed++){
+			com.watabou.utils.Random.pushGenerator( 777 + seed );
+			try {
+				run( seed );
+			} catch (Throwable t){
+				fail( "seed " + seed + " crashed", t );
+			}
+			com.watabou.utils.Random.popGenerator();
+		}
+
+		for (String k : mobCrashes.keySet()) System.out.println( "HORDE (not counted): " + k + " " + mobCrashes.get( k ) );
+		System.out.println( "SUMMARY cthulhu fight failures: " + failures + ", horde monsters that crashed on their own: " + mobCrashes.size()
+				+ ", pool " + CthulhuHorde.pool().size() );
+		System.exit( failures == 0 ? 0 : 1 );
+	}
+
+	static void fail( String what, Throwable t ){
+		failures++;
+		System.out.println( "FAIL: " + what + (t == null ? "" : ": " + t) );
+		if (t != null){
+			StackTraceElement[] st = t.getStackTrace();
+			for (int i = 0; i < Math.min( 8, st.length ); i++) System.out.println( "        at " + st[i] );
+		}
+	}
+
+	//a death that hits a headless limit (no item sprite for a drop) still takes the monster off the floor
+	static void kill( Mob m, Hero hero ){
+		try {
+			m.die( hero );
+		} catch (Throwable t){
+			if (!(t instanceof NullPointerException)) fail( m.getClass().getSimpleName() + " died badly", t );
+			m.destroy();
+			Dungeon.level.mobs.remove( m );
+			if (m instanceof SeptiumPillar && Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).checkPillars();
+		}
+	}
+
+	static Cthulhu boss( Level l ){
+		for (Mob m : l.mobs) if (m instanceof Cthulhu) return (Cthulhu) m;
+		return null;
+	}
+
+	static void act( Char c ) throws Throwable {
+		try {
+			java.lang.reflect.Method m = Actor.class.getDeclaredMethod( "act" );
+			m.setAccessible( true );
+			m.invoke( c );
+		} catch (java.lang.reflect.InvocationTargetException e) {
+			throw e.getCause();
+		}
+	}
+
+	//one turn, the boss acts and so does every other monster. Boss crashes fail, horde crashes are listed
+	static void turn( Level l, Cthulhu b, Hero hero ) throws Throwable {
+		hero.HP = hero.HT = 100000;
+		hero.invisible = 0;
+		act( b );
+		for (Mob m : new ArrayList<>( l.mobs )){
+			if (m == b || !m.isAlive() || !l.mobs.contains( m )) continue;
+			if (m.fieldOfView == null || m.fieldOfView.length != l.length()) m.fieldOfView = new boolean[l.length()];
+			if (m.sprite == null){ m.sprite = TestBoot.sprite(); m.sprite.ch = m; }
+			try {
+				act( m );
+			} catch (Throwable t){
+				String name = m.getClass().getSimpleName();
+				if (!mobCrashes.containsKey( name )) mobCrashes.put( name, String.valueOf( t ).substring( 0, Math.min( 100, String.valueOf( t ).length() ) ) );
+				//a broken one leaves, so it does not crash every turn after
+				m.destroy();
+				l.mobs.remove( m );
+			}
+		}
+		hero.HP = hero.HT = 100000;
+		if (!hero.isAlive()) hero.HP = hero.HT;
+	}
+
+	static void run( int seed ) throws Throwable {
+		Dungeon.depth = 25;
+		Dungeon.branch = 0;
+		FinalLevel l = new FinalLevel();
+		l.create();
+		Dungeon.level = l;
+		Actor.clear();
+		Hero hero = Dungeon.hero;
+		hero.sprite = TestBoot.sprite();
+		hero.sprite.ch = hero;
+		hero.pos = 41 * 27 + 20;
+		hero.HP = hero.HT = 100000;
+		Actor.add( hero );
+		for (Mob m : l.mobs) Actor.add( m );
+		l.buildFlagMaps();
+		Dungeon.level.updateFieldOfView( hero, hero.fieldOfView = new boolean[l.length()] );
+
+		//walking in seals the arena and brings him up
+		l.progress();
+		Cthulhu b = boss( l );
+		if (b == null){ fail( "seed " + seed + " no Cthulhu in the arena", null ); return; }
+		//a sprite with no scene, so his own visuals stay off (onScreen is false) but buffs can talk to it
+		b.sprite = TestBoot.sprite();
+		b.sprite.ch = b;
+		for (Mob m : l.mobs) if (!Actor.all().contains( m )) Actor.add( m );
+
+		// phase 1, the pillars stand and he calls monsters
+		for (int i = 0; i < 30; i++) turn( l, b, hero );
+		int phase1 = CthulhuHorde.count( b );
+		if (b.awake()) fail( "seed " + seed + " he woke with pillars standing", null );
+		if (phase1 < 3) fail( "seed " + seed + " only " + phase1 + " monsters came in phase 1", null );
+
+		// the last pillar breaks, the purple roar
+		for (Mob m : new ArrayList<>( l.mobs )) if (m instanceof SeptiumPillar) kill( m, hero );
+		if (!b.awake() || b.phase() != 2) fail( "seed " + seed + " he did not wake into phase 2 after the pillars, phase " + b.phase(), null );
+		HashSet<String> kinds = new HashSet<>();
+		for (Mob m : l.mobs) if (m != b) kinds.add( m.getClass().getSimpleName() );
+		System.out.println( "[seed " + seed + "] phase 1 monsters " + phase1 + ", after the roar " + CthulhuHorde.count( b ) + " of " + kinds.size() + " kinds" );
+
+		// phase 2, the horde grows and he roars again
+		for (int i = 0; i < 40; i++) turn( l, b, hero );
+		kinds.clear();
+		for (Mob m : l.mobs) if (m != b) kinds.add( m.getClass().getSimpleName() );
+		int horde = CthulhuHorde.count( b );
+		System.out.println( "[seed " + seed + "] phase 2 horde " + horde + " of " + kinds.size() + " kinds " + kinds );
+		if (horde < 10) fail( "seed " + seed + " the phase 2 horde is only " + horde, null );
+
+		// save and reload him in phase 2
+		Bundle bb = new Bundle();
+		b.storeInBundle( bb );
+		Cthulhu copy = new Cthulhu();
+		copy.restoreFromBundle( bb );
+		if (copy.phase() != 2 || !copy.awake()) fail( "seed " + seed + " phase 2 did not survive a reload", null );
+
+		// half health, the head splits
+		int before = b.HP;
+		for (int i = 0; i < 20 && b.phase() == 2; i++) b.damage( b.HP - b.HT / 2 + 20, hero );
+		System.out.println( "[seed " + seed + "] hit for half, HP " + before + " to " + b.HP + " of " + b.HT + ", paralysed " + b.paralysed + " buffs " + b.buffs() );
+		if (b.phase() != 3) fail( "seed " + seed + " half health did not start phase 3, phase " + b.phase(), null );
+		for (Mob m : new ArrayList<>( l.mobs )) if (m != b && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
+
+		// each file attack by hand, then let him fight on his own
+		for (CthulhuFiles.File f : CthulhuFiles.File.values()){
+			try {
+				b.files().start( f, hero );
+				b.files().resolve();
+				for (Mob m : new ArrayList<>( l.mobs )) if (m.paralysed > 0) m.paralysed = 0;
+			} catch (Throwable t){
+				fail( "seed " + seed + " file attack " + f + " crashed", t );
+			}
+		}
+		for (int i = 0; i < 80; i++){
+			turn( l, b, hero );
+			if (CthulhuHorde.count( b ) > 6) for (Mob m : new ArrayList<>( l.mobs )) if (m != b && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
+		}
+
+		// save and reload the boss and the level in phase 3, with another world loaded over the arena
+		bb = new Bundle();
+		b.storeInBundle( bb );
+		copy = new Cthulhu();
+		copy.restoreFromBundle( bb );
+		if (copy.phase() != 3) fail( "seed " + seed + " phase 3 did not survive a reload", null );
+		l.loadWorld( "environment/tiles_sewers.png", "environment/water0.png" );
+		Bundle lb = new Bundle();
+		l.storeInBundle( lb );
+		FinalLevel l2 = new FinalLevel();
+		l2.restoreFromBundle( lb );
+		if (!"environment/tiles_sewers.png".equals( l2.tilesTex() )) fail( "seed " + seed + " the loaded world was not kept in the save, " + l2.tilesTex(), null );
+
+		// he dies, the exit opens
+		b.HP = 1;
+		b.damage( 5, hero );
+		if (b.isAlive()) b.die( hero );
+		LevelTransition ex = l.getTransition( LevelTransition.Type.REGULAR_EXIT );
+		if (l.locked) fail( "seed " + seed + " the arena stayed sealed after he died", null );
+		if (ex == null) fail( "seed " + seed + " no exit after he died", null );
+		System.out.println( "[seed " + seed + "] done, exit to depth " + (ex == null ? "none" : ex.destDepth) );
+	}
+}

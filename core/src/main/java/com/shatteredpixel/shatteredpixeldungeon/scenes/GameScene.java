@@ -1364,6 +1364,33 @@ public class GameScene extends PixelScene {
 	public static void effectOverFog( Visual effect ) {
 		if (scene != null) scene.overFogEffects.add( effect );
 	}
+
+	//Cthulhu's flying words and falling banner, any gizmo over the fog
+	public static void overFog( com.watabou.noosa.Gizmo g ) {
+		if (scene != null) scene.overFogEffects.add( g );
+	}
+
+	//Cthulhu loads another world's tiles and water over the arena, the level's tilesTex and waterTex have changed
+	public static void retexture() {
+		if (scene == null) return;
+		//a new texture has to be made on the drawing thread
+		Game.runOnRenderThread( new com.watabou.utils.Callback() {
+			@Override
+			public void call() {
+				if (scene != null) scene.doRetexture();
+			}
+		});
+	}
+
+	private void doRetexture() {
+		GameScene scene = this;
+		scene.tiles.retexture( Dungeon.level.tilesTex() );
+		scene.walls.retexture( Dungeon.level.tilesTex() );
+		scene.water.texture( Dungeon.level.waterTex() );
+		scene.water.texture.wrap( com.watabou.glwrap.Texture.REPEAT, com.watabou.glwrap.Texture.REPEAT );
+		scene.water.size( Dungeon.level.width() * DungeonTilemap.SIZE, Dungeon.level.height() * DungeonTilemap.SIZE );
+		updateMap();
+	}
 	
 	public static CheckedCell checkedCell( int pos, int source ){
 		if (scene != null) {
@@ -1871,7 +1898,12 @@ public class GameScene extends PixelScene {
 		cellSelector.select( cell, PointerEvent.LEFT );
 	}
 	
+	//headless tests only (scripts/test/InteractionTest), they catch the prompts an item opens. Always null in the game.
+	public static java.util.function.Consumer<CellSelector.Listener> testCellHook;
+	public static java.util.function.Consumer<WndBag.ItemSelector> testItemHook;
+
 	public static void selectCell( CellSelector.Listener listener ) {
+		if (testCellHook != null) { testCellHook.accept(listener); return; }
 		if (cellSelector.listener != null && cellSelector.listener != defaultCellListener){
 			cellSelector.listener.onSelect(null);
 		}
@@ -1898,12 +1930,8 @@ public class GameScene extends PixelScene {
 	}
 
 	public static WndBag selectItem( WndBag.ItemSelector listener ) {
-	//headless tests only (scripts/test/InteractionTest), they catch the prompts an item opens. Always null in the game.
-	public static java.util.function.Consumer<CellSelector.Listener> testCellHook;
-	public static java.util.function.Consumer<WndBag.ItemSelector> testItemHook;
-
+		if (testItemHook != null) { testItemHook.accept(listener); return null; }
 		cancel();
-		if (testCellHook != null) { testCellHook.accept(listener); return; }
 
 		if (scene != null) {
 			//TODO can the inventory pane work in these cases? bad to fallback to mobile window
@@ -1930,7 +1958,6 @@ public class GameScene extends PixelScene {
 		super.saveWindows();
 		if (scene != null && scene.inventory != null && scene.inventory.getSelector() != null){
 			savedSelector = scene.inventory.getSelector();
-		if (testItemHook != null) { testItemHook.accept(listener); return null; }
 		} else {
 			for (Gizmo g : members.toArray(new Gizmo[0])){
 				if (g instanceof WndBag){

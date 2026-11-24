@@ -41,6 +41,13 @@ public abstract class DungeonTilemap extends Tilemap {
 		super(tex, new TextureFilm( tex, SIZE, SIZE ) );
 	}
 
+	//swaps the tile sheet, for Cthulhu loading another world over the final arena
+	public void retexture(String tex) {
+		texture = com.watabou.gltextures.TextureCache.get( tex );
+		tileset = new TextureFilm( tex, SIZE, SIZE );
+		updateMap();
+	}
+
 	@Override
 	//we need to retain two arrays, map is the dungeon tilemap which we can reference.
 	// Data is our own internal image representation of the tiles, which may differ.

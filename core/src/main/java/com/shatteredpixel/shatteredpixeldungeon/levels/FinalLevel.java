@@ -93,14 +93,23 @@ public class FinalLevel extends Level{
         viewDistance = Math.min(4, viewDistance);
     }
 
+    //Cthulhu's third phase can load another world's look over the arena (CthulhuFiles), kept in the save
+    private String worldTiles = null, worldWater = null;
+
     @Override
     public String tilesTex() {
-        return Assets.Environment.TILES_HALLS;
+        return worldTiles != null ? worldTiles : Assets.Environment.TILES_HALLS;
     }
 
     @Override
     public String waterTex() {
-        return Assets.Environment.WATER_HALLS;
+        return worldWater != null ? worldWater : Assets.Environment.WATER_HALLS;
+    }
+
+    public void loadWorld( String tiles, String water ){
+        worldTiles = tiles;
+        worldWater = water;
+        GameScene.retexture();
     }
 
     private static final int F = Terrain.EMPTY;
@@ -338,6 +347,8 @@ public class FinalLevel extends Level{
         int[] v = new int[voids.size()];
         for (int i = 0; i < v.length; i++) v[i] = voids.get(i);
         bundle.put(VOIDS, v);
+        if (worldTiles != null) bundle.put("world_tiles", worldTiles);
+        if (worldWater != null) bundle.put("world_water", worldWater);
 
     }
     /** 重新载入游戏后也可以工作 */
@@ -345,6 +356,8 @@ public class FinalLevel extends Level{
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
         roundCounter = bundle.getInt(cooldowndelay);
+        worldTiles = bundle.contains("world_tiles") ? bundle.getString("world_tiles") : null;
+        worldWater = bundle.contains("world_water") ? bundle.getString("world_water") : null;
         voids.clear();
         if (bundle.contains(VOIDS)) for (int c : bundle.getIntArray(VOIDS)) voids.add(c);
         if (bundle.contains("fight_state")) pro = bundle.getEnum("fight_state", State.class);
