@@ -214,6 +214,20 @@ public class Cthulhu extends Mob {
 		//While the pillars stand he cannot be hurt, but he calls monsters of the depth into the arena and slams
 		//anyone beside his outer tentacles
 		if (!awake){
+			//a fight saved with every lit pillar broken but some still asleep (the old count could miss) carries on
+			if (Dungeon.level instanceof FinalLevel){
+				boolean lit = false, asleep = false;
+				for (Mob m : Dungeon.level.mobs){
+					if (!(m instanceof SeptiumPillar) || !m.isAlive()) continue;
+					if (m.alignment == Alignment.ENEMY) lit = true; else asleep = true;
+				}
+				if (!lit && asleep) ((FinalLevel) Dungeon.level).wakeNextPillars();
+				else if (!lit) ((FinalLevel) Dungeon.level).checkPillars();
+				if (awake){
+					spend( TICK );
+					return true;
+				}
+			}
 			spawnCD--;
 			if (spawnCD <= 0 && summon()) spawnCD = SPAWN_EVERY;
 			Char h = Dungeon.hero;

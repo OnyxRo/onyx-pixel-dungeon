@@ -160,15 +160,22 @@ public abstract class SeptiumPillar extends Mob {
     public void die(Object cause) {
         super.die(cause);
         Statistics.killcount++;
-        if (Statistics.killcount == 2) {
-            GLog.n(Messages.get(this, "elements"));
-            ((FinalLevel)Dungeon.level).progress();
+        //Abyssalnite woke the next pillars when exactly 2 or 4 were broken, a count that could be missed and leave
+        //the rest asleep and unhurtable. Now the next ones light up whenever no lit pillar is left
+        if (Dungeon.level instanceof FinalLevel) {
+            FinalLevel l = (FinalLevel) Dungeon.level;
+            boolean litLeft = false, sleepingLeft = false;
+            for (Mob m : l.mobs) {
+                if (!(m instanceof SeptiumPillar) || m == this || !m.isAlive()) continue;
+                if (m.alignment == Alignment.ENEMY) litLeft = true;
+                else sleepingLeft = true;
+            }
+            if (!litLeft && sleepingLeft) {
+                GLog.n(Messages.get(this, "elements"));
+                l.wakeNextPillars();
+            }
+            l.checkPillars();
         }
-        if (Statistics.killcount == 4) {
-            GLog.n(Messages.get(this, "elements"));
-            ((FinalLevel)Dungeon.level).progress();
-        }
-        if (Dungeon.level instanceof FinalLevel) ((FinalLevel)Dungeon.level).checkPillars();
     }
 
 

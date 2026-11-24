@@ -152,8 +152,14 @@ public class CthulhuFightTest {
 		if (b.awake()) fail( "seed " + seed + " he woke with pillars standing", null );
 		if (phase1 < 3) fail( "seed " + seed + " only " + phase1 + " monsters came in phase 1", null );
 
-		// the last pillar breaks, the purple roar
-		for (Mob m : new ArrayList<>( l.mobs )) if (m instanceof SeptiumPillar) kill( m, hero );
+		// the pillars are broken as a player would, only the lit ones can be hurt, and the next ones light up
+		for (int round = 0; round < 10 && !b.awake(); round++){
+			int lit = 0;
+			for (Mob m : new ArrayList<>( l.mobs )){
+				if (m instanceof SeptiumPillar && m.alignment == Char.Alignment.ENEMY){ lit++; kill( m, hero ); }
+			}
+			if (lit == 0) turn( l, b, hero );
+		}
 		if (!b.awake() || b.phase() != 2) fail( "seed " + seed + " he did not wake into phase 2 after the pillars, phase " + b.phase(), null );
 		HashSet<String> kinds = new HashSet<>();
 		for (Mob m : l.mobs) if (m != b) kinds.add( m.getClass().getSimpleName() );

@@ -367,6 +367,15 @@ public class FinalLevel extends Level{
         if (pro == State.Cthulhu || pro == State.End) lightUp();
     }
 
+    //every lit pillar is broken, the next ones light up (the next fight state, or any sleeping ones left)
+    public void wakeNextPillars(){
+        if (pro == State.BrokenSeal || pro == State.PillarsNext) progress();
+        for (Mob m : mobs) if (m instanceof SeptiumPillar && m.alignment == Char.Alignment.ENEMY) return;
+        for (Mob m : mobs.toArray(new Mob[0])){
+            if (m instanceof SeptiumPillar && m.isAlive()) ((SeptiumPillar) m).activate();
+        }
+    }
+
     private void activateNext( boolean elemental ){
         ArrayList<SeptiumPillar> sleeping = new ArrayList<>();
         for (Mob mob : mobs.toArray(new Mob[0])){

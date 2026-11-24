@@ -77,8 +77,10 @@ public abstract class PillarSprite extends MobSprite {
 
         zap = idle.clone();
 
-        die = new Animation( 0, false );
-        die.frames( frames, c+0 );
+        //Abyssalnite's death ran at 0 frames a second, so it never ended and the broken pillar stayed standing.
+        //Now it plays once and the sprite fades away like any dead monster's
+        die = new Animation( 10, false );
+        die.frames( frames, c+0, c+0, c+0 );
 
         play( idle );
     }
