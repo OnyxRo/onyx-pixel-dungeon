@@ -707,3 +707,7 @@ The balance tools from 2026-11-01 only compared monsters against a fitted curve.
 - Another session had an unfinished `InteractionTest.java` in scripts/test, so check.sh's test compile failed for everyone. I compiled and ran my one test by hand (`javac ... TestBoot.java CthulhuFightTest.java`, then java with build/cp-run.args). Worth a check.sh option to compile only named tests.
 - Headless fight tests need a `TestBoot.sprite()` on the boss and on every spawned monster, or buffs like Paralysis crash on `sprite.showStatus`. Monster deaths that drop items still crash headless (`Level.drop(...).sprite`), so kills go through a try that removes the monster.
 - Effects that render text (RenderedTextBlock) or make textures must be built on the render thread (`Game.runOnRenderThread`), the actor thread is where boss code runs.
+
+## 2026-11-23 boss fight measurer
+
+Most bosses only appear once the hero walks into the arena, and pylons are tagged as minibosses, so the first try found no boss on 40 of 65 floors and missed DM-300. BossFightReport now walks the hero over every open cell until a full boss stands on the floor. GameFightReport gained a `-Dfight.debug=<Class>` turn trace, which found the cause in one run.

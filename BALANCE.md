@@ -161,15 +161,63 @@ From the same 100 seeded runs (`build/balance-all.tsv` against `build/balance-sh
 - Exotic scrolls from other mods (polymorph, midas, damnation, petrification) do about what Shattered's own exotic scrolls do.
 - Items with no description, Spectronomicon (Expanded, about 1 per 100 floors).
 
+## Boss fights, 2026-11-23
+
+Every boss floor the game has was built, 65 floors (Shattered's five plus every version each mod gives), 6 seeds each. The hero walked into the arena so the boss woke up, every other monster was taken off, then he stood beside the boss, hit it once and let the game play 30 turns. Helpers, summons and later phases are not in these numbers (that is the next check). The yardstick on each floor is Shattered's own boss there. Floor 20 and 25 Shattered bosses fight through helpers, so floor 20 uses the old King of Dwarves Shattered had before 0.8 (17.2 a turn, ported in Combusted) and floor 25 that times 1.3. Made by `scripts/test/BossFightReport.java` and `scripts/boss-report.py`, numbers in `build/boss-report.md`.
+
+Only Devoted's and Reforged's boss floors appear in normal runs. Every other mod boss is in the boss crawl and the sandbox only.
+
+### Bosses in normal runs
+
+| Floor | Boss | Mod | Damage per turn | Times Shattered's boss | Biggest hit | Health |
+|---|---|---|---|---|---|---|
+| 5 | Goo | Shattered | 3.0 | 1.0 | 21 | 100 |
+| 5 | Rat Usurper | Reforged | 6.8 | 2.2 | 10 | 80 |
+| 5 | Gnoll Emperor | Devoted | 4.1 | 1.3 | 17 | 90 |
+| 5 | Green goo (1 in 4 Goo rooms) | mod hook | 1.8 | 0.6 | 9 | 130 |
+| 10 | Tengu | Shattered | 6.4 | 1.0 | 12 | 200 |
+| 10 | Rat Beast | Devoted | 4.8 | 0.8 | 10 | 200 |
+| 15 | DM-300 | Shattered | 12.5 | 1.0 | 25 | 300 |
+| 15 | Furnace golem | Devoted | 11.4 | 0.9 | 58 | 300 |
+| 20 | Thymor | Devoted | 6.0 | 0.3 | 20 | 600 |
+| 25 | Vel-Taleth | Devoted | 1.5 | 0.1 | 6 | 2000 |
+
+### Boss crawl and sandbox only, the far outliers
+
+| Floor | Boss | Mod | Damage per turn | Times Shattered's boss | Biggest hit | Health |
+|---|---|---|---|---|---|---|
+| 5 | Elder Shroom | Deep | 11.5 | 3.8 | 15 | 100 |
+| 5 | Fruit of Cleves | Magicling | 9.6 | 3.2 | 13 | 150 |
+| 5 | Crab King | Magicling | 7.5 | 2.5 | 15 | 100 |
+| 10 | Oz Full | Magicling | 17.5 | 2.7 | 23 | 320 |
+| 10 | Prison warden | SPS | 14.4 | 2.3 | 20 | 800 |
+| 15 | Roger | Magicling | 48.5 | 3.9 | 58 | 400 |
+| 15 | ONM-8620 | Abyssalnite | 30.0 | 2.4 | 50 | 450 |
+| 15 | DM-300 | Cursed | 29.9 | 2.4 | 39 | 800 |
+| 20 | Dwarf General | Magicling | 55.2 | 3.2 | 56 | 800 |
+| 20 | Elder avatar | SPS | 37.5 | 2.2 | 105 | 600 |
+| 20 | King of Dwarves | Cursed | 30.8 | 1.8 | 79 | 800 |
+
+### Findings
+
+1. Reforged's Rat Usurper is the only normal run boss well above Shattered, 2.2 times Goo's damage a turn with less health. A quick fight but a hard one for floor 5.
+2. Devoted's later bosses hit much softer than Shattered's. Thymor deals a third of the old King's damage and Vel-Taleth almost nothing by itself, with 2000 health. Their danger is in helpers and phases, so the next check decides whether they are too easy or just slow.
+3. Devoted's Furnace golem matches DM-300 a turn but its biggest hit is 58, more than twice DM-300's. One unlucky turn on floor 15 can take most of the hero's health.
+4. Magicling has the worst boss crawl spikes. Roger on floor 15 (3.9 times, hits up to 58) and the Dwarf General on floor 20 (3.2 times) are the hardest bosses in the game. Deep's Elder Shroom is 3.8 times Goo on floor 5.
+5. Cursed's bosses are meant to be harder and are, about 2 times with 2 to 3 times the health. That is the point of the mod.
+6. Not measured. The Tengu versions from Combusted, Cursed and Abyssalnite (walking the arena leaves Tengu where the hero cannot reach him), Cthulhu, Yog-Zot, DM-720, Code.E and the Dwarf Kings that only summon. Pylons and pillars never attack, as expected.
+
+Nothing here is changed until Onyx says so.
+
 ## Still to check
 
 Kept up to date after every balance step.
 
-1. Mod boss fights (only bosses standing on a built floor were fought).
-2. Monster summons and boss helpers.
-3. Monsters that arrive over time.
-4. World hazards and level feelings.
-5. Hero classes and talents.
-6. Enchantments, glyphs and curses.
-7. Game modes and challenges.
-8. The 150 items that could not be built headless.
+1. Monster summons and boss helpers (also decides whether Devoted's Thymor and Vel-Taleth are too easy).
+2. Monsters that arrive over time.
+3. World hazards and level feelings.
+4. Hero classes and talents.
+5. Enchantments, glyphs and curses.
+6. Game modes and challenges.
+7. The 150 items that could not be built headless.
+8. The boss fights the test could not measure (three Tengu versions, Cthulhu, Yog-Zot, DM-720, Code.E).

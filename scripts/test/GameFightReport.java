@@ -37,6 +37,7 @@ public class GameFightReport {
 	static Field TIME, NOW, ENEMY;
 	static Method ACT;
 	static int KILLS;
+	static final String DEBUG = System.getProperty("fight.debug");
 	static com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene STUB;
 
 	public static void main(String[] args) throws Exception {
@@ -207,6 +208,9 @@ public class GameFightReport {
 		hero.HP = hero.HT;
 
 		//the hero right beside the monster, or 4 steps away by walking and in plain sight
+		//bosses look at what the hero can see, he sees the whole floor
+		hero.fieldOfView = new boolean[level.length()];
+		java.util.Arrays.fill(hero.fieldOfView, true);
 		hero.pos = -1;
 		PathFinder.buildDistanceMap(mob.pos, level.passable);
 		boolean[] sight = new boolean[level.length()];
@@ -261,6 +265,7 @@ public class GameFightReport {
 			}
 			if (TIME.getFloat(next) <= t && Actor.all().contains(next)) TIME.setFloat(next, t + 1);
 			int lost = KILLS > kb ? before : before - hero.HP;
+			if (DEBUG != null && clsName.endsWith(DEBUG) && steps < 12) System.out.println("DBG t" + t + " " + next.getClass().getSimpleName() + " state " + (mob.state == null ? null : mob.state.getClass().getSimpleName()) + " mob " + mob.pos + " hero " + hero.pos + " dist " + level.distance(mob.pos, hero.pos) + " lost " + lost + " alive " + mob.isAlive() + " align " + mob.alignment);
 			if (lost > 0) { hits++; total += lost; max = Math.max(max, lost); }
 		}
 		return new int[]{hits, total, max, KILLS, health};
