@@ -50,7 +50,7 @@ public class Parasite extends RipperDemon {
 		maxLvl = 28;
 
 		lootChance = 1;
-		loot = Generator.randomMissile(5).random();
+		//rolled when it drops, rolling here crashed the bestiary on the title screen (crash bfaed6d6)
 	}
 
 	@Override
@@ -63,7 +63,7 @@ public class Parasite extends RipperDemon {
 	@Override
 	public Item createLoot() {
 		Dungeon.LimitedDrops.XUN_PARA_MISSILE.count++;
-		return super.createLoot();
+		return Generator.randomMissile(5).random();
 	}
 
 	@Override

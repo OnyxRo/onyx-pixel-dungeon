@@ -30,8 +30,8 @@ public class LevelChecker extends Mob {
 	{
 		spriteClass = LevelCheckerSprite.class;
 
-		HP = HT = 200+Math.min(800,Dungeon.hero.lvl*20);
-		defenseSkill = Dungeon.hero.lvl/2;
+		HP = HT = 200+Math.min(800,(Dungeon.hero == null ? 1 : Dungeon.hero.lvl)*20);
+		defenseSkill = (Dungeon.hero == null ? 1 : Dungeon.hero.lvl)/2;
 		baseSpeed = 1f;
 		flying = true;
 

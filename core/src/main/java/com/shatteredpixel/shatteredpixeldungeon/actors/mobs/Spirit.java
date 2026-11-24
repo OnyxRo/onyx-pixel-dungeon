@@ -32,8 +32,8 @@ public class Spirit extends Mob {
     {
         spriteClass = GhostSprite.class;
 
-        HP = HT = Dungeon.hero.lvl*3;
-        defenseSkill = Dungeon.hero.lvl*3;
+        HP = HT = (Dungeon.hero == null ? 1 : Dungeon.hero.lvl)*3;
+        defenseSkill = (Dungeon.hero == null ? 1 : Dungeon.hero.lvl)*3;
         EXP = 1;
         loot = new WeaponGhostShard();
         lootChance = 1f;

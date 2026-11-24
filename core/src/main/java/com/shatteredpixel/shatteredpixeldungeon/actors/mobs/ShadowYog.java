@@ -45,7 +45,7 @@ public class ShadowYog extends Mob  {
 	{
 		spriteClass = ShadowYogSprite.class;
 
-		HP = HT = 50*Dungeon.hero.lvl;
+		HP = HT = 50*(Dungeon.hero == null ? 1 : Dungeon.hero.lvl);
 		
 		baseSpeed = 2f;
 		defenseSkill = 32;
@@ -105,7 +105,8 @@ public class ShadowYog extends Mob  {
 					break;
 				}
 			}
-			if (newPos != -1) {
+			if (newPos != -1) {
+
 					CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
 					pos = newPos;
 					sprite.place(pos);
@@ -171,7 +172,8 @@ public class ShadowYog extends Mob  {
 			}
 			
 		 if(yogsAlive==0){
-			GameScene.bossSlain();
+			GameScene.bossSlain();
+
 			
 			
 			for (Mob mob : (Iterable<Mob>) Dungeon.level.mobs.clone()) {

@@ -760,6 +760,7 @@ public class WndJournal extends WndTabbed {
 			if (Item.class.isAssignableFrom(itemClass)) {
 
 				Item item = (Item) Reflection.newInstance(itemClass);
+				if (item == null) continue;
 
 				if (seen) {
 					if (item instanceof Ring) {
@@ -814,6 +815,7 @@ public class WndJournal extends WndTabbed {
 			} else if (Weapon.Enchantment.class.isAssignableFrom(itemClass)){
 
 				Weapon.Enchantment ench = (Weapon.Enchantment) Reflection.newInstance(itemClass);
+				if (ench == null) continue;
 
 				if (seen){
 					sprite = new ItemSprite(ItemSpriteSheet.WORN_SHORTSWORD, ench.glowing());
@@ -830,6 +832,7 @@ public class WndJournal extends WndTabbed {
 			} else if (Armor.Glyph.class.isAssignableFrom(itemClass)){
 
 				Armor.Glyph glyph = (Armor.Glyph) Reflection.newInstance(itemClass);
+				if (glyph == null) continue;
 
 				if (seen){
 					sprite = new ItemSprite(ItemSpriteSheet.ARMOR_CLOTH, glyph.glowing());
@@ -889,6 +892,11 @@ public class WndJournal extends WndTabbed {
 			if (Mob.class.isAssignableFrom(entityCls)) {
 
 				mob = (Mob) Reflection.newInstance(entityCls);
+				//a monster with no plain constructor (or one that throws) cannot be shown, skip it (crash bfaed6d6, second time)
+				if (mob == null) {
+					com.badlogic.gdx.Gdx.app.error("WndJournal", "bestiary skipped " + entityCls.getName() + ", it could not be made");
+					continue;
+				}
 
 				if (mob instanceof Mimic || mob instanceof Pylon || mob instanceof CrystalSpire) {
 					mob.alignment = Char.Alignment.ENEMY;
@@ -950,6 +958,7 @@ public class WndJournal extends WndTabbed {
 			} else if (Trap.class.isAssignableFrom(entityCls)){
 
 				Trap trap = (Trap) Reflection.newInstance(entityCls);
+				if (trap == null) continue;
 				icon = TerrainFeaturesTilemap.getTrapVisual(trap);
 
 				if (seen) {
@@ -968,6 +977,7 @@ public class WndJournal extends WndTabbed {
 			} else if (Plant.class.isAssignableFrom(entityCls)){
 
 				Plant plant = (Plant) Reflection.newInstance(entityCls);
+				if (plant == null) continue;
 				icon = TerrainFeaturesTilemap.getPlantVisual(plant);
 
 				if (seen) {

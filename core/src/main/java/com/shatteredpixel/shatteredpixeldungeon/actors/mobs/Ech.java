@@ -41,6 +41,8 @@ public class Ech extends DirectableAlly {
     }
 
     public void update(){
+        //the bestiary builds monsters on the title screen, before any hero exists (crash bfaed6d6)
+        if (Dungeon.hero == null) { HT = (int) (8 * getModifier()); defenseSkill = (int) (5 * getModifier()); return; }
         HT = (int) (8 * getModifier()*(Dungeon.hero.heroClass == HeroClass.CLERIC ? 1.33f : 1));
         defenseSkill = (int) ((int) (5 * getModifier())*
                 (Dungeon.hero.heroClass == HeroClass.ROGUE ? 1.5f : 1));

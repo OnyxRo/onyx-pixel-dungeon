@@ -54,7 +54,12 @@ public class ItemSpriteTest {
 						Object m = com.watabou.utils.Reflection.newInstance( cls );
 						java.lang.reflect.Field f = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob.class.getDeclaredField( "spriteClass" );
 						f.setAccessible( true );
-						if (m != null && f.get( m ) == null) {
+						if (m == null) {
+							failures++;
+							String why = "";
+							try { java.lang.reflect.Constructor<?> k = cls.getDeclaredConstructor(); k.setAccessible( true ); k.newInstance(); } catch (Throwable t2) { Throwable r = t2.getCause() != null ? t2.getCause() : t2; why = ", " + r; if (r.getStackTrace().length > 0) why += " at " + r.getStackTrace()[0]; }
+							System.out.println( "FAIL: " + cls.getName() + " cannot be made with no arguments, the bestiary would crash" + why );
+						} else if (f.get( m ) == null) {
 							failures++;
 							System.out.println( "FAIL: " + cls.getName() + " has no sprite class, the bestiary would crash" );
 						}

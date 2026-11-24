@@ -41,7 +41,7 @@ public class VoodooIdol extends Mob {
         properties.add(Property.IMMOVABLE);
         properties.add(Property.DEMONIC);
 
-        HP = HT = Dungeon.hero.HT - 1;
+        HP = HT = Dungeon.hero == null ? 19 : Dungeon.hero.HT - 1;
         defenseSkill = 0;
 
         state = PASSIVE;

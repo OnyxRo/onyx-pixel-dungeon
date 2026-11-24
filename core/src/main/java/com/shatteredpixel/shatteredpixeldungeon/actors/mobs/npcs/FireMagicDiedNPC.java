@@ -57,7 +57,7 @@ public class FireMagicDiedNPC extends NTNPC {
 
         chat = new ArrayList<String>() {
             {
-                add(Messages.get(FireMagicDiedNPC.class, "talk_1", Dungeon.hero.name()));
+                add(Messages.get(FireMagicDiedNPC.class, "talk_1", Dungeon.hero == null ? "" : Dungeon.hero.name()));
                 add(Messages.get(FireMagicDiedNPC.class, "talk_2"));
                 add(Messages.get(FireMagicDiedNPC.class, "talk_3"));
                 add(Messages.get(FireMagicDiedNPC.class, "talk_4"));

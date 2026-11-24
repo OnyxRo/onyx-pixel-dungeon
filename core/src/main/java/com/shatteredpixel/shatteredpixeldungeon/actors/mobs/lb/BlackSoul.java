@@ -62,6 +62,14 @@ public class BlackSoul extends Mob implements Callback {
 
         maxLvl = 45;
 
+        properties.add(Property.ABYSS);
+
+        //the bestiary builds monsters on the title screen with no hero, and rolling gear then can touch the hero (crash bfaed6d6)
+        if (hero == null) {
+            HP = HT = 10;
+            return;
+        }
+
         //melee
         do {
             weapon = (MeleeWeapon)Generator.random(Generator.Category.WEAPON);
@@ -89,8 +97,6 @@ public class BlackSoul extends Mob implements Callback {
         do {
             missile = Generator.randomMissile();
         } while (missile.cursed);
-
-        properties.add(Property.ABYSS);
 
         HP = HT = (20 + 4*(hero.lvl-1) + hero.HTBoost)/2;
         defenseSkill = (int)(armor.evasionFactor( this, 7 + lvl ));

@@ -584,7 +584,7 @@ public class YogReal extends Boss {
 
        for (Mob mob : Dungeon.level.mobs.toArray( new Mob[0] )) {
             //magicling, two Yogs on one floor (the sandbox) killed each other back forever
-            if (mob.alignment == Alignment.ENEMY && mob != this && !(mob instanceof YogReal) && mob.isAlive()) {
+            if (mob.alignment == Alignment.ENEMY && mob != this && !(mob instanceof YogReal) && !(mob instanceof com.shatteredpixel.shatteredpixeldungeon.custom.ch.boss.YogReal) && mob.isAlive()) {
                 mob.die( cause );
             }
         }

@@ -487,7 +487,9 @@ public class YogReal extends Boss{
 
         Bestiary.skipCountingEncounters = true;
         for (Mob mob : (Iterable<Mob>)Dungeon.level.mobs.clone()) {
-            if (mob.alignment == Alignment.ENEMY && mob != this) {
+            //skip the other mods' Yogs, Magic Ling's kills every enemy too and the two killed each other forever
+            if (mob.alignment == Alignment.ENEMY && mob != this && mob.isAlive()
+                    && !(mob instanceof YogReal) && !(mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogReal)) {
                 mob.die( cause );
             }
         }
