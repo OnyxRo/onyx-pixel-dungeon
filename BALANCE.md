@@ -66,3 +66,34 @@ Nothing out of line in any section. The biggest weapons (a greataxe at 63, a war
 - Reforged's pressure plate and corrosive vent have no name text (shows as NO TEXT FOUND).
 - The same too strong monsters as before (Deep's gnolls on floors 1 to 5, Unleashed wolves, SPS's Caves and City monsters, Reforged's Ballista), plus Powered's jellyfish, Unleashed's Assassin ninja and SPS's Troll Warrior in the Prison, and SPS's Dwarf Musketeer and Dragon rider and Unleashed's Scavenger in the City.
 - Too weak, Community's wind spirit on every stage, Matt's elder gnoll in the Caves, Devoted's abyss vessel in the Halls.
+
+## Monster master list, 2026-11-23
+
+`build/monster-list.html`, rebuilt with `python -I scripts/monster-list.py` after `GameFightReport`. Every monster was fought on the very floor it spawned on, the hero beside it and swinging first, then from 4 steps if it never hurt him (3,746 fights over 100 seeds). Nothing here is changed until Onyx says so.
+
+### Too strong, by mod
+
+| Mod | Too strong | Strong |
+| --- | --- | --- |
+| SPS | Troll Warrior (floor 8, 4.1 times), sand mob, Dragon rider, gnoll shaman, timekeeper, Ice climber | 8 more |
+| Unleashed | two brown wolf kinds (floors 11 to 12, 3.3 times), Assassin ninja (floor 8), Scavenger (floors 17 to 18) | clay golem |
+| Deep | Gnoll Thief, Gnoll Knight, Gnoll Marksman (floors 2 to 3, 3.1 to 3.7 times) | none |
+| Matt Edition | ice golem (floors 12 to 13) | burglar, ice snake |
+| Reforged | Ballista (floors 12 to 13) | none |
+| Powered | jellyfish (floors 4 to 24, 3.5 times) | none |
+
+SPS is the mod with the most problem monsters, 6 too strong and 8 strong.
+
+### Takeaways
+
+1. Powered's jellyfish is the most dangerous monster in the game. It is the only one that killed a full health hero in one turn (11 times), its biggest hit is 111 and it averages about 50, from floor 4 to floor 24. Its damage does not seem to scale down on early floors. First to fix.
+2. Early Caves (floors 11 to 13) holds 8 of the 16 too strong monsters, four from SPS plus Unleashed's wolves, Matt's ice golem and Reforged's Ballista. Most come from a later stage of their own mod (Unleashed's wolves are from its floors 25 to 29), so the world matches the stage but the monsters do not.
+3. Deep's gnolls on floors 2 and 3 hurt the most for the hero's health. They hit 3.4 to 3.7 times as hard as Shattered's sewer monsters, their biggest hits (15 to 17) are over half a starting hero's health, and each turns up on about 10 floors in 100.
+4. SPS's Troll Warrior on floor 8 is the worst for its stage at 4.1 times normal. Rare (3 in 100 floors) but an early Prison spike.
+5. Overall difficulty is not the problem, spikes are. Damage per floor in every stage stays close to plain Shattered because these monsters are rare, but meeting one is a sharp jump.
+
+Fix options are to scale their damage to the floor, move them deeper, or drop them from early floors. Suggested order, the jellyfish, then Deep's gnolls.
+
+### Monsters that never hurt the hero
+
+Most of the 28 are shopkeepers, quest characters and sheep. These five are fighting monsters and look wrong: Hollow Dungeon's vengefly and wandering husk, Matt's elder gnoll, the Gold Collector and Summoning's Slime. On the task list.
