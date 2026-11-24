@@ -40,6 +40,7 @@ OUT = os.path.join(ROOT, "build", page_name(SECTION))
 FLOORS_PER_SEED = HIGH - LOW + 1
 
 MODS = {  #key -> name shown on the page
+    "satori": "Satori", "hollow": "Hollow Dungeon", "powered": "Powered", "prismatic": "Prismatic", "expanded": "Expanded",
     "shattered": "Shattered", "abyssalnite": "Abyssalnite", "combusted": "Combusted", "cursed": "Cursed",
     "deep": "Deep", "deistic": "Deistic", "devoted": "Devoted", "dragonic": "Dragonic", "experienced": "Experienced",
     "goblins": "Goblins", "lovecraft": "Lovecraft", "magicling": "Magic Ling", "matt": "Matt Edition",

@@ -35,6 +35,7 @@ public class FightReport {
 	//the stand-in game screen, switched on only after a floor is built (building a floor with it would draw tiles)
 	static com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene STUB;
 	static Method ACT;
+	static final java.util.Random SPOT = new java.util.Random(4242);
 
 	public static void main(String[] args) throws Exception {
 		String in = args[0], out = args[1];
@@ -51,6 +52,7 @@ public class FightReport {
 			}
 		}
 		STUB = scene;
+		quietLayers(scene);
 		TIME = Actor.class.getDeclaredField("time"); TIME.setAccessible(true);
 		NOW = Actor.class.getDeclaredField("now"); NOW.setAccessible(true);
 		ACT = Actor.class.getDeclaredMethod("act"); ACT.setAccessible(true);
@@ -77,6 +79,7 @@ public class FightReport {
 					//a fresh arena per monster, some leave things behind that spoil the next fight
 					//a plain Shattered floor of that region as the arena, so every monster fights on the same kind of ground
 					com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.scene = null;
+					FORCE = FEELING.get(cls);
 					Level level = arena(depth);
 					level.create();
 					//tall grass blocks sight, a monster that loses the hero just wanders off
@@ -96,7 +99,17 @@ public class FightReport {
 						hits = 0; total = 0; max = 0; ok = 0; kills = 0;
 						for (int f = 0; f < fights; f++) {
 							try {
-								int[] res = fight(level, cls, turns, start);
+								int[] res;
+								try {
+									res = fight(level, cls, turns, start);
+								} catch (NullPointerException e) {
+									//a monster that changes the map (sets off a trap, burns grass) needs tiles the test screen lacks.
+									//The fight runs again with no screen, where the game skips the redraws
+									if (!String.valueOf(e.getMessage()).matches("(?s).*(tiles|fog|visualGrid|occlusion|wallBlocking|terrainFeatures).*")) throw e;
+									com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.scene = null;
+									try { res = fight(level, cls, turns, start); }
+									finally { com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.scene = STUB; }
+								}
 								if (res == null) continue;
 								hits += res[0]; total += res[1]; max = Math.max(max, res[2]); kills += res[3]; ok++;
 							} catch (Throwable t) {
@@ -118,12 +131,32 @@ public class FightReport {
 		System.exit(0);
 	}
 
+	//monsters that only spawn on one kind of floor fight on that kind (Community PD's spawner, 2026-11-23)
+	static final java.util.Map<String, Level.Feeling> FEELING = new java.util.HashMap<>();
+	static {
+		FEELING.put("com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DMXXX", Level.Feeling.TRAPS);
+		FEELING.put("com.shatteredpixel.shatteredpixeldungeon.actors.mobs.WaterStrider", Level.Feeling.WATER);
+		FEELING.put("com.shatteredpixel.shatteredpixeldungeon.actors.mobs.WindSpirit", Level.Feeling.CHASM);
+		FEELING.put("com.shatteredpixel.shatteredpixeldungeon.actors.mobs.AngryThorn", Level.Feeling.GRASS);
+	}
+	static Level.Feeling FORCE;
+
 	static Level arena(int depth) {
-		if (depth <= 5) return new com.shatteredpixel.shatteredpixeldungeon.levels.SewerLevel();
-		if (depth <= 10) return new com.shatteredpixel.shatteredpixeldungeon.levels.PrisonLevel();
-		if (depth <= 15) return new com.shatteredpixel.shatteredpixeldungeon.levels.CavesLevel();
-		if (depth <= 20) return new com.shatteredpixel.shatteredpixeldungeon.levels.CityLevel();
-		return new com.shatteredpixel.shatteredpixeldungeon.levels.HallsLevel();
+		if (depth <= 5) return new com.shatteredpixel.shatteredpixeldungeon.levels.SewerLevel(){
+			@Override protected boolean shouldGenerateLevelFeeling(){ return FORCE != null || super.shouldGenerateLevelFeeling(); }
+			@Override protected Level.Feeling randomLevelFeeling(){ return FORCE != null ? FORCE : super.randomLevelFeeling(); } };
+		if (depth <= 10) return new com.shatteredpixel.shatteredpixeldungeon.levels.PrisonLevel(){
+			@Override protected boolean shouldGenerateLevelFeeling(){ return FORCE != null || super.shouldGenerateLevelFeeling(); }
+			@Override protected Level.Feeling randomLevelFeeling(){ return FORCE != null ? FORCE : super.randomLevelFeeling(); } };
+		if (depth <= 15) return new com.shatteredpixel.shatteredpixeldungeon.levels.CavesLevel(){
+			@Override protected boolean shouldGenerateLevelFeeling(){ return FORCE != null || super.shouldGenerateLevelFeeling(); }
+			@Override protected Level.Feeling randomLevelFeeling(){ return FORCE != null ? FORCE : super.randomLevelFeeling(); } };
+		if (depth <= 20) return new com.shatteredpixel.shatteredpixeldungeon.levels.CityLevel(){
+			@Override protected boolean shouldGenerateLevelFeeling(){ return FORCE != null || super.shouldGenerateLevelFeeling(); }
+			@Override protected Level.Feeling randomLevelFeeling(){ return FORCE != null ? FORCE : super.randomLevelFeeling(); } };
+		return new com.shatteredpixel.shatteredpixeldungeon.levels.HallsLevel(){
+			@Override protected boolean shouldGenerateLevelFeeling(){ return FORCE != null || super.shouldGenerateLevelFeeling(); }
+			@Override protected Level.Feeling randomLevelFeeling(){ return FORCE != null ? FORCE : super.randomLevelFeeling(); } };
 	}
 
 	/** hits, total damage, biggest single loss, or null when the monster could not be placed */
@@ -152,7 +185,21 @@ public class FightReport {
 		hero.defenseSkill = 5 + hero.lvl - 1;
 		hero.updateHT(true);
 		hero.HP = hero.HT;
-		hero.pos = level.entrance();
+		//a different open spot of the floor each fight, the way a monster is met in a game. Rooms with traps or water
+		//come up too, which some monsters need (DM-XXX sets off the traps of its room) (2026-11-23)
+		hero.pos = -1;
+		for (int tries = 0; tries < 200 && hero.pos < 0; tries++) {
+			int c = SPOT.nextInt(level.length());
+			if (!(level.passable[c] && !level.solid[c] && !level.pit[c] && level.traps.get(c) == null && Actor.findChar(c) == null)) continue;
+			//on a trap floor the hero stands near a live trap, the way he is when a trap monster sets one off on him
+			if (FORCE == Level.Feeling.TRAPS && tries < 190) {
+				boolean near = false;
+				for (com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap t : level.traps.valueList()) if (t.active && level.distance(t.pos, c) <= 2) near = true;
+				if (!near) continue;
+			}
+			hero.pos = c;
+		}
+		if (hero.pos < 0) hero.pos = level.entrance();
 		if (hero.pos < 0 || !level.passable[hero.pos]) {
 			for (int i = 0; i < level.length(); i++) if (level.passable[i]) { hero.pos = i; break; }
 		}
@@ -272,6 +319,31 @@ public class FightReport {
 		return new int[]{hits, total, max, KILLS};
 		} finally {
 			com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.scene = STUB;
+		}
+	}
+
+	//--- map layers that ignore redraws, so doors, fire, grass and traps work on the test screen (2026-11-23).
+	//Made without their constructors (no textures headless), every redraw the game calls is a no-op
+	static class QTerrain extends com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTerrainTilemap { QTerrain(){ super(); } @Override public void updateMap(){} @Override public void updateMapCell(int c){} @Override public void discover(int p, int o){} }
+	static class QGrid extends com.shatteredpixel.shatteredpixeldungeon.tiles.GridTileMap { QGrid(){ super(); } @Override public void updateMap(){} @Override public void updateMapCell(int c){} }
+	static class QOcclusion extends com.shatteredpixel.shatteredpixeldungeon.tiles.WallOcclusionTilemap { QOcclusion(){ super(); } @Override public void updateMap(){} @Override public void updateMapCell(int c){} }
+	static class QFeatures extends com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap { QFeatures(){ super(null, null); } @Override public void updateMap(){} @Override public void updateMapCell(int c){} @Override public void growPlant(int p){} }
+	static class QRaised extends com.shatteredpixel.shatteredpixeldungeon.tiles.RaisedTerrainTilemap { QRaised(){ super(); } @Override public void updateMap(){} @Override public void updateMapCell(int c){} }
+	static class QWalls extends com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonWallsTilemap { QWalls(){ super(); } @Override public void updateMap(){} @Override public void updateMapCell(int c){} }
+	static class QBlocking extends com.shatteredpixel.shatteredpixeldungeon.tiles.WallBlockingTilemap { QBlocking(){ super(); } @Override public void updateMap(){} @Override public void updateMapCell(int c){} @Override public void updateArea(int c, int r){} @Override public void updateArea(int x, int y, int w, int h){} }
+	static class QFog extends com.shatteredpixel.shatteredpixeldungeon.tiles.FogOfWar { QFog(){ super(1, 1); } @Override public void updateFog(){} @Override public void updateFog(com.watabou.utils.Rect r){} @Override public void updateFog(int c, int r){} @Override public void updateFogArea(int x, int y, int w, int h){} }
+
+	static void quietLayers(Object scene) throws Exception {
+		Field uf = sun.misc.Unsafe.class.getDeclaredField("theUnsafe"); uf.setAccessible(true);
+		sun.misc.Unsafe u = (sun.misc.Unsafe) uf.get(null);
+		Class<?>[] q = {QTerrain.class, QGrid.class, QOcclusion.class, QFeatures.class, QRaised.class, QWalls.class, QBlocking.class, QFog.class};
+		for (Field g : com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.class.getDeclaredFields()) {
+			if (java.lang.reflect.Modifier.isStatic(g.getModifiers())) continue;
+			//empty lists for the custom tile layers
+			if (g.getType() == java.util.ArrayList.class) { g.setAccessible(true); if (g.get(scene) == null) g.set(scene, new java.util.ArrayList<>()); }
+			for (Class<?> c : q) {
+				if (g.getType() == c.getSuperclass()) { g.setAccessible(true); g.set(scene, u.allocateInstance(c)); }
+			}
 		}
 	}
 }
