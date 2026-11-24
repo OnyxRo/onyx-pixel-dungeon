@@ -43,7 +43,7 @@ import java.util.TreeSet;
  * table, a thief taking a mod item, a scroll of transmutation meeting a ported weapon.
  *
  *   InteractionTest                 everything
- *   InteractionTest --only=phase    one phase: basic, transmute, heap, thief, thieves, buffs, floor, burn, bags, alchemy, actions, matrix, generator, loot
+ *   InteractionTest --only=phase    one phase: basic, transmute, heap, thief, thieves, buffs, floor, throws, burn, bags, alchemy, actions, matrix, generator, loot
  *   InteractionTest Name ...        just those item classes (simple names), every phase
  *   -Dskip=Name.action,...          steps to leave out (a hang found earlier)
  *
@@ -105,6 +105,7 @@ public class InteractionTest {
 		if (only != null && only.equals( "thieves" )) { thieves(); ALL.clear(); }
 		if (only != null && only.equals( "buffs" )) { buffs(); ALL.clear(); }
 		if (only != null && only.equals( "floor" )) { floor(); ALL.clear(); }
+		if (only != null && only.equals( "throws" )) { throwsPhase(); ALL.clear(); }
 		int n = 0;
 		for (Class<? extends Item> c : ALL) {
 			if (++n % 40 == 0) freshLevel();
@@ -817,6 +818,57 @@ public class InteractionTest {
 					bb.put( "hero", h );
 					trip( bb ).get( "hero" );
 				} );
+			}
+		}
+	}
+
+	static final Method ON_THROW;
+	static {
+		try { ON_THROW = Item.class.getDeclaredMethod( "onThrow", int.class ); ON_THROW.setAccessible( true ); } catch (Exception e) { throw new RuntimeException( e ); }
+	}
+
+	//every item lands on a rat and on empty floor the way a throw ends (the flight itself needs the window), then turns and a save
+	static void throwsPhase() {
+		int n = 0;
+		for (Class<? extends Item> c : ALL) {
+			if (++n % 40 == 0) freshLevel();
+			for (String at : new String[]{ "rat", "floor" }) {
+				Random.pushGenerator( c.getName().hashCode() );
+				try {
+					step( c.getSimpleName(), "lands on " + at, () -> {
+						Hero h = freshHero();
+						if (Dungeon.level.heroFOV == null || Dungeon.level.heroFOV.length != Dungeon.level.length())
+							Dungeon.level.heroFOV = new boolean[Dungeon.level.length()];
+						java.util.Arrays.fill( Dungeon.level.heroFOV, true );
+						Dungeon.level.blobs.clear();
+						Item i = make( c );
+						if (i == null || !i.collect( h.belongings.backpack )) return;
+						int cell;
+						if (at.equals( "rat" )) {
+							Rat rt = place( new Rat() );
+							if (rt == null) return;
+							rt.HP = rt.HT = 1000;
+							cell = rt.pos;
+						} else {
+							cell = freeCell( h.pos );
+							if (cell < 0) return;
+						}
+						Item t = i.detach( h.belongings.backpack );
+						if (t == null) return;
+						try { ON_THROW.invoke( t, cell ); } catch (InvocationTargetException e) { throw e.getCause(); }
+						for (int k = 0; k < 3; k++) {
+							for (com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob bl : new ArrayList<>( Dungeon.level.blobs.values() )) {
+								try { ACT.invoke( bl ); } catch (InvocationTargetException e) { throw e.getCause(); }
+							}
+						}
+						Bundle bb = new Bundle();
+						bb.put( "level", Dungeon.level );
+						bb.put( "hero", h );
+						trip( bb ).get( "hero" );
+					} );
+				} finally {
+					Random.popGenerator();
+				}
 			}
 		}
 	}

@@ -251,7 +251,7 @@ public class Item implements Bundlable {
 			com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.onScrollThrown(curUser, cell);
 		}
 		Heap heap = Dungeon.level.drop( this, cell );
-		if (!heap.isEmpty()) {
+		if (!heap.isEmpty() && heap.sprite != null) {
 			heap.sprite.drop( cell );
 		}
 	}
