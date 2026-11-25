@@ -422,7 +422,7 @@ public class GammaRayEmmit extends ArmorAbility {
 
 			GameScene.add(enemy);
 
-			TargetHealthIndicator.instance.target(null);
+			if (TargetHealthIndicator.instance != null) TargetHealthIndicator.instance.target(null);
 			CellEmitter.get(enemy.pos).burst(Speck.factory(Speck.WOOL), 4);
 			Sample.INSTANCE.play(Assets.Sounds.PUFF);
 

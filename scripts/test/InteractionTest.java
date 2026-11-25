@@ -43,7 +43,7 @@ import java.util.TreeSet;
  * table, a thief taking a mod item, a scroll of transmutation meeting a ported weapon.
  *
  *   InteractionTest                 everything
- *   InteractionTest --only=phase    one phase: basic, transmute, heap, thief, thieves, buffs, floor, throws, burn, bags, alchemy, actions, matrix, generator, loot
+ *   InteractionTest --only=phase    one phase: basic, transmute, heap, thief, thieves, buffs, floor, throws, zaps, burn, bags, alchemy, actions, matrix, generator, loot
  *   InteractionTest Name ...        just those item classes (simple names), every phase
  *   -Dskip=Name.action,...          steps to leave out (a hang found earlier)
  *
@@ -106,6 +106,7 @@ public class InteractionTest {
 		if (only != null && only.equals( "buffs" )) { buffs(); ALL.clear(); }
 		if (only != null && only.equals( "floor" )) { floor(); ALL.clear(); }
 		if (only != null && only.equals( "throws" )) { throwsPhase(); ALL.clear(); }
+		if (only != null && only.equals( "zaps" )) { zaps(); ALL.clear(); }
 		int n = 0;
 		for (Class<? extends Item> c : ALL) {
 			if (++n % 40 == 0) freshLevel();
@@ -155,12 +156,13 @@ public class InteractionTest {
 			try {
 				Constructor<?> k = c.getDeclaredConstructor();
 				if (!Modifier.isPublic( k.getModifiers() ) && !Modifier.isPublic( c.getModifiers() )) continue;
-			} catch (NoSuchMethodException e) { continue; }
+			} catch (NoSuchMethodException | LinkageError e) { continue; }
 			if (Item.class.isAssignableFrom( c )) { if (named) ALL.add( (Class<? extends Item>) c ); }
 			else if (Mob.class.isAssignableFrom( c )) MOBS.add( (Class<? extends Mob>) c );
 			else if (Buff.class.isAssignableFrom( c )) BUFFS.add( (Class<? extends Buff>) c );
 			else if (com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap.class.isAssignableFrom( c ) || com.shatteredpixel.shatteredpixeldungeon.plants.Plant.class.isAssignableFrom( c )
 					|| com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob.class.isAssignableFrom( c )) FLOOR.add( c );
+			else if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility.class.isAssignableFrom( c )) ABILITIES.add( c );
 		}
 	}
 
@@ -870,6 +872,96 @@ public class InteractionTest {
 					Random.popGenerator();
 				}
 			}
+		}
+	}
+
+	static final List<Class<?>> ABILITIES = new ArrayList<>();
+
+	//every wand zapped at a rat and at empty floor, every wand's battlemage hit, every targeted spell and every armor ability, then turns and a save (2026-11-24)
+	static void zaps() {
+		for (Class<? extends Item> c : ALL) {
+			boolean wand = com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand.class.isAssignableFrom( c );
+			boolean spell = com.shatteredpixel.shatteredpixeldungeon.items.spells.TargetedSpell.class.isAssignableFrom( c );
+			if (!wand && !spell) continue;
+			String[] ways = wand ? new String[]{ "zap rat", "zap floor", "staff hit" } : new String[]{ "cast rat", "cast floor" };
+			for (String way : ways) zapStep( c.getSimpleName(), way, () -> make( c ) );
+		}
+		for (Class<?> c : ABILITIES) {
+			for (String way : new String[]{ "ability rat", "ability floor" }) zapStep( c.getSimpleName(), way, () -> Reflection.newInstance( c ) );
+		}
+	}
+
+	interface Maker { Object make() throws Throwable; }
+	static int zapCount = 0;
+
+	static void zapStep( String who, String way, Maker mk ) {
+		if (++zapCount % 30 == 0) freshLevel();
+		Random.pushGenerator( (who + way).hashCode() );
+		try {
+			step( who, way, () -> {
+				Hero h = freshHero();
+				if (Dungeon.level.heroFOV == null || Dungeon.level.heroFOV.length != Dungeon.level.length())
+					Dungeon.level.heroFOV = new boolean[Dungeon.level.length()];
+				java.util.Arrays.fill( Dungeon.level.heroFOV, true );
+				Dungeon.level.blobs.clear();
+				Object o = mk.make();
+				if (o == null) return;
+				Rat rt = null;
+				int cell;
+				if (way.endsWith( "rat" ) || way.equals( "staff hit" )) {
+					rt = place( new Rat() );
+					if (rt == null) return;
+					rt.HP = rt.HT = 1000;
+					cell = rt.pos;
+				} else {
+					cell = freeCell( h.pos );
+					if (cell < 0) return;
+				}
+				if (o instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand) {
+					com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand w = (com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand) o;
+					w.upgrade( 3 );
+					if (!w.collect( h.belongings.backpack )) return;
+					if (way.equals( "staff hit" )) {
+						com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff st = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff( w );
+						w.onHit( st, h, rt, 10 );
+					} else {
+						com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica bolt = new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica( h.pos, cell, w.collisionProperties( cell ) );
+						//cone wands work out their cells in fx, so it runs first, the drawing it then does fails headless
+						try { w.fx( bolt, () -> {} ); } catch (Throwable ignored) { }
+						w.onZap( bolt );
+					}
+				} else if (o instanceof com.shatteredpixel.shatteredpixeldungeon.items.spells.TargetedSpell) {
+					Item s = (Item) o;
+					if (!s.collect( h.belongings.backpack )) return;
+					call( s, "affectTarget", new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica.class, Hero.class },
+							new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica( h.pos, cell, com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica.PROJECTILE ), h );
+				} else {
+					com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility ab = (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility) o;
+					com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor ca = new com.shatteredpixel.shatteredpixeldungeon.items.armor.WarriorArmor();
+					ca.charge = 100;
+					h.belongings.armor = ca;
+					h.armorAbility = ab;
+					call( ab, "activate", new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor.class, Hero.class, Integer.class }, ca, h, cell );
+				}
+				for (int k = 0; k < 3; k++) {
+					current = who + " " + way + " turn " + k;
+					since = System.currentTimeMillis();
+					for (com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob bl : new ArrayList<>( Dungeon.level.blobs.values() )) {
+						try { ACT.invoke( bl ); } catch (InvocationTargetException e) { throw e.getCause(); }
+					}
+					for (Mob m : new ArrayList<>( Dungeon.level.mobs )) {
+						if (m.isAlive() && Actor.all().contains( m )) {
+							try { ACT.invoke( m ); } catch (InvocationTargetException e) { throw e.getCause(); }
+						}
+					}
+				}
+				Bundle bb = new Bundle();
+				bb.put( "level", Dungeon.level );
+				bb.put( "hero", h );
+				trip( bb ).get( "hero" );
+			} );
+		} finally {
+			Random.popGenerator();
 		}
 	}
 

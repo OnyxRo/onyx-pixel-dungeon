@@ -75,7 +75,8 @@ public class WandOfSturdyBolt extends DamageWand {
 			ch.sprite.burst(0x8D32A9, 3);
 
 		} else {
-			Dungeon.level.occupyCell( null );
+			//was occupyCell( null ), which crashed every zap that hit empty floor (2026-11-24)
+			Dungeon.level.pressCell( bolt.collisionPos );
 		}
 	}
 
