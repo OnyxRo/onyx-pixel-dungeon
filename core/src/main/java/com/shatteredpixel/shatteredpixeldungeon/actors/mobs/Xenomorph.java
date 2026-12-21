@@ -44,7 +44,7 @@ public class Xenomorph extends Mob {
 
     @Override
     public int damageRoll() {
-        return Random.NormalIntRange(1, 4);
+        return curveDamage( 0.6f );
     }
 
     @Override

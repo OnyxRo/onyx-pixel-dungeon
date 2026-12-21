@@ -107,7 +107,7 @@ public class DemonRabbit extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(5, 10);
+		return Random.NormalIntRange(14, 29);
 	}
 
 	@Override

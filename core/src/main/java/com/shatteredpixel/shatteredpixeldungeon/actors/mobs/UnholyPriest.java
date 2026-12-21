@@ -68,7 +68,7 @@ public class UnholyPriest extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange( 1, 4 );
+		return Random.NormalIntRange( 2, 8 );
 	}
 
 	@Override
@@ -126,7 +126,7 @@ public class UnholyPriest extends Mob {
 				}
 			}
 
-			int dmg = Random.NormalIntRange( 1, 4 );
+			int dmg = Random.NormalIntRange( 2, 8 );
 			dmg = Math.round( dmg * AscensionChallenge.statModifier(this) );
 			enemy.damage( dmg, new CursedBolt() );
 

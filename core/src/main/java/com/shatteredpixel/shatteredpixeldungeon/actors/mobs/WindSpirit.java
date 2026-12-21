@@ -65,7 +65,7 @@ public class WindSpirit extends Mob{
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange( 0, Dungeon.scalingDepth()/2 );
+		return curveDamage( 0.6f );
 	}
 
 	@Override
@@ -100,7 +100,7 @@ public class WindSpirit extends Mob{
 		Char enemy = this.enemy;
 		if (hit( this, enemy, true )) {
 
-			int dmg = Random.NormalIntRange( 0, Dungeon.scalingDepth()/2 );
+			int dmg = curveDamage( 0.6f );
 			enemy.damage( dmg, new LightBeam() );
 			// generic knockback code
 			Ballistica trajectory = new Ballistica(pos, enemy.pos, Ballistica.STOP_TARGET);

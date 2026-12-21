@@ -980,6 +980,12 @@ public abstract class Mob extends Char {
 		if (type == 3) return Dungeon.depth * 2;
 		return 1;
 	}
+	//Balance 2026-12-21. A hit of about `times` Shattered's usual monster hit on this floor (2.3 at floor 1, 7 at floor 10,
+	//23 at floor 20, 45 at floor 26), so a ported monster that spawns on many floors keeps the same share of danger on each.
+	public static int curveDamage( float times ){
+		float mean = times * 2.33f * (float)Math.pow( 1.12, Dungeon.scalingDepth() );
+		return Math.max( 1, Random.NormalIntRange( Math.round( mean * 0.5f ), Math.round( mean * 1.5f ) ) );
+	}
 	//SPS compat. A second loot roll some SPS monsters override, unused unless a port calls it.
 	public com.shatteredpixel.shatteredpixeldungeon.items.Item SupercreateLoot() { return null; }
 

@@ -57,7 +57,7 @@ public class FlyingCat extends Mob implements Callback {
 
     @Override
     public int damageRoll() {
-        return Random.NormalIntRange( 2, 3 );
+        return Random.NormalIntRange( 2, 4 );
     }
 
     @Override
@@ -101,7 +101,7 @@ public class FlyingCat extends Mob implements Callback {
 
             }
 
-            int dmg = Random.Int( 1, 1 );
+            int dmg = damageRoll();
             enemy.damage( dmg, this );
 
             if (!enemy.isAlive() && enemy == Dungeon.hero) {

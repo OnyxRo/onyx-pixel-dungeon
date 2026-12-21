@@ -35,6 +35,12 @@ public class ClearElemental extends Mob {
         return false;
     }
 
+    //Balance 2026-12-21, the mod gave it no damage roll so every hit was 1
+    @Override
+    public int damageRoll() {
+        return Random.NormalIntRange( 1, 3 );
+    }
+
     @Override
     public void damage( int dmg, Object src ) {
 		DamageType type = DamageType.PHYSICAL;

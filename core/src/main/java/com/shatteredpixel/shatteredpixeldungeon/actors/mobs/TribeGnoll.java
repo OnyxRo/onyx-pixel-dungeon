@@ -51,7 +51,7 @@ public class TribeGnoll extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange( 2, 6 );
+		return Random.NormalIntRange( 9, 28 );
 	}
 	
 	@Override

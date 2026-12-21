@@ -56,7 +56,7 @@ public class Sacrifice extends Mob {
 	}
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange( 10, 15 );
+		return Random.NormalIntRange( 16, 24 );
 	}
 
 	@Override

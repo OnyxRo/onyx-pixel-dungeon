@@ -99,7 +99,7 @@ public class FreeBee extends Mob {
 
     @Override
     public int damageRoll() {
-        return Random.NormalIntRange( 1, HT / 3);
+        return curveDamage( 0.6f );
     }
 
     @Override
