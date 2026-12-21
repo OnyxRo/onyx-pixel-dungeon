@@ -125,6 +125,54 @@ public class AgentCWholeFight {
 
 	static String dbgEnemy(Actor a) { try { Object e = GameFightReport.ENEMY.get(a); return e == null ? "null" : e.getClass().getSimpleName(); } catch (Throwable t) { return "?"; } }
 
+	static void placeHero(Level level, Hero hero, Mob boss) {
+		hero.pos = -1;
+		int place = Integer.getInteger("boss.place", 1);
+		PathFinder.buildDistanceMap(boss.pos, level.passable);
+		for (int want = place; want >= 1 && hero.pos < 0; want--)
+			for (int i = 0; i < level.length(); i++)
+				if (PathFinder.distance[i] == want && level.passable[i] && !level.solid[i] && !level.pit[i] && level.traps.get(i) == null && Actor.findChar(i) == null) { hero.pos = i; break; }
+		if (hero.pos < 0) for (int i : PathFinder.NEIGHBOURS8) { int c = boss.pos + i; if (c >= 0 && c < level.length() && level.passable[c] && !level.solid[c]) { hero.pos = c; break; } }
+	}
+
+	//a boss that leaves the floor alive (every Tengu at half health) comes back once the level's progress() runs,
+	//which in the game happens when the hero walks the maze or reaches the arena. The test calls it and puts the
+	//hero back beside him, so the second half is measured too (2026-12-21). -Dagentc.follow=false turns it off.
+	static String follow(Level level, Hero hero, Mob main, float t) {
+		java.lang.reflect.Method p = null;
+		for (Class<?> c = level.getClass(); c != null && p == null; c = c.getSuperclass())
+			try { p = c.getDeclaredMethod("progress"); } catch (NoSuchMethodException ignored) {}
+		if (p == null) return "noprogress";
+		p.setAccessible(true);
+		String err = "";
+		if (com.shatteredpixel.shatteredpixeldungeon.ui.TargetHealthIndicator.instance == null) {
+			try { new com.shatteredpixel.shatteredpixeldungeon.ui.TargetHealthIndicator(); }
+			catch (Throwable e) {
+				try {
+					Field u = sun.misc.Unsafe.class.getDeclaredField("theUnsafe"); u.setAccessible(true);
+					com.shatteredpixel.shatteredpixeldungeon.ui.TargetHealthIndicator.instance = (com.shatteredpixel.shatteredpixeldungeon.ui.TargetHealthIndicator)
+							((sun.misc.Unsafe) u.get(null)).allocateInstance(com.shatteredpixel.shatteredpixeldungeon.ui.TargetHealthIndicator.class);
+				} catch (Throwable ignored) {}
+			}
+		}
+		for (int k = 0; k < 3 && !level.mobs.contains(main); k++) {
+			//maze floors move the hero from the maze exit, so he starts there
+			hero.pos = 5 + 2 * level.width();
+			try { p.invoke(level); } catch (Throwable e) { err = String.valueOf(e.getCause() == null ? e : e.getCause()); }
+		}
+		if (!level.mobs.contains(main)) return "notback " + err;
+		if (main.sprite == null) { main.sprite = GameFightReport.sprite(main); main.sprite.ch = main; new com.watabou.noosa.Group().add(main.sprite); }
+		for (Mob m : level.mobs) if (m.sprite == null) { m.sprite = GameFightReport.sprite(m); m.sprite.ch = m; new com.watabou.noosa.Group().add(m.sprite); }
+		if (!Actor.all().contains(main)) Actor.add(main);
+		hero.fieldOfView = new boolean[level.length()];
+		Arrays.fill(hero.fieldOfView, true);
+		placeHero(level, hero, main);
+		try { GameFightReport.TIME.setFloat(main, t); GameFightReport.ENEMY.set(main, hero); } catch (Throwable ignored) {}
+		main.aggro(hero);
+		main.state = main.HUNTING;
+		return "back" + (err.isEmpty() ? "" : " " + err);
+	}
+
 	static String fight(Level level, Mob boss, int maxTurns, int depth) throws Throwable {
 		Actor.clear();
 		Dungeon.level = level;
@@ -147,12 +195,7 @@ public class AgentCWholeFight {
 		hero.fieldOfView = new boolean[level.length()];
 		Arrays.fill(hero.fieldOfView, true);
 		hero.pos = -1;
-		int place = Integer.getInteger("boss.place", 1);
-		PathFinder.buildDistanceMap(boss.pos, level.passable);
-		for (int want = place; want >= 1 && hero.pos < 0; want--)
-			for (int i = 0; i < level.length(); i++)
-				if (PathFinder.distance[i] == want && level.passable[i] && !level.solid[i] && !level.pit[i] && level.traps.get(i) == null && Actor.findChar(i) == null) { hero.pos = i; break; }
-		if (hero.pos < 0) for (int i : PathFinder.NEIGHBOURS8) { int c = boss.pos + i; if (c >= 0 && c < level.length() && level.passable[c] && !level.solid[c]) { hero.pos = c; break; } }
+		placeHero(level, hero, boss);
 		if (hero.pos < 0) return "NOPLACE";
 		Actor.init();
 		for (Mob m : level.mobs) {
@@ -175,10 +218,34 @@ public class AgentCWholeFight {
 		boolean won = false, gone = false;
 		float goneSince = -1;
 		Mob main = boss;
+		int follows = 0, total1 = 0;
+		boolean ritualDone = false;
+		float half2 = -1;
+		String followNote = "";
 		String debug = System.getProperty("fight.debug");
 		while (steps++ < maxTurns * 400) {
 			//the fight is over when no boss is left standing
 			//a boss that leaves the floor alive (Tengu between phases) is waited for, up to 30 turns
+			if (!level.mobs.contains(main) && main.HP > 0 && follows < 2 && !"false".equals(System.getProperty("agentc.follow"))) {
+				follows++;
+				String r = follow(level, hero, main, t);
+				followNote += (followNote.isEmpty() ? "" : ",") + r.replace("\t", " ").replace("\n", " ");
+				if (r.startsWith("back") && half2 < 0) { half2 = t; total1 = total; }
+			}
+			//Abyssalnite's New Tengu cannot be hurt in his arena until the hero lays the four mystery hearts around the
+			//ritual cell. -Dboss.ritual=N does that N turns into the second half
+			if (half2 >= 0 && !ritualDone && Integer.getInteger("boss.ritual", -1) >= 0 && t - half2 >= Integer.getInteger("boss.ritual", -1)) {
+				ritualDone = true;
+				try {
+					Class<?> mh = Class.forName("com.shatteredpixel.shatteredpixeldungeon.items.quest.MysteryHeart");
+					int rp = mh.getField("ritualPos").getInt(null);
+					for (int c : new int[]{rp - level.width(), rp + 1, rp + level.width(), rp - 1})
+						level.drop((com.shatteredpixel.shatteredpixeldungeon.items.Item) mh.getConstructor().newInstance(), c);
+					java.lang.reflect.Method ch = mh.getDeclaredMethod("checkHearts"); ch.setAccessible(true); ch.invoke(null);
+					followNote += ",ritual@" + Math.round(t);
+				} catch (Throwable e) { followNote += ",ritualfail " + (e.getCause() == null ? e : e.getCause()); }
+			}
+			if (main.HP <= 0 && !main.isAlive()) { won = true; break; }
 			if (!main.isAlive() || !level.mobs.contains(main)) {
 				Mob other = null;
 				for (Mob m : level.mobs) if (m.isAlive() && isBoss(m) && m.alignment == Char.Alignment.ENEMY) { other = m; break; }
@@ -197,7 +264,8 @@ public class AgentCWholeFight {
 				GameFightReport.TIME.setFloat(hero, t + 1);
 				final float now = t;
 				IGNORE.entrySet().removeIf(e -> e.getValue() < now);
-				Mob target = adjacentHelper(level, hero, main);
+				//-Dboss.focus=true hits the boss whenever he can be hurt, the way a player ignores endless spawns
+				Mob target = Boolean.getBoolean("boss.focus") && !main.isInvulnerable(Hero.class) && level.mobs.contains(main) ? main : adjacentHelper(level, hero, main);
 				if (target == null && !main.isInvulnerable(Hero.class)) target = main;
 				if (target == null) target = nearestHelper(level, hero, main);
 				if (target != null && dmg > 0) {
@@ -228,6 +296,8 @@ public class AgentCWholeFight {
 			catch (java.lang.reflect.InvocationTargetException e) {
 				//screen-only code (banners, camera) breaks headless, the fight goes on after it
 				if (errs++ == 0) firstErr = next.getClass().getSimpleName() + ":" + e.getCause();
+				//a boss at 0 health whose death runs into screen code (Tengu's banner and arena tiles) is beaten
+				if (main.HP <= 0) { won = true; break; }
 				if (errs > 200) throw e.getCause();
 			}
 			if (GameFightReport.TIME.getFloat(next) <= t && Actor.all().contains(next)) GameFightReport.TIME.setFloat(next, t + 1);
@@ -239,6 +309,8 @@ public class AgentCWholeFight {
 		StringBuilder sb = new StringBuilder();
 		src.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(4).forEach(e -> sb.append(e.getKey()).append('=').append(e.getValue()).append(' '));
 		IGNORE.clear();
-		return (won ? "true" : gone ? "gone" : "false") + "\t" + turns + "\t" + total + "\t" + max + "\t" + String.format("%.2f", total / (double) turns) + "\t" + heroDealt + "\t" + sb.toString().trim() + "\t" + errs + "\t" + firstErr.replace("\t", " ").replace("\n", " ");
+		return (won ? "true" : gone ? "gone" : "false") + "\t" + turns + "\t" + total + "\t" + max + "\t" + String.format("%.2f", total / (double) turns) + "\t" + heroDealt + "\t" + sb.toString().trim() + "\t" + errs + "\t" + firstErr.replace("\t", " ").replace("\n", " ")
+				+ (half2 < 0 ? "\t-\t-\t-\t-" : String.format("\t%.0f\t%d\t%.0f\t%.2f", half2, total - total1, t - half2, (total - total1) / Math.max(1.0, t - half2)))
+				+ "\t" + (followNote.isEmpty() ? "-" : followNote);
 	}
 }

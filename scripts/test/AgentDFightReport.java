@@ -42,6 +42,7 @@ public class AgentDFightReport {
 	static Field TIME, NOW, ENEMY, ATK, SEEN;
 	static Method ACT;
 	static int DEATHS;
+	static boolean HOOK;
 	static com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene STUB;
 
 	static class Immortal extends Hero {
@@ -70,7 +71,10 @@ public class AgentDFightReport {
 
 		if (args[0].equals("sub")) subs(args);
 		else if (args[0].equals("abil")) abils(args);
+		else if (args[0].equals("abil2")) { HOOK = true; abils(args); }
 		else if (args[0].equals("claims")) claims(args);
+		else if (args[0].equals("skill")) AgentESkillReport.skills(args);
+		else if (args[0].equals("talents")) AgentESkillReport.talents(args);
 		System.out.println("done");
 		System.exit(0);
 	}
@@ -489,8 +493,18 @@ public class AgentDFightReport {
 					int hp0 = h.HP, sh0 = h.shielding();
 					int chars0 = Actor.chars().size();
 					String note = "";
+					java.util.Arrays.fill(LEVEL.heroFOV, true);
+					if (HOOK) AgentCAnim.prep(h.sprite);
+					if (HOOK) AgentESkillReport.hooks(true);
 					try { ab.activateFor(ca, h, tgt); } catch (Throwable t) { note = "activate " + t.getClass().getSimpleName() + ":" + t.getMessage(); }
 					pump(80);
+					if (HOOK) {
+						//a second click or a menu target: answer with the target cell (two cells east for abilities with no target)
+						if (!AgentESkillReport.PENDING.isEmpty()) note += "second click ";
+						AgentESkillReport.answer(tgt == h.pos ? HPOS + 2 : tgt);
+						AgentESkillReport.settle(h);
+						AgentESkillReport.hooks(false);
+					}
 					float used = 100 - ca.charge;
 					//10 turns for its effects, the hero waits and the monsters stand still
 					int steps = 0;

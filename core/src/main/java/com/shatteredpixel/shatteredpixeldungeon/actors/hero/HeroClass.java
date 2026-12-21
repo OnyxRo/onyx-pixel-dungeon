@@ -377,9 +377,11 @@ public enum HeroClass {
 			case RBA_ARIS: case RBA_NONOMI: case RBA_MIYAKO: case RBA_HOSHINO: case RBA_SHIROKO: case RBA_NOA:
 			case RBA_MIYU: case RBA_YUZU: case RBA_IZUNA: case RBA_MIKA: case RBA_MARI:
 				RBAHeroes.init( this, hero );
+				break;
 			//deranged
 			case RAT_KING:
 				DerangedKing.init( hero );
+				break;
 			//xun
 			case EXPLORER: case WRAITH: case ENGINEER:
 				XunHeroes.init( this, hero );
@@ -726,6 +728,8 @@ public enum HeroClass {
 	private static void initSlimeGirl( Hero hero ) {
 		//Transformation PD. Slime armor she cannot take off, a spear and two slime balls to throw
 		hero.STR = 9;
+		//her 25 starting health, which only arrived at the first level up before 2026-12-21
+		hero.updateHT(true);
 		com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.SlimeBall ball = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.SlimeBall();
 		ball.quantity(2).identify().collect();
 		Dungeon.quickslot.setSlot(0, ball);

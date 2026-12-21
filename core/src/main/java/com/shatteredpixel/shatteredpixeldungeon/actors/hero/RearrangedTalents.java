@@ -573,7 +573,8 @@ public class RearrangedTalents {
 			}
 		}
 
-		if (hero.subClass.is(HeroSubClass.SLASHER)) {
+		//the aura's own hits do not charge it, otherwise with Mind Focusing it refills itself and fires its full 150 every turn
+		if (hero.subClass.is(HeroSubClass.SLASHER) && !(hero.belongings.attackingWeapon() instanceof SwordAura.Aura)) {
 			Buff.affect(hero, SwordAura.class).hit(damage);
 		}
 

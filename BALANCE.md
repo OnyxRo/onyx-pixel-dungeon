@@ -642,10 +642,127 @@ Ranged weapons, guns, wands, spells, summons and every active skill of a subclas
 
 Nothing here is changed until Onyx says so.
 
+## Hero health per level, 2026-12-21
+
+A headless check started each hero, levelled him to 12 and 20 through the game's own level up, then saved and reloaded him.
+
+| Hero | Level 1 | Level 12 | After a reload | Level 20 |
+|---|---|---|---|---|
+| Warrior (Shattered's rule) | 20 | 75 | 75 | 115 |
+| Conjurer | 13 | 46 | 46 | 70 |
+| Slime Girl | 20, now 25 | 91 | 91 | 139 |
+| DM-400 | 15 | 70 | 70 | 110 |
+
+- Both classes keep their own health per level through level ups and reloads. The "usual 75 at level 12" in the subclass fights was a misreading, the raw file (`build/agentD-sub12.tsv`) has 46 for the Conjurer and 91 for the Slime Girl.
+- Bug fixed. The Slime Girl started a run with 20 health instead of her 25, because her start never worked out her health (the DM-400's does). She only got her own numbers at the first level up. `initSlimeGirl` in `HeroClass.java` now does it at the start.
+
+## Tengu's second half, Code.E and Yog-Dzewa, 2026-12-21
+
+Every Tengu leaves for his arena at half health. The whole fight check (`scripts/test/AgentCWholeFight.java`) now runs the floor's own `progress()` step when he leaves, which in the game happens once the hero walks the maze or reaches the arena, puts the hero back beside him and keeps fighting. The second half columns at the end of each FIGHT line give when it started, the damage, the turns and the damage a turn. Each Tengu fight ran 4 seeds with `-Dboss.focus=true`, so the hero hits Tengu whenever he can be hurt instead of the nearest helper. Raw numbers are in `build/agentC-whole-tengu-both-halves.tsv`, `build/agentC-whole-newtengu-ritual*.tsv`, `build/agentC-whole-d25-rerun.tsv` and `build/agentC-alone-d25-codee.tsv`.
+
+| Boss | Mod | Whole fight, turns | Whole fight damage | Second half, a turn | Times Shattered's second half | Biggest hit |
+|---|---|---|---|---|---|---|
+| Tengu (yardstick) | Shattered | 20 to 21 | 118 to 164, 6.7 a turn | 7.5 (6.6 to 8.6) | 1.0 | 22 to 29 |
+| Tengu on Cursed's prison | Cursed | 20 to 21 | 93 to 99, 4.7 a turn | 2.5 | 0.35 | 18 to 28 |
+| Old Tengu | Combusted | 12 to 13 | 23 to 44, 2.4 a turn | 2.9 | 0.4 | 13 to 17 |
+| Old Tengu | Abyssalnite | 12 to 13 | 7 to 51, 2.3 a turn | 2.7 | 0.35 | 7 to 19 |
+| Cursed Tengu | Cursed | 25 to 26 | 49 to 74, 2.5 a turn | 2.75 | 0.35 | 26 to 27 |
+| New Tengu, hearts laid after 20 turns | Abyssalnite | 29 to 30 | 215 to 405, 10.7 a turn | 13.3 (8.5 to 17.1) | 1.8 | 21 to 34 |
+| New Tengu, hearts laid after 40 turns | Abyssalnite | 49 to 51 | 337 to 611, 9.9 a turn | 11.1 (7.1 to 13.7) | 1.5 | 22 to 38 |
+
+| Boss | Alone, a turn | Whole fight, a turn | Beaten | Biggest hit | Health |
+|---|---|---|---|---|---|
+| Yog-Dzewa (Shattered, rerun with the animation fix) | 8.4 | 19.1 (17.3 to 21.6), was 20.0 | no, 300 turns | 35 to 44 | 1000 |
+| Code.E (Abyssalnite) | 3.9 | 0 to 2.8 | in 24 turns | 41 alone, 68 in a fight | 500 |
+
+### Findings
+
+1. Old Tengu and Cursed Tengu stay soft in their second half too, about a third of Shattered's Tengu. Their whole fights cost 0.2 (Old) and 0.45 (Cursed) of Shattered's. Part of it is the double cost per throw from the animated attacks section (finding 2 there).
+2. New Tengu cannot be hurt in his arena until the hero lays four mystery hearts around the ritual cell (`items/quest/MysteryHeart.java`). Until then the arena spawns a floor monster every three steps anyone takes, up to 16 at once (`NewPrisonBossLevel.occupyCell`, the same in Abyssalnite's own code). Once the hearts are down he is paralysed, doomed and poisoned and falls in about two turns. The test lays the hearts after 20 or 40 turns (`-Dboss.ritual=N`). His second half then costs 1.5 to 1.8 times Shattered's Tengu a turn and the whole fight 2.3 to 3.6 times, almost all from the spawned guards, DM-100s and skeletons. Without the hearts the fight never ends (14 to 21 a turn for 290 turns). He is boss crawl and sandbox only, so this is left for Onyx.
+3. Yog-Dzewa's whole fight was not a test artifact the way DM-300's was. With the animation fix it is 19.1 a turn against 20.0 before, still not beaten in 300 turns. The Transformation and Abyssalnite copies of the Halls fight measure the same (16.3 to 21.9).
+4. Code.E is far below Yog-Dzewa. Alone he does 3.9 a turn (0.45 times Yog-Dzewa's 8.4). In a whole fight he teleports at least 8 cells away for every 100 health he loses, so the stand in hero, who can hit from anywhere, beat him in 24 turns while taking almost nothing. A player has to walk to him each time while his cursed zaps land, so the game fight is longer than this, but he has no fists or larvae and heals only 2 a turn. He is boss crawl and sandbox only, so this is a finding for Onyx, not a change.
+5. Old Tengu's and Cursed Tengu's `isAlive` is "still on the floor", so the earlier check counted their half health exit as a win. Those first half figures (6 and 13 turns) were the whole of what was measured, which matches the "first half only" note in the animated attacks table.
+
+The hero stands still in every check, so attacks a player would step away from always land.
+
+## Hero skills and talents the melee test could not use, 2026-12-21
+
+`scripts/test/AgentESkillReport.java` (run as `AgentDFightReport skill`) uses the same two setups as the subclass fights. Each hero turn it first tries one skill. That is an item action from the starting kit (wand zap, bow shot, throw, gun, weapon ability), a Gladiator finisher, a Monk ability or a Cleric spell. If the skill spends no time, the hero swings in melee instead. Targeting prompts are answered with the monster's cell, and animations and missiles are run to the end so their hits land. Variants marked "+act" also press the action button first, which is how Sniper shots and the Sword Aura work. The rest of the kit's weapons and wands are at +3 like the main weapon. Ranged skills fight from three cells away, melee skills from beside the monster. The monster has 100000 health and stands still, and each variant runs 100 turns. Thrown weapons that land on the floor go back in the pack for free, and the Monk starts with one full energy bar because the monster never dies. The same 100 turns vary by about 1 a turn from run to run. Raw numbers are in `build/agentE-skill12.tsv` and `build/agentE-skill19.tsv`.
+
+Shattered's yardsticks (best skill damage a turn, the subclass's plain melee in brackets)
+
+| Hero | Floor 12 | Floor 19 |
+|---|---|---|
+| Warrior, Gladiator finisher Fury | 8.6 (5.6) | 10.5 (8.3) |
+| Mage, Battlemage staff zap | 6.8 (4.4) | 11.6 (6.8) |
+| Rogue, best of thrown knives and cloak | 6.1 (5.0) | 7.8 (7.5) |
+| Huntress, Sniper with the spirit bow | 7.4 (5.5) | 11.2 (10.1) |
+| Duelist, Rapier lunge or Monk Flurry | 6.2 (4.8) | 9.1 (7.0) |
+| Cleric, Paladin with Holy Weapon | 10.5 (5.6) | 11.3 (8.0) |
+
+So Shattered's best skill damage is 6.1 to 10.5 a turn on floor 12 and 7.8 to 11.6 on floor 19. As before, an outlier is above 1.5 times the top figure (15.8 and 17.4) or below 0.6 times the lowest (3.7 and 4.7).
+
+Ported heroes outside that range (best variant)
+
+| Hero and subclass | Floor 12 | Floor 19 | What does it |
+|---|---|---|---|
+| Samurai, Slasher | 7.7 (melee 10.1) | 141 before the fix, 19.0 after (melee 18.3) | Sword Aura from the action button, see fixes |
+| Rat King, King | 8.2 | 161 (melee 71.4) | Re-ARranged's machete slash from his all classes kit |
+| Re Blue Archive Mika, all subclasses | 14.2 (melee 13.1 to 14.7) | 43.5 (melee 29 to 36) | her SMG in melee plus the Scrunchie |
+| Heretic, Blood Knight | 10.8 | 33.7 (melee 6.8) | Bone Blade's curse action |
+| Friar, Pious | 13.7 (melee 3.9) | 28.8 (melee 6.6) | Ritual Dagger attack, only Pious gets it |
+| Adventurer, Researcher | 10.5 | 23.1 (melee 14.5) | Machete slash |
+| Echo Adventurer, Allrounder | 9.6 | 20.2 (melee 7.6) | throwing stone with the action button |
+| Blue Archive Aris | 6.9 | 17.0 | Super Nova shot |
+| Blue Archive Hoshino | 9.1 | 16.6 | shotgun |
+| Archer, Juggler | 7.3 | 16.1 | pocket knife slash |
+| Re Blue Archive Aris, Battery Charge | 6.2 | 7002, an artifact of instant kills | 43 Super Nova shots in 100 turns, 7 of them killed the 100000 health monster outright |
+| Gunner, Outlaw | 8.9 | 1009, an artifact of one instant kill | Headshot |
+| Hacker, any | 2.0 to 4.0 | thousands, an artifact of conversions | the monster turned ally 13 to 25 times in 100 turns |
+
+Low even with their own skill (floor 12 and floor 19). Apprentice's Spell Hand 1.1 and 3.5, below its own melee. Flandre's staff 1.7 and 5.9. Princess's Rune String 1.8 and 4.4. Artificer's gun 2.6 and 4.0. Conjurer's summon 6.4 and 4.5, one ally. Medic's Gamma Ray gun 4.0 and 9.0. Re Blue Archive Yuzu, Nonomi, Shiroko and Noa have guns that do less than their melee on floor 12 (1.7 to 3.8). The Scorched Alchemist's pistol showed 0 in 84 shots. That is most likely a test limit, because the bullet's smoke effect needs the screen before the shot lands. The Added DM, Engineer, Elf, Necromancer, Troll, Necro Hero and Freeman showed no usable damage skill in their kit.
+
+### Findings
+
+- Samurai Slasher. Every hit the Sword Aura lands also charged the aura (`RearrangedTalents.java:576`). With Mind Focusing it stores twice the damage, and Energy Saving and Energy Collect cut the cost, so the aura refilled itself and fired its full 150 every turn. That gave 141 a turn on floor 19, 12 times Shattered's best. Re-ARranged's own source does the same, so it was ported faithfully. Fixed, see below. Without talents it stays below melee.
+- Re Blue Archive Aris. Talent RBA_ARIS_T2_4 gives each Super Nova beam a 5% per point chance to deal at least the target's whole health (`RBASuperNova.java:233`). There is no boss or miniboss check, the same problem as Hoshino's Chase. Battery Charge's action button made 43 shots in 100 turns, and 7 killed the test monster outright. Not changed.
+- Gunner Outlaw. Headshot kills a non boss outright on 1% of bullets per point (`RearrangedHero.java:397`). It skips bosses, and on a normal monster it only means an early kill now and then.
+- Hacker. On floor 19 with talents, hits and hacks turn the monster into an ally every 4 to 8 turns. On floor 12 without talents it never did. This matches the earlier note that the target is enthralled.
+- Re Blue Archive Mika. With her own kit (see fixes) she deals 13 to 15 a turn in melee on floor 12 (Shattered's best melee 6.7) and 29 to 36 on floor 19 (Shattered 11.0). She is now the strongest melee class in the game after the Rat King.
+- Friar Pious, Heretic Blood Knight, Researcher and the Rat King's machete are 1.3 to 14 times Shattered's best on floor 19. They are recorded for Onyx, not changed.
+- Gladiator finishers measured for the first time. Using Fury whenever it is ready gives 8.6 on floor 12 and 10.5 on floor 19, against 5.6 and 8.3 melee. Spamming Clobber does almost nothing (0.2), because it knocks the monster away.
+- Spells. Holy Weapon is the Cleric's best on both floors. Smite does about 18 per cast, but its charge cost limits it to a few casts per 100 turns.
+
+### Armor abilities, second try
+
+The ability test now answers second clicks and runs hero animations to the end (`build/agentE-abil.tsv`). Only one more pair did anything, Medic's Gamma Ray, so the old 93 empty pairs were not mainly a test limit. 44 of them aim at an empty cell and do nothing by design. The other 49 need something the setup lacks. Wild Magic needs wands. Phase Shift and Materialize need a visible ally. Sapper, Wire Hook and Great Throwing Weapon need an adjacent target or tile. Trap Duplicate needs a trap, and Hoshino's shield skills need the shield deployed. Warp Beacon, Feint, Blink, Trinity and Power of Many move the hero or open a menu. With the students' own kits (fix below) Shiroko's Penetration Shot now hits (28 for 35 charge) and her Weakening Grenade does 136 for 35 charge (3.9 a charge, about twice Shockwave). Miyu's HP Bullet and Anti-Material Rifle take charge but did no damage within 10 turns.
+
+### The nine talents (`build/agentE-talents.tsv`)
+
+| Talent | Measured |
+|---|---|
+| Invincible Meal | 2, 3, 4 invulnerable turns per meal at +1, +2, +3, for exactly 100 meals, then nothing |
+| Hero Name | from 10% health, a level up healed 20, 35, 50 of 80 at +1 to +3 (no talent 5) |
+| Kill Spree | killing a floor 19 Ghoul (45 health) healed 2, 4, 5 at 0, +1, +2. About 2 to 3 health per normal kill, like Shattered's meal talents, so weaker than the code read suggested |
+| Sea of People | speed 1.30, 1.90, 2.50 with 1, 3, 5 enemies in view at +1, and 1.45, 2.35, 3.25 at +2. No cap, confirmed |
+| Bloodthirsty Berserk | while raging, +3 healed 152 over 20 swings that dealt 289, half the damage as the code says. It needs rage started from the action button, so the plain fight showed nothing (heal 0.09 a turn either way) |
+| Abacus | +3 gave 1.37 shield a turn on floor 12 and 1.36 on floor 19. Deaths in 400 turns fell from 31 to 25 on floor 12 and from 51 to 45 on floor 19 |
+| Troll Skin | the Troll took 4.6 a turn against the Warrior's 5.9 on floor 12 and 9.6 against 14.8 on floor 19, getting 0.3 to 0.4 shield a turn. Most of the cut comes from his armor bonus, and the shield does not pile up in practice |
+| Pact of Knot | at +3, with two summons out, the first killing blow left the hero at 1 health and one summon died in his place. A second right after was not stopped, and 101 turns later it worked again. Confirmed |
+| Lullaby | of 200 monsters spawned over time, 72, 119, 200 were asleep at +1, +2, +3. Confirmed. The Incubus did 9.1 a swing to a sleeper and 7.3 awake (1.25 times), while a Warrior went from 8.6 to 12.7 (1.48 times) from sure hits alone. Her 130% sleeper bonus did not show, and that is unexplained |
+
+### Fixes
+
+- Re Blue Archive students' kit. `HeroClass.initHero` had no `break` after `RBAHeroes.init` or after `DerangedKing.init` (two lines added). Before, all 11 students got the Rat King's whole kit with a mage's staff as their weapon. After, each gets her own weapon and gun, so their gun abilities now work. Their numbers in this section are from after the fix. The Rat King was not affected, since `XunHeroes.init` does nothing for him.
+- Samurai Slasher's Sword Aura. Hits from the aura no longer charge the aura (`RearrangedTalents.java:576`). Floor 19 with talents went from 141 to 19.0 a turn (melee 18.3), at the top of where the Samurai already sits. Floor 12 without talents is unchanged. The before numbers are in `build/agentE-slasher-before.tsv`.
+- `AttackIndicator.target` and `updateState` now return when there is no indicator. This only matters headless, where every finisher, lunge and Monk ability crashed before its hit landed. No effect in the game.
+
+### Still a code read
+
+Skills that pick from a menu (Holy Tome's cast window, Monk energy across kills, Trinity, Power of Many). Summons over a long fight (only the Conjurer's one ally showed). The Scorched Alchemist's pistol. Miyu's two snipes. Thrown weapons stuck in the monster were not picked back up, so Rogue and Duelist throws ran out after 3 to 5 uses. Every number is against a monster that never moves or dies, so kill effects (Headshot, Super Nova, Hacker) show up as artifacts and are reported as counts.
+
 ## Still to check
 
 Kept up to date after every balance step.
 
-1. Hero skills the melee test cannot use (guns, bows, wands, spells, summons, active subclass skills, about 90 abilities that need a menu or second click) and nine unfought talents.
-2. Whether the Conjurer's and Slime Girl's own health per level survives a level up (both had the usual 75 at level 12).
-3. The second half of every ported Tengu fight, Code.E, and Yog-Dzewa's whole fight rerun with the animation fix (DM-300's whole fight figure turned out to be a test artifact).
+Nothing measurable is left from the 2026-11-24 list. What stays a code read is listed under each section above (menus, long summon fights, the Scorched Alchemist's pistol, Miyu's snipes). Open questions for Onyx are the Aris Super Nova and Hoshino Chase boss kills, New Tengu's endless arena spawns, Code.E being far below Yog-Dzewa, Mika's melee, and the Friar, Heretic, Researcher and Rat King skills above Shattered's range.
