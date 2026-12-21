@@ -52,6 +52,22 @@ Not changed, and why.
 
 `Mob.curveDamage(times)` is the new helper for monsters that spawn across many stages. It rolls about `times` Shattered's usual hit for the current floor (2.3 times 1.12 to the power of the depth), so the share stays the same on every floor.
 
+### Demon spawners and traps
+
+Measured with `BalanceReport` on 100 seeds against plain Shattered on the same seeds (`balance-shpd.tsv`), before and after.
+
+- Demon spawners. Shattered adds its spawner room in `HallsLevel.initRooms`, and since shuffled Halls floors (21 to 24) are always built in other worlds, the game had none. `RegularLevel.initRooms` now adds a `DemonSpawnerRoom` on floors 21 to 24 in any world other than Shattered's Halls, in branch 0 and only while the mods are unlocked. Summoning's Abyss is left out, it already has its abyssal spawner room. Before 0 demon spawners per 100 Halls floors, after 94, plus 6 abyssal spawners on Abyss floors, so one spawner on every floor (Shattered 100 on floors 21 to 24, the 67 in the overview counts floors 25 and 26 too). The worlds and every other floor of a seed stay the same, only the layout of floors 21 to 24 changes.
+- Traps were not changed. Every extra trap comes from something built that way on purpose.
+
+| Stage | Traps per floor, game | Plain Shattered | What makes the difference |
+| --- | --- | --- | --- |
+| Prison | 9.4 | 7.1 | Devoted's Coldhouse boss arena on floor 10 (about 56 traps, inactive until the boss fight, 1.0 a Prison floor) and Reforged's trial rooms (a summoning trial holds about 48 summoning traps, about 0.65 a Prison floor). Without those two, 7.7 |
+| Caves | 13.6 | 8.0 | Prismatic's floor 13 puzzle (CavesPuzzle, about 160 fleecing traps). Without fleecing traps, 7.6 |
+| City | 28.8 | 9.7 | Prismatic's floor 18 puzzle (CityPuzzle, about 580 fleecing traps). Without fleecing traps, 10.2 |
+
+- Prison summoning traps are 149 per 100 floors against 74, chilling 94 against 34. The Coldhouse arena gives 290 of the 470 chilling traps and 127 summoning, the summoning trial room most of the rest. Without the arena and the trial rooms, summoning is 66 per 100 floors (Shattered 73) and chilling 36 (Shattered 35).
+- If Onyx wants the numbers lower anyway, the options are fewer traps in the Coldhouse arena (`ColdhouseBossLevel`, a boss mechanic) or a smaller summoning trial (`SummoningModifierUnlockRoom`). Prismatic's puzzles stay as they are.
+
 ## How monsters are judged
 
 Shattered is the baseline. A smooth curve runs through the average fight hit of Shattered's regular monsters on each floor. It is about 2.5 at floor 1, 4 at floor 5, 7 at floor 10, 13 at floor 15, 23 at floor 20 and 45 at floor 26. Each monster's "Times Shattered" is its average fight hit divided by that curve on the floors it spawns, weighted by how often it is there.

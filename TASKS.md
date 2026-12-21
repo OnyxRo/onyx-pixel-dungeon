@@ -5,6 +5,8 @@ Started fresh on 2026-11-23. The old list is in git history (commit before this 
 The cloud routine does the first unchecked task and checks it off. Ports of Summoning, Shittened, Re-ARranged and the leftovers of Experienced, Reforged, Abyssalnite and Cursed PD live in DANIEL.md and are worked only by Daniel's routine.
 
 - [ ] Onyx looks at the damage overview (`build/damage-overview.html`, findings in BALANCE.md) and says which differences from Shattered to fix
+- [x] Demon spawners on shuffled Halls floors, and why the Prison and Caves have more traps (2026-12-21, see BALANCE.md)
+- [ ] Onyx decides whether the Coldhouse boss arena or Reforged's summoning trial should get fewer traps (BALANCE.md, Demon spawners and traps)
 - [x] Give Reforged's pressure plate trap and corrosive vent their name text (2026-12-21)
 - [x] Check why Hollow's vengefly and wandering husk, Matt's elder gnoll, the Gold Collector and Summoning's Slime never hurt the hero in the game fights (build/monster-list.html). Vengefly, husk and the Abyss slime fixed, elder gnoll and Gold Collector harmless by design (2026-12-21, see BALANCE.md)
 - [x] Cthulhu as a full three phase boss. Pillars, the purple roar that turns every monster into one from anywhere in the game, and the split head that attacks with the game's own files (2026-11-23)

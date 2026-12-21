@@ -195,7 +195,15 @@ public abstract class RegularLevel extends Level {
 		if (com.shatteredpixel.shatteredpixeldungeon.levels.rooms.modifierunlocks.ModifierUnlockRoom.GetDepth() == Dungeon.depth) {
 			initRooms.add(com.shatteredpixel.shatteredpixeldungeon.levels.rooms.modifierunlocks.ModifierUnlockRoom.createRoom());
 		}
-		
+
+		//Shattered puts a demon spawner on every Halls floor through HallsLevel, shuffled Halls floors are built
+		//in other worlds, so they get theirs here (2026-12-21). Summoning's Abyss already has its abyssal spawner.
+		if (Dungeon.branch == 0 && Dungeon.depth > 20 && Dungeon.depth < 25 && !(this instanceof HallsLevel)
+				&& !(this instanceof com.shatteredpixel.shatteredpixeldungeon.levels.worlds.AbyssLevel)
+				&& !com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) {
+			initRooms.add(new com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.DemonSpawnerRoom());
+		}
+
 		return initRooms;
 	}
 	
