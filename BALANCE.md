@@ -1,8 +1,56 @@
 # Balance notes
 
-**Nothing in this file is to be changed in the game until Onyx says so.** These are findings only. Do not weaken, strengthen or move any monster or world listed here unless Onyx asks for that specific change.
+**Nothing in this file is to be changed in the game until Onyx says so.** These are findings only. Do not weaken, strengthen or move any monster or world listed here unless Onyx asks for that specific change. On 2026-12-21 Onyx approved one change, the damage numbers of the too strong and too weak monsters below, with every world and monster kept where it spawns. See "Balance changes, 2026-12-21".
 
 Checked 2026-11-01 from 100 seeded runs. The pages are `build/balance-floors-1-5.html`, `-6-10`, `-11-15`, `-16-20` and `-21-26`, rebuilt with `python -I scripts/balance-pages.py` after `BalanceReport` and `FightReport` (see the `port-mod` skill and PORTING.md).
+
+## Balance changes, 2026-12-21
+
+Onyx approved tuning numbers instead of moving worlds or monsters. Each monster's hit was set so its Times Shattered lands near 1.5 (too strong) or 0.6 (too weak). Shattered's own monsters were not touched. Matt's elder gnoll was left alone, it is harmless by design. Measured with `FightReport` (6 fights of 50 turns on every floor the monster spawns on in the 100 seed `balance-all.tsv`, Black Ghost, Pure Crystal Element and the siphon drone on the floors their tables give). Before is the same run on the old code. Times Shattered is the average hit, so accuracy and attack speed were left as they were.
+
+| Mod | Monster | Floors | Before | After | Change |
+| --- | --- | --- | --- | --- | --- |
+| Deep | Gnoll Thief | 1 to 5 | 3.46 | 1.60 | damage 4 to 18 now 2 to 8 |
+| Deep | Gnoll Knight | 1 to 5 | 3.34 | 1.57 | 4 to 17 now 2 to 8 |
+| Deep | Gnoll Marksman | 1 to 5 | 2.96 | 1.50 | 3 to 15 now 2 to 7 |
+| Magic Ling | Black Ghost | 6 and 9 | 1.98 | 1.45 | 10 to 12 now 7 to 9 |
+| Dragonic | animated statue | 7 and 8 (21 to 24 unchanged) | 2.12 | 1.46 | hits shrink on floors below 15 |
+| Pixel Spacebase | siphon drone | 8 and 9 | 1.88 | 1.46 | hits shrink on floors below 11 |
+| Matt Edition | burglar | 6 and 8 | 1.93 | 1.55 | 6 to 14 now 5 to 11 |
+| Matt Edition | ice golem | 12 and 13 | 2.28 | 1.43 | 8 to 36 now 5 to 24 |
+| Unleashed | brown wolf | 11 and 12 | 3.21 | 1.51 | 20 to 35 now 9 to 17 |
+| Unleashed | gray wolf | 11 and 12 | 3.17 | 1.50 | 20 to 35 now 9 to 17 |
+| SPS | Assassin ninja | 8 | 2.95 | 1.47 | 10 to 23 now 5 to 12 |
+| SPS | Scavenger | 17 and 18 | 2.36 | 1.49 | less and slower growth with depth |
+| Reforged | Ballista | 12 and 13 | 2.57 | 1.50 | 20 to 30 now 12 to 17 |
+| SPS | Ice climber | 12 and 13 | 2.22 | 1.54 | 15 to 20 plus depth now 9 to 11 plus depth |
+| SPS | Troll Warrior | 8 | 3.85 | 1.54 | 15 to 30 now 6 to 12 |
+| SPS | Dwarf Musketeer | 17 and 18 | 3.04 | 1.37 | 35 to 60 plus depth now 14 to 30 plus depth |
+| SPS | Dragon rider | 18 | 2.49 | 1.49 | 40 to 50 now 24 to 30 |
+| SPS | sand mob | 12 and 13 | 2.85 | 1.49 | 17 to 25 plus depth now 7 to 15 plus half depth |
+| SPS | gnoll shaman | 12 and 13 | 2.56 | 1.62 | melee and lightning both smaller |
+| SPS | timekeeper | 13 | 2.43 | 1.44 | 14 to 20 plus depth now 8 to 15 plus half depth |
+| Powered | jellyfish | 4 to 24 | 3.61 | 1.59 | half Shattered's piranha hit up to floor 15, growing to about 0.9 in the Halls |
+| Community | wind spirit | 2 to 24 | 0.26 | 0.59 | grows with depth (Mob.curveDamage), 0.5 to 0.7 on every floor |
+| Pixel Spacebase | replicator swarm | 7 to 17 | 0.29 | 0.60 | grows with depth |
+| Pixel Spacebase | xenomorph | 2 to 8 | 0.68 | 0.62 | grows with depth, was 0.41 by floor 8 |
+| Tower | free bee | 2 to 22 | 0.48 | 0.59 | grows with depth, was 0.31 in the Halls |
+| Magic Ling | Red Ghost | 12 and 18 | 0.34 | 0.61 | grows with depth, and its hit now uses its damage roll |
+| Summoning | tribe gnoll | 21 to 24 | 0.13 | 0.63 | 2 to 6 now 9 to 28 |
+| Deep | flying cat | 6 | 0.22 | 0.65 | 2 to 3 now 2 to 4, its zap did 1 and now rolls the same |
+| Magic Ling | Pure Crystal Element | 3 and 4 | 0.29 | 0.56 | had no damage roll (always 1), now 1 to 3 |
+| Reforged | unholy priest | 11 | 0.32 | 0.70 | 1 to 4 now 2 to 8, bolt too |
+| Devoted | abyss vessel | 22 to 24 | 0.38 | 0.61 | 10 to 15 now 16 to 24 |
+| SPS | Demon shooter | 23 and 24 | 0.21 | 0.28 | 5 to 10 now 14 to 29, see below |
+
+Not changed, and why.
+
+- Lucifer (SPS, 0.29 per hit). It attacks from 3 steps with armor break and fire, so its hits are many small burns. Its damage per turn is already 0.97 times Shattered's, raising each hit would make it strong.
+- Ground spore (Abyssalnite, 0.34). It does no hitting, it fills the room with toxic and confusion gas, and toxic gas damage is Shattered's own (1 plus a fifth of the depth a turn), so the per hit number cannot move without changing the gas.
+- Demon shooter only reached 0.28. Its corrupt gas ticks count as many small hits and pull the average down. Its damage per turn went from 0.55 to 0.7 times Shattered's, raising it further would overshoot per turn.
+- Dragonic's animated statue in the Halls (1.0 to 1.25) and Matt's elder gnoll were already in range.
+
+`Mob.curveDamage(times)` is the new helper for monsters that spawn across many stages. It rolls about `times` Shattered's usual hit for the current floor (2.3 times 1.12 to the power of the depth), so the share stays the same on every floor.
 
 ## How monsters are judged
 
