@@ -45,7 +45,7 @@ public class DragonRider extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(40, 50);
+		return Random.NormalIntRange(24, 30);
 	}
 
 	@Override

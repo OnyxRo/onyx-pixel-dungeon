@@ -52,7 +52,7 @@ public class SiphonDrone extends Mob {
 
     @Override
     public int damageRoll() {
-        return Random.NormalIntRange(5, 18);
+        return Math.round( Random.NormalIntRange(5, 18) * Math.min( 1f, 0.3f * (float)Math.pow( 1.12, Dungeon.depth ) ) );
     }
 
     @Override

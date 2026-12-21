@@ -66,7 +66,7 @@ public class JellyFish extends Piranha {
 
 	@Override
 	public int damageRoll() {
-		return Math.round( super.damageRoll() * 1.5f );
+		return Math.round( super.damageRoll() * (0.5f + Math.max( 0, Dungeon.depth - 15 ) * 0.05f) );
 	}
 
 	@Override

@@ -61,7 +61,7 @@ public class SandMob extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(17, 25+adj(0));
+		return Random.NormalIntRange(7, 15+adj(1));
 	}
 
 	@Override

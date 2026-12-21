@@ -86,7 +86,7 @@ public class Burglar extends Thief {
 
     @Override
     public int damageRoll() {
-        return Random.NormalIntRange( 6, 14 );
+        return Random.NormalIntRange( 5, 11 );
     } // same as bandit
 
     @Override

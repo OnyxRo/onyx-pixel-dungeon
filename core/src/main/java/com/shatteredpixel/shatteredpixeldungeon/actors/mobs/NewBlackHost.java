@@ -145,7 +145,7 @@ public class NewBlackHost extends Elemental.FireElemental {
     @Override
     public int damageRoll() {
         if (!summonedALly) {
-            return Random.NormalIntRange(10, 12);
+            return Random.NormalIntRange(7, 9);
         } else {
             return super.damageRoll();
         }

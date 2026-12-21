@@ -47,7 +47,7 @@ public class GnollThief extends Mob {
 
     @Override
     public int damageRoll() {
-        return Random.NormalIntRange(4, 18);
+        return Random.NormalIntRange(2, 8);
     }
 
     @Override

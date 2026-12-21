@@ -60,7 +60,7 @@ public class TimeKeeper extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(14, 20+adj(0));
+		return Random.NormalIntRange(8, 15+adj(1));
 	}
 
 	@Override

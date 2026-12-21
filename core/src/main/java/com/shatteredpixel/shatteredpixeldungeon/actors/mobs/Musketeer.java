@@ -96,7 +96,7 @@ public class Musketeer extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(35, 60+adj(0));
+		return Random.NormalIntRange(14, 30+adj(0));
 	}
 
 	@Override

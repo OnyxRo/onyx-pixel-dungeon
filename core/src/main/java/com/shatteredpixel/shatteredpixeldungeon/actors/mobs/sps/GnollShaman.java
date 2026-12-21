@@ -67,7 +67,7 @@ public class GnollShaman extends Mob implements Callback {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(14, 20+adj(0));
+		return Random.NormalIntRange(8, 13+adj(1));
 	}
 
 	@Override
@@ -115,7 +115,7 @@ public class GnollShaman extends Mob implements Callback {
 			spend(TIME_TO_ZAP);
 
 			if (hit(this, enemy, true)) {
-				int dmg = Random.Int(2+adj(0), 12+adj(3));
+				int dmg = Random.Int(2+adj(1), 8+adj(0));
 				if (Dungeon.level.water[enemy.pos] && !enemy.flying) {
 					dmg *= 1.5f;
 				}

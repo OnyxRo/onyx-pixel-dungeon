@@ -61,7 +61,7 @@ public class TrollWarrior extends Mob {
 	
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(15, 30);
+		return Random.NormalIntRange(6, 12);
 	}
 
 	@Override

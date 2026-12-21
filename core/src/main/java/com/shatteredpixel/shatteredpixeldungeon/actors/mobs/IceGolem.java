@@ -89,7 +89,7 @@ public class IceGolem extends Mob {
 
     @Override
     public int damageRoll() {
-        return Random.NormalIntRange(8, 36);
+        return Random.NormalIntRange(5, 24);
     }
 
     @Override

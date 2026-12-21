@@ -57,7 +57,7 @@ public class SpiderBot extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(15+adj(0), 40+adj(1));
+		return Random.NormalIntRange(13+adj(2), 30+adj(2));
 	}
 
 	@Override

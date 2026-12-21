@@ -59,7 +59,7 @@ public class Assassin extends Mob {
 	
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(10, 23);
+		return Random.NormalIntRange(5, 12);
 	}
 
 	@Override

@@ -43,7 +43,7 @@ public class GnollMarksman extends Mob {
 
     @Override
     public int damageRoll() {
-        return Random.NormalIntRange( 3, 15 );
+        return Random.NormalIntRange( 2, 7 );
     }
 
     @Override

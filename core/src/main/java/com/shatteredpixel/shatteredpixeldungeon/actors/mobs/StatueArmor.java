@@ -86,7 +86,7 @@ public class StatueArmor extends Mob {
 
     @Override
     public int damageRoll() {
-        return Random.NormalIntRange( Dungeon.depth, 1 + Dungeon.depth * 2 );
+        return Math.round( Random.NormalIntRange( Dungeon.depth, 1 + Dungeon.depth * 2 ) * Math.min( 1f, 0.4f + Dungeon.depth * 0.04f ) );
     }
 
     @Override

@@ -59,7 +59,7 @@ public class IceBug extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(15, 20+adj(0));
+		return Random.NormalIntRange(9, 11+adj(0));
 	}
 	
 	@Override

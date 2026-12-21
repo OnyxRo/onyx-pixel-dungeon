@@ -75,7 +75,7 @@ public class Ballista extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange( 20, 30 );
+		return Random.NormalIntRange( 12, 17 );
 	}
 
 	@Override

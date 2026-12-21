@@ -32,8 +32,8 @@ public class GrayWolf extends UMob {
         defenseSkill = 26;
         atkSkill = 38;
         dmgRed = 18;
-        dmgMin = 20;
-        dmgMax = 35;
+        dmgMin = 9;
+        dmgMax = 17;
         EXP = 12;
 
         loot = new MysteryMeat();
