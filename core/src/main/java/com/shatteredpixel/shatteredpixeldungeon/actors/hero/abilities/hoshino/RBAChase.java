@@ -97,7 +97,12 @@ public class RBAChase extends ArmorAbility {
                 }
 
                 if (enemy != null) {
-                    if (enemy.HP <= enemy.HT/4 + 5*hero.pointsInTalent(Talent.RBA_HOSHINO_ARMOR1_1)) {
+                    //Onyx balance 2026-12-21: bosses and minibosses are never executed, they take a tenth of their max health instead
+                    boolean boss = enemy.properties().contains(Char.Property.BOSS) || enemy.properties().contains(Char.Property.MINIBOSS);
+                    if (boss) {
+                        enemy.sprite.flash();
+                        enemy.damage(Math.max(20, enemy.HT/10), RBAChase.this);
+                    } else if (enemy.HP <= enemy.HT/4 + 5*hero.pointsInTalent(Talent.RBA_HOSHINO_ARMOR1_1)) {
                         enemy.HP = 0;
                         if (enemy.buff(Brute.BruteRage.class) != null){
                             enemy.buff(Brute.BruteRage.class).detach();

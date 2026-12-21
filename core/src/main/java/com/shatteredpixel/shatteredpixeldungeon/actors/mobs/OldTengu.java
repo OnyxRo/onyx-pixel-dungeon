@@ -75,6 +75,15 @@ public class OldTengu extends Mob {
 		return Random.NormalIntRange( 6, 20 );
 	}
 	
+	//Onyx balance 2026-12-21: in his arena he throws faster, so his second half is about 0.7 of Shattered's Tengu or more
+	@Override
+	public float attackDelay() {
+		if (Dungeon.level instanceof OldPrisonBossLevel && ((OldPrisonBossLevel)Dungeon.level).state() != OldPrisonBossLevel.State.FIGHT_START) {
+			return super.attackDelay() * 0.7f;
+		}
+		return super.attackDelay();
+	}
+
 	@Override
 	public int attackSkill( Char target ) {
 		return 20;
@@ -170,8 +179,8 @@ public class OldTengu extends Mob {
 	//tengu's attack is always visible
 	@Override
 	protected boolean doAttack(Char enemy) {
+		//Onyx balance 2026-12-21: the time is paid once, in onAttackComplete. Paying here too made him attack every other turn.
 		sprite.attack( enemy.pos );
-		spend( attackDelay() );
 		return false;
 	}
 

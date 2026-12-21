@@ -62,7 +62,7 @@ public class RitualDagger extends MeleeWeapon {
 		unique = true;
 		bones = false;
 		levelKnown = true;
-        DLY = 0.5f;
+        DLY = 0.9f; //Onyx balance 2026-12-21: was 0.5, two stabs a turn put Pious at 2.5 times Shattered's best on floor 19
 	}
 
 	@Override

@@ -1,6 +1,6 @@
 # Balance notes
 
-**Nothing in this file is to be changed in the game until Onyx says so.** These are findings only. Do not weaken, strengthen or move any monster or world listed here unless Onyx asks for that specific change. On 2026-12-21 Onyx approved one change, the damage numbers of the too strong and too weak monsters below, with every world and monster kept where it spawns. See "Balance changes, 2026-12-21".
+**Nothing in this file is to be changed in the game until Onyx says so.** These are findings only. Do not weaken, strengthen or move any monster or world listed here unless Onyx asks for that specific change. On 2026-12-21 Onyx approved the damage numbers of the too strong and too weak monsters below, with every world and monster kept where it spawns, and later that day fixing the boss and hero skill findings. See "Balance changes, 2026-12-21".
 
 Checked 2026-11-01 from 100 seeded runs. The pages are `build/balance-floors-1-5.html`, `-6-10`, `-11-15`, `-16-20` and `-21-26`, rebuilt with `python -I scripts/balance-pages.py` after `BalanceReport` and `FightReport` (see the `port-mod` skill and PORTING.md).
 
@@ -67,6 +67,48 @@ Measured with `BalanceReport` on 100 seeds against plain Shattered on the same s
 
 - Prison summoning traps are 149 per 100 floors against 74, chilling 94 against 34. The Coldhouse arena gives 290 of the 470 chilling traps and 127 summoning, the summoning trial room most of the rest. Without the arena and the trial rooms, summoning is 66 per 100 floors (Shattered 73) and chilling 36 (Shattered 35).
 - If Onyx wants the numbers lower anyway, the options are fewer traps in the Coldhouse arena (`ColdhouseBossLevel`, a boss mechanic) or a smaller summoning trial (`SummoningModifierUnlockRoom`). Prismatic's puzzles stay as they are.
+
+### Bosses and hero skills
+
+Onyx approved fixing the boss and hero skill findings below ("fix balancing and do everything"). Each was measured before and after with the check that found it. The scripts are the same ones named in the later sections.
+
+Boss fights (`AgentCWholeFight` with `-Dboss.focus=true`, `AgentCBossFight` for Code.E alone). Over 16 seeds Shattered's Tengu costs 92 to 198 in a whole fight (146 on average) and 7.2 a turn in his second half.
+
+| Boss | Before | After | Change |
+| --- | --- | --- | --- |
+| New Tengu (Abyssalnite), hearts laid 20 turns into his arena | whole fight 215 to 405 (2.3 times Shattered's) | 106 to 176, 142 on average (1.0) | The arena spawns at most 4 monsters in all and 3 at once, it used to spawn one every three steps up to 16 (`NewPrisonBossLevel.occupyCell`) |
+| New Tengu, hearts laid after 40 turns | 337 to 611 (3.6) | 155 to 240, 209 on average (1.45) | same |
+| New Tengu, hearts never laid | 14 to 21 a turn for 290 turns | about 2.5 a turn | same |
+| Old Tengu (Abyssalnite), second half | 2.7 to 2.9 a turn (0.35 to 0.4) | 5.6 (0.77) | Each throw paid its time twice, so he threw every other turn. Now once, and in his arena he throws in 0.7 of a turn (`OldTengu.attackDelay`) |
+| Old Tengu (Combusted), second half | 2.9 (0.4) | 6.2 (0.85) | same class |
+| Cursed Tengu, second half | 2.75 (0.35) | 6.0 (0.83) | Same double time fix, arena throws in 0.6 of a turn. Whole fight 136 on average against Shattered's 146 |
+| Code.E alone, a turn | 3.3 to 3.9 (0.4 to 0.45 of Yog-Dzewa) | 6.8 against Yog-Dzewa's 8.5 over 48 seeds (0.8) | His melee range was written backwards (25, 5), so it rolled 6 to 25, now 20 to 40. His bolt now deals 20 to 35 on top of its cursed wand effect, he zaps every 1 to 3 turns instead of 3 to 5, and his accuracy is 36 (Yog-Dzewa's fists) instead of 25 (`Yog.java`) |
+
+- Code.E's biggest single turn in the alone check went from 71 to 114, when a bolt and its cursed effect land together. The whole fight check is unchanged, the stand in hero hits him from anywhere and beats him in 24 turns.
+- The Tengu second halves are short (6 to 13 turns), so 4 seed runs swing a lot. The after figures use 16 seeds.
+
+Boss kills by hero skills (`AgentDFightReport claims`, floor 19, hero level 20). The Super Nova lines are new, 40 beams at a full health boss with RBA_ARIS_T2_4 at +3.
+
+| Skill | Before | After |
+| --- | --- | --- |
+| Re Blue Archive Aris, Super Nova | Goo and DM-300 killed outright, one Dwarf King beam took 250 of his 300 | no boss killed in 40 beams, biggest beam 78 to 83 |
+| Hoshino's Chase at 25% health | Goo killed, Tengu set to 0 | Goo left at 5, Tengu at 30, Dwarf King at 50. A Ghoul is still executed |
+
+Super Nova's lucky roll now deals a tenth of a boss's or miniboss's max health on top of the beam instead of its whole health (`RBASuperNova.java`). Chase never executes a boss or miniboss, it deals a tenth of their max health (at least 20) instead (`RBAChase.java`). Ordinary monsters work as before.
+
+Hero skills (`AgentDFightReport skill`, floor 12 at level 12 without talents and floor 19 at level 20 with every talent maxed, best variant). The top edge is 1.5 times Shattered's best, 15.8 on floor 12 and 17.4 on floor 19. Each 100 turn run varies by 1 to 3 a turn, so ranges are from 2 or 3 runs.
+
+| Hero | Before, floor 12 and 19 | After, floor 12 and 19 | Change |
+| --- | --- | --- | --- |
+| Re Blue Archive Mika | 13.1 to 16.1, and 33 to 43.5 | 4.9 to 5.9, and 17.5 to 20.1 | Her SMG in her hands hit for up to 2 times (STR minus 10 plus her level) plus 10, now 0.4 times that sum plus 5 (`RBAGun.max`) |
+| Friar, Pious | 13.7, and 28.5 to 28.8 | 8.7 to 9.0, and 15.9 to 20.5 (about 17) | Ritual Dagger attacks took half a turn, now 0.9 (`RitualDagger` DLY) |
+| Heretic, Blood Knight | 10.8, and 33.7 to 53.5 | 7.9, and 11.5 | The blood explosion added a tenth of the bleed for every point of health the target had lost, with no cap, so against the test's 100000 health monster or a boss it grew without end. The lost health counted is now capped at 50 (`BloodKnightTrigger`) |
+| Adventurer, Researcher | 10.5, and 23.1 | not changed, 15.0 to 17.8 on floor 19 when rerun | Already at the top edge, the 23.1 did not repeat |
+| Rat King, King | 8.1, and 161 to 314 | not changed | His floor 19 figure is an artifact of the test. Maxing his talents gives him all 36 of his tier 3 talents (108 points, each one a whole subclass's talent set), where a player at level 20 has 8 tier 3 points. Even his plain melee comes out at 69. Floor 12, which has no talents, is in range |
+
+- Mika's floor 12 figure is now just under Shattered's lowest (6.1) and above the outlier line (3.7). Her floor 19 figure comes mostly from talents, so lowering the weapon further would push floor 12 lower still. Call of Star with the action button stays a little above the top edge (17.5 to 20.1).
+- The Echo Adventurer's Allrounder (20.2 on floor 19) is also just above the top edge and was not on the list. It is left for Onyx.
+- The "still a code read" items (menu skills, long summon fights, the Scorched Alchemist's pistol, Miyu's two snipes) were not measured. Each needs new test code (menu answers, a monster that dies and respawns, the screen for the pistol's smoke), so they stay listed under the skill section below.
 
 ## How monsters are judged
 
@@ -677,10 +719,10 @@ Every Tengu leaves for his arena at half health. The whole fight check (`scripts
 
 ### Findings
 
-1. Old Tengu and Cursed Tengu stay soft in their second half too, about a third of Shattered's Tengu. Their whole fights cost 0.2 (Old) and 0.45 (Cursed) of Shattered's. Part of it is the double cost per throw from the animated attacks section (finding 2 there).
-2. New Tengu cannot be hurt in his arena until the hero lays four mystery hearts around the ritual cell (`items/quest/MysteryHeart.java`). Until then the arena spawns a floor monster every three steps anyone takes, up to 16 at once (`NewPrisonBossLevel.occupyCell`, the same in Abyssalnite's own code). Once the hearts are down he is paralysed, doomed and poisoned and falls in about two turns. The test lays the hearts after 20 or 40 turns (`-Dboss.ritual=N`). His second half then costs 1.5 to 1.8 times Shattered's Tengu a turn and the whole fight 2.3 to 3.6 times, almost all from the spawned guards, DM-100s and skeletons. Without the hearts the fight never ends (14 to 21 a turn for 290 turns). He is boss crawl and sandbox only, so this is left for Onyx.
+1. Old Tengu and Cursed Tengu stay soft in their second half too, about a third of Shattered's Tengu. Their whole fights cost 0.2 (Old) and 0.45 (Cursed) of Shattered's. Part of it is the double cost per throw from the animated attacks section (finding 2 there). Changed later on 2026-12-21, see "Bosses and hero skills" at the top.
+2. New Tengu cannot be hurt in his arena until the hero lays four mystery hearts around the ritual cell (`items/quest/MysteryHeart.java`). Until then the arena spawns a floor monster every three steps anyone takes, up to 16 at once (`NewPrisonBossLevel.occupyCell`, the same in Abyssalnite's own code). Once the hearts are down he is paralysed, doomed and poisoned and falls in about two turns. The test lays the hearts after 20 or 40 turns (`-Dboss.ritual=N`). His second half then costs 1.5 to 1.8 times Shattered's Tengu a turn and the whole fight 2.3 to 3.6 times, almost all from the spawned guards, DM-100s and skeletons. Without the hearts the fight never ends (14 to 21 a turn for 290 turns). He is boss crawl and sandbox only, so this is left for Onyx. Changed later on 2026-12-21, see "Bosses and hero skills" at the top.
 3. Yog-Dzewa's whole fight was not a test artifact the way DM-300's was. With the animation fix it is 19.1 a turn against 20.0 before, still not beaten in 300 turns. The Transformation and Abyssalnite copies of the Halls fight measure the same (16.3 to 21.9).
-4. Code.E is far below Yog-Dzewa. Alone he does 3.9 a turn (0.45 times Yog-Dzewa's 8.4). In a whole fight he teleports at least 8 cells away for every 100 health he loses, so the stand in hero, who can hit from anywhere, beat him in 24 turns while taking almost nothing. A player has to walk to him each time while his cursed zaps land, so the game fight is longer than this, but he has no fists or larvae and heals only 2 a turn. He is boss crawl and sandbox only, so this is a finding for Onyx, not a change.
+4. Code.E is far below Yog-Dzewa. Alone he does 3.9 a turn (0.45 times Yog-Dzewa's 8.4). In a whole fight he teleports at least 8 cells away for every 100 health he loses, so the stand in hero, who can hit from anywhere, beat him in 24 turns while taking almost nothing. A player has to walk to him each time while his cursed zaps land, so the game fight is longer than this, but he has no fists or larvae and heals only 2 a turn. He is boss crawl and sandbox only, so this is a finding for Onyx, not a change. Changed later on 2026-12-21, see "Bosses and hero skills" at the top.
 5. Old Tengu's and Cursed Tengu's `isAlive` is "still on the floor", so the earlier check counted their half health exit as a win. Those first half figures (6 and 13 turns) were the whole of what was measured, which matches the "first half only" note in the animated attacks table.
 
 The hero stands still in every check, so attacks a player would step away from always land.
@@ -725,11 +767,11 @@ Low even with their own skill (floor 12 and floor 19). Apprentice's Spell Hand 1
 ### Findings
 
 - Samurai Slasher. Every hit the Sword Aura lands also charged the aura (`RearrangedTalents.java:576`). With Mind Focusing it stores twice the damage, and Energy Saving and Energy Collect cut the cost, so the aura refilled itself and fired its full 150 every turn. That gave 141 a turn on floor 19, 12 times Shattered's best. Re-ARranged's own source does the same, so it was ported faithfully. Fixed, see below. Without talents it stays below melee.
-- Re Blue Archive Aris. Talent RBA_ARIS_T2_4 gives each Super Nova beam a 5% per point chance to deal at least the target's whole health (`RBASuperNova.java:233`). There is no boss or miniboss check, the same problem as Hoshino's Chase. Battery Charge's action button made 43 shots in 100 turns, and 7 killed the test monster outright. Not changed.
+- Re Blue Archive Aris. Talent RBA_ARIS_T2_4 gives each Super Nova beam a 5% per point chance to deal at least the target's whole health (`RBASuperNova.java:233`). There is no boss or miniboss check, the same problem as Hoshino's Chase. Battery Charge's action button made 43 shots in 100 turns, and 7 killed the test monster outright. Not changed. Changed later on 2026-12-21, see "Bosses and hero skills" at the top.
 - Gunner Outlaw. Headshot kills a non boss outright on 1% of bullets per point (`RearrangedHero.java:397`). It skips bosses, and on a normal monster it only means an early kill now and then.
 - Hacker. On floor 19 with talents, hits and hacks turn the monster into an ally every 4 to 8 turns. On floor 12 without talents it never did. This matches the earlier note that the target is enthralled.
-- Re Blue Archive Mika. With her own kit (see fixes) she deals 13 to 15 a turn in melee on floor 12 (Shattered's best melee 6.7) and 29 to 36 on floor 19 (Shattered 11.0). She is now the strongest melee class in the game after the Rat King.
-- Friar Pious, Heretic Blood Knight, Researcher and the Rat King's machete are 1.3 to 14 times Shattered's best on floor 19. They are recorded for Onyx, not changed.
+- Re Blue Archive Mika. With her own kit (see fixes) she deals 13 to 15 a turn in melee on floor 12 (Shattered's best melee 6.7) and 29 to 36 on floor 19 (Shattered 11.0). She is now the strongest melee class in the game after the Rat King. Changed later on 2026-12-21, see "Bosses and hero skills" at the top.
+- Friar Pious, Heretic Blood Knight, Researcher and the Rat King's machete are 1.3 to 14 times Shattered's best on floor 19. They are recorded for Onyx, not changed. Changed later on 2026-12-21, see "Bosses and hero skills" at the top.
 - Gladiator finishers measured for the first time. Using Fury whenever it is ready gives 8.6 on floor 12 and 10.5 on floor 19, against 5.6 and 8.3 melee. Spamming Clobber does almost nothing (0.2), because it knocks the monster away.
 - Spells. Holy Weapon is the Cleric's best on both floors. Smite does about 18 per cast, but its charge cost limits it to a few casts per 100 turns.
 
@@ -765,4 +807,4 @@ Skills that pick from a menu (Holy Tome's cast window, Monk energy across kills,
 
 Kept up to date after every balance step.
 
-Nothing measurable is left from the 2026-11-24 list. What stays a code read is listed under each section above (menus, long summon fights, the Scorched Alchemist's pistol, Miyu's snipes). Open questions for Onyx are the Aris Super Nova and Hoshino Chase boss kills, New Tengu's endless arena spawns, Code.E being far below Yog-Dzewa, Mika's melee, and the Friar, Heretic, Researcher and Rat King skills above Shattered's range.
+Nothing measurable is left from the 2026-11-24 list. What stays a code read is listed under each section above (menus, long summon fights, the Scorched Alchemist's pistol, Miyu's snipes). The Aris Super Nova and Hoshino Chase boss kills, New Tengu's endless spawns, the soft Old and Cursed Tengu, Code.E, Mika, the Friar and the Heretic were fixed on 2026-12-21 (see "Bosses and hero skills" at the top). Still open for Onyx are the Rat King's floor 19 number, which needs a test that gives him a player's 8 tier 3 points, and the Echo Adventurer's Allrounder, just above the top edge.

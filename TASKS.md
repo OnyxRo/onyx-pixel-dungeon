@@ -12,4 +12,5 @@ The cloud routine does the first unchecked task and checks it off. Ports of Summ
 - [x] Cthulhu as a full three phase boss. Pillars, the purple roar that turns every monster into one from anywhere in the game, and the split head that attacks with the game's own files (2026-11-23)
 - [ ] Onyx plays the new Cthulhu fight (sandbox, Floors, Special floors, the final arena) and says what to change
 - [x] Balance still to check, hero skills, hero health per level, Tengu second halves, Code.E and Yog-Dzewa (2026-12-21, see BALANCE.md)
-- [ ] Onyx decides on the balance questions at the end of BALANCE.md (Aris and Hoshino boss kills, New Tengu's arena, Code.E, Mika and the strong hero skills)
+- [x] Fix the boss and hero skill balance findings, approved by Onyx (2026-12-21). Aris and Hoshino can't kill a boss outright, New Tengu's arena spawns are capped, Old and Cursed Tengu, Code.E, Mika, Friar Pious and the Blood Knight brought in line (BALANCE.md, Bosses and hero skills)
+- [ ] Measure the Rat King with a player's 8 tier 3 talent points instead of all 36 maxed, and decide on the Echo Adventurer's Allrounder (BALANCE.md, Bosses and hero skills)

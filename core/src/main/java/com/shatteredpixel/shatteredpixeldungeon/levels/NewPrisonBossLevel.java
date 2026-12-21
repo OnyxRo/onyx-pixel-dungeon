@@ -168,6 +168,12 @@ public class NewPrisonBossLevel extends Level {
 	}
 
 	public boolean canspawnmob = false;
+	//Onyx balance 2026-12-21: the arena used to spawn a monster every three steps until the hearts were laid,
+	//so a slow ritual made the fight endless. Now at most SPAWN_CAP monsters in all, SPAWN_ALIVE at once.
+	private static final int SPAWN_CAP = 4;
+	private static final int SPAWN_ALIVE = 3;
+	private int spawned = 0;
+	private static final String SPAWNED = "spawned";
 
 	private static final String STATE	        = "state";
 	private static final String TENGU	        = "tengu";
@@ -183,6 +189,7 @@ public class NewPrisonBossLevel extends Level {
 		bundle.put( STORED_ITEMS, storedItems);
 		bundle.put(TRIGGERED, triggered );
 		bundle.put(CANSPAWNMOB, canspawnmob);
+		bundle.put(SPAWNED, spawned);
 	}
 
 
@@ -191,6 +198,7 @@ public class NewPrisonBossLevel extends Level {
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle(bundle);
 		state = bundle.getEnum( STATE, State.class );
+		spawned = bundle.getInt( SPAWNED );
 
 		//in some states tengu won't be in the world, in others he will be.
 		if (state == State.START || state == State.TRAP_MAZES || state == State.FIGHT_PAUSE) {
@@ -738,7 +746,8 @@ public class NewPrisonBossLevel extends Level {
 
 
 			// 生成一个随机怪物
-			if (count < 16 && canspawnmob == true) {
+			if (count < SPAWN_ALIVE && spawned < SPAWN_CAP && canspawnmob == true) {
+				spawned++;
 				Mob mob = Dungeon.level.createMob();
 				mob.state = mob.WANDERING;
 				mob.pos = pointToCell(Random.element(ruozhi.getPoints()));

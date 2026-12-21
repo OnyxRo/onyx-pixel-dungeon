@@ -1998,3 +1998,7 @@ Shuffled Halls floors (21 to 24) had no demon spawners, since Shattered adds its
 ## Hero skills the melee test could not use (2026-12-21)
 
 `AgentDFightReport` has new `skill`, `talents` and `abil2` modes (`AgentESkillReport.java`) that fire each hero's own kit (wands, bows, guns, throws, weapon abilities, finishers, spells), answer targeting prompts with the monster's cell and finish animations. Three fixes. The Re Blue Archive students got the Rat King's whole kit because `HeroClass.initHero` had no `break` after `RBAHeroes.init` and `DerangedKing.init`. Slasher's Sword Aura no longer charges itself. `AttackIndicator` returns when there is no indicator (headless only). Results in BALANCE.md.
+
+## Boss and hero skill balance fixes (2026-12-21)
+
+Onyx approved fixing the balance findings. New Tengu's arena spawns at most 4 monsters (3 at once, `NewPrisonBossLevel.SPAWN_CAP` and `SPAWN_ALIVE`, saved as `spawned`). Old and Cursed Tengu pay for a throw once instead of twice and throw faster in their arena. Code.E's melee range was reversed, his bolt now deals damage and his accuracy matches Yog-Dzewa's fists. Super Nova's lucky roll and Hoshino's Chase no longer kill a boss or miniboss outright. Mika's SMG melee, the Ritual Dagger's speed and the Blood Knight's explosion were lowered. `AgentDFightReport claims` now also fires 40 Super Novas at each boss. Before and after numbers in BALANCE.md, Bosses and hero skills. Compiled with javac into the scratchpad again (Controlled Folder Access).

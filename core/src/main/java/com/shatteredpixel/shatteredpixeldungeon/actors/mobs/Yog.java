@@ -154,12 +154,13 @@ public class Yog extends Mob {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange( 25, 5 );
+		//Onyx balance 2026-12-21: was ( 25, 5 ), a reversed range that rolled 6 to 25, and Code.E did 0.4 of Yog-Dzewa's damage
+		return Random.NormalIntRange( 20, 40 );
 	}
 
 	@Override
 	public int attackSkill( Char target ) {
-		return 25;
+		return 36; //Onyx balance 2026-12-21: was 25, now Yog-Dzewa's fists' accuracy
 	}
 
 	@Override
@@ -234,6 +235,8 @@ public class Yog extends Mob {
 
 		if (hit( this, enemy, true )) {
 
+			//Onyx balance 2026-12-21: the bolt itself hurts now, before it only set off a cursed wand effect
+			enemy.damage( Random.NormalIntRange( 20, 35 ), this );
 			rangedProc( enemy );
 
 
@@ -241,7 +244,7 @@ public class Yog extends Mob {
 			enemy.sprite.showStatus( CharSprite.NEUTRAL,  enemy.defenseVerb() );
 		}
 
-		rangedCooldown = Random.NormalIntRange( 3, 5 );
+		rangedCooldown = Random.NormalIntRange( 1, 3 );
 
 	}
 

@@ -330,6 +330,31 @@ public class AgentDFightReport {
 			}
 		}
 		out.flush();
+		//Re Blue Archive Aris's Super Nova at RBA_ARIS_T2_4 +3 against full health bosses, 40 beams each (2026-12-21)
+		for (Class<?> bc : bosses) {
+			try {
+				Hero h = makeHero(HeroClass.RBA_ARIS, 19, 20, false);
+				for (int i = 0; i < 3; i++) h.upgradeTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.RBA_ARIS_T2_4);
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RBASuperNova nova = h.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RBASuperNova.class);
+				if (nova == null) nova = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RBASuperNova();
+				startWorld(h);
+				Mob b = place((Mob) bc.getDeclaredConstructor().newInstance(), HPOS + 2, false);
+				{ java.lang.reflect.Field cu = com.shatteredpixel.shatteredpixeldungeon.items.Item.class.getDeclaredField("curUser"); cu.setAccessible(true); cu.set(null, h); }
+				int kills = 0, max = 0, sum = 0, n = 0;
+				for (int i = 0; i < 40; i++) {
+					b.HP = b.HT;
+					if (!b.isAlive() || !Dungeon.level.mobs.contains(b)) break;
+					resetTime();
+					nova.shootLaser(b.pos);
+					pump(10);
+					int d = b.HT - Math.max(0, b.HP);
+					n++; sum += d; max = Math.max(max, d);
+					if (b.HP <= 0 || !Dungeon.level.mobs.contains(b)) { kills++; break; }
+				}
+				out.println("nova	" + bc.getSimpleName() + "	HT " + b.HT + "	beams " + n + "	one shot kills " + kills + "	max beam " + max + "	avg beam " + (n == 0 ? 0 : sum / n) + "	talent " + h.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.RBA_ARIS_T2_4));
+			} catch (Throwable t) { out.println("nova	" + bc.getSimpleName() + "	ERROR " + t); }
+		}
+		out.flush();
 		//Yuzu's Cabinet five times in a row
 		try {
 			Hero h = makeHero(HeroClass.RBA_YUZU, 19, 20, false);

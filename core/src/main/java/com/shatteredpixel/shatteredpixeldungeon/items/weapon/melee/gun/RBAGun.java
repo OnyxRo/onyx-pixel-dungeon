@@ -636,7 +636,8 @@ public class RBAGun extends MeleeWeapon {
     @Override
     public int max(int lvl) {
         if (hero != null && hero.heroClass == HeroClass.RBA_MIKA && isEquipped(hero)) {
-            return 2*(hero.STR()-10+hero.lvl)+10;
+            //Onyx balance 2026-12-21: was 2*(STR-10+level)+10, which made her three times Shattered's best melee by floor 19
+            return 2*(hero.STR()-10+hero.lvl)/5+5;
         }
 
         int damage;

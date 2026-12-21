@@ -142,7 +142,9 @@ public class BloodKnightTrigger extends Buff implements ActionIndicator.Action {
 			ActionIndicator.clearAction(BloodKnightTrigger.this);
 
 			Bleeding b = enemy.buff(Bleeding.class);
-			int dmg = (int)((b.level + (enemy.HT-enemy.HP)*b.level*0.1));
+			//Onyx balance 2026-12-21: the missing health counted is capped at 50, so a boss or a big monster no longer takes
+			//many times the bleed (it grew with every point lost). Monsters up to 50 health work as before.
+			int dmg = (int)((b.level + Math.min(50, enemy.HT-enemy.HP)*b.level*0.1));
 			if (Dungeon.hero.hasTalent(Talent.PREDATOR)) dmg += dmg*0.25;
 
 			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {

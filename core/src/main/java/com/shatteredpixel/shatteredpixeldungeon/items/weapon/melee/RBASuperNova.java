@@ -230,8 +230,10 @@ public class RBASuperNova extends MeleeWeapon {
         }
 
         for (Char ch : chars) {
+            boolean boss = ch.properties().contains(Char.Property.BOSS) || ch.properties().contains(Char.Property.MINIBOSS);
             if (Random.Float() < 0.05f * hero.pointsInTalent(Talent.RBA_ARIS_T2_4)) {
-                ch.damage(Math.max(ch.HP, damage),this);
+                //Onyx balance 2026-12-21: a boss or miniboss takes a tenth of its max health extra instead of dying outright
+                ch.damage(boss ? damage + ch.HT/10 : Math.max(ch.HP, damage),this);
             } else {
                 ch.damage( damage, this );
             }
