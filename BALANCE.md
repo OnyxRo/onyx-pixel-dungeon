@@ -96,7 +96,12 @@ Fix options are to scale their damage to the floor, move them deeper, or drop th
 
 ### Monsters that never hurt the hero
 
-Most of the 28 are shopkeepers, quest characters and sheep. These five are fighting monsters and look wrong: Hollow Dungeon's vengefly and wandering husk, Matt's elder gnoll, the Gold Collector and Summoning's Slime. On the task list.
+Most of the 28 are shopkeepers, quest characters and sheep. Five fighting monsters were looked at on 2026-12-21.
+
+- Vengefly and wandering husk (Hollow). Hollow had no accuracy rolls, every blow landed for one of the Knight's 5 masks, so the port kept Shattered's accuracy of 0 and never landed. They now hit like early floor monsters, vengefly 1 to 3 and husk 1 to 4. In FightReport (50 turns, 6 fights) the vengefly took 1.5 a turn on floor 2, the husk 1.8 on floor 3 and a rat 1.7.
+- Summoning's Slime. The Abyss table named Summoning's dark matter slime, but the spawn copier matched the hero's slime minion, an ally. Ported as `DarkMatterSlime` (64 health, splits when hit, 15 to 20), now 11.5 a turn on floor 21 against a succubus's 19.6.
+- Matt's elder gnoll. Left alone. It carries the key, runs from the hero and only fights when cornered, as in Matt's source.
+- Gold Collector (SPS). Left alone. Its accuracy is the hero's gold divided by 100, as in SPS, and the test hero has no gold. A rich hero gets hit.
 
 ## Items, 2026-11-23
 

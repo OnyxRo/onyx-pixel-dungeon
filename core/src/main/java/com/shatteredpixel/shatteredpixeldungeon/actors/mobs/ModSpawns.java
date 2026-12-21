@@ -263,10 +263,10 @@ public class ModSpawns {
 		put( "summoning", 17, false, "actors.mobs.Ghoul", 1f, "actors.mobs.Elemental.random", 1f, "actors.mobs.Elemental.random", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Monk", 1f );
 		put( "summoning", 18, false, "actors.mobs.Ghoul", 1f, "actors.mobs.Elemental.random", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Golem", 1f, "actors.mobs.DwarfGuardMob", 1f );
 		put( "summoning", 19, false, "actors.mobs.Elemental.random", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Warlock", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Monk", 1f, "actors.mobs.Golem", 1f, "actors.mobs.Golem", 1f, "actors.mobs.DwarfGuardMob", 1f, "actors.mobs.DwarfGuardMob", 1f );
-		put( "summoning", 21, false, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.minions.Slime", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.minions.Slime", 1f );
-		put( "summoning", 22, false, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.minions.Slime", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.minions.Slime", 1f );
-		put( "summoning", 23, false, "actors.mobs.Succubus", 1f, "actors.mobs.minions.Slime", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.minions.Slime", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f );
-		put( "summoning", 24, false, "actors.mobs.minions.Slime", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f );
+		put( "summoning", 21, false, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.DarkMatterSlime", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.DarkMatterSlime", 1f );
+		put( "summoning", 22, false, "actors.mobs.Succubus", 1f, "actors.mobs.Succubus", 1f, "actors.mobs.DarkMatterSlime", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.DarkMatterSlime", 1f );
+		put( "summoning", 23, false, "actors.mobs.Succubus", 1f, "actors.mobs.DarkMatterSlime", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.DarkMatterSlime", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f );
+		put( "summoning", 24, false, "actors.mobs.DarkMatterSlime", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Eye", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f, "actors.mobs.Scorpio", 1f );
 	}
 
 	private static void tower(){

@@ -598,6 +598,7 @@ public class ModRoster {
 		add( "summoning", Phantom.class, 2, 21, 99 );
 		add( "summoning", BlinkingMan.class, 2, 21, 99 );
 		add( "summoning", Trappet.class, 2, 21, 99 );
+		add( "summoning", DarkMatterSlime.class, 1, 21, 99 );
 		add( "summoning", MajesticGuard.class, 0, 1, 99 );
 		add( "summoning", Wolf.class, 0, 1, 99 );
 		add( "summoning", TribeGnoll.class, 0, 1, 99 );

@@ -1585,6 +1585,7 @@ public class Assets {
 		public static final String MAGIC_MISSILE = "sprites/summoning/magic_missile.png"; //ported, summoning
 		public static final String BLASTER = "sprites/summoning/blaster.png"; //ported, summoning
 		public static final String TRAPPET = "sprites/summoning/trappet.png"; //ported, summoning
+		public static final String DARK_MATTER_SLIME = "sprites/summoning/dark_matter_slime.png"; //ported, summoning
 		public static final String ATTUNEMENT_SPIRIT = "sprites/summoning/attunement_spirit.png"; //ported, summoning
 		public static final String CHICKEN = "sprites/summoning/chicken.png"; //ported, summoning
 		public static final String FINAL_FROGGIT = "sprites/summoning/final_froggit.png"; //ported, summoning

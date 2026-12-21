@@ -37,4 +37,17 @@ public class WanderingHusk extends Mob {
         loot = new com.shatteredpixel.shatteredpixeldungeon.items.Geo(3);
         lootChance = 1f; //the mod's monsters always dropped their Geo
     }
+
+    //Hollow's combat had no accuracy or armor rolls, every enemy blow landed for one mask (a fifth of
+    //the Knight's 5 health). Shattered's Char gives attackSkill 0, so these never landed at all here.
+    //Rebuilt on Shattered's scale as an early floor monster that hits like the mod meant.
+    @Override
+    public int attackSkill( com.shatteredpixel.shatteredpixeldungeon.actors.Char target ) {
+        return 10;
+    }
+
+    @Override
+    public int damageRoll() {
+        return com.watabou.utils.Random.NormalIntRange( 1, 4 );
+    }
 }

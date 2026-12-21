@@ -115,7 +115,8 @@ SHATTERED_MOBS = {os.path.basename(f)[:-5] for f in subprocess.run(["git", "ls-t
     "core/src/main/java/" + PKG.replace(".", "/") + "/actors/mobs/"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     if f.endswith(".java")}
 #names a mod used for monsters that are in this game under another name
-RENAMES = {}
+#Summoning's Abyss slime is its own monster, Shattered's sewer slime has the name here and the minion is the hero's ally
+RENAMES = {("summoning", "Slime"): "DarkMatterSlime"}
 
 #bosses never spawn as regular monsters, they crash outside their arenas (Deep's unfinished table lists Tengu on 12)
 BOSSES = {"Goo", "Tengu", "DM300", "King", "DwarfKing", "Yog", "YogDzewa", "NewTengu", "NewDM300", "NewDwarfKing"}
