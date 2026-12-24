@@ -48,6 +48,11 @@ public class WndCrawlDifficulty extends WndOptions {
 	}
 
 	@Override
+	protected boolean beaten( int index ) {
+		return com.shatteredpixel.shatteredpixeldungeon.ModeWins.crawl( index + 1 );
+	}
+
+	@Override
 	protected void onSelect( int index ) {
 		BossCrawl.difficulty = index + 1;
 		BossCrawl.step = 0;

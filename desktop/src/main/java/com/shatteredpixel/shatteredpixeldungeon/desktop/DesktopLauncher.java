@@ -198,6 +198,15 @@ public class DesktopLauncher {
 
 		config.setMaximized(SPDSettings.windowMaximized());
 
+		//-Donyx.gallery.size=1366x745 runs the screenshot tour at that window size
+		String gallerySize = System.getProperty("onyx.gallery") == null ? null : System.getProperty("onyx.gallery.size");
+		if (gallerySize != null) {
+			String[] wh = gallerySize.split("x");
+			config.setWindowSizeLimits( 1, 1, -1, -1 );
+			config.setWindowedMode( Integer.parseInt(wh[0]), Integer.parseInt(wh[1]) );
+			config.setMaximized(false);
+		}
+
 		//test runs of the original mods player stay out of sight and silent
 		if (Boolean.getBoolean("onyx.hidden")) {
 			config.setInitialVisible(false);

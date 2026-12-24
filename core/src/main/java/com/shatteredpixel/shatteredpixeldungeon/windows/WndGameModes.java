@@ -108,6 +108,7 @@ public class WndGameModes extends Window {
 			int n = GameModes.count(mod);
 			String name = mod.replace(" Pixel Dungeon", " PD");
 			modButtons.get(i).text( n == 0 ? name : Messages.get(this, "mod_on", name, n) );
+			modButtons.get(i).gold( com.shatteredpixel.shatteredpixeldungeon.ModeWins.mod( mod ) );
 			modButtons.get(i).textColor( n == 0 ? 0xFFFFFF : TITLE_COLOR );
 		}
 	}
@@ -206,6 +207,7 @@ public class WndGameModes extends Window {
 							refreshAll();
 						}
 					};
+					cb.gold( com.shatteredpixel.shatteredpixeldungeon.ModeWins.mode( mode.id ) );
 					cb.checked( GameModes.on(mode.id) );
 					refreshers.add( new Runnable() {
 						@Override
@@ -231,6 +233,7 @@ public class WndGameModes extends Window {
 							step.textColor( lvl == 0 ? 0xFFFFFF : TITLE_COLOR );
 						}
 					};
+					step.gold( com.shatteredpixel.shatteredpixeldungeon.ModeWins.mode( mode.id ) );
 					r.run();
 					refreshers.add( r );
 					box = step;

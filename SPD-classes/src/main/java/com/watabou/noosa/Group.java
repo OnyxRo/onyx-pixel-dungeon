@@ -92,6 +92,11 @@ public class Group extends Gizmo {
 		super.kill();
 	}
 	
+	/** The member at i, null for an empty spot. */
+	public synchronized Gizmo getByIndex( int i ) {
+		return i < members.size() ? members.get( i ) : null;
+	}
+
 	public synchronized int indexOf( Gizmo g ) {
 		return members.indexOf( g );
 	}

@@ -12,6 +12,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GameModes;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
+import com.shatteredpixel.shatteredpixeldungeon.ModeWins;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.TowerDefense;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -22,6 +23,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.TowerLevelSelectScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.gltextures.TextureCache;
@@ -29,6 +31,7 @@ import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
 import com.watabou.noosa.audio.Sample;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
+import com.watabou.noosa.ui.Component;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -102,7 +105,12 @@ public class WndModeGrid extends Window {
 		mods.add( TOWER );
 		mods.addAll( GameModes.mods() );
 
-		int cols = PixelScene.landscape() ? 6 : 4;
+		//title, description and buttons stay put, the tiles get what is left of the screen
+		int maxW = PixelScene.uiCamera.width - chrome.marginHor() - 8;
+		int maxH = PixelScene.uiCamera.height - chrome.marginVer() - 8;
+		int most = Math.max( 3, (maxW + GAP) / (TILE_W + GAP) );
+		int cols = Math.min( PixelScene.landscape() ? 6 : 4, most );
+		while (cols < most && 58 + (mods.size() + cols - 1) / cols * (TILE_H + GAP) > maxH) cols++;
 		int width = cols * TILE_W + (cols - 1) * GAP;
 
 		RenderedTextBlock title = PixelScene.renderTextBlock( Messages.get( WndGameModes.class, "title" ), 12 );
@@ -117,14 +125,17 @@ public class WndModeGrid extends Window {
 		add( desc );
 
 		float top = desc.bottom() + 4;
+		Component content = new Component();
 		for (int i = 0; i < mods.size(); i++){
 			ModTile tile = new ModTile( mods.get( i ) );
-			tile.setRect( (i % cols) * (TILE_W + GAP), top + (i / cols) * (TILE_H + GAP), TILE_W, TILE_H );
-			add( tile );
+			tile.setRect( (i % cols) * (TILE_W + GAP), (i / cols) * (TILE_H + GAP), TILE_W, TILE_H );
+			content.add( tile );
 			tiles.add( tile );
 		}
 		int rows = (mods.size() + cols - 1) / cols;
-		float pos = top + rows * (TILE_H + GAP) + 2;
+		float gridH = rows * (TILE_H + GAP) - GAP;
+		float paneH = Math.min( gridH, maxH - top - 22 );
+		float pos = top + paneH + 4;
 
 		RedButton clear = new RedButton( Messages.get( WndGameModes.class, "clear" ) ){
 			@Override
@@ -148,6 +159,12 @@ public class WndModeGrid extends Window {
 		add( play );
 
 		resize( width, (int) play.bottom() );
+
+		//placed after the window has its final size, or it draws off centre
+		ScrollPane pane = new ScrollPane( content );
+		add( pane );
+		content.setSize( width, gridH );
+		pane.setRect( 0, top, width, paneH );
 		refresh();
 	}
 
@@ -219,7 +236,9 @@ public class WndModeGrid extends Window {
 		void refresh(){
 			int n = mod.equals( TOWER ) ? 0 : GameModes.count( mod );
 			label.hardlight( n > 0 ? TITLE_COLOR : 0xFFFFFF );
-			bg.brightness( n > 0 ? 1.25f : 1f );
+			bg.resetColor();
+			if (mod.equals( TOWER ) ? ModeWins.towerStory() : ModeWins.mod( mod )) ModeWins.gild( bg );
+			else if (n > 0) bg.brightness( 1.25f );
 		}
 
 		@Override

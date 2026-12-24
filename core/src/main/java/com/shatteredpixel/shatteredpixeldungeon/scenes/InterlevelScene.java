@@ -662,6 +662,7 @@ public class InterlevelScene extends PixelScene {
 
 		Mob.holdAllies( Dungeon.level );
 		Dungeon.saveAll();
+		if (next && !BossCrawl.inTown()) com.shatteredpixel.shatteredpixeldungeon.ModeWins.onCrawlBossBeaten( BossCrawl.name( BossCrawl.step ) );
 		if (next) BossCrawl.step++;
 		if (next && BossCrawl.inTown()) BossCrawl.payForSegment();
 		fallUsesTransition = false;

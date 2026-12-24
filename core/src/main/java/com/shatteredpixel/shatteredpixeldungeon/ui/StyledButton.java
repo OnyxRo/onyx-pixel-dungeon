@@ -101,13 +101,35 @@ public class StyledButton extends Button {
 	
 	@Override
 	protected void onPointerDown() {
-		bg.brightness( 1.2f );
+		if (gold) {
+			bg.ra += 0.1f;
+			bg.ga += 0.08f;
+		} else {
+			bg.brightness( 1.2f );
+		}
 		Sample.INSTANCE.play( Assets.Sounds.CLICK );
 	}
 	
 	@Override
 	protected void onPointerUp() {
+		float alpha = bg.am;
 		bg.resetColor();
+		if (gold) {
+			com.shatteredpixel.shatteredpixeldungeon.ModeWins.gild( bg );
+			bg.am = alpha;
+		}
+	}
+
+	private boolean gold = false;
+
+	/** A gold background marks something already beaten, see ModeWins. */
+	public void gold( boolean value ) {
+		if (gold == value) return;
+		gold = value;
+		float alpha = bg.am;
+		bg.resetColor();
+		if (gold) com.shatteredpixel.shatteredpixeldungeon.ModeWins.gild( bg );
+		bg.am = alpha;
 	}
 	
 	public void enable( boolean value ) {

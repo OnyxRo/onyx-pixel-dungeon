@@ -221,6 +221,11 @@ public class TowerLevelSelectScene extends PixelScene {
 		mainStagePic.x = (Camera.main.width - mainStagePic.width()) / 2f;
 		mainStagePic.y = (Camera.main.height - mainStagePic.height()) / 2.2f;
 		PixelScene.align( mainStagePic );
+		//a gold frame around an arena already beaten in this mode
+		boolean beaten = com.shatteredpixel.shatteredpixeldungeon.ModeWins.arena();
+		com.watabou.noosa.ColorBlock goldFrame = new com.watabou.noosa.ColorBlock( 1, 1, 0xFFC8961E );
+		goldFrame.visible = beaten;
+		add( goldFrame );
 		add( mainStagePic );
 
 		String key = chosenClass.getSimpleName().toLowerCase( Locale.ROOT );
@@ -292,7 +297,7 @@ public class TowerLevelSelectScene extends PixelScene {
 		//the mod named its tutorial instead of numbering it
 		if (TowerDefense.puzzles) number = Messages.get( this, chosenLevel == 1 ? "tutorial" : "puzzle" );
 		levelNum = PixelScene.renderTextBlock( number, 18 );
-		levelNum.hardlight( Window.WHITE );
+		levelNum.hardlight( beaten ? 0xFFC83C : Window.WHITE );
 		levelNum.align( RenderedTextBlock.LEFT_ALIGN );
 		levelNum.setPos( mainStagePic.center().x - (levelNum.width() / 2f), startBtn.top() - levelNum.height() - 4 );
 		align( levelNum );
@@ -352,6 +357,10 @@ public class TowerLevelSelectScene extends PixelScene {
 			lockedText.setPos( (mainStagePic.x + mainStagePic.width() + Camera.main.width - lockedText.width()) / 2, (areaWithoutEssentialsHeight - lockedText.height()) / 2 );
 			align( lockedText );
 		}
+
+		goldFrame.x = mainStagePic.x - 3;
+		goldFrame.y = mainStagePic.y - 3;
+		goldFrame.size( mainStagePic.width() + 6, mainStagePic.height() + 6 );
 
 		btnExit = new ExitButton(){
 			@Override

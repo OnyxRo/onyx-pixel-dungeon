@@ -185,6 +185,7 @@ public class TitleScene extends PixelScene {
 			}
 		};
 		btnCrawl.icon(Icons.get(Icons.SKULL));
+		btnCrawl.gold(com.shatteredpixel.shatteredpixeldungeon.ModeWins.crawl());
 		//boss crawl and tower defense open with the mods, once Yog is beaten
 		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.locked()) add(btnCrawl);
 

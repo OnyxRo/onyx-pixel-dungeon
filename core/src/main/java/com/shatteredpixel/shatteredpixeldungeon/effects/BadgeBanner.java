@@ -74,6 +74,7 @@ public class BadgeBanner extends Image {
 	}
 	
 	public void setup( int index ){
+		index = withIcon( index );
 		this.index = index;
 		
 		frame( atlas.get( index ) );
@@ -162,6 +163,7 @@ public class BadgeBanner extends Image {
 
 	//adds a shine to an appropriate pixel on a badge
 	public static void highlight( Image image, int index ) {
+		index = withIcon( index );
 		
 		PointF p = new PointF();
 
@@ -228,7 +230,30 @@ public class BadgeBanner extends Image {
 		if (atlas == null) {
 			atlas = new TextureFilm( image.texture, 16, 16 );
 		}
-		image.frame( atlas.get( index ) );
+		image.frame( atlas.get( withIcon( index ) ) );
 		return image;
+	}
+
+	//the diamond on the badge sheet, for badges that have no picture of their own
+	private static final int DIAMOND = 163;
+
+	private static final HashMap<Integer, Integer> withIcon = new HashMap<>();
+
+	/** The badge's own picture, or the diamond when its spot on the sheet is empty or missing. */
+	private static int withIcon( int index ){
+		Integer known = withIcon.get( index );
+		if (known != null) return known;
+
+		SmartTexture tx = TextureCache.get( Assets.Interfaces.BADGES );
+		int cols = tx.width / SIZE;
+		int result = DIAMOND;
+		if (index >= 0 && index < cols * (tx.height / SIZE) && index != Badges.Badge.ALL_ARMOR_SKINS.image) { //that one is only an empty frame
+			for (int i = 0; i < SIZE * SIZE && result != index; i++) {
+				int pixel = tx.getPixel( (index % cols) * SIZE + i % SIZE, (index / cols) * SIZE + i / SIZE );
+				if ((pixel >>> 24) != 0) result = index;
+			}
+		}
+		withIcon.put( index, result );
+		return result;
 	}
 }

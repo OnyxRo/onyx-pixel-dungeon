@@ -36,6 +36,15 @@ Update this at the end of every task. Details live in CLAUDE.md.
 - Re-ARranged: worlds only (see CLAUDE.md table).
 - Mod songs: fetched and imported by scripts/fetch-mod-music.py and scripts/import-mod-music.py. Files are git-ignored, rerun the scripts. Browsable in WndSongs.
 
+## Menus that fit, gold for beaten modes, badge diamonds (2026-12-24)
+
+- Hero select. The heroes fill the left side alone, sized so every one fits the height. The name, info button, text, Start and settings are bottom right (`HeroSelectScene.placeInfo`), and the settings list takes the text's place while open.
+- `Window` moves its contents into a scroll pane when it would be taller than the screen, so no window can be cut off. Windows that already hold a scroll pane, and tabbed ones, size themselves. The Game Modes grid (`WndModeGrid`) adds columns until it fits, then scrolls.
+- `ModeWins` remembers what was beaten (each game mode, boss crawl difficulty, crawl boss, tower defense arena, and with which hero) and gives it a gold background. Wins before this date were not tied to a mode, so only plain hero wins (from the badges) and the tower story count from earlier.
+- `BadgeBanner.withIcon` shows the diamond for a badge whose spot on `badges.png` is empty (Zealot unlock and Jackpot had none, All armor skins was an empty frame).
+- `GalleryMenus` is the check for this. `-Donyx.gallery.only=menus -Donyx.gallery.size=1366x745` with `-Donyx.hidden=true` pictures every menu and prints a `[CUT]` line for anything past an edge. Run it at 720x400 too after changing a menu.
+- Java is blocked from writing in Documents by Windows' Controlled Folder Access since about 2026-12-21, so Gradle and the desktop update fail with Access is denied until java.exe is allowed.
+
 ## Left to do
 - Monsters and weapons from Magic Ling (about 350 monster files, 74 weapons) and Transformation (59, 35).
 - Monsters, weapons and items for the other ten mods (counts in CLAUDE.md).

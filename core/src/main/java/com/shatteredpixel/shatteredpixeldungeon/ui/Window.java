@@ -30,6 +30,8 @@ import com.watabou.input.KeyEvent;
 import com.watabou.input.PointerEvent;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.ui.Component;
+import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.NinePatch;
 import com.watabou.noosa.PointerArea;
@@ -136,7 +138,40 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		KeyEvent.addKeyListener( this );
 	}
 	
+	//a window taller than the screen gets its contents moved into this pane, so nothing is cut off
+	private ScrollPane fitPane = null;
+
+	private int maxHeight() {
+		return PixelScene.uiCamera.height - chrome.marginVer() - 4;
+	}
+
+	private void fitToScreen() {
+		if (fitPane != null || height <= maxHeight()
+				|| this instanceof com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed) return;
+		for (Gizmo g : members) if (g instanceof ScrollPane) return; //it already sizes itself
+
+		ScrollPane pane = new ScrollPane( new Component() );
+		for (Gizmo g : members.toArray( new Gizmo[0] )) {
+			if (g == null || g == blocker || g == shadow || g == chrome) continue;
+			remove( g );
+			pane.content().add( g );
+		}
+		add( pane );
+		fitPane = pane;
+		resize( width, height );
+	}
+
+	@Override
+	public synchronized void update() {
+		fitToScreen();
+		super.update();
+	}
+
 	public void resize( int w, int h ) {
+		if (fitPane != null) {
+			fitPane.content().setSize( w, h );
+			h = Math.min( h, maxHeight() );
+		}
 		this.width = w;
 		this.height = h;
 		
@@ -159,6 +194,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		camera.y += yOffset * camera.zoom;
 
 		shadow.boxRect( camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), chrome.height );
+		if (fitPane != null) fitPane.setRect( 0, 0, w, h );
 	}
 
 	public Point getOffset(){
@@ -180,6 +216,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		camera.y += yOffset * camera.zoom;
 
 		shadow.boxRect( camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), chrome.height );
+		if (fitPane != null) fitPane.setRect( 0, 0, width, height );
 	}
 
 	//ensures the window, with offset, does not go beyond a given margin

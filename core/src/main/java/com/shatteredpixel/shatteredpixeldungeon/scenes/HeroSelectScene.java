@@ -58,6 +58,7 @@ import com.watabou.input.PointerEvent;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
 import com.watabou.noosa.PointerArea;
@@ -223,6 +224,7 @@ public class HeroSelectScene extends PixelScene {
 				super.onClick();
 				optionsPane.visible = !optionsPane.visible;
 				optionsPane.active = !optionsPane.active;
+				showInfo();
 			}
 
 			@Override
@@ -256,68 +258,61 @@ public class HeroSelectScene extends PixelScene {
 		}
 
 		if (landscape()){
-			float leftArea = Math.max(100, w/3f);
-			float uiHeight = Math.min(h-20, 300);
-			float uiSpacing = (uiHeight-120)/2f;
+			//the heroes fill the left side on their own. The hero's text, Start, info and settings sit at the bottom
+			//right, over the art, so the grid can use the whole height and never runs into them
+			float top = insets.top + 4;
+			float gridTop = top + title.height() + 4;
+			float gridH = insets.top + h - 4 - gridTop;
 
-			if (uiHeight >= 160) uiSpacing -= 5;
-			if (uiHeight >= 180) uiSpacing -= 6;
-
-			background.x += insets.left + leftArea/6f;
-
-			float fadeLeftScale = 47 * (leftArea - background.x)/leftArea;
-			fadeLeft.scale = new PointF(3 + Math.max(0, fadeLeftScale), background.height());
-
-			title.setPos(insets.left + (leftArea - title.width())/2f, (h-uiHeight)/2f);
-			align(title);
-
-			int btnWidth = HeroBtn.MIN_WIDTH + 15;
-			int btnHeight = HeroBtn.HEIGHT;
-			if (uiHeight >= 180){
-				btnHeight += 6;
+			//the largest buttons that fit every hero in the height without taking over half the width
+			int size = HeroBtn.MIN_WIDTH;
+			int cols;
+			while (true){
+				int fitRows = Math.max(1, (int)((gridH + 1) / (size + 1)));
+				cols = Math.max(1, (int)Math.ceil(heroBtns.size()/(float)fitRows));
+				if (cols * (size + 1) <= w * 0.5f || size <= 14) break;
+				size--;
 			}
-
-			//with many classes, use narrower buttons and as many rows as needed so every class fits
-			int cols = (int)Math.ceil(heroBtns.size()/2f);
-			if (btnWidth * cols + (cols-1) > leftArea){
-				btnWidth = HeroBtn.MIN_WIDTH;
-				cols = Math.max(1, (int)((leftArea + 1) / (btnWidth + 1)));
-			}
+			//with room to spare, spread out over a third of the screen instead of standing in one tall column
+			cols = Math.max(cols, Math.min(heroBtns.size(), (int)((w/3f - 8) / (size + 1))));
 			int rows = (int)Math.ceil(heroBtns.size()/(float)cols);
-			if (rows > 2){
-				btnHeight = HeroBtn.HEIGHT - 4;
-				cols = (int)Math.ceil(heroBtns.size()/(float)rows);
-				uiSpacing = Math.min(uiSpacing, 6);
+			int btnWidth = size, btnHeight = size;
+			if (rows <= 2){
+				btnWidth = (int)Math.min(HeroBtn.MIN_WIDTH + 15, (Math.max(100, w/3f) - 8) / cols - 1);
+				btnHeight = HeroBtn.HEIGHT + 6;
 			}
-			float curY = title.bottom() + uiSpacing;
+
+			leftArea = Math.max(Math.max(100, w/3f), cols * (btnWidth + 1) + 8);
+			float spare = Math.max(0, gridH - (rows * (btnHeight + 1) - 1));
+			top += Math.min(spare / 2f, h / 6f);
+			title.setPos(insets.left + (leftArea - title.width())/2f, top);
+			align(title);
+			gridTop = title.bottom() + 4;
 
 			for (int i = 0; i < heroBtns.size(); i++){
 				int row = i / cols;
 				int inRow = Math.min(cols, heroBtns.size() - row*cols);
 				float rowX = insets.left + (leftArea - btnWidth * inRow - (inRow-1))/2f;
 				StyledButton button = heroBtns.get(i);
-				button.setRect(rowX + (i % cols) * (btnWidth+1), curY + row * (btnHeight+1), btnWidth, btnHeight);
+				button.setRect(rowX + (i % cols) * (btnWidth+1), gridTop + row * (btnHeight+1), btnWidth, btnHeight);
 				align(button);
 			}
 
+			infoBack = new ColorBlock(1, 1, 0xFF000000);
+			infoBack.visible = false;
+			add(infoBack);
+
 			heroName = renderTextBlock(9);
-			heroName.setPos(insets.left, heroBtns.get(heroBtns.size()-1).bottom()+5);
 			add(heroName);
 
-			if (uiHeight >= 160){
-				heroDesc = renderTextBlock(6);
-			} else {
-				heroDesc = renderTextBlock(5);
-			}
+			heroDesc = renderTextBlock(6);
 			heroDesc.align(RenderedTextBlock.CENTER_ALIGN);
-			heroDesc.setPos(insets.left, heroName.bottom()+5);
 			add(heroDesc);
+
+			for (Gizmo g : new Gizmo[]{startBtn, infoButton}) bringToFront(g);
 
 			startBtn.text(Messages.titleCase(Messages.get(this, "start")));
 			startBtn.setSize(startBtn.reqWidth()+8, 21);
-			startBtn.setPos(insets.left + (leftArea - startBtn.width())/2f, title.top() + uiHeight - startBtn.height());
-			align(startBtn);
-
 			btnFade = new IconButton(Icons.CHEVRON.get()){
 				@Override
 				protected void onClick() {
@@ -334,14 +329,12 @@ public class HeroSelectScene extends PixelScene {
 			btnFade.icon().originToCenter();
 			btnFade.icon().angle = 270f;
 			btnFade.visible = btnFade.active = false;
-			btnFade.setRect(startBtn.left()-20, startBtn.top(), 20, 21);
-			align(btnFade);
+			btnFade.setSize(20, 21);
 			add(btnFade);
-
-			btnOptions.setRect(startBtn.right(), startBtn.top(), 20, 21);
-			optionsPane.setPos(btnOptions.right(), btnOptions.top() - optionsPane.height() - 2);
-			align(optionsPane);
-			startRowY = startBtn.top();
+			btnOptions.setSize(20, 21);
+			if (btnOptions.parent != null) bringToFront(btnOptions);
+			bringToFront(optionsPane);
+			placeInfo();
 		} else {
 			background.visible = false;
 
@@ -443,20 +436,66 @@ public class HeroSelectScene extends PixelScene {
 		} else {
 			btnOptions.icon().resetColor();
 		}
+		//heroes that already beat what this run is set up for are gold
+		for (StyledButton b : heroBtns) b.gold(com.shatteredpixel.shatteredpixeldungeon.ModeWins.hero(((HeroBtn) b).cl));
 	}
 
-	//the Start button row sits under the hero's text, moved down when the text is long (landscape only)
-	private float startRowY = -1;
+	private float leftArea = 100; //how much of the left side the heroes take, landscape only
+	private ColorBlock infoBack; //darkens the art behind the hero's text, landscape only
 
-	private void placeStartRow( float y ){
-		if (startRowY < 0) return;
-		startBtn.setPos(startBtn.left(), y);
-		btnFade.setPos(btnFade.left(), y);
-		btnOptions.setPos(btnOptions.left(), y);
-		optionsPane.setPos(optionsPane.left(), btnOptions.top() - optionsPane.height() - 2);
-		align(startBtn);
+	//the settings list opens over the hero's text, so the text steps aside while it is up (landscape only)
+	private void showInfo(){
+		if (!landscape() || GamesInProgress.selectedClass == null) return;
+		boolean show = !optionsPane.visible;
+		heroName.visible = heroDesc.visible = infoBack.visible = show;
+		infoButton.visible = infoButton.active = show && !com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on(); //lore, the Warrior's info means nothing for the Goo
+	}
+
+	//the hero's name, info, text and the Start row, stacked up from the bottom right corner (landscape only)
+	private void placeInfo(){
+		float right = Camera.main.width - insets.right - 4;
+		float bottom = Camera.main.height - insets.bottom - 4;
+		float room = right - insets.left - leftArea - 4;
+		float panelW = Math.min(room, 150);
+
+		//long descriptions widen the panel first, so it never climbs over the exit button
+		heroDesc.maxWidth((int)panelW - 10);
+		while (bottom - 21 - 4 - heroDesc.height() - 24 < insets.top + 24 && panelW < room){
+			panelW = Math.min(room, panelW + 20);
+			heroDesc.maxWidth((int)panelW - 10);
+		}
+		float left = right - panelW;
+
+		float rowW = btnFade.width() + startBtn.width() + btnOptions.width();
+		btnFade.setPos(left + (panelW - rowW)/2f, bottom - 23);
 		align(btnFade);
+		startBtn.setPos(btnFade.right(), btnFade.top());
+		align(startBtn);
+		btnOptions.setPos(startBtn.right(), btnFade.top());
+
+		heroDesc.setPos(left + (panelW - heroDesc.width())/2f, btnFade.top() - 4 - heroDesc.height());
+		align(heroDesc);
+
+		float nameW = heroName.width() + infoButton.width();
+		heroName.setPos(left + (panelW - nameW)/2f, heroDesc.top() - 6 - heroName.height());
+		align(heroName);
+		infoButton.setPos(heroName.right(), heroName.top() + (heroName.height() - infoButton.height())/2f);
+		align(infoButton);
+
+		infoBack.x = left;
+		infoBack.y = heroName.top() - 6;
+		infoBack.size(panelW, bottom - infoBack.y);
+
+		optionsPane.setPos(Math.min(btnOptions.left(), right - optionsPane.width()),
+				Math.max(insets.top + 2, btnOptions.top() - optionsPane.height() - 2));
 		align(optionsPane);
+	}
+
+	//for the screenshot tour
+	public void galleryOptions(){
+		optionsPane.visible = optionsPane.active = true;
+		showInfo();
+		resetFade();
 	}
 
 	//for the screenshot tour
@@ -483,44 +522,21 @@ public class HeroSelectScene extends PixelScene {
 		background.visible = true;
 		background.hardlight(1.5f,1.5f,1.5f);
 
-		float leftPortion = Math.max(100, (Camera.main.width - insets.left - insets.right)/3f);
-
 		if (landscape()) {
-			placeStartRow(startRowY);
-
 			heroName.text(Messages.titleCase(cl.title()));
 			heroName.hardlight(Window.TITLE_COLOR);
-			heroName.setPos(insets.left + (leftPortion - heroName.width() - 20)/2f, heroName.top());
-			align(heroName);
-
 			heroDesc.text(cl.shortDesc());
 			if (com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on()){ //lore
 				heroName.text(Messages.get(com.shatteredpixel.shatteredpixeldungeon.LoreGoo.class, "hero_name"));
-				heroName.setPos(insets.left + (leftPortion - heroName.width() - 20)/2f, heroName.top());
-				align(heroName);
 				heroDesc.text(Messages.get(com.shatteredpixel.shatteredpixeldungeon.LoreGoo.class, "hero_desc"));
 			}
-			heroDesc.maxWidth(80);
-			heroDesc.setPos(insets.left +(leftPortion - heroDesc.width())/2f, heroName.bottom() + 5);
-			align(heroDesc);
-
-			//stops at half the screen, a description with forced line breaks never gets short enough and this used to hang
-			while(startBtn.top() < heroDesc.bottom() && heroDesc.maxWidth() < Math.max(leftPortion - 10, Camera.main.width / 2f)){
-				heroDesc.maxWidth(heroDesc.maxWidth()+10);
-				heroDesc.setPos(Math.max(insets.left, (leftPortion - heroDesc.width())/2f), heroName.bottom() + 5);
-				align(heroDesc);
-			}
-			placeStartRow(heroDesc.bottom() + 2 > startRowY
-					? Math.min(heroDesc.bottom() + 2, Camera.main.height - insets.bottom - startBtn.height())
-					: startRowY);
-
 			btnFade.visible = btnFade.active = true;
 
 			startBtn.visible = startBtn.active = true;
 
 			infoButton.visible = infoButton.active = !com.shatteredpixel.shatteredpixeldungeon.LoreGoo.on(); //lore, the Warrior's info means nothing for the Goo
-			infoButton.setPos(heroName.right(), heroName.top() + (heroName.height() - infoButton.height())/2f);
-			align(infoButton);
+			placeInfo();
+			showInfo();
 
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
 
@@ -599,11 +615,11 @@ public class HeroSelectScene extends PixelScene {
 
 			background.x = insets.left + (w - background.width())/2f;
 
-			float leftPortion = Math.max(100, w/3f);
+			background.x += (leftArea/2f)*alpha;
 
-			background.x += (leftPortion/2f)*alpha;
-
-			float fadeLeftScale = 47 * (leftPortion - (background.x - insets.left))/leftPortion;
+			//the dark side reaches as far as the heroes do
+			float fadeLeftScale = 47 * Math.max(1f, leftArea/115f) * (leftArea - (background.x - insets.left))/leftArea;
+			infoBack.am = 0.6f * alpha;
 			fadeLeft.scale.x = 3 + Math.max(fadeLeftScale, 0)*alpha;
 			fadeLeft.x = background.x-4;
 			fadeRight.x = background.x + background.width() + 4;
@@ -682,6 +698,13 @@ public class HeroSelectScene extends PixelScene {
 		@Override
 		protected void layout() {
 			super.layout();
+			icon.scale.set(1);
+			if (height > 0 && height < icon.height() + 2) {
+				icon.scale.set((height - 2) / icon.height);
+				icon.x = x + (width - icon.width()) / 2f;
+				icon.y = y + (height - icon.height()) / 2f;
+				PixelScene.align(icon);
+			}
 			//if we're super tall (i.e. rendering into display inset) then put hero at the top
 			if (height > 30) {
 				icon.y = y + (HEIGHT - icon.height()) / 2f;

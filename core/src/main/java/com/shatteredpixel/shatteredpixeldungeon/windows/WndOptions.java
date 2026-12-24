@@ -115,11 +115,17 @@ public class WndOptions extends Window {
 			}
 
 			btn.enable(enabled(i));
+			btn.gold(beaten(i));
 
 			pos += BUTTON_HEIGHT + MARGIN;
 		}
 
 		resize( width, (int)(pos - MARGIN) );
+	}
+
+	//already beaten, drawn in gold
+	protected boolean beaten( int index ){
+		return false;
 	}
 
 	protected boolean enabled( int index ){

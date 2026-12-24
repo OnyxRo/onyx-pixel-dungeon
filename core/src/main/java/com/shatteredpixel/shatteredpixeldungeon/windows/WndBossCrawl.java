@@ -44,7 +44,22 @@ public class WndBossCrawl extends Window {
 			final int stop = i;
 			String label = BossCrawl.name( i );
 			if (i == BossCrawl.step) label = Messages.get(this, "current", label);
+			final boolean beaten = com.shatteredpixel.shatteredpixeldungeon.ModeWins.crawlBoss( BossCrawl.name( i ) );
 			list.addItem( new ScrollingListPane.ListItem( null, label ) {
+				private com.watabou.noosa.ColorBlock gold;
+
+				@Override
+				protected void layout() {
+					//a boss already beaten has a gold row
+					if (beaten && gold == null) addToBack( gold = new com.watabou.noosa.ColorBlock( 1, 1, 0xFF8A6414 ) );
+					if (gold != null) {
+						gold.size( width, height );
+						gold.x = x;
+						gold.y = y;
+					}
+					super.layout();
+				}
+
 				@Override
 				public boolean onClick( float x, float y ) {
 					if (!inside( x, y )) return false;

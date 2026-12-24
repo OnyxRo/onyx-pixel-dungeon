@@ -140,6 +140,12 @@ public class Gallery {
 			}
 		}
 
+		//-Donyx.gallery.only=menus pictures every menu screen and window and checks nothing is cut off
+		if (GalleryMenus.on()) {
+			GalleryMenus.start();
+			return;
+		}
+
 		//-Donyx.gallery.only=heroselect opens the hero select screen and picks every hero class in turn
 		if ("heroselect".equals(System.getProperty("onyx.gallery.only"))) {
 			Dungeon.sandbox = true;
@@ -1078,7 +1084,7 @@ public class Gallery {
 		System.out.println("[HERO] picked " + all[heroStep].name());
 	}
 
-	private static void capture( String name ){
+	static void capture( String name ){
 		Pixmap pixmap = Pixmap.createFromFrameBuffer( 0, 0, Gdx.graphics.getBackBufferWidth(), Gdx.graphics.getBackBufferHeight() );
 		PixmapIO.writePNG( Gdx.files.absolute( DIR + "/" + name + ".png" ), pixmap, 6, true );
 		pixmap.dispose();

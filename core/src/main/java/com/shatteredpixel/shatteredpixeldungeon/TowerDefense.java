@@ -200,6 +200,7 @@ public class TowerDefense {
 	public static void onStageComplete(){
 		if (!active || cleared) return;
 		cleared = true;
+		ModeWins.onArenaWon();
 		SPDSettings.put( "td_wins", wins() + 1 );
 		if (!endless && !puzzles && Dungeon.level instanceof Arena) {
 			WndModes.Modes mode = Dungeon.level.mode;

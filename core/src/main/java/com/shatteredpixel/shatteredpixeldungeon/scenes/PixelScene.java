@@ -209,6 +209,7 @@ public class PixelScene extends Scene {
 		}
 
 		super.update();
+		com.shatteredpixel.shatteredpixeldungeon.GalleryMenus.onFrame(this);
 		//20% deadzone
 		if (!Cursor.isCursorCaptured()) {
 			if (Math.abs(ControllerHandler.rightStickPosition.x) >= 0.2f

@@ -36,6 +36,7 @@ public class WndSoulShop extends Window {
 		add( title );
 
 		purse = PixelScene.renderTextBlock( 6 );
+		purse.text( Messages.get(this, "purse", SoulStoneWallet.soulStones) ); //has its height before the rows below are placed
 		purse.maxWidth( WIDTH );
 		purse.setPos( 0, title.bottom() + GAP );
 		add( purse );
