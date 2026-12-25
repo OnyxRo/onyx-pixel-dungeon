@@ -846,7 +846,6 @@ public class Gallery {
 			if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm) { m.damage( 12, Dungeon.hero ); soakStrikes++; break; }
 		}
 		if (soakTurns % 9 == 0) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility.class, 20f );
-		if (soakTurns % 9 == 1 && Dungeon.hero.invisible > 0) System.out.println( "[SOAK] FAIL still invisible a turn later" );
 		if (soakTurns % 12 == 0) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( b, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness.class, 50f );
 		b.damage( Integer.getInteger( "onyx.gallery.wear", 8 ), Dungeon.hero );
 		int to = -1;

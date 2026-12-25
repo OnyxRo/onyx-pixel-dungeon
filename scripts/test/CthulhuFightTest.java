@@ -237,6 +237,12 @@ public class CthulhuFightTest {
 		for (Mob m : l.mobs) if (m != b) kinds.add( m.getClass().getSimpleName() );
 		System.out.println( "[seed " + seed + "] phase 1 monsters " + phase1 + ", after the roar " + CthulhuHorde.count( b ) + " of " + kinds.size() + " kinds" );
 
+		// a boss from his horde seals and unseals the floor, which must not open the arena or call a second Cthulhu
+		l.unseal();
+		if (!l.locked) fail( "seed " + seed + " a monster of the horde unsealed the arena", null );
+		l.seal();
+		if (gods( l ) != 1) fail( "seed " + seed + " " + gods( l ) + " of him after a monster sealed the floor", null );
+
 		// phase 2, the horde grows and he roars again
 		for (int i = 0; i < 40; i++) turn( l, b, hero );
 		kinds.clear();
@@ -297,6 +303,15 @@ public class CthulhuFightTest {
 		LevelTransition ex = l.getTransition( LevelTransition.Type.REGULAR_EXIT );
 		if (l.locked) fail( "seed " + seed + " the arena stayed sealed after he died", null );
 		if (ex == null) fail( "seed " + seed + " no exit after he died", null );
+		int left = gods( l );
+		l.seal();
+		if (l.locked || gods( l ) > left) fail( "seed " + seed + " he came back when a monster sealed the floor after his death", null );
 		System.out.println( "[seed " + seed + "] done, exit to depth " + (ex == null ? "none" : ex.destDepth) );
+	}
+
+	private static int gods( FinalLevel l ){
+		int n = 0;
+		for (Mob m : l.mobs) if (m instanceof Cthulhu) n++;
+		return n;
 	}
 }

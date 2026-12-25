@@ -299,8 +299,17 @@ public class FinalLevel extends Level{
         if (pro != State.Default) lightUp();
     }
 
+    //Boss monsters of his horde (Goo, the slime kings and so on) seal and unseal the floor they are on. Only his own fight
+    //may do that here, or one of them opens the arena early, or calls a second Cthulhu once he is dead
+    @Override
+    public void unseal(){
+        if (pro != State.Default && pro != State.End) return;
+        super.unseal();
+    }
+
     @Override
     public void seal(){
+        if (pro != State.Default) return;
         super.seal();
         Cthulhu god= new Cthulhu();
         god.pos = WIDTH*21+20;
