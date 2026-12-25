@@ -48,6 +48,13 @@ PHASES = [
   "He crumbles into the pit. The names of the mods float up out of his head, the seal breaks, and the exit opens where he was.", [
   ("death", "Death", "The way on leads to the hall of Yendor.", ""),
  ]),
+ ("ideas", "Not in the game yet", "Ideas", None, None,
+  "Previews of four new attacks Onyx picked, to judge before they are built. The numbers are placeholders.", [
+  ("i_steal", "Quickslot thief", "A tentacle takes an item out of your quickslots and uses it on you.", "Hit that tentacle and the item flies back to its slot."),
+  ("i_tiles", "Torn floor", "He rips tiles out of the floor and throws them at you. The holes stay open, so the arena shrinks.", "Step off the mark, and watch where you leave yourself room."),
+  ("i_swallow", "Swallowed", "A tentacle drags you into his mouth and you wake up inside his head, behind the eye.", "Break the back of the eye to get spat out and hurt him badly."),
+  ("i_glass", "Knock on the glass", "He knocks on your screen three times. Every cell under a crack falls away when the glass breaks.", "Read the cracks and walk to a clear cell."),
+ ]),
 ]
 
 def card(c):

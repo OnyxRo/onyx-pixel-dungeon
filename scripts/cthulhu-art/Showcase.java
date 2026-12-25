@@ -326,6 +326,185 @@ public class Showcase {
 			layer( g, ( b, z ) -> CthulhuPaint.roar( b, EX, CthulhuArt.EYES[1] + 14, z ), q );
 		} );
 
+		// ---- ideas for new attacks, not in the game yet
+		final int wand = 13 * 16 + 1;
+		final int[] slots = { 5 * 16, wand, sheetIndex( "HONEYPOT" ), sheetIndex( "ANKH" ) };
+		scene( "i_steal", 6.0, ( g, t ) -> {
+			him( g, t, true, 2, 0 );
+			double hit = 3.9, go = ph( t, 3.1, 3.7 );
+			double x = mix( 328, 376, go ), y = mix( 408, 392, go );
+			hero( g, x + (t > hit - 0.1 && t < hit + 0.05 ? 6 : 0), y, 1 );
+			//the quickslots
+			for (int i = 0; i < 4; i++){
+				int sx = 92 + i * 24, sy = H - 26;
+				g.setColor( new Color( 0x2B2A25 ) ); g.fillRect( sx, sy, 24, 24 );
+				g.setColor( new Color( 0x7B7D73 ) ); g.fillRect( sx + 1, sy + 1, 22, 22 );
+				g.setColor( new Color( i == 1 && t > 1.0 && t < 4.7 ? 0x3A1D1D : 0x54564E ) ); g.fillRect( sx + 2, sy + 2, 20, 20 );
+				if (i != 1) item( g, slots[i], sx + 12, sy + 12, 0 );
+			}
+			double wx = 92 + 24 + 12 + X, wy = H - 14 + Y, ux = 388, uy = 322;
+			double in = ease( ph( t, 0.4, 0.8 ) ), back = ease( ph( t, 1.1, 1.6 ) ), away = ease( ph( t, hit + 0.1, hit + 0.6 ) );
+			double tipx = mix( mix( 386, wx, in ), ux, back ), tipy = mix( mix( 335, wy, in ), uy, back );
+			if (t > 1.7 && t < hit){ tipx += 3 * Math.sin( t * 5 ); tipy += 2 * Math.cos( t * 4 ); }
+			double recoil = t > 2.2 && t < 2.5 ? 6 * (1 - ph( t, 2.2, 2.5 )) : 0;
+			tipx += recoil; tipy -= recoil;
+			if (t > hit){ tipx = mix( tipx, 398, away ) + 5 * Math.sin( t * 40 ) * (1 - away); tipy = mix( tipy, 366, away ); }
+			if (away < 1) limb( g, 393, 372, tipx, tipy, 0.6, 5.5, t > hit && t < hit + 0.12 ? 0.8 : 0, true );
+			else if (t > 5.2) limb( g, 393, 372, mix( 398, 386, ph( t, 5.2, 5.8 ) ), mix( 364, 335, ph( t, 5.2, 5.8 ) ), 0.6, 5, 0, true );
+			double fall = ph( t, hit, 4.7 );
+			double ix = t < 0.8 ? wx : mix( tipx, wx, fall ), iy = t < 0.8 ? wy : mix( tipy, wy, fall ) - 40 * Math.sin( fall * Math.PI );
+			if (t > hit){ ix = mix( ux, wx, fall ); iy = mix( uy, wy, fall ) - 30 * Math.sin( fall * Math.PI ); }
+			item( g, wand, ix - X, iy - Y, t > hit ? fall * 12.566 : 0 );
+			//it fires your own wand at you
+			if (t > 1.8 && t < 2.2) glow( g, ux - 6, uy - 6, 4 + 6 * ph( t, 1.8, 2.2 ), 0xFFB030 );
+			double f = ph( t, 2.2, 2.5 );
+			if (f > 0 && f < 1) for (int i = 0; i < 6; i++) glow( g, mix( ux, 328, Math.max( 0, f - i * 0.05 ) ), mix( uy, 408, Math.max( 0, f - i * 0.05 ) ), 7 - i, i < 2 ? 0xFFF0A0 : 0xFF6A20 );
+			if (t > 2.5 && t < 3.3){
+				for (int i = 0; i < 14; i++){ double q = (t * 1.6 + i * 0.37) % 1; glow( g, x - 6 + i * 5 % 13, y + 4 - q * 16, 2.6 * (1 - q), i % 3 == 0 ? 0xFFE070 : 0xFF6020 ); }
+				words( g, "18", x, y - 14 - 10 * ph( t, 2.5, 3.2 ), 0xFF4040, 1 - ph( t, 2.9, 3.3 ) );
+			}
+		} );
+		scene( "i_tiles", 5.2, ( g, t ) -> {
+			ground( g, floor );
+			int[][] from = { { 232, 408 }, { 408, 408 } }, to = { { 312, 424 }, { 344, 440 } };
+			for (int n = 0; n < 2; n++) if (t > n * 2.3 + 0.75) hole( g, from[n][0], from[n][1], true );
+			body( g, t, true, 3, 0 );
+			for (int n = 0; n < 2; n++){ double q = t - n * 2.3; if (q > 0.9 && q < 2.05) mark( g, to[n][0], to[n][1], 0xFF3030, t ); }
+			double s1 = ph( t, 1.5, 1.8 ), s2 = ph( t, 3.8, 4.1 );
+			hero( g, mix( mix( 312, 344, s1 ), 312, s2 ), mix( mix( 424, 440, s1 ), 440, s2 ), 1 );
+			for (int n = 0; n < 2; n++){
+				double q = t - n * 2.3, s = n == 0 ? 1 : -1;
+				double rx = T[n][0] - s * 2, ry = 335, ux = T[n][0] + s * 14, uy = 318, cx = from[n][0], cy = from[n][1];
+				double in = ease( ph( q, 0.1, 0.4 ) ), up = ease( ph( q, 0.75, 1.15 ) ), fling = ph( q, 1.95, 2.1 ), rest = ease( ph( q, 2.2, 2.7 ) );
+				double pry = q > 0.4 && q < 0.75 ? Math.sin( q * 60 ) * 1.5 : 0;
+				double tx = mix( mix( rx, cx, in ), ux, up ) + pry, ty = mix( mix( ry, cy, in ), uy, up );
+				tx = mix( mix( tx, ux + (to[n][0] - ux) * .35, fling ), rx, rest ); ty = mix( mix( ty, uy + 40, fling ), ry, rest );
+				double lx = tx, ly = ty, fly = ph( q, 2.0, 2.25 );
+				if (fly > 0){ lx = mix( ux, to[n][0], fly ); ly = mix( uy, to[n][1], fly ); }
+				limb( g, T[n][0], T[n][1] + 1, tx, ty, 0.6, 5.5, 0, true );
+				if (q > 0.4 && fly < 1) slab( g, from[n], q < 0.75 ? cx + pry : lx, q < 0.75 ? cy - 2 : ly, fly * 9 * s );
+				if (fly >= 1) debris( g, to[n][0], to[n][1], q - 2.25 );
+				if (q > 0.7) debris( g, cx, cy, q - 0.75 );
+			}
+		} );
+		final BufferedImage flesh = new BufferedImage( 64, 64, BufferedImage.TYPE_INT_ARGB );
+		for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++){
+			double n = Math.sin( x * 6.283 / 32 + 2 * Math.sin( y * 6.283 / 64 ) ) + Math.sin( y * 6.283 / 16 + 2 * Math.sin( x * 6.283 / 32 ) );
+			int c = Math.abs( n ) < 0.16 ? 0x2A1030 : n > 1.1 ? 0x6A2F4E : n > 0 ? 0x57243F : 0x481C38;
+			flesh.setRGB( x, y, 0xFF000000 | c );
+		}
+		scene( "i_swallow", 7.0, ( g, t ) -> {
+			double mx = 328, my = 352;
+			if (t < 2.1 || t > 5.2){
+				boolean out = t > 5.2;
+				him( g, t, true, 1, out ? 6.2 - t : 0 );
+				if (t < 0.9) mark( g, 248, 424, 0xAA44FF, t );
+				double in = ease( ph( t, 0.7, 1.0 ) ), up = ease( ph( t, 1.1, 1.8 ) );
+				double x = mix( 248, mx, up ), y = mix( 424, my, up ) - 20 * Math.sin( up * Math.PI );
+				if (out){ double f = ph( t, 5.3, 5.8 ); x = mix( mx, 296, f ); y = mix( my, 440, f ) - 34 * Math.sin( f * Math.PI ); }
+				if (t < 1.85 || t > 5.3) hero( g, x, y, 1 );
+				double tx = out ? 261 : mix( 261, x, in ), ty = out ? 335 : mix( 335, y + 2, in );
+				limb( g, 263, 372, tx, ty, 0.6, 5.5, 0, true );
+				if (out){ debris( g, 296, 440, t - 5.8 ); words( g, "150", mx, 268 - 14 * ph( t, 5.3, 6.4 ), 0xFF4040, 1 - ph( t, 6.1, 6.6 ) ); }
+				if (t > 1.7 && !out) iris( g, mx - X, my - Y, 230 * (1 - ph( t, 1.75, 2.1 )) );
+				if (out) flash( g, 0xFFFFFF, 1 - (t - 5.2) * 4 );
+				return;
+			}
+			//inside his head
+			g.setColor( new Color( 0x0C040C ) );
+			g.fillRect( 0, 0, W, H );
+			double beat = Math.pow( Math.max( 0, Math.sin( t * 5 ) ), 3 ), cx = W / 2.0, cy = H / 2.0 + 4;
+			java.awt.Shape room = new java.awt.geom.Ellipse2D.Double( cx - 104 - 2 * beat, cy - 84 - 2 * beat, 208 + 4 * beat, 168 + 4 * beat );
+			g.setColor( new Color( 0x8A3F5C ) );
+			g.fill( new java.awt.geom.Ellipse2D.Double( cx - 109 - 2 * beat, cy - 92 - 2 * beat, 218 + 4 * beat, 180 + 4 * beat ) );
+			g.setColor( new Color( 0x35142C ) );
+			g.fill( new java.awt.geom.Ellipse2D.Double( cx - 106 - 2 * beat, cy - 88 - 2 * beat, 212 + 4 * beat, 172 + 4 * beat ) );
+			java.awt.Shape clip = g.getClip();
+			g.setClip( room );
+			for (int y = 0; y < H; y += 64) for (int x = 0; x < W; x += 64) g.drawImage( flesh, x, y, null );
+			g.setClip( clip );
+			for (int i = 0; i < 9; i++){
+				double q = i * 6.283 / 9 + 0.3, r = 0.62 + 0.05 * Math.sin( t * 3 + i * 2 );
+				limb( g, X + cx + Math.cos( q ) * 112, Y + cy + Math.sin( q ) * 92, X + cx + Math.cos( q + 0.18 * Math.sin( t * 2 + i ) ) * 112 * r, Y + cy + Math.sin( q + 0.18 * Math.sin( t * 2 + i ) ) * 92 * r, 0.1, 4.5, 0, false );
+			}
+			//the back of the eye is the thing to hit
+			int hits = (t > 3.4 ? 1 : 0) + (t > 3.95 ? 1 : 0) + (t > 4.5 ? 1 : 0);
+			double since = t > 4.5 ? t - 4.5 : t > 3.95 ? t - 3.95 : t - 3.4;
+			double ex = cx + (hits > 0 && since < 0.2 ? 2 * Math.sin( since * 90 ) : 0), ey = cy - 10, R = 20 + beat;
+			boolean white = hits > 0 && since < 0.08;
+			limb( g, X + ex, Y + 18, X + ex, Y + ey - 14, 0.2, 7, 0, false );
+			disc( g, ex + 2, ey + 5, R + 1, 0x1A0814 ); disc( g, ex, ey, R + 1, 0x1A0814 ); disc( g, ex, ey, R, white ? 0xFFFFFF : 0xB9A98F );
+			if (!white){
+				disc( g, ex - 2, ey - 2, R - 3, 0xE6DCC0 ); disc( g, ex, ey + 3, 10, 0x5A1C96 ); disc( g, ex, ey + 3, 8, 0xA050F0 );
+				g.setColor( new Color( 0x12041C ) ); g.fillRect( (int) ex - 1, (int) ey - 4, 3, 14 );
+				g.setColor( new Color( 0xC02838 ) );
+				for (int i = 0; i < 6 + hits * 4; i++){ double q = i * 2.4; for (int k = 0; k < 5 + hits; k++) g.fillRect( (int)(ex + Math.cos( q + k * 0.05 ) * (R - 2 - k)), (int)(ey + Math.sin( q + k * 0.05 ) * (R - 2 - k)), 1, 1 ); }
+			}
+			g.setColor( new Color( 0x1A0814 ) ); g.fillRect( (int) cx - 21, (int) cy - 42, 42, 5 );
+			g.setColor( new Color( 0xCC2222 ) ); g.fillRect( (int) cx - 20, (int) cy - 41, 40 * (3 - hits) / 3, 3 );
+			double walk = ph( t, 2.5, 3.2 ), jab = hits < 3 || since < 0.2 ? Math.max( Math.max( 1 - Math.abs( t - 3.4 ) * 10, 1 - Math.abs( t - 3.95 ) * 10 ), Math.max( 0, 1 - Math.abs( t - 4.5 ) * 10 ) ) : 0;
+			hero( g, X + cx - 6, Y + mix( cy + 62, cy + 24, walk ) - 6 * Math.max( 0, jab ), 1 );
+			if (t < 2.5) iris( g, cx, cy, 180 * ph( t, 2.1, 2.5 ) );
+			flash( g, 0xFFFFFF, (t - 4.8) * 3 );
+		} );
+		//three knocks on the glass of the screen
+		final double kx = 280, ky = 400;
+		final java.util.List<double[]> glass = new java.util.ArrayList<>();
+		java.util.Random dice = new java.util.Random( 5 );
+		for (int n = 0; n < 11; n++){
+			double q = n * 6.283 / 11 + dice.nextDouble() * 0.3, x = kx, y = ky, len = 30 + dice.nextDouble() * 65;
+			for (double k = 0; k < len; k += 0.7){
+				if ((int)(k / 0.7) % 14 == 13) q += (dice.nextDouble() - 0.5) * 0.9;
+				x += Math.cos( q ) * 0.7; y += Math.sin( q ) * 0.7;
+				glass.add( new double[]{ x, y, k } );
+			}
+		}
+		for (int ring = 1; ring <= 3; ring++) for (int n = 0; n < 11; n++){
+			if (dice.nextDouble() < 0.6) continue;
+			double q0 = n * 6.283 / 11, r0 = ring * 14 + dice.nextDouble() * 14, r1 = ring * 14 + dice.nextDouble() * 14;
+			for (double u = 0; u < 1; u += 0.03){ double q = q0 + u * 6.283 / 11, r = mix( r0, r1, u ); glass.add( new double[]{ kx + Math.cos( q ) * r, ky + Math.sin( q ) * r, r } ); }
+		}
+		final java.util.TreeMap<Integer, Integer> under = new java.util.TreeMap<>();
+		for (double[] p : glass) under.merge( (int)(p[0] / 16) + 1000 * (int)(p[1] / 16), 1, Integer::sum );
+		final java.util.List<int[]> weak = new java.util.ArrayList<>();
+		for (Map.Entry<Integer, Integer> e : under.entrySet()){
+			int cx = e.getKey() % 1000 * 16 + 8, cy = e.getKey() / 1000 * 16 + 8;
+			if (e.getValue() >= 18 && cy > 376 && cx < 344) weak.add( new int[]{ cx, cy } );
+		}
+		scene( "i_glass", 5.4, ( g, t ) -> {
+			double[] knock = { 0.7, 1.15, 1.6 };
+			int n = 0; double last = 9;
+			for (double k : knock) if (t >= k){ n++; last = t - k; }
+			double fell = t - 3.2;
+			ground( g, floor );
+			if (fell > 0) for (int[] c : weak) hole( g, c[0], c[1], weak.stream().noneMatch( o -> o[0] == c[0] && o[1] == c[1] - 16 ) );
+			body( g, t, true, 0, 0 );
+			if (n == 3 && fell < 0) for (int[] c : weak) mark( g, c[0], c[1], 0xFF3030, t );
+			double w = ph( t, 2.1, 2.9 );
+			hero( g, mix( 280, 360, w ), mix( 408, 424, w ), 1 );
+			if (fell > 0) for (int[] c : weak) debris( g, c[0], c[1], fell );
+			//the cracks sit on the screen, over everything
+			if (n > 0 && fell < 0) for (double[] p : glass) if (p[2] < n * 32){
+				g.setColor( new Color( 0, 0, 0, 120 ) ); g.fillRect( (int)(p[0] - X) + 1, (int)(p[1] - Y) + 1, 1, 1 );
+				g.setColor( new Color( 0xDD, 0xF0, 0xFF, 235 ) ); g.fillRect( (int)(p[0] - X), (int)(p[1] - Y), 1, 1 );
+			}
+			if (last < 0.12) glow( g, kx, ky, 16 - last * 60, 0xFFFFFF );
+			//a tentacle right up against the glass, from the bottom corner of the screen
+			double near = ease( ph( t, 0.1, 0.45 ) ), off = ease( ph( t, 1.85, 2.4 ) );
+			double pull = 0;
+			for (double k : knock) if (t < k && t > k - 0.3) pull = Math.sin( ph( t, k - 0.3, k ) * Math.PI );
+			if (off < 1) limb( g, 452, 500, mix( mix( 470, kx + 5, near ) + pull * 22, 480, off ), mix( mix( 470, ky + 4, near ) + pull * 12, 490, off ), 0.45, 21, 0, false );
+			//and the glass comes down in pieces
+			if (fell > 0 && fell < 1.3) for (int i = 0; i < 46; i++){
+				double q = i * 2.399, r = 5 + 8.5 * Math.sqrt( i ), vy = 20 + i * 37 % 50;
+				double x = kx + Math.cos( q ) * r + Math.cos( q ) * vy * fell * 0.5 - X, y = ky + Math.sin( q ) * r - vy * fell + 190 * fell * fell - Y, s = 3 + i % 4, spin = q + fell * (4 + i % 5);
+				int[] xs = new int[3], ys = new int[3];
+				for (int k = 0; k < 3; k++){ xs[k] = (int)(x + Math.cos( spin + k * 2.1 ) * s); ys[k] = (int)(y + Math.sin( spin + k * 2.1 ) * s); }
+				g.setColor( new Color( 0xC8, 0xE4, 0xF4, (int)(190 * (1 - fell / 1.3)) ) ); g.fillPolygon( xs, ys, 3 );
+				g.setColor( new Color( 255, 255, 255, (int)(230 * (1 - fell / 1.3)) ) ); g.drawLine( xs[0], ys[0], xs[1], ys[1] );
+			}
+		} );
+
 		// ---- the end
 		final int[] dead = CthulhuArt.DEATH;
 		final String[] names = { "Shattered Pixel Dungeon", "Abyssalnite PD", "Cursed PD", "Devoted PD", "Deep PD", "Greedy PD", "Tower PD" };
@@ -338,6 +517,88 @@ public class Showcase {
 				if (u > 0 && u < 1) words( g, names[i], EX + (i * 37 % 90 - 45), EY - 60 * u, i == 0 ? 0xFFFFFF : 0xB98AF0, u > 0.6 ? (1 - u) / 0.4 : 1 );
 			}
 		} );
+	}
+
+	// ---- helpers for the ideas
+
+	static double ease( double u ){ return u * u * (3 - 2 * u); }
+
+	static java.lang.reflect.Method REACH, SPINE, TUBE;
+
+	/** A tentacle from a root to a point, drawn by the game's own tentacle code. */
+	static void limb( Graphics2D g, double bx, double by, double tx, double ty, double arch, double thick, double flash, boolean hole ){
+		try {
+			if (REACH == null) for (java.lang.reflect.Method m : CthulhuPaint.class.getDeclaredMethods()){
+				m.setAccessible( true );
+				if (m.getName().equals( "reach" )) REACH = m;
+				if (m.getName().equals( "spine" )) SPINE = m;
+				if (m.getName().equals( "tube" )) TUBE = m;
+			}
+			Buf b = new Buf( W, H, X, Y );
+			Object p = REACH.invoke( null, bx, by, tx, ty, arch );
+			TUBE.invoke( null, b, SPINE.invoke( null, bx, by, p, thick ), true, flash, hole ? new double[]{ bx, by - 1, 8, 3 } : null );
+			g.drawImage( pic( b ), 0, 0, null );
+		} catch (ReflectiveOperationException e){ throw new RuntimeException( e ); }
+	}
+
+	static void item( Graphics2D g, int n, double x, double y, double turn ){
+		Graphics2D r = (Graphics2D) g.create();
+		r.translate( (int) x, (int) y );
+		r.rotate( turn );
+		r.drawImage( items, -8, -8, 8, 8, n % 16 * 16, n / 16 * 16, n % 16 * 16 + 16, n / 16 * 16 + 16, null );
+		r.dispose();
+	}
+
+	static void disc( Graphics2D g, double x, double y, double r, int c ){
+		g.setColor( new Color( c ) );
+		for (int j = (int) -r; j <= r; j++){ int w = (int) Math.sqrt( r * r - j * j ); g.fillRect( (int) x - w, (int) y + j, w * 2 + 1, 1 ); }
+	}
+
+	static void glow( Graphics2D g, double x, double y, double r, int c ){
+		if (r > 0.5) disc( g, x - X, y - Y, r, c );
+	}
+
+	//a cell with its floor torn out
+	static void hole( Graphics2D g, int cx, int cy, boolean lip ){
+		int x = cx - 8 - X, y = cy - 8 - Y;
+		g.setColor( new Color( 0x050305 ) ); g.fillRect( x, y, 16, 16 );
+		if (!lip) return;
+		for (int i = 0; i < 16; i++){
+			int h = 3 + (i * 7 + cx) % 3;
+			g.setColor( new Color( 0x4A3A38 ) ); g.fillRect( x + i, y, 1, 1 );
+			g.setColor( new Color( 0x2A1F20 ) ); g.fillRect( x + i, y + 1, 1, h );
+		}
+	}
+
+	//the piece of floor that came out of it
+	static void slab( Graphics2D g, int[] from, double x, double y, double turn ){
+		Graphics2D r = (Graphics2D) g.create();
+		r.translate( x - X, y - Y );
+		r.rotate( turn );
+		int sx = (from[0] - 8) % 64, sy = (from[1] - 8) % 64;
+		r.setColor( new Color( 0x120C0D ) ); r.fillRect( -9, -9, 18, 22 );
+		r.setColor( new Color( 0x5E4B48 ) ); r.fillRect( -8, 8, 16, 4 );
+		r.drawImage( floor, -8, -8, 8, 8, sx, sy, sx + 16, sy + 16, null );
+		r.setColor( new Color( 255, 230, 210, 45 ) ); r.fillRect( -8, -8, 16, 16 );
+		r.setColor( new Color( 0x8A7470 ) ); r.fillRect( -8, -8, 16, 1 ); r.fillRect( -8, -8, 1, 16 );
+		r.dispose();
+	}
+
+	static void debris( Graphics2D g, double x, double y, double t ){
+		if (t < 0 || t > 0.6) return;
+		for (int i = 0; i < 12; i++){
+			double q = i * 2.399, v = 25 + i * 17 % 30, px = x + Math.cos( q ) * v * t, py = y + Math.sin( q ) * v * t * 0.6 - (60 + i * 13 % 40) * t + 200 * t * t;
+			g.setColor( new Color( i % 3 == 0 ? 0x9A8580 : i % 3 == 1 ? 0x6B5652 : 0x3E3030 ) );
+			g.fillRect( (int)(px - X), (int)(py - Y), 2 + i % 2, 2 );
+		}
+	}
+
+	//everything black but a circle
+	static void iris( Graphics2D g, double x, double y, double r ){
+		java.awt.geom.Area a = new java.awt.geom.Area( new java.awt.Rectangle( 0, 0, W, H ) );
+		a.subtract( new java.awt.geom.Area( new java.awt.geom.Ellipse2D.Double( x - r, y - r, r * 2, r * 2 ) ) );
+		g.setColor( Color.BLACK );
+		g.fill( a );
 	}
 
 	static BufferedImage pic( Buf b ){
