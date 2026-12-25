@@ -15,4 +15,4 @@ The cloud routine does the first unchecked task and checks it off. Ports of Summ
 - [x] Fix the boss and hero skill balance findings, approved by Onyx (2026-12-21). Aris and Hoshino can't kill a boss outright, New Tengu's arena spawns are capped, Old and Cursed Tengu, Code.E, Mika, Friar Pious and the Blood Knight brought in line (BALANCE.md, Bosses and hero skills)
 - [ ] Measure the Rat King with a player's 8 tier 3 talent points instead of all 36 maxed, and decide on the Echo Adventurer's Allrounder (BALANCE.md, Bosses and hero skills)
 - [x] Hero select with Start, info and settings on the right, every menu fitted to the screen, gold backgrounds for beaten modes and boss crawls, and a diamond for badges with no icon (2026-12-24)
-- [ ] Onyx allows java.exe through Controlled Folder Access, so the desktop app can update again (blocked since 2026-12-21)
+- [x] Onyx allows java.exe through Controlled Folder Access, so the desktop app can update again (blocked since 2026-12-21, updated 2026-12-25)

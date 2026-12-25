@@ -13,7 +13,7 @@ $name = 'OnyxPixelDungeon'
 
 Push-Location $repo
 try {
-    & .\gradlew.bat desktop:release --console=plain -q
+    & .\gradlew.bat desktop:release --console=plain -q --no-daemon
     if ($LASTEXITCODE -ne 0) { throw 'the game did not build' }
 
     $jar = Get-ChildItem desktop\build\libs\desktop-*.jar | Sort-Object LastWriteTime -Descending | Select-Object -First 1
