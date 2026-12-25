@@ -5,9 +5,9 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hex;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BannerSprites;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
@@ -120,7 +120,7 @@ public class CthulhuFiles {
 
 	/** Starts one file attack, the screenshot tour calls each in turn. */
 	public boolean start( File f, Char enemy ){
-		show( f );
+		show( f, enemy );
 		switch (f){
 			case ITEMS: markItems( enemy ); return true;
 			case STRINGS: return strings( enemy );
@@ -175,12 +175,12 @@ public class CthulhuFiles {
 	}
 
 	//the file's path floats up out of his head, and the log says what he pulled out
-	private void show( File f ){
+	private void show( File f, Char enemy ){
 		GLog.w( Messages.get( Cthulhu.class, "file_" + f.name().toLowerCase(), f.path ) );
 		if (!onScreen()) return;
 		PointF head = CthulhuSprite.eye();
 		FloatingText.show( head.x, head.y - 18, f.path, CODE );
-		if (boss.sprite instanceof CthulhuSprite) ((CthulhuSprite) boss.sprite).reach();
+		if (boss.sprite instanceof CthulhuSprite) ((CthulhuSprite) boss.sprite).reach( enemy != null ? enemy.pos : boss.pos + 5 );
 		Sample.INSTANCE.play( Assets.Sounds.READ );
 	}
 
@@ -292,7 +292,7 @@ public class CthulhuFiles {
 	}
 
 	private void lineHit( Char target, boolean first ){
-		if (!target.isAlive() || target.invisible > 0) return;
+		if (!target.isAlive()) return;
 		if (Char.hit( boss, target, false )){
 			boss.hurtBy( target, Random.NormalIntRange( 6, 10 ) );
 			if (first && onScreen()) Camera.main.shake( 1, 0.2f );
@@ -365,7 +365,7 @@ public class CthulhuFiles {
 		return false;
 	}
 
-	// crashes.jsonl, he throws a crash at the hero. A plus of cells, anything in it freezes like the game did
+	// crashes.jsonl, he throws a crash at the hero. A plus of cells, and for anything in it the screen goes black
 	private void markCrash( Char enemy ){
 		cells = toArray( open( enemy.pos, new int[]{ 0, 1, -1, Dungeon.level.width(), -Dungeon.level.width() } ) );
 		pending = File.CRASH;
@@ -376,9 +376,9 @@ public class CthulhuFiles {
 		boolean heroHit = false;
 		for (int c : where){
 			Char ch = Actor.findChar( c );
-			if (ch == null || ch == boss || ch.invisible > 0) continue;
-			boss.hurtBy( ch, Random.NormalIntRange( 8, 12 ) );
-			if (ch.isAlive()) Buff.prolong( ch, Paralysis.class, 2f );
+			if (ch == null || ch == boss) continue;
+			boss.hurtBy( ch, Random.NormalIntRange( 14, 22 ) );
+			if (ch.isAlive()) Buff.prolong( ch, Blindness.class, 3f );
 			if (ch == Dungeon.hero) heroHit = true;
 		}
 		if (onScreen()){
@@ -397,7 +397,7 @@ public class CthulhuFiles {
 		String code = DungeonSeed.convertToCode( Dungeon.seed );
 		GLog.w( Messages.get( Cthulhu.class, "seed_reroll", code ) );
 		Char h = Dungeon.hero;
-		if (h != null && h.isAlive() && h.invisible <= 0 && !h.properties().contains( Char.Property.IMMOVABLE )){
+		if (h != null && h.isAlive() && !h.properties().contains( Char.Property.IMMOVABLE )){
 			int to = CthulhuHorde.spot( boss.pos, 4, 10 );
 			if (to >= 0){
 				if (h.sprite != null && h.sprite.parent != null) ScrollOfTeleportation.appear( h, to );
@@ -416,9 +416,9 @@ public class CthulhuFiles {
 		int pick = Random.Int( 3 );
 		String code;
 		switch (pick){
-			case 0: code = "hero.speed = 0.5f;"; Buff.prolong( enemy, Slow.class, 4f ); break;
+			case 0: code = "hero.defense = 0;"; Buff.prolong( enemy, Vulnerable.class, 8f ); break;
 			case 1: code = "hero.STR -= 3;"; Buff.prolong( enemy, Weakness.class, 10f ); break;
-			default: code = "hero.legs = null;"; Buff.prolong( enemy, Cripple.class, 6f ); break;
+			default: code = "hero.luck = -1;"; Buff.prolong( enemy, Hex.class, 8f ); break;
 		}
 		if (enemy.sprite != null && enemy.sprite.parent != null){
 			PointF p = enemy.sprite.center();

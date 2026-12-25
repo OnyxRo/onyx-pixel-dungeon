@@ -26,30 +26,39 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChaosTime;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Disabled;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Electrified;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Faint;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FrostElement;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.KetchupFlood;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedDown;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicalSleep;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SoulParalysis;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SpikyRoots;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Tied;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Effects;
 import com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuArt;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuFx;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Camera;
-import com.watabou.noosa.Game;
-import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
@@ -60,14 +69,17 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-//Abyssalnite's final boss. Abyssalnite left him as a rat with 999999 health, the fight here follows Onyx's animation page.
-//Phase 1, he sleeps in the pit until every septium pillar is broken, calling monsters and slamming meanwhile.
-//Phase 2, the last pillar wakes him with the purple roar. Every monster he can see turns into a random monster from
-//anywhere in the game (CthulhuHorde), he roars again every few turns and keeps calling more, and he has the slam,
-//the mind blast and the Void Grasp. Phase 3, at half health his head splits open and he pulls the game's own files out
-//of it to use on the hero (CthulhuFiles), along with the eye beam from inside the split.
-//He picks his targets the way every monster does (chooseEnemy), and nothing of his touches an invisible char.
-//All through the fight he crushes the first debuff on himself now and then. Beating him opens the way to the Yendor hall.
+//Abyssalnite's final boss. Abyssalnite left him as a rat with 999999 health, the fight here is Onyx's.
+//Phase 1, he dreams in the pit and nothing can hurt him there. His floor tentacles slam down on whoever is near. A slam
+//that hits nobody leaves the tentacle caught in the floor (CthulhuArm), and one hit on it reaches him through the dream.
+//Three of those wake him, and with each one more tentacles come down at once. A slam crushes his own monsters too.
+//Phase 2, he wakes with the purple roar. Every monster he can see turns into a random monster from anywhere in the game
+//(CthulhuHorde), he roars again every few turns and keeps calling more, and he has the slams and the mind blast.
+//Phase 3, at half health his head splits open and he pulls the game's own files out of it to use on the hero
+//(CthulhuFiles), along with the eye beam from inside the split.
+//A caught tentacle takes double damage for him all through the fight. Nobody hides from him, his eyes light up whoever is
+//invisible and it ends there. Now and then a tentacle crushes one of the status effects on his health bar.
+//Beating him opens the way to the Yendor hall.
 public class Cthulhu extends Mob {
 
 	{
@@ -90,21 +102,22 @@ public class Cthulhu extends Mob {
 	}
 
 	private static final int MAX_HP = 1200;
-	//the frame of the strike and the grasp where the tentacle is up, they play at the page's speed
-	private static final int STRIKE_RISE = 9, GRASP_RISE = 9, FX_FPS = 12;
-	//Onyx turned the tentacle popping out of the floor off for now (2026-10-28), the strike lands at once and leaves its crater
-	private static final boolean STRIKE_ANIMATION = false;
+	//hits on caught tentacles that wake him, and what each takes from him while he dreams
+	private static final int WOUNDS = 3, WOUND = 60;
+	//how far a tentacle reaches from its hole, in cells
+	private static final int REACH = 10;
 
 	private boolean awake = false;
 	private int phase = 1;
 	//turns left in a phase change, he cannot be hurt and does nothing
 	private int busy = 0;
 
-	private int strikeCD = 2, graspCD = 5, mindCD = 4, beamCD = 2, cleanseCD = 4, slamCD = 1;
-	//centres of the tentacle strikes shown with targets last turn
-	private int[] strikes = new int[0];
+	private int mindCD = 4, beamCD = 2, cleanseCD = 4, slamCD = 1, gazeCD = 0;
+	private int wounds = 0;
+	//for each of the eight floor tentacles, the cell it is reared up over and the cell it is caught in, or -1
+	private int[] rear = none(), stuck = none();
 	private int beamTarget = -1;
-	//while the pillars stand he calls a monster every few turns, up to a limit
+	//while he dreams he calls a monster every few turns, up to a limit
 	private static final int SPAWN_EVERY = 4, SPAWN_MAX = 10;
 	//awake in phase 2 the horde from the whole game keeps coming, far more of them
 	private static final int HORDE_EVERY = 2, HORDE_MAX = 18, ROAR_EVERY = 12;
@@ -112,7 +125,21 @@ public class Cthulhu extends Mob {
 	private final CthulhuFiles files = new CthulhuFiles( this );
 	//the final test arena (Gallery "final") can play the boss alone, nothing is called or spawned
 	public static boolean noMonsters = false;
-	private int slamPending = -1;
+
+	private static int[] none(){
+		int[] a = new int[CthulhuArt.TENTACLES.length];
+		java.util.Arrays.fill( a, -1 );
+		return a;
+	}
+
+	//read by his sprite, which shows what each tentacle and his eye are doing
+	public int rearing( int arm ){ return rear[arm]; }
+	public int stuck( int arm ){ return stuck[arm]; }
+	public boolean charging(){ return beamTarget >= 0; }
+
+	public int wounds(){
+		return wounds;
+	}
 
 	public int phase(){
 		return phase;
@@ -122,6 +149,11 @@ public class Cthulhu extends Mob {
 	public String debug(){
 		return "busy " + busy + " paralysed " + paralysed + " time " + cooldown() + " now " + Actor.now() + " ready " + (Dungeon.hero != null && Dungeon.hero.ready) + " waiting on " + (Actor.current() == null ? "none" : Actor.current().getClass().getSimpleName());
 	}
+
+	//the screenshot tour starts what he does by hand
+	public void testAct(){ busy = 0; act(); }
+	public void testCleanse(){ cleanse(); }
+	public void testReady(){ busy = 0; }
 
 	public CthulhuFiles files(){
 		return files;
@@ -137,7 +169,7 @@ public class Cthulhu extends Mob {
 		state = HUNTING;
 		phase = 2;
 		busy = 2;
-		slamPending = -1;
+		slamCD = 3;
 		BossHealthBar.assignBoss( this );
 		yell( Messages.get( this, "notice" ) );
 		Music.INSTANCE.play( Assets.Music.HALLS_BOSS, true );
@@ -152,12 +184,8 @@ public class Cthulhu extends Mob {
 	//The first roar, when he wakes, calls a whole crowd
 	public void roar( boolean first ){
 		if (sprite instanceof CthulhuSprite && onScreen()){
-			((CthulhuSprite) sprite).scream();
+			((CthulhuSprite) sprite).roar();
 			Camera.main.shake( 3, 1.5f );
-			ring( 16, 0xA040FF, 0.3f );
-			ring( 16, 0xC070FF, 0.6f );
-			ring( 16, 0x8030E0, 0.9f );
-			ring( 16, 0xA040FF, 1.2f );
 			GameScene.flash( 0x3A0E5A );
 			Sample.INSTANCE.play( Assets.Sounds.CHALLENGE );
 		}
@@ -184,7 +212,14 @@ public class Cthulhu extends Mob {
 		Dungeon.level.updateFieldOfView( this, fieldOfView );
 
 		//asleep he only stirs once the arena is sealed
-		if (paralysed > 0 || (!awake && !Dungeon.level.locked)){
+		if (!awake && !Dungeon.level.locked){
+			spend( TICK );
+			return true;
+		}
+		//whatever else holds him, he looks
+		gaze();
+		letGo();
+		if (paralysed > 0){
 			spend( TICK );
 			return true;
 		}
@@ -194,11 +229,10 @@ public class Cthulhu extends Mob {
 			return true;
 		}
 
-		strikeCD--; graspCD--; mindCD--; beamCD--; cleanseCD--; slamCD--; fileCD--;
+		mindCD--; beamCD--; cleanseCD--; slamCD--; fileCD--;
 
-		//attacks already marked land even if their target has hidden since
-		if (strikes.length > 0) return resolveStrikes();
-		if (slamPending >= 0) return resolveSlam();
+		//attacks already marked land where they were marked
+		for (int c : rear) if (c >= 0) return resolveSlams();
 		if (beamTarget >= 0){
 			fireBeam();
 			spend( TICK );
@@ -213,33 +247,14 @@ public class Cthulhu extends Mob {
 			return files.resolve();
 		}
 
-		//While the pillars stand he cannot be hurt, but he calls monsters of the depth into the arena and slams
-		//anyone beside his outer tentacles
+		//he dreams, and what he dreams comes at the hero
 		if (!awake){
-			//a fight saved with every lit pillar broken but some still asleep (the old count could miss) carries on
-			if (Dungeon.level instanceof FinalLevel){
-				boolean lit = false, asleep = false;
-				for (Mob m : Dungeon.level.mobs){
-					if (!(m instanceof SeptiumPillar) || !m.isAlive()) continue;
-					if (m.alignment == Alignment.ENEMY) lit = true; else asleep = true;
-				}
-				if (!lit && asleep) ((FinalLevel) Dungeon.level).wakeNextPillars();
-				else if (!lit) ((FinalLevel) Dungeon.level).checkPillars();
-				if (awake){
-					spend( TICK );
-					return true;
-				}
-			}
 			spawnCD--;
 			if (spawnCD <= 0 && summon()) spawnCD = SPAWN_EVERY;
 			Char h = Dungeon.hero;
-			if (seen( h )){
+			if (seen( h ) && slamCD <= 0){
 				enemy = h;
-				int slam = slamFor( h.pos );
-				if (slam >= 0 && slamCD <= 0){
-					markSlam( slam );
-					slamCD = 5;
-				}
+				if (rearUp( h.pos, 1 + wounds )) slamCD = 4;
 			}
 			spend( TICK );
 			return true;
@@ -268,16 +283,15 @@ public class Cthulhu extends Mob {
 			return true;
 		}
 
-		//the usual monster rules, an invisible hero is not seen and allies can be picked
-		//chooseEnemy keeps an enemy that has turned invisible, so like Mob.act he only attacks one he can see
+		//the usual monster rules, so allies can be picked, but hiding from him does not work
 		enemy = chooseEnemy();
+		if (enemy == null && seen( Dungeon.hero )) enemy = Dungeon.hero;
 		enemySeen = seen( enemy );
 		if (!enemySeen){
 			spend( TICK );
 			return true;
 		}
 
-		int slam = slamFor( enemy.pos );
 		if (phase >= 3 && fileCD <= 0){
 			fileCD = 3;
 			spend( TICK );
@@ -285,18 +299,48 @@ public class Cthulhu extends Mob {
 		} else if (phase >= 3 && beamCD <= 0){
 			chargeBeam( enemy.pos );
 			beamCD = 6;
-		} else if (phase >= 2 && mindCD <= 0){
+		} else if (mindCD <= 0){
 			mindBlast();
 			mindCD = phase >= 3 ? 9 : 11;
-		} else if (slam >= 0 && slamCD <= 0){
-			markSlam( slam );
-			slamCD = 4;
-		} else if (phase >= 2 && graspCD <= 0 && enemy.buff( Roots.class ) == null && !enemy.flying){
-			return grasp( enemy );
+		} else if (slamCD <= 0 && rearUp( enemy.pos, phase )){
+			slamCD = 5;
 		}
 
 		spend( TICK );
 		return true;
+	}
+
+	//The light of his eyes. Anybody who hides from him is lit up and is not hidden any more, he does not spend a turn on it
+	private void gaze(){
+		gazeCD--;
+		for (Char ch : Actor.chars().toArray( new Char[0] )){
+			if (ch == this || ch.alignment == alignment || ch.invisible <= 0 || !seen( ch )) continue;
+			int before = ch.invisible;
+			Invisibility.dispel( ch );
+			//something keeps this one hidden whatever happens, he still sees it, but does not say so every turn
+			if (ch.invisible >= before && gazeCD > 0) continue;
+			gazeCD = 5;
+			if (onScreen()){
+				if (sprite instanceof CthulhuSprite) ((CthulhuSprite) sprite).gaze( ch.pos );
+				Sample.INSTANCE.play( Assets.Sounds.CHARGEUP );
+			}
+			if (ch == Dungeon.hero){
+				((Hero) ch).interrupt();
+				GLog.n( Messages.get( this, phase >= 3 ? "gaze_eye" : "gaze" ) );
+			}
+		}
+	}
+
+	//Nothing holds the hero in place in this fight (Onyx, 2026-12-25). His horde comes from every mod, and between them its
+	//monsters could keep the hero paralysed for good, so whatever holds the hero breaks on his next turn
+	private static final java.util.List<Class<? extends Buff>> HOLDS = java.util.Arrays.asList(
+			Paralysis.class, Frost.class, Roots.class, MagicalSleep.class, SpikyRoots.class, SoulParalysis.class, Tied.class,
+			Faint.class, LockedDown.class, KetchupFlood.class, Electrified.class, Disabled.class, FrostElement.class );
+
+	private void letGo(){
+		Hero h = Dungeon.hero;
+		if (h == null || !h.isAlive() || (h.paralysed <= 0 && !h.rooted)) return;
+		for (Class<? extends Buff> c : HOLDS) for (Buff b : h.buffs( c )) b.detach();
 	}
 
 	private void target( int c, int color ){
@@ -307,13 +351,13 @@ public class Cthulhu extends Mob {
 		sprite.parent.add( t );
 	}
 
-	//the usual monster rule, what he cannot see he cannot hit
+	//being invisible is no help against him
 	private boolean seen( Char ch ){
-		return ch != null && ch.isAlive() && fieldOfView != null && fieldOfView[ch.pos] && ch.invisible <= 0;
+		return ch != null && ch.isAlive() && fieldOfView != null && fieldOfView[ch.pos];
 	}
 
 	private void hurt( Char ch, int dmg ){
-		if (ch == null || ch == this || !ch.isAlive() || ch.invisible > 0) return;
+		if (ch == null || ch == this || !ch.isAlive()) return;
 		ch.damage( dmg, this );
 		if (ch == Dungeon.hero && !ch.isAlive()){
 			Dungeon.fail( this );
@@ -324,7 +368,7 @@ public class Cthulhu extends Mob {
 	//sends a char flying away from a point, or a random way when it stands on it
 	//returns true when the char was thrown
 	private boolean knockBack( Char ch, int from, int power ){
-		if (ch == null || !ch.isAlive() || ch.invisible > 0 || ch.properties().contains( Property.IMMOVABLE )) return false;
+		if (ch == null || !ch.isAlive() || ch.properties().contains( Property.IMMOVABLE )) return false;
 		int dir;
 		if (ch.pos == from){
 			dir = PathFinder.NEIGHBOURS8[Random.Int( 8 )];
@@ -396,64 +440,38 @@ public class Cthulhu extends Mob {
 		return true;
 	}
 
-	//The tentacle strike, taken out of the fight by Onyx (2026-10-28). Only strikes marked in an older save still land.
-	//Red targets on the 3x3 round each centre, next turn a tentacle bursts up there, throws everyone
-	//in reach and sinks, leaving a hole of void you can fall into
-	//a broken pillar makes him thrash, two monsters come at once and his next slam is ready
-	public void pillarBroken(){
-		if (awake || Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
-		slamCD = 0;
+	/** A caught tentacle was struck. Asleep, enough of these wake him. Awake, it hurts him twice as much. */
+	public void armStruck( int arm, int dmg, Object src ){
+		if (arm < 0 || arm >= stuck.length) return;
+		stuck[arm] = -1;
+		if (onScreen()){
+			if (sprite instanceof CthulhuSprite) ((CthulhuSprite) sprite).wound( arm );
+			Camera.main.shake( 3, 0.5f );
+			Sample.INSTANCE.play( Assets.Sounds.HIT_CRUSH );
+		}
+		if (awake){
+			damage( Math.max( 20, dmg * 2 ), src );
+			return;
+		}
+		wounds++;
+		HP -= WOUND;
+		if (onScreen()) sprite.showStatus( CharSprite.NEGATIVE, Integer.toString( WOUND ) );
+		if (wounds >= WOUNDS){
+			if (Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).cthulhuWakes();
+			wake();
+			return;
+		}
+		GLog.p( Messages.get( this, "wound" + wounds ) );
+		yell( Messages.get( this, "stir" ) );
 		summon();
 		summon();
 		spawnCD = SPAWN_EVERY;
-		yell( Messages.get( this, "stir" ) );
-		if (onScreen()) Camera.main.shake( 3, 0.6f );
+		slamCD = 2;
 	}
 
-	private boolean resolveStrikes(){
-		final int[] cells = strikes;
-		strikes = new int[0];
-		spend( TICK );
-		if (!onScreen() || !STRIKE_ANIMATION){
-			for (int c : cells) strikeHits( c );
-			if (onScreen()) Sample.INSTANCE.play( Assets.Sounds.ROCKS );
-			return true;
-		}
-		int w = Dungeon.level.width();
-		for (int k = 0; k < cells.length; k++){
-			final int c = cells[k];
-			final boolean last = k == 0;
-			GameScene.effect( new CthulhuSprite.Fx( "strike", CthulhuArt.STRIKE_W, CthulhuArt.STRIKE_H, CthulhuArt.STRIKE,
-					(c % w) * 16 + 8 + CthulhuArt.STRIKE_DX, (c / w) * 16 + 14 + CthulhuArt.STRIKE_DY ).fps( FX_FPS )
-					.at( STRIKE_RISE, new Callback() {
-						@Override
-						public void call() {
-							strikeHits( c );
-							if (last) next();
-						}
-					}) );
-		}
-		Sample.INSTANCE.play( Assets.Sounds.ROCKS );
-		return false;
-	}
-
-	private void strikeHits( int centre ){
-		ArrayList<Char> hit = new ArrayList<>();
-		for (int n : PathFinder.NEIGHBOURS9){
-			int c = centre + n;
-			if (!Dungeon.level.insideMap( c )) continue;
-			Char ch = Actor.findChar( c );
-			if (ch != null && ch != this) hit.add( ch );
-		}
-		boolean thrownOff = false;
-		for (Char ch : hit){
-			hurt( ch, Random.NormalIntRange( 18, 28 ) );
-			boolean thrown = knockBack( ch, centre, 3 );
-			if (ch.pos == centre && thrown) thrownOff = true;
-		}
-		//whoever stood on the centre falls in, unless the tentacle threw them clear
-		if (Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).addVoid( centre, !thrownOff );
-		if (onScreen()) Camera.main.shake( 3, 0.4f );
+	/** A caught tentacle worked itself free. */
+	public void armFree( int arm ){
+		if (arm >= 0 && arm < stuck.length) stuck[arm] = -1;
 	}
 
 	//Calls one of the arena's monsters (FinalLevel.arenaMob) up out of the dark, a few cells from the hero and hunting them,
@@ -464,7 +482,7 @@ public class Cthulhu extends Mob {
 		if (h == null || !h.isAlive()) return false;
 		int count = 0;
 		for (Mob m : Dungeon.level.mobs){
-			if (m != this && m.alignment == Alignment.ENEMY && !(m instanceof SeptiumPillar)) count++;
+			if (m != this && m.alignment == Alignment.ENEMY && !(m instanceof CthulhuArm)) count++;
 		}
 		if (count >= SPAWN_MAX) return false;
 		ArrayList<Integer> spots = new ArrayList<>();
@@ -482,111 +500,137 @@ public class Cthulhu extends Mob {
 		return true;
 	}
 
-	//The slam. One of the four outer floor tentacles whips flat along the floor beside it
-	private static ArrayList<Integer> slamCells( int k ){
+	//The slam. A floor tentacle rears up over a line of cells, and next turn comes down along it
+	private static int hole( int arm ){
+		int[] t = CthulhuArt.TENTACLES[arm];
+		return (t[1] / 16) * Dungeon.level.width() + t[0] / 16;
+	}
+
+	//the cells a tentacle falls across, from its hole to its tip, and the cells beside the tip
+	private static ArrayList<Integer> slamCells( int arm, int tip ){
 		ArrayList<Integer> cells = new ArrayList<>();
-		int[] s = CthulhuArt.SLAMS[k];
 		int w = Dungeon.level.width();
-		int x0 = Math.min( s[0], s[4] ) / 16, x1 = Math.max( s[0], s[4] ) / 16;
-		if (s[2] < 0) x0--; else x1++;
-		int y0 = (s[5] - 4) / 16, y1 = s[1] / 16;
-		for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++){
-			int c = x + y * w;
-			if (Dungeon.level.insideMap( c ) && !Dungeon.level.solid[c] && Dungeon.level.passable[c]) cells.add( c );
+		float x = CthulhuArt.TENTACLES[arm][0], y = CthulhuArt.TENTACLES[arm][1], tx = (tip % w) * 16 + 8, ty = (tip / w) * 16 + 8;
+		int steps = Math.max( 1, (int)(PointF.distance( new PointF( x, y ), new PointF( tx, ty ) ) / 4) );
+		for (int i = 0; i <= steps; i++){
+			int c = (int)(y + (ty - y) * i / steps) / 16 * w + (int)(x + (tx - x) * i / steps) / 16;
+			if (!cells.contains( c )) cells.add( c );
+		}
+		if (!cells.contains( tip )) cells.add( tip );
+		for (int n : PathFinder.NEIGHBOURS4) if (!cells.contains( tip + n )) cells.add( tip + n );
+		for (int i = cells.size() - 1; i >= 0; i--){
+			int c = cells.get( i );
+			if (!Dungeon.level.insideMap( c ) || Dungeon.level.solid[c] || !Dungeon.level.passable[c]) cells.remove( i );
 		}
 		return cells;
 	}
 
-	private int slamFor( int cell ){
-		for (int k = 0; k < CthulhuArt.SLAMS.length; k++){
-			for (int c : slamCells( k )) if (Dungeon.level.distance( c, cell ) <= 1) return k;
+	//the nearest tentacle that is free and can reach a cell, or -1
+	private int armFor( int cell ){
+		int best = -1;
+		float near = REACH * 16;
+		int w = Dungeon.level.width();
+		for (int k = 0; k < rear.length; k++){
+			if (rear[k] >= 0 || stuck[k] >= 0) continue;
+			float d = PointF.distance( new PointF( CthulhuArt.TENTACLES[k][0], CthulhuArt.TENTACLES[k][1] ), new PointF( (cell % w) * 16 + 8, (cell / w) * 16 + 8 ) );
+			if (d <= near){
+				near = d;
+				best = k;
+			}
 		}
-		return -1;
+		return best;
 	}
 
-	private void markSlam( int k ){
-		slamPending = k;
-		for (int c : slamCells( k )) target( c, -1 );
-		GLog.w( Messages.get( this, "slam" ) );
+	//The first tentacle takes aim at the cell itself, the others at cells round it, so a step aside has to be the right one
+	public boolean rearUp( int cell, int count ){
+		ArrayList<Integer> round = new ArrayList<>();
+		for (int c = 0; c < Dungeon.level.length(); c++){
+			if (c != cell && Dungeon.level.distance( c, cell ) == 2 && Dungeon.level.passable[c] && !Dungeon.level.solid[c]) round.add( c );
+		}
+		boolean any = false;
+		for (int i = 0; i < count; i++){
+			int to = cell;
+			if (i > 0){
+				if (round.isEmpty()) break;
+				to = Random.element( round );
+				round.remove( (Integer) to );
+			}
+			int k = armFor( to );
+			if (k < 0) continue;
+			rear[k] = to;
+			any = true;
+			for (int c : slamCells( k, to )) target( c, -1 );
+		}
+		if (any){
+			GLog.w( Messages.get( this, count > 1 ? "slams" : "slam" ) );
+			if (onScreen()) Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.5f );
+		}
+		return any;
 	}
 
-	private boolean resolveSlam(){
-		final int k = slamPending;
-		slamPending = -1;
+	private boolean resolveSlams(){
 		spend( TICK );
-		if (!(sprite instanceof CthulhuSprite) || !onScreen() || ((CthulhuSprite) sprite).splitting()){
-			slamHits( k );
+		final ArrayList<int[]> down = new ArrayList<>();
+		for (int k = 0; k < rear.length; k++) if (rear[k] >= 0) down.add( new int[]{ k, rear[k] } );
+		if (!(sprite instanceof CthulhuSprite) || !onScreen()){
+			rear = none();
+			for (int[] d : down) slamHits( d[0], d[1] );
 			return true;
 		}
-		((CthulhuSprite) sprite).slam( k, new Callback() {
-			@Override
-			public void call() {
-				slamHits( k );
-				next();
-			}
-		});
+		//one after the other, his turn is over when the last has landed
+		final int[] left = { down.size() };
+		for (int i = 0; i < down.size(); i++){
+			final int k = down.get( i )[0], tip = down.get( i )[1];
+			((CthulhuSprite) sprite).slam( k, tip, i * 0.16f, new Callback() {
+				@Override
+				public void call() {
+					rear[k] = -1;
+					slamHits( k, tip );
+					if (--left[0] == 0) next();
+				}
+			});
+		}
 		return false;
 	}
 
-	private void slamHits( int k ){
-		int w = Dungeon.level.width();
-		for (int c : slamCells( k )){
+	private void slamHits( int k, int tip ){
+		ArrayList<Integer> cells = slamCells( k, tip );
+		boolean softened = false;
+		for (int c : cells){
 			Char ch = Actor.findChar( c );
-			if (ch == null || ch == this) continue;
-			hurt( ch, Random.NormalIntRange( 20, 30 ) );
-			knockBack( ch, ch.pos - CthulhuArt.SLAMS[k][2], 2 );
+			if (ch == null || ch == this || ch instanceof CthulhuArm) continue;
+			if (ch.alignment == alignment){
+				//he does not care what he falls on
+				hurt( ch, Random.NormalIntRange( 60, 90 ) );
+			} else {
+				softened = true;
+				hurt( ch, Random.NormalIntRange( 20, 30 ) );
+				knockBack( ch, hole( k ), 2 );
+			}
 		}
 		if (onScreen()){
 			Camera.main.shake( 3, 0.3f );
 			Sample.INSTANCE.play( Assets.Sounds.BLAST );
 		}
-	}
-
-	//A tentacle comes up under the target and holds it in place
-	private boolean grasp( final Char target ){
-		graspCD = phase >= 2 ? 10 : 12;
-		final int cell = target.pos;
-		spend( TICK );
-		Callback hold = new Callback() {
-			@Override
-			public void call() {
-				if (!target.isAlive() || target.pos != cell || target.invisible > 0) return;
-				hurt( target, Random.NormalIntRange( 6, 10 ) );
-				if (target.isAlive()) Buff.prolong( target, Roots.class, 3f );
-				if (target == Dungeon.hero) GLog.w( Messages.get( Cthulhu.class, "grasp" ) );
-			}
-		};
-		if (target.sprite == null || target.sprite.parent == null){
-			hold.call();
-			return true;
+		//it hit bare floor, and the tip is caught there
+		if (softened || !isAlive()) return;
+		int at = -1;
+		if (cells.contains( tip ) && Actor.findChar( tip ) == null) at = tip;
+		else for (int c : cells){
+			if (Actor.findChar( c ) == null && !Dungeon.level.pit[c] && (at < 0 || Dungeon.level.distance( c, tip ) < Dungeon.level.distance( at, tip ))) at = c;
 		}
-		int w = Dungeon.level.width();
-		float x = (cell % w) * 16 + 8 + CthulhuArt.GRASP_DX, y = (cell / w) * 16 + 9 + CthulhuArt.GRASP_DY;
-		CthulhuSprite.Fx.Hold held = new CthulhuSprite.Fx.Hold() {
-			@Override
-			public boolean active() {
-				return target.isAlive() && target.pos == cell && target.buff( Roots.class ) != null;
-			}
-		};
-		target.sprite.parent.addToBack( new CthulhuSprite.Fx( "grasp_back", CthulhuArt.GRASP_W, CthulhuArt.GRASP_H, CthulhuArt.GRASP_BACK, x, y )
-				.fps( FX_FPS ).hold( 20, held ) );
-		GameScene.effect( new CthulhuSprite.Fx( "grasp_front", CthulhuArt.GRASP_W, CthulhuArt.GRASP_H, CthulhuArt.GRASP_FRONT, x, y )
-				.fps( FX_FPS ).hold( 20, held ).at( GRASP_RISE, new Callback() {
-					@Override
-					public void call() {
-						hold.call();
-						next();
-					}
-				}) );
-		return false;
+		if (at < 0) return;
+		CthulhuArm arm = new CthulhuArm( k );
+		arm.pos = at;
+		stuck[k] = at;
+		GameScene.add( arm );
+		if (!awake && wounds == 0) GLog.p( Messages.get( this, "caught" ) );
 	}
 
-	//Purple rings from his head throw the minds of everything he can see into chaos
+	//Rings of thought from his head throw the minds of everything he can see into chaos
 	public void mindBlast(){
 		if (sprite instanceof CthulhuSprite && onScreen()){
 			((CthulhuSprite) sprite).mindBlast();
-			ring( 14, 0xBA6EF0, 0.4f );
-			ring( 14, 0x7834B8, 0.7f );
 			GameScene.flash( 0x1E0B30 );
 			Camera.main.shake( 1, 0.6f );
 			Sample.INSTANCE.play( Assets.Sounds.CHARMS );
@@ -598,48 +642,13 @@ public class Cthulhu extends Mob {
 		for (Char ch : minds){
 			hurt( ch, Random.NormalIntRange( 6, 12 ) );
 			if (!ch.isAlive()) continue;
-			if (ch == Dungeon.hero) Buff.affect( ch, ChaosTime.class ).extend( 5f );
-			else Buff.prolong( ch, Vertigo.class, 5f );
+			if (onScreen()){
+				PointF p = DungeonTilemap.tileCenterToWorld( ch.pos );
+				GameScene.effectOverFog( CthulhuFx.daze( p.x, p.y - 12 ) );
+			}
+			Buff.prolong( ch, Vertigo.class, 5f );
 		}
 		if (minds.contains( Dungeon.hero )) GLog.w( Messages.get( this, "mind" ) );
-	}
-
-	//rings drawn over the fog, so they show across the dark arena, slower than the blast wave's ripple like the page's rings
-	private void ring( float radius, int color, float delay ){
-		GameScene.effectOverFog( new Ring( pos, radius, color, delay ) );
-	}
-
-	private static class Ring extends Image {
-		private static final float LIFE = 1.1f;
-		private final float size;
-		private float time;
-
-		Ring( int pos, float radius, int color, float delay ){
-			super( Effects.get( Effects.Type.RIPPLE ) );
-			origin.set( width / 2, height / 2 );
-			PointF c = DungeonTilemap.tileCenterToWorld( pos );
-			x = c.x - width / 2;
-			y = c.y - height / 2;
-			hardlight( color );
-			size = radius;
-			time = -delay;
-			scale.set( 0 );
-			alpha( 0 );
-		}
-
-		@Override
-		public void update() {
-			super.update();
-			time += Game.elapsed;
-			if (time < 0) return;
-			if (time >= LIFE){
-				killAndErase();
-				return;
-			}
-			float p = time / LIFE;
-			scale.set( size * (float)Math.sqrt( p ) );
-			alpha( 1 - p );
-		}
 	}
 
 	//The third eye charges on a cell, next turn it fires a beam along that line. It goes through the statues round the pit
@@ -647,7 +656,7 @@ public class Cthulhu extends Mob {
 		beamTarget = target;
 		Ballistica b = new Ballistica( pos, target, Ballistica.STOP_TARGET );
 		for (int c : b.subPath( 1, b.dist )) target( c, 0xAA44FF );
-		if (sprite instanceof CthulhuSprite && onScreen()) ((CthulhuSprite) sprite).chargeBeam();
+		if (onScreen()) Sample.INSTANCE.play( Assets.Sounds.CHARGEUP );
 		GLog.w( Messages.get( this, "charge" ) );
 	}
 
@@ -661,10 +670,7 @@ public class Cthulhu extends Mob {
 		}
 		for (Char ch : hit) hurt( ch, Random.NormalIntRange( 25, 40 ) );
 		if (onScreen()){
-			Beam ray = new Beam.DeathRay( CthulhuSprite.eye(), DungeonTilemap.raisedTileCenterToWorld( b.collisionPos ) );
-			ray.hardlight( 0xC060FF );
-			GameScene.effectOverFog( ray );
-			if (sprite instanceof CthulhuSprite) ((CthulhuSprite) sprite).fireBeam();
+			if (sprite instanceof CthulhuSprite) ((CthulhuSprite) sprite).fireBeam( b.collisionPos );
 			Camera.main.shake( 2, 0.4f );
 			Sample.INSTANCE.play( Assets.Sounds.RAY );
 		}
@@ -678,11 +684,11 @@ public class Cthulhu extends Mob {
 		return null;
 	}
 
-	//A tentacle comes down over his health bar and crushes the first debuff
+	//A tentacle comes down over his health bar and crushes the first status effect on it
 	private void cleanse(){
 		final Buff b = firstDebuff();
 		GLog.w( Messages.get( this, "cleanse", b.name() ) );
-		BossHealthBar.cleanse( new Callback() {
+		BossHealthBar.cleanse( b, new Callback() {
 			@Override
 			public void call() {
 				if (b.target != null) b.detach();
@@ -709,15 +715,12 @@ public class Cthulhu extends Mob {
 			phase = 3;
 			busy = 4;
 			fileCD = 1;
-			strikes = new int[0];
-			slamPending = -1;
+			rear = none();
 			yell( Messages.get( this, "split" ) );
 			if (sprite instanceof CthulhuSprite && onScreen()){
 				((CthulhuSprite) sprite).phase( 3 );
 				((CthulhuSprite) sprite).splitHead();
 				Camera.main.shake( 2, 3f );
-				ring( 16, CthulhuFiles.CODE, 1.0f );
-				ring( 16, CthulhuFiles.CODE, 1.4f );
 				Sample.INSTANCE.play( Assets.Sounds.CHALLENGE );
 			}
 		}
@@ -726,6 +729,7 @@ public class Cthulhu extends Mob {
 	@Override
 	public void die( Object cause ) {
 		super.die( cause );
+		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m instanceof CthulhuArm) ((CthulhuArm) m).leave();
 		CthulhuFiles.credits( this );
 		GameScene.bossSlain();
 		yell( Messages.get( this, "defeated" ) );
@@ -734,7 +738,7 @@ public class Cthulhu extends Mob {
 
 	@Override
 	public void notice() {
-		//only the broken pillars wake him
+		//only his own pain wakes him
 	}
 
 	@Override
@@ -747,9 +751,10 @@ public class Cthulhu extends Mob {
 	private static final String PHASE = "phase";
 	private static final String BUSY = "busy";
 	private static final String COOLDOWNS = "cooldowns";
-	private static final String STRIKES = "strikes";
+	private static final String REAR = "rear";
+	private static final String STUCK = "stuck";
+	private static final String WOUNDED = "wounds";
 	private static final String BEAM = "beam_target";
-	private static final String SLAM = "slam";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -757,10 +762,11 @@ public class Cthulhu extends Mob {
 		bundle.put( AWAKE, awake );
 		bundle.put( PHASE, phase );
 		bundle.put( BUSY, busy );
-		bundle.put( COOLDOWNS, new int[]{ strikeCD, graspCD, mindCD, beamCD, cleanseCD, slamCD } );
-		bundle.put( STRIKES, strikes );
+		bundle.put( COOLDOWNS, new int[]{ 0, 0, mindCD, beamCD, cleanseCD, slamCD } );
+		bundle.put( REAR, rear );
+		bundle.put( STUCK, stuck );
+		bundle.put( WOUNDED, wounds );
 		bundle.put( BEAM, beamTarget );
-		bundle.put( SLAM, slamPending );
 		bundle.put( SPAWN, spawnCD );
 		bundle.put( "horde_cds", new int[]{ roarCD, fileCD, fileWait } );
 		files.store( bundle );
@@ -779,19 +785,25 @@ public class Cthulhu extends Mob {
 		busy = bundle.getInt( BUSY );
 		int[] cd = bundle.getIntArray( COOLDOWNS );
 		if (cd != null && cd.length >= 5){
-			strikeCD = cd[0]; graspCD = cd[1]; mindCD = cd[2]; beamCD = cd[3]; cleanseCD = cd[4];
+			mindCD = cd[2]; beamCD = cd[3]; cleanseCD = cd[4];
 			if (cd.length >= 6) slamCD = cd[5];
 		}
-		strikes = bundle.getIntArray( STRIKES );
-		if (strikes == null) strikes = new int[0];
+		rear = arms( bundle, REAR );
+		stuck = arms( bundle, STUCK );
+		wounds = bundle.getInt( WOUNDED );
 		beamTarget = bundle.getInt( BEAM );
-		slamPending = bundle.contains( SLAM ) ? bundle.getInt( SLAM ) : -1;
 		if (bundle.contains( SPAWN )) spawnCD = bundle.getInt( SPAWN );
 		int[] h = bundle.contains( "horde_cds" ) ? bundle.getIntArray( "horde_cds" ) : null;
 		if (h != null && h.length >= 3){ roarCD = h[0]; fileCD = h[1]; fileWait = h[2]; }
 		files.restore( bundle );
 		//saves from before the roar had an awake first phase, he goes straight to the second now
 		if (awake && phase < 2) phase = 2;
-		if (awake) BossHealthBar.assignBoss( this );
+		if (awake || wounds > 0) BossHealthBar.assignBoss( this );
+	}
+
+	//saves from before the tentacles could be caught have none of this
+	private static int[] arms( Bundle bundle, String key ){
+		int[] a = bundle.contains( key ) ? bundle.getIntArray( key ) : null;
+		return a != null && a.length == CthulhuArt.TENTACLES.length ? a : none();
 	}
 }

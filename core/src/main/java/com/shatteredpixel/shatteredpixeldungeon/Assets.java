@@ -1297,7 +1297,6 @@ public class Assets {
 		public static final String TILES_PRISON = "sprites/cursed/tiles_prison.png"; //ported, cursed
 		public static final String WATER_PRISON = "sprites/cursed/water1.png"; //ported, cursed
 		public static final String LITTOWER = "sprites/cursed/littower.png"; //ported, cursed
-		public static final String PILLAR = "sprites/abyssalnite/pillar.png"; //ported, abyssalnite
 		public static final String EXP_GEN = "sprites/experienced/expgen.png"; //ported, experienced
 		public static final String BBAT = "sprites/experienced/bbat.png"; //ported, experienced
 		public static final String PETDRAGON_EXTRA = "sprites/cursed/dragon1.png"; //ported, cursed
@@ -2340,7 +2339,6 @@ public class Assets {
 	public static final String TILES_PRISON = Sprites.TILES_PRISON;
 	public static final String WATER_PRISON = Sprites.WATER_PRISON;
 	public static final String LITTOWER = Sprites.LITTOWER;
-	public static final String PILLAR = Sprites.PILLAR;
 	public static final String EXP_GEN = Sprites.EXP_GEN;
 	public static final String BBAT = Sprites.BBAT;
 	public static final String PETDRAGON_EXTRA = Sprites.PETDRAGON_EXTRA;

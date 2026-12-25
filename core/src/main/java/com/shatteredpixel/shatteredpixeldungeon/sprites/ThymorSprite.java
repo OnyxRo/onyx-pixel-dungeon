@@ -24,13 +24,17 @@ package com.shatteredpixel.shatteredpixeldungeon.sprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM300;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GoldBoss;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.altregion.Thymor;
+import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.CourtParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.PurpleParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SnowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
 import com.watabou.noosa.TextureFilm;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
+import com.watabou.utils.Callback;
 
 public class ThymorSprite extends MobSprite {
 
@@ -56,10 +60,31 @@ public class ThymorSprite extends MobSprite {
 		die.frames( frames, 7, 8, 9, 10, 11, 12, 13, 14, 15 );
 
 		cast = attack.clone();
+		zap = attack.clone();
 		
 		play( idle );
 	}
 
+
+	//the gold boss version throws a bolt, and its turn only ends once the bolt lands
+	@Override
+	public void zap( int cell ) {
+		super.zap( cell );
+		if (!(ch instanceof GoldBoss.Thymor)) return;
+		MagicMissile.boltFromChar( parent, MagicMissile.SHADOW, this, cell, new Callback() {
+			@Override
+			public void call() {
+				((GoldBoss.Thymor) ch).onZapComplete();
+			}
+		} );
+		Sample.INSTANCE.play( Assets.Sounds.ZAP );
+	}
+
+	@Override
+	public void onComplete( Animation anim ) {
+		if (anim == zap) idle();
+		super.onComplete( anim );
+	}
 
 	private Emitter ChargeParticles;
 

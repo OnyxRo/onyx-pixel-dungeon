@@ -362,6 +362,15 @@ public class BuffIndicator extends Component {
 		}
 	}
 
+	//the buff Cthulhu's tentacle is breaking, see BossHealthBar.cleanse
+	public Buff crushed = null;
+
+	/** The icon of a buff as it is shown now, or null when it is not. */
+	public Image iconOf( Buff buff ){
+		BuffButton b = buffButtons.get( buff );
+		return b == null || !b.visible ? null : b.icon;
+	}
+
 	private boolean buffsHidden = false;
 	public int maxBuffs = 14; //by default
 
@@ -380,6 +389,14 @@ public class BuffIndicator extends Component {
 		//remove any icons no longer present
 		for (Buff buff : buffButtons.keySet().toArray(new Buff[0])){
 			if (!newBuffs.contains(buff)){
+				//Cthulhu crushed this one, it has already burst
+				if (buff == crushed){
+					crushed = null;
+					buffButtons.get( buff ).destroy();
+					remove(buffButtons.get( buff ));
+					buffButtons.remove( buff );
+					continue;
+				}
 				Image icon = buffButtons.get( buff ).icon;
 				icon.originToCenter();
 				icon.alpha(0.6f);

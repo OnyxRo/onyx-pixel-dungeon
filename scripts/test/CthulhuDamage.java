@@ -7,7 +7,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SeptiumPillar;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm;
 import com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import java.util.*;
@@ -54,7 +54,6 @@ public class CthulhuDamage {
 		try { m.die( hero ); } catch (Throwable t){
 			m.destroy();
 			Dungeon.level.mobs.remove( m );
-			if (m instanceof SeptiumPillar && Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).checkPillars();
 		}
 	}
 
@@ -132,11 +131,8 @@ public class CthulhuDamage {
 		for (int i = 0; i < 30; i++) turn( l, b, hero );
 		System.out.println( where( l, b, hero ) );
 		System.out.println( "CTHULHU\t" + seed + "\t" + phase( "phase1", 30 ) + "\thealth " + hero.HT );
-		for (int round = 0; round < 10 && !b.awake(); round++){
-			int lit = 0;
-			for (Mob m : new ArrayList<>( l.mobs )) if (m instanceof SeptiumPillar && m.alignment == Char.Alignment.ENEMY){ lit++; kill( m, hero ); }
-			if (lit == 0) turn( l, b, hero );
-		}
+		//three struck tentacles wake him
+		for (int k = 0; k < 3 && !b.awake(); k++) b.armStruck( k, 10, hero );
 		total = 0; max = 0; src.clear();
 		for (int i = 0; i < 40; i++) turn( l, b, hero );
 		System.out.println( where( l, b, hero ) );

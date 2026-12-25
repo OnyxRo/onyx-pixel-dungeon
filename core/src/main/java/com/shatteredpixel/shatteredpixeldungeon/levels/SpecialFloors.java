@@ -52,7 +52,7 @@ public class SpecialFloors {
 	}
 
 	static {
-		add( "Abyssalnite PD", "Final arena, septium pillars and Cthulhu", FinalLevel::new );
+		add( "Abyssalnite PD", "Final arena, Cthulhu", FinalLevel::new );
 
 		add( "Devoted PD", "Shadow realm, the Void trap", VoidTrapLevel::new );
 		add( "Deep PD", "Caves Annex, Terminator's arena", DeepBossLevel.Annex::new );

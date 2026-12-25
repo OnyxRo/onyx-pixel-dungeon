@@ -711,3 +711,8 @@ The balance tools from 2026-11-01 only compared monsters against a fitted curve.
 ## 2026-11-23 boss fight measurer
 
 Most bosses only appear once the hero walks into the arena, and pylons are tagged as minibosses, so the first try found no boss on 40 of 65 floors and missed DM-300. BossFightReport now walks the hero over every open cell until a full boss stands on the floor. GameFightReport gained a `-Dfight.debug=<Class>` turn trace, which found the cause in one run.
+
+## 2026-12-25 Cthulhu rework
+- Painting the attacks in plain Java first gave a 3 second preview loop. Almost all of the look was settled before the game was started once.
+- Inside an anonymous subclass of `Image`, `x` and `y` mean the picture's own position, whatever the method's parameters are called. The beam flew at the wrong cell because of it.
+- Random little symbols can come out as something ugly. Look at every one of them enlarged.

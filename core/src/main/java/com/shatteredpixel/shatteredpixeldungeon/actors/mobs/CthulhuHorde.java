@@ -97,11 +97,11 @@ public class CthulhuHorde {
 		return true;
 	}
 
-	/** Every enemy monster of the arena he can see, but never a pillar or himself. */
+	/** Every enemy monster of the arena he can see, but never himself or one of his tentacles. */
 	public static ArrayList<Mob> onScreen( Cthulhu boss ){
 		ArrayList<Mob> list = new ArrayList<>();
 		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
-			if (m == boss || m instanceof SeptiumPillar || m.alignment != Char.Alignment.ENEMY || !m.isAlive()) continue;
+			if (m == boss || m instanceof CthulhuArm || m.alignment != Char.Alignment.ENEMY || !m.isAlive()) continue;
 			if (m.properties().contains( Char.Property.BOSS )) continue;
 			if (boss.fieldOfView != null && m.pos >= 0 && m.pos < boss.fieldOfView.length && !boss.fieldOfView[m.pos]) continue;
 			list.add( m );
@@ -113,7 +113,7 @@ public class CthulhuHorde {
 	public static int count( Cthulhu boss ){
 		int n = 0;
 		for (Mob m : Dungeon.level.mobs){
-			if (m != boss && m.alignment == Char.Alignment.ENEMY && !(m instanceof SeptiumPillar)) n++;
+			if (m != boss && m.alignment == Char.Alignment.ENEMY && !(m instanceof CthulhuArm)) n++;
 		}
 		return n;
 	}

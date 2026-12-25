@@ -1,22 +1,11 @@
-"""Draws Cthulhu's split head for phase 3 of the final fight.
+"""Cracks Cthulhu's head open for phase 3 of the final fight, used by faces.py.
 
-Takes the phase 3 sheets that build.py makes (third eye open) and cracks the head open down the
-middle, the two halves pushed apart in a wedge, with a void full of glowing code inside.
-Writes new sheets next to the old ones, the old ones are left alone.
-
-    python -I scripts/cthulhu-art/split.py
-
-Rerun it after build.py.
+The two halves of the head are pushed apart in a wedge, with a void full of glowing code inside.
 """
-import os
 import random
 from PIL import Image
 
-DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'core', 'src', 'main', 'assets', 'sprites', 'cthulhu')
 BOSS_W, BOSS_H = 181, 163
-SLAM_W, SLAM_H = 274, 148
-# boss frame to slam frame offset (BOSS_X - SLAM_X, BOSS_Y - SLAM_Y)
-SLAM_OX, SLAM_OY = 50, -1
 
 CX, Y0, Y1 = 90, 43, 85       # crack centre column, top and bottom row
 X0, X1 = 46, 142              # only the head moves, the floor tentacles stay
@@ -114,41 +103,11 @@ def split(frame, g, seed, ox=0, oy=0):
     return out
 
 
-def frames_of(sheet, fw, fh):
-    cols, rows = sheet.size[0] // fw, sheet.size[1] // fh
-    return cols, rows
-
-
-def process(name, out, fw, fh, ox=0, oy=0, g=GAP):
-    sheet = Image.open(os.path.join(DIR, name + '.png')).convert('RGBA')
-    cols, rows = frames_of(sheet, fw, fh)
-    res = Image.new('RGBA', sheet.size, (0, 0, 0, 0))
-    for r in range(rows):
-        for c in range(cols):
-            i = r * cols + c
-            f = sheet.crop((c * fw, r * fh, c * fw + fw, r * fh + fh))
-            res.paste(split(f, g, i, ox, oy), (c * fw, r * fh))
-    res.save(os.path.join(DIR, out + '.png'))
-    print(out, cols * rows, 'frames')
-
-
-def transition():
+def opening(base):
     """The crack opening, from the plain phase 3 head to the full gap, shaking as it goes."""
-    base = Image.open(os.path.join(DIR, 'idle3.png')).convert('RGBA').crop((0, 0, BOSS_W, BOSS_H))
     steps = [0, 0, 1, 2, 3, 4, 6, 8, 11, 14, 18, 22, 26, 30, 32, 31, 30, 30, 30, 30]
     res = Image.new('RGBA', (BOSS_W * len(steps), BOSS_H), (0, 0, 0, 0))
     for i, g in enumerate(steps):
-        f = split(base, g, i)
         jitter = (0, 1, -1, 1, 0, -1)[i % 6] if 2 <= i <= 14 else 0
-        res.paste(f, (i * BOSS_W + jitter, 0))
-    res.save(os.path.join(DIR, 'split.png'))
-    print('split', len(steps), 'frames')
-
-
-if __name__ == '__main__':
-    transition()
-    process('idle3', 'idle3s', BOSS_W, BOSS_H)
-    process('mind3', 'mind3s', BOSS_W, BOSS_H)
-    process('beam', 'beams', BOSS_W, BOSS_H)
-    for k in range(4):
-        process('slam3_%d' % k, 'slam3s_%d' % k, SLAM_W, SLAM_H, SLAM_OX, SLAM_OY)
+        res.paste(split(base, g, i), (i * BOSS_W + jitter, 0))
+    return res

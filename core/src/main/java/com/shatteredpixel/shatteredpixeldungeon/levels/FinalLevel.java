@@ -11,7 +11,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.WindSwarm;
 import com.watabou.utils.Reflection;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu;
@@ -19,7 +18,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DwarfKing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Golem;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SeptiumPillar;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Snake;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -47,7 +45,6 @@ public class FinalLevel extends Level{
         return pro;
     }
 
-    private static final String cooldowndelay = "cooldowndelay";
 
 
 
@@ -62,27 +59,12 @@ public class FinalLevel extends Level{
         WHAT,
     }
 
+    //BrokenSeal is the sealed arena with him asleep, PillarsNext and PillarsFinal only come out of saves made when
+    //septium pillars stood here (taken out by Onyx, 2026-12-25)
     public void progress() {
-        switch (pro) {
-            case Default:
-                seal();
-                pro = State.BrokenSeal;
-                break;
-            //abyssalnite, the groups were never saved, so after a reload they were empty and this crashed.
-            //The next sleeping pillar of each group is found on the level instead
-            case BrokenSeal:
-                activateNext(true);
-                activateNext(false);
-                pro = State.PillarsNext;
-                break;
-            case PillarsNext:
-                activateNext(true);
-                activateNext(false);
-                activateNext(false);
-                pro = State.PillarsFinal;
-                break;
-            case Cthulhu:
-        }
+        if (pro != State.Default) return;
+        seal();
+        pro = State.BrokenSeal;
     }
 
 
@@ -269,10 +251,6 @@ public class FinalLevel extends Level{
 
     }
 
-    /** 存储一个回合计数器，毕竟这里不是buff，无法调用spend来偷懒 */
-    private int roundCounter = 0; // 回合计数器
-
-
     @Override
     public void occupyCell( Char ch) {
 
@@ -282,71 +260,28 @@ public class FinalLevel extends Level{
                 && Dungeon.level.distance(ch.pos,entrance) >= 13) {
             progress();
         }
-
-
-        float count = 0;
-
-        for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])){
-            if (mob.alignment == Char.Alignment.ENEMY && !mob.properties().contains(Char.Property.MINIBOSS)) {
-                count += mob.spawningWeight();
-            }
-        }
-
-        roundCounter++; // 每回合递增1
-
-        if (roundCounter >= 25) {
-            roundCounter = 0; // 重置计数器
-            /** 避免养蛊 限制在20以下 */
-            // 生成一个随机怪物
-            if (count < 21 && Statistics.killcount > 0 && !Cthulhu.noMonsters) {
-                Mob mob = arenaMob();
-                mob.state = mob.WANDERING;
-                mob.pos = Dungeon.level.randomRespawnCell(mob);
-                //abyssalnite, no free cell gave -1 and the add crashed
-                if (mob.pos != -1) GameScene.add(mob);
-            }
-        }
-
-
     }
 
-    //The monsters of this fight, from Abyssalnite's Bestiary.getTownMobRotation. Each broken elemental pillar lets its
-    //own monster in (Statistics.FirstActive and the rest), and rarely a chronos skull, heaven door or phantom spirit
-    //comes instead. Abyssalnite spawned nothing before the first pillar broke, here the lit pillars' monsters come then
+    //The monsters he dreams of, Abyssalnite's own for this fight (Bestiary.getTownMobRotation). Now and then a chronos
+    //skull, heaven door or phantom spirit comes instead
     public static Mob arenaMob(){
         float r = Random.Float();
         if (r < 0.03f) return new ChronosSkull();
         if (r < 0.06f) return new HeavenDoor();
         if (r < 0.09f) return new PhantomSpirit();
-        ArrayList<Class<? extends Mob>> pool = new ArrayList<>();
-        if (Statistics.FirstActive) pool.add( GroundStatue.class );
-        if (Statistics.SecondActive) pool.add( WaterFlower.class );
-        if (Statistics.ThirdActive) pool.add( FlameDemon.class );
-        if (Statistics.FourthActive) pool.add( WindSwarm.class );
-        if (pool.isEmpty()){
-            for (Mob m : Dungeon.level.mobs){
-                if (m.alignment != Char.Alignment.ENEMY) continue;
-                if (m instanceof SeptiumPillar.GroundPillar) pool.add( GroundStatue.class );
-                if (m instanceof SeptiumPillar.WaterPillar) pool.add( WaterFlower.class );
-                if (m instanceof SeptiumPillar.FlamePillar) pool.add( FlameDemon.class );
-                if (m instanceof SeptiumPillar.WindPillar) pool.add( WindSwarm.class );
-            }
+        switch (Random.Int( 4 )){
+            case 0: return new GroundStatue();
+            case 1: return new WaterFlower();
+            case 2: return new FlameDemon();
+            default: return new WindSwarm();
         }
-        if (pool.isEmpty()){
-            pool.add( GroundStatue.class ); pool.add( WaterFlower.class ); pool.add( FlameDemon.class ); pool.add( WindSwarm.class );
-        }
-        return Reflection.newInstance( Random.element( pool ) );
     }
 
     /** 我们需要存储延时器保证它退出游戏再次进入后也可以正常工作 */
     @Override
     public void storeInBundle(Bundle bundle) {
         super.storeInBundle(bundle);
-        bundle.put(cooldowndelay,roundCounter);
         if (pro != null) bundle.put("fight_state", pro); //abyssalnite never saved it, a reload lost the fight's progress
-        int[] v = new int[voids.size()];
-        for (int i = 0; i < v.length; i++) v[i] = voids.get(i);
-        bundle.put(VOIDS, v);
         if (worldTiles != null) bundle.put("world_tiles", worldTiles);
         if (worldWater != null) bundle.put("world_water", worldWater);
 
@@ -355,117 +290,32 @@ public class FinalLevel extends Level{
     @Override
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
-        roundCounter = bundle.getInt(cooldowndelay);
         worldTiles = bundle.contains("world_tiles") ? bundle.getString("world_tiles") : null;
         worldWater = bundle.contains("world_water") ? bundle.getString("world_water") : null;
-        voids.clear();
-        if (bundle.contains(VOIDS)) for (int c : bundle.getIntArray(VOIDS)) voids.add(c);
         if (bundle.contains("fight_state")) pro = bundle.getEnum("fight_state", State.class);
-        else if (locked) pro = Statistics.killcount < 2 ? State.BrokenSeal
-                : Statistics.killcount < 4 ? State.PillarsNext : State.PillarsFinal; //older saves, judged by pillars killed
+        else if (locked) pro = State.BrokenSeal; //older saves
+        if (pro == State.PillarsNext || pro == State.PillarsFinal) pro = State.BrokenSeal;
         buildFlagMaps(); //again, now the fight state is known
-        if (pro == State.Cthulhu || pro == State.End) lightUp();
+        if (pro != State.Default) lightUp();
     }
-
-    //every lit pillar is broken, the next ones light up (the next fight state, or any sleeping ones left)
-    public void wakeNextPillars(){
-        if (pro == State.BrokenSeal || pro == State.PillarsNext) progress();
-        for (Mob m : mobs) if (m instanceof SeptiumPillar && m.alignment == Char.Alignment.ENEMY) return;
-        for (Mob m : mobs.toArray(new Mob[0])){
-            if (m instanceof SeptiumPillar && m.isAlive()) ((SeptiumPillar) m).activate();
-        }
-    }
-
-    private void activateNext( boolean elemental ){
-        ArrayList<SeptiumPillar> sleeping = new ArrayList<>();
-        for (Mob mob : mobs.toArray(new Mob[0])){
-            if (!(mob instanceof SeptiumPillar) || mob.alignment != Char.Alignment.NEUTRAL) continue;
-            boolean a = mob instanceof SeptiumPillar.WindPillar || mob instanceof SeptiumPillar.WaterPillar
-                    || mob instanceof SeptiumPillar.GroundPillar || mob instanceof SeptiumPillar.FlamePillar;
-            if (a == elemental) sleeping.add((SeptiumPillar) mob);
-        }
-        if (!sleeping.isEmpty()) Random.element(sleeping).activate();
-    }
-
-    public ArrayList<SeptiumPillar> groupA = new ArrayList<>();
-    public ArrayList<SeptiumPillar> groupB = new ArrayList<>();
 
     @Override
     public void seal(){
         super.seal();
-        //the pillar count is a run statistic, a fight started again in the same run must count from zero
-        Statistics.killcount = 0;
-
-        /** 我们使用了一个全局统计类来为A组添加怪组，同时通过直接指定怪组添加进去 */
-        //1
-        SeptiumPillar.GroundPillar ground= new SeptiumPillar.GroundPillar();
-        ground.pos = WIDTH*8+33;
-        GameScene.add(ground);
-
-
-        //2
-        SeptiumPillar.WaterPillar water= new SeptiumPillar.WaterPillar();
-        water.pos = WIDTH*8+7;
-        GameScene.add(water);
-
-        //4
-        SeptiumPillar.FlamePillar fire= new SeptiumPillar.FlamePillar();
-        fire.pos = WIDTH*34+7;
-        GameScene.add(fire);
-
-        //3
-        SeptiumPillar.WindPillar wind= new SeptiumPillar.WindPillar();
-        wind.pos = WIDTH*34+33;
-        GameScene.add(wind);
-
-        groupA.add(wind);
-        groupA.add(water);
-        groupA.add(ground);
-        groupA.add(fire);
-
-        SeptiumPillar.ChronosPillar chronos = new SeptiumPillar.ChronosPillar();
-        chronos.pos = WIDTH*2+20;
-        GameScene.add(chronos);
-
-        SeptiumPillar.HeavenPillar heaven= new SeptiumPillar.HeavenPillar();
-        heaven.pos = WIDTH*21+1;
-        GameScene.add(heaven);
-
-        SeptiumPillar.PhantomPillar phantom= new SeptiumPillar.PhantomPillar();
-        phantom.pos = WIDTH*21+39;
-        GameScene.add(phantom);
-
         Cthulhu god= new Cthulhu();
         god.pos = WIDTH*21+20;
         GameScene.add(god);
 
-        groupB.add(chronos);
-        groupB.add(heaven);
-        groupB.add(phantom);
-
-
         changeMap(fight_map);
 
-        Random.shuffle(groupA);
-        Random.shuffle(groupB);
-        groupA.get(0).activate(); // 激活第一个塔
-        groupA.get(1).activate(); // 激活第二个塔
-
+        lightUp();
     }
 
 
 
 
     //Cthulhu's pit. The 5x5 pit and the cells of his eight floor tentacles cannot be walked on while he lives.
-    //His tentacle strikes leave craters drawn from the animation page that act like void, a pit you can fall into,
-    //at most MAX_VOIDS, the oldest closes when a new one opens. Falling in while he lives does not leave the fight,
-    //the void throws you back hurt.
-    private static final String VOIDS = "voids";
-    private static final int MAX_VOIDS = 12;
     private static final int CENTRE = WIDTH*21+20;
-    private final ArrayList<Integer> voids = new ArrayList<>();
-    private final ArrayList<Image> voidImages = new ArrayList<>();
-
     private static boolean inPit( int cell ){
         int x = cell % WIDTH, y = cell / WIDTH;
         return x >= 18 && x <= 22 && y >= 19 && y <= 23;
@@ -496,51 +346,8 @@ public class FinalLevel extends Level{
             if (bossAlive() && (inPit( i ) || isTentacle( i ))){
                 passable[i] = false;
                 avoid[i] = false;
-            } else if (voids != null && voids.contains( i )){
-                voidFlags( i );
             }
         }
-    }
-
-    //the same flags as a chasm, the floor tile stays and the crater art is drawn over it
-    private void voidFlags( int cell ){
-        passable[cell] = false;
-        avoid[cell] = true;
-        pit[cell] = true;
-    }
-
-    //turns a floor cell into void, returns true when a new hole was made
-    public boolean addVoid( int cell, boolean drop ){
-        if (!insideMap( cell ) || !passable[cell] || voids.contains( cell ) || cell == entrance) return false;
-        if (map[cell] != Terrain.EMPTY && map[cell] != Terrain.EMPTY_DECO && map[cell] != Terrain.EMPTY_SP && map[cell] != Terrain.GRASS) return false;
-        if (voids.size() >= MAX_VOIDS){
-            int old = voids.remove( 0 );
-            if (!voidImages.isEmpty()) voidImages.remove( 0 ).killAndErase();
-            //holes from older builds were real chasm tiles
-            if (map[old] == Terrain.CHASM){
-                set( old, Terrain.EMPTY, this );
-                GameScene.updateMap( old );
-            } else {
-                passable[old] = true;
-                avoid[old] = false;
-                pit[old] = false;
-            }
-        }
-        voids.add( cell );
-        voidFlags( cell );
-        showVoid( cell );
-        Char ch = Actor.findChar( cell );
-        if (ch != null && drop) occupyCell( ch );
-        return true;
-    }
-
-    private void showVoid( int cell ){
-        if (visuals == null) return;
-        Image im = CthulhuSprite.Fx.still( "strike", CthulhuArt.STRIKE_W, CthulhuArt.STRIKE_H, CthulhuArt.STRIKE, CthulhuArt.STRIKE.length - 1,
-                (cell % WIDTH) * 16 + 8 + CthulhuArt.STRIKE_DX, (cell / WIDTH) * 16 + 14 + CthulhuArt.STRIKE_DY );
-        visuals.add( im );
-        //holes shown after a reload are made in order, so the oldest is always first
-        voidImages.add( im );
     }
 
     //the void throws the hero back into the fight instead of down a floor, called from Chasm.heroFall
@@ -562,25 +369,14 @@ public class FinalLevel extends Level{
     }
 
     private void lightUp(){
-        //the dark of the pillar fight lifts once he wakes
+        //his slams need to be seen coming
         viewDistance = 8;
         if (Dungeon.hero != null && Dungeon.level == this) Dungeon.hero.viewDistance = viewDistance;
     }
 
-    //every pillar is broken, Cthulhu wakes
-    public void checkPillars(){
-        if (pro == State.End || pro == State.Cthulhu) return;
-        for (Mob m : mobs){
-            if (m instanceof SeptiumPillar){
-                for (Mob c : mobs.toArray( new Mob[0] )) if (c instanceof Cthulhu) ((Cthulhu) c).pillarBroken();
-                return;
-            }
-        }
+    //he has been hurt enough to wake
+    public void cthulhuWakes(){
         pro = State.Cthulhu;
-        lightUp();
-        for (Mob m : mobs.toArray( new Mob[0] )){
-            if (m instanceof Cthulhu) ((Cthulhu) m).wake();
-        }
         Dungeon.observe();
     }
 
@@ -599,11 +395,8 @@ public class FinalLevel extends Level{
     public Group addVisuals() {
         super.addVisuals();
         visuals.add( new Image( CthulhuSprite.DIR + "pit.png" ) {{ x = CthulhuArt.PIT_X; y = CthulhuArt.PIT_Y; }} );
-        voidImages.clear();
-        for (int c : voids) if (map[c] != Terrain.CHASM) showVoid( c );
         if (pro == State.End){
-            visuals.add( CthulhuSprite.Fx.still( "death", CthulhuArt.BOSS_W, CthulhuArt.BOSS_H, CthulhuArt.DEATH, CthulhuArt.DEATH.length - 1,
-                    CthulhuArt.BOSS_X, CthulhuArt.BOSS_Y ) );
+            visuals.add( CthulhuSprite.remains() );
         }
         return visuals;
     }

@@ -25,18 +25,22 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuArt;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuFx;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuSprite;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob;
 import com.watabou.noosa.BitmapText;
+import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.Callback;
+import com.watabou.utils.RectF;
 
 public class BossHealthBar extends Component {
 
@@ -168,7 +172,10 @@ public class BossHealthBar extends Component {
 
 		int paneSize = large ? 30 : 16;
 
-		if (skull.height() > 24 || skull.width() > 24){
+		if (large && boss instanceof Cthulhu){
+			//his head is far bigger than the frame, rounding the shrink left it over the bar in small windows
+			skull.scale.set( 24f / 88f );
+		} else if (skull.height() > 24 || skull.width() > 24){
 			skull.scale.set(skull.scale.x * PixelScene.align(24f/Math.max(skull.width(), skull.height())));
 		}
 
@@ -179,6 +186,7 @@ public class BossHealthBar extends Component {
 	@Override
 	public void update() {
 		super.update();
+		squeeze();
 		if (boss != null){
 			if (!boss.isAlive() || !Dungeon.level.mobs.contains(boss)){
 				boss = null;
@@ -232,16 +240,66 @@ public class BossHealthBar extends Component {
 		}
 	}
 
-	//Cthulhu's cleanse, a tentacle comes down over the large bar, loops round it and crushes the first debuff.
-	//onBreak runs when the debuff shatters, or straight away when the bar is not on screen
-	public static void cleanse(Callback onBreak){
-		if (instance == null || !instance.large || instance.parent == null || !instance.visible){
+	//Cthulhu's cleanse. A tentacle drops in from above the screen, winds round this bar and crushes one of the status
+	//effects on it. onBreak runs when it shatters, or straight away when the bar is not on screen
+	private CthulhuFx.Bar tentacle;
+	private float restX;
+
+	public static void cleanse( final Buff debuff, final Callback onBreak ){
+		final BossHealthBar bar = instance;
+		if (bar == null || bar.parent == null || !bar.visible || bar.buffs == null || (bar.tentacle != null && bar.tentacle.alive)){
 			onBreak.call();
 			return;
 		}
-		float x = instance.bar.x + CthulhuArt.CLEANSE_DX, y = instance.bar.y + CthulhuArt.CLEANSE_DY;
-		instance.addToBack( new CthulhuSprite.Fx( "cleanse_back", CthulhuArt.CLEANSE_W, CthulhuArt.CLEANSE_H, CthulhuArt.CLEANSE_BACK, x, y ) );
-		instance.add( new CthulhuSprite.Fx( "cleanse_front", CthulhuArt.CLEANSE_W, CthulhuArt.CLEANSE_H, CthulhuArt.CLEANSE_FRONT, x, y ).at( CthulhuArt.CLEANSE_BREAK, onBreak ) );
+		//pictures are made on the drawing thread
+		ShatteredPixelDungeon.runOnRenderThread( new Callback() {
+			@Override
+			public void call() {
+				Image icon = instance == bar && bar.buffs != null ? bar.buffs.iconOf( debuff ) : null;
+				if (icon == null){
+					onBreak.call();
+					return;
+				}
+				bar.buffs.crushed = debuff;
+				bar.restX = bar.x;
+				bar.tentacle = new CthulhuFx.Bar( bar.bar.x, icon.x + icon.width() / 2, icon.y + icon.height() / 2,
+						bar.bar.y, bar.bar.y + bar.bar.height, bar.large ? 5 : 3, pixels( icon ), onBreak );
+				bar.addToBack( bar.tentacle.behind );
+				bar.add( bar.tentacle );
+			}
+		} );
+	}
+
+	//the bar trembles in its grip
+	private void squeeze(){
+		if (tentacle == null) return;
+		if (tentacle.alive && tentacle.squeezing()){
+			setPos( restX + ((int)(Game.timeTotal * 30) % 2 == 0 ? 1 : -1), y );
+		} else {
+			if (x != restX) setPos( restX, y );
+			if (!tentacle.alive) tentacle = null;
+		}
+	}
+
+	//the icon's own pixels, width, height, then rgba, so it breaks into its own pieces
+	private static int[] pixels( Image icon ){
+		RectF f = icon.frame();
+		int w = Math.round( f.width() * icon.texture.width ), h = Math.round( f.height() * icon.texture.height );
+		int[] p = new int[2 + w * h];
+		p[0] = w;
+		p[1] = h;
+		if (icon.texture.bitmap == null) return p;
+		int left = Math.round( f.left * icon.texture.width ), top = Math.round( f.top * icon.texture.height );
+		for (int i = 0; i < w * h; i++){
+			int c = icon.texture.bitmap.getPixel( left + i % w, top + i / w );
+			int r = tinted( c >>> 24, icon.rm, icon.ra ), g = tinted( c >> 16 & 255, icon.gm, icon.ga ), b = tinted( c >> 8 & 255, icon.bm, icon.ba );
+			p[2 + i] = r << 24 | g << 16 | b << 8 | (c & 255);
+		}
+		return p;
+	}
+
+	private static int tinted( int c, float mul, float add ){
+		return Math.max( 0, Math.min( 255, Math.round( c * mul + add * 255 ) ) );
 	}
 
 	//Cthulhu's sprite is the whole pit, the bar shows his head

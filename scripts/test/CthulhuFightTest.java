@@ -8,7 +8,13 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuFiles;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuHorde;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SeptiumPillar;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm;
 import com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
@@ -19,7 +25,8 @@ import java.util.HashSet;
 import java.util.TreeMap;
 
 /**
- * Walks the final fight headless. Phase 1 (pillars and their monsters), the purple roar that wakes him and turns
+ * Walks the final fight headless. Phase 1 (slams baited into bare floor, the caught tentacles struck, invisibility
+ * seen through), the purple roar that wakes him and turns
  * every monster into one from anywhere in the game, phase 2 with the horde, the head split, every file attack of
  * phase 3, a save and reload of the boss and the level, and the death. Fails on any crash in Cthulhu's own code.
  * A horde monster that crashes on its own turn is listed but not counted, that is the monster's own problem.
@@ -78,7 +85,6 @@ public class CthulhuFightTest {
 			if (!(t instanceof NullPointerException)) fail( m.getClass().getSimpleName() + " died badly", t );
 			m.destroy();
 			Dungeon.level.mobs.remove( m );
-			if (m instanceof SeptiumPillar && Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).checkPillars();
 		}
 	}
 
@@ -97,11 +103,23 @@ public class CthulhuFightTest {
 		}
 	}
 
+	//anything that keeps the hero from moving
+	static boolean ownBuff( Hero hero ){
+		return hero.buff( Roots.class ) != null || hero.buff( Paralysis.class ) != null || hero.buff( Cripple.class ) != null || hero.buff( Slow.class ) != null;
+	}
+
+	static CthulhuArm caught( Level l ){
+		for (Mob m : l.mobs) if (m instanceof CthulhuArm && m.isAlive()) return (CthulhuArm) m;
+		return null;
+	}
+
 	//one turn, the boss acts and so does every other monster. Boss crashes fail, horde crashes are listed
 	static void turn( Level l, Cthulhu b, Hero hero ) throws Throwable {
 		hero.HP = hero.HT = 100000;
 		hero.invisible = 0;
+		boolean held = ownBuff( hero );
 		act( b );
+		if (!held && ownBuff( hero )) fail( "Cthulhu held the hero in place, buffs " + hero.buffs(), null );
 		for (Mob m : new ArrayList<>( l.mobs )){
 			if (m == b || !m.isAlive() || !l.mobs.contains( m )) continue;
 			if (m.fieldOfView == null || m.fieldOfView.length != l.length()) m.fieldOfView = new boolean[l.length()];
@@ -146,21 +164,64 @@ public class CthulhuFightTest {
 		b.sprite.ch = b;
 		for (Mob m : l.mobs) if (!Actor.all().contains( m )) Actor.add( m );
 
-		// phase 1, the pillars stand and he calls monsters
+		// phase 1, he sleeps and his monsters come. The hero stays out of reach, so nothing is struck
+		hero.pos = 41 * 21 + 4;
+		int full = b.HP;
+		b.damage( 500, hero );
+		if (b.HP != full) fail( "seed " + seed + " he was hurt in his sleep by a plain hit", null );
 		for (int i = 0; i < 30; i++) turn( l, b, hero );
 		int phase1 = CthulhuHorde.count( b );
-		if (b.awake()) fail( "seed " + seed + " he woke with pillars standing", null );
+		if (b.awake()) fail( "seed " + seed + " he woke on his own", null );
 		if (phase1 < 3) fail( "seed " + seed + " only " + phase1 + " monsters came in phase 1", null );
+		for (Mob m : new ArrayList<>( l.mobs )) if (m != b) kill( m, hero );
 
-		// the pillars are broken as a player would, only the lit ones can be hurt, and the next ones light up
-		for (int round = 0; round < 10 && !b.awake(); round++){
-			int lit = 0;
-			for (Mob m : new ArrayList<>( l.mobs )){
-				if (m instanceof SeptiumPillar && m.alignment == Char.Alignment.ENEMY){ lit++; kill( m, hero ); }
+		// invisible, he looks and it is over, and he aims at the hero all the same
+		hero.pos = 41 * 27 + 20;
+		Buff.affect( hero, Invisibility.class, 50f );
+		if (hero.invisible <= 0) fail( "seed " + seed + " the hero never turned invisible, the check means nothing", null );
+		act( b );
+		if (hero.invisible > 0 || hero.buff( Invisibility.class ) != null) fail( "seed " + seed + " the hero is still invisible after he looked", null );
+
+		// whatever a monster of his holds the hero with is gone after his turn
+		Buff.affect( hero, Paralysis.class, 20f );
+		Buff.affect( hero, Roots.class, 20f );
+		if (hero.paralysed <= 0 || !hero.rooted) fail( "seed " + seed + " the hero was never held, the check means nothing", null );
+		act( b );
+		if (hero.paralysed > 0 || hero.rooted) fail( "seed " + seed + " the hero is still held after his turn, buffs " + hero.buffs(), null );
+
+		// the slams, dodged one step at a time. A hit softens it, bare floor catches it
+		int caughtSeen = 0, standing = 0;
+		for (int i = 0; i < 200 && !b.awake(); i++){
+			boolean up = false;
+			for (int k = 0; k < 8; k++) if (b.rearing( k ) >= 0) up = true;
+			hero.pos = 41 * 27 + (up ? 9 : 20);
+			hero.HP = hero.HT = 100000;
+			act( b );
+			hero.pos = 41 * 27 + 20;
+			CthulhuArm a = caught( l );
+			if (a != null){
+				caughtSeen++;
+				if (l.solid[a.pos] || !l.passable[a.pos]) fail( "seed " + seed + " a tentacle is caught where nobody can stand, cell " + a.pos, null );
+				if (caughtSeen == 1){
+					//saved and loaded with a tentacle in the floor
+					Bundle s = new Bundle();
+					b.storeInBundle( s );
+					Cthulhu c = new Cthulhu();
+					c.restoreFromBundle( s );
+					if (c.stuck( a.arm() ) != a.pos) fail( "seed " + seed + " the caught tentacle did not survive a reload", null );
+					//left alone it works itself free
+					for (int t = 0; t <= CthulhuArm.CAUGHT + 1; t++) if (a.isAlive()) act( a );
+					if (a.isAlive() || b.stuck( a.arm() ) >= 0) fail( "seed " + seed + " the tentacle never came free", null );
+					continue;
+				}
+				int before = b.wounds(), hp = b.HP;
+				a.damage( 5, hero );
+				if (b.wounds() != before + 1 || b.HP >= hp) fail( "seed " + seed + " striking the tentacle did not hurt him", null );
 			}
-			if (lit == 0) turn( l, b, hero );
+			for (Mob m : new ArrayList<>( l.mobs )) if (m != b && !(m instanceof CthulhuArm) && !b.awake()) kill( m, hero );
 		}
-		if (!b.awake() || b.phase() != 2) fail( "seed " + seed + " he did not wake into phase 2 after the pillars, phase " + b.phase(), null );
+		System.out.println( "[seed " + seed + "] tentacles caught " + caughtSeen + ", wounds " + b.wounds() + ", woke at " + b.HP + " health" );
+		if (!b.awake() || b.phase() != 2) fail( "seed " + seed + " he did not wake into phase 2 after three wounds, phase " + b.phase(), null );
 		HashSet<String> kinds = new HashSet<>();
 		for (Mob m : l.mobs) if (m != b) kinds.add( m.getClass().getSimpleName() );
 		System.out.println( "[seed " + seed + "] phase 1 monsters " + phase1 + ", after the roar " + CthulhuHorde.count( b ) + " of " + kinds.size() + " kinds" );
@@ -211,8 +272,11 @@ public class CthulhuFightTest {
 		l.loadWorld( "environment/tiles_sewers.png", "environment/water0.png" );
 		Bundle lb = new Bundle();
 		l.storeInBundle( lb );
+		//an old save says the pillars were still standing
+		lb.put( "fight_state", FinalLevel.State.PillarsNext );
 		FinalLevel l2 = new FinalLevel();
 		l2.restoreFromBundle( lb );
+		if (l2.pro() != FinalLevel.State.BrokenSeal) fail( "seed " + seed + " an old pillar save loads as " + l2.pro(), null );
 		if (!"environment/tiles_sewers.png".equals( l2.tilesTex() )) fail( "seed " + seed + " the loaded world was not kept in the save, " + l2.tilesTex(), null );
 
 		// he dies, the exit opens

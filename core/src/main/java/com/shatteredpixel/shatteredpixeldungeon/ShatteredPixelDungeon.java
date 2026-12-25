@@ -49,6 +49,12 @@ public class ShatteredPixelDungeon extends Game {
 		super( sceneClass == null ? WelcomeScene.class : sceneClass, platform );
 
 		//pre-v3.3.0
+		//Cthulhu's septium pillars are gone, one in an old save becomes a tentacle tip that lets go at once
+		for (String p : new String[]{ "GroundPillar", "WaterPillar", "FlamePillar", "WindPillar", "ChronosPillar", "HeavenPillar", "PhantomPillar" }){
+			com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm.class,
+				"com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SeptiumPillar$" + p );
+		}
 		com.watabou.utils.Bundle.addAlias(
 				com.shatteredpixel.shatteredpixeldungeon.items.keys.WornKey.class,
 				"com.shatteredpixel.shatteredpixeldungeon.items.keys.SkeletonKey" );

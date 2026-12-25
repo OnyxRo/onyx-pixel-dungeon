@@ -104,11 +104,8 @@ public class Statistics {
 	public static boolean gameWon = false;
 	public static boolean ascended = false;
 
-	//Abyssalnite's septium pillar fight, how many pillars are down and which are awake
-	public static int killcount = 0;
 	public static int rituals = 0; //Cursed PD, how many sacrifices have been made to Hau Tul
 	public static boolean Hollow_Holiday = false, Tomb_Reach = false; //Magic Ling quest book flags
-	public static boolean FirstActive = false, SecondActive = false, ThirdActive = false, FourthActive = false;
 	
 	//Onyx's badges, the worlds and the boss floors' mods seen this run, and gun kills on the current floor
 	public static java.util.HashSet<String> worldsVisited = new java.util.HashSet<>();
@@ -122,9 +119,7 @@ public class Statistics {
 		bossModsBeaten.clear();
 		gunKills = 0;
 		gunKillsFloor = "";
-		killcount = 0;
 		rituals = 0;
-		FirstActive = SecondActive = ThirdActive = FourthActive = false;
 		
 		goldCollected	= 0;
 		wallsdestroyed = notwallsdestroyed = towersbuilt = 0;
@@ -234,12 +229,7 @@ public class Statistics {
 		bundle.put( "onyx_bossmods", bossModsBeaten.toArray(new String[0]) );
 		bundle.put( "onyx_gunkills", gunKills );
 		bundle.put( "onyx_gunfloor", gunKillsFloor );
-		bundle.put( "septiumkills", killcount );
 		bundle.put( "rituals", rituals );
-		bundle.put( "septiumfirst", FirstActive );
-		bundle.put( "septiumsecond", SecondActive );
-		bundle.put( "septiumthird", ThirdActive );
-		bundle.put( "septiumfourth", FourthActive );
 		bundle.put( GOLD,		goldCollected );
 		if (wallsdestroyed > 0) bundle.put( "tower_walls", wallsdestroyed );
 		if (notwallsdestroyed > 0) bundle.put( "tower_notwalls", notwallsdestroyed );
@@ -314,12 +304,7 @@ public class Statistics {
 		if (bundle.contains( "onyx_bossmods" )) java.util.Collections.addAll( bossModsBeaten, bundle.getStringArray( "onyx_bossmods" ) );
 		gunKills = bundle.getInt( "onyx_gunkills" );
 		gunKillsFloor = bundle.contains( "onyx_gunfloor" ) ? bundle.getString( "onyx_gunfloor" ) : "";
-		killcount = bundle.getInt( "septiumkills" );
 		rituals = bundle.getInt( "rituals" );
-		FirstActive = bundle.getBoolean( "septiumfirst" );
-		SecondActive = bundle.getBoolean( "septiumsecond" );
-		ThirdActive = bundle.getBoolean( "septiumthird" );
-		FourthActive = bundle.getBoolean( "septiumfourth" );
 		goldCollected	= bundle.getInt( GOLD );
 		wallsdestroyed = bundle.getInt( "tower_walls" );
 		notwallsdestroyed = bundle.getInt( "tower_notwalls" );

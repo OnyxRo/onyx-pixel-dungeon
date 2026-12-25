@@ -72,7 +72,10 @@ public class CrivusFruitsLasher extends Mob {
         } else {
 
             if (sprite != null && (sprite.visible || enemy.sprite.visible) && Dungeon.isChallenged(Challenges.STRONGER_BOSSES)) {
-                sprite.zap( enemy.pos );
+                //the lasher has no casting pictures of its own, so the bolt is thrown from here. It ends the turn when it lands
+                sprite.turnTo( pos, enemy.pos );
+                com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( sprite.parent, com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.POISON,
+                        sprite, enemy.pos, this::onZapComplete );
                 return false;
             } else {
                 zap();
