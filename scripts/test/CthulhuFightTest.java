@@ -1,3 +1,7 @@
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.ItemKind;
+import com.shatteredpixel.shatteredpixeldungeon.items.Torch;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -163,6 +167,7 @@ public class CthulhuFightTest {
 		b.sprite.ch = b;
 		for (Mob m : l.mobs) if (!Actor.all().contains( m )) Actor.add( m );
 
+		holes( l ); //the first call remembers how it was
 		// phase 1, he sleeps and his monsters come. The hero stays out of reach, so nothing is struck
 		hero.pos = 41 * 21 + 4;
 		int full = b.HP;
@@ -272,6 +277,57 @@ public class CthulhuFightTest {
 			String tiles = l.tilesTex();
 			b.roar( false );
 			if (tiles.equals( l.tilesTex() )) fail( "seed " + seed + " a roar left the ground as it was, " + tiles, null );
+			if (holes( l ) > 0) fail( "seed " + seed + " " + holes( l ) + " holes left after a roar", null );
+		}
+
+		// slams on bare floor break it, never between the hero and him, and a roar mends it
+		hero.pos = 41 * 30 + 20;
+		for (int i = 0; i < 25; i++){
+			ArrayList<Integer> line = new ArrayList<>();
+			for (int c = 0; c < l.length(); c++) if (l.distance( c, 41 * (27 + i % 6) + 12 + i % 17 ) <= 2) line.add( c );
+			FinalLevel.breakFloor( line, -1 );
+			if (!FinalLevel.reaches( hero.pos, 41 * 24 + 20 )) { fail( "seed " + seed + " the broken floor cut the hero off", null ); break; }
+		}
+		int broken = holes( l );
+		if (broken < 20) fail( "seed " + seed + " only " + broken + " cells broke", null );
+		b.roar( false );
+		if (holes( l ) > 0) fail( "seed " + seed + " the roar did not mend the floor", null );
+		for (Mob m : new ArrayList<>( l.mobs )) if (m != b && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
+
+		// he takes one of every kind of thing, uses it, and the same thing comes back
+		int[] at = { 0, 41 * 27 + 15 };
+		for (Item it : new Item[]{ new com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingKnife(), new com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb(),
+				new com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFireblast(), new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HornOfPlenty(),
+				new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLiquidFlame(), new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing(),
+				new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRage(), new com.shatteredpixel.shatteredpixeldungeon.items.food.Food(),
+				new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Longsword(), new com.shatteredpixel.shatteredpixeldungeon.items.armor.PlateArmor(),
+				new com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfMight(), new com.shatteredpixel.shatteredpixeldungeon.items.Torch() }){
+			String what = it.getClass().getSimpleName() + " (" + ItemKind.of( it ) + ")";
+			it.quantity( it.stackable ? 3 : 1 );
+			if (!it.collect( hero.belongings.backpack )){ fail( "seed " + seed + " could not hand the hero " + what, null ); continue; }
+			Item mine = hero.belongings.contains( it ) ? it : hero.belongings.getSimilar( it );
+			int had = mine.quantity();
+			Dungeon.quickslot.setSlot( 2, mine );
+			hero.pos = 41 * 30 + 20;
+			if (!b.thief().take( hero, mine, 0, at[1] )){ fail( "seed " + seed + " he could not take " + what, null ); continue; }
+			if (hero.belongings.contains( mine )) fail( "seed " + seed + " the hero still has " + what, null );
+			CthulhuArm grip = null;
+			for (Mob m : l.mobs) if (m instanceof CthulhuArm && ((CthulhuArm) m).held() != null) grip = (CthulhuArm) m;
+			if (grip == null){ fail( "seed " + seed + " no tentacle holds " + what, null ); continue; }
+			//a save in the middle keeps it
+			Bundle tb = new Bundle();
+			b.storeInBundle( tb );
+			Cthulhu tc = new Cthulhu();
+			tc.restoreFromBundle( tb );
+			if (tc.thief().held() == null || tc.thief().held().getClass() != it.getClass()) fail( "seed " + seed + " " + what + " was lost in a save", null );
+			for (int i = 0; i < 4; i++) if (b.thief().busy()){ hero.HP = hero.HT; b.thief().act( hero ); }
+			grip.damage( 5, hero );
+			Item back = hero.belongings.contains( mine ) ? mine : hero.belongings.getSimilar( mine );
+			if (back == null || back.quantity() != had || b.thief().held() != null) fail( "seed " + seed + " " + what + " did not come back whole, had " + had + " now " + (back == null ? 0 : back.quantity()), null );
+			else if (Dungeon.quickslot.getItem( 2 ) != back) fail( "seed " + seed + " " + what + " did not go back to its quickslot", null );
+			if (back != null) back.detachAll( hero.belongings.backpack );
+			Dungeon.quickslot.clearSlot( 2 );
+			hero.HP = hero.HT;
 		}
 		for (int i = 0; i < 80; i++){
 			turn( l, b, hero );
@@ -294,10 +350,50 @@ public class CthulhuFightTest {
 		if (l2.pro() != FinalLevel.State.BrokenSeal) fail( "seed " + seed + " an old pillar save loads as " + l2.pro(), null );
 		if (!"environment/tiles_sewers.png".equals( l2.tilesTex() )) fail( "seed " + seed + " the loaded world was not kept in the save, " + l2.tilesTex(), null );
 
-		// he dies, the exit opens
+		// the killing blow makes him swallow the hero. Odd seeds let the eye live, even ones kill it
+		Buff.detach( b, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier.class );
 		b.HP = 1;
 		b.damage( 5, hero );
-		if (b.isAlive()) b.die( hero );
+		if (!b.isAlive() || !b.swallowing()) fail( "seed " + seed + " he died without swallowing the hero", null );
+		l.drop( new Torch(), 41 * 30 + 20 );
+		act( b );
+		CthulhuEye eye = null;
+		for (Mob m : l.mobs) if (m instanceof CthulhuEye) eye = (CthulhuEye) m;
+		if (eye == null || !FinalLevel.inHead( hero.pos )){ fail( "seed " + seed + " the hero is not inside his head", null ); return; }
+		if (l.mobs.size() != 2) fail( "seed " + seed + " " + l.mobs.size() + " monsters are left with the eye", null );
+		if (FinalLevel.reaches( hero.pos, 41 * 24 + 20 )) fail( "seed " + seed + " the hero can walk out of his head", null );
+		eye.damage( 100, hero );
+		if (eye.HP != eye.HT) fail( "seed " + seed + " the eye was hurt while it talked", null );
+		for (int i = 0; i < CthulhuEye.PAGES; i++){
+			eye.say( i % 2 );
+			if (!eye.talking()) fail( "seed " + seed + " the talk ended on page " + i, null );
+		}
+		bb = new Bundle();
+		eye.storeInBundle( bb );
+		CthulhuEye again = new CthulhuEye();
+		again.restoreFromBundle( bb );
+		if (!again.talking()) fail( "seed " + seed + " the talk did not survive a reload", null );
+		boolean spare = seed % 2 == 1;
+		eye.say( spare ? 0 : 1 );
+		if (spare){
+			act( eye );
+		} else {
+			if (!eye.fighting()) fail( "seed " + seed + " the eye does not fight", null );
+			for (int i = 0; i < 40; i++){
+				hero.HP = hero.HT = 100000;
+				act( eye );
+				if (i % 10 == 9) eye.damage( 110, hero );
+			}
+			if (eye.isAlive()) eye.die( hero );
+			act( b );
+		}
+		boolean gift = hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.quest.EyeOfYendor.class ) != null;
+		if (gift != spare) fail( "seed " + seed + (spare ? " no Eye of Yendor for sparing him" : " an Eye of Yendor for killing it"), null );
+		if (FinalLevel.inHead( hero.pos ) || !FinalLevel.reaches( hero.pos, 41 * 21 + 20 )) fail( "seed " + seed + " the hero can't reach the exit, cell " + hero.pos, null );
+		if (b.isAlive()) fail( "seed " + seed + " he is still alive after the ending", null );
+		if (holes( l ) > 0) fail( "seed " + seed + " holes left in the floor after the end", null );
+		if (l.heaps.get( 41 * 30 + 20 ) == null) fail( "seed " + seed + " an item on the arena floor was lost", null );
+		if (gift) hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.quest.EyeOfYendor.class ).detachAll( hero.belongings.backpack );
 		LevelTransition ex = l.getTransition( LevelTransition.Type.REGULAR_EXIT );
 		if (l.locked) fail( "seed " + seed + " the arena stayed sealed after he died", null );
 		if (ex == null) fail( "seed " + seed + " no exit after he died", null );
@@ -305,6 +401,15 @@ public class CthulhuFightTest {
 		l.seal();
 		if (l.locked || gods( l ) > left) fail( "seed " + seed + " he came back when a monster sealed the floor after his death", null );
 		System.out.println( "[seed " + seed + "] done, exit to depth " + (ex == null ? "none" : ex.destDepth) );
+	}
+
+	//cells of the arena that fell into the void, over what was void when it was sealed
+	private static int solidFrom = -1;
+	private static int holes( FinalLevel l ){
+		int v = 0;
+		for (int i = 0; i < 41 * 41; i++) if (l.map[i] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CHASM) v++;
+		if (solidFrom < 0) solidFrom = v;
+		return v - solidFrom;
 	}
 
 	private static int gods( FinalLevel l ){

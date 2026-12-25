@@ -228,7 +228,7 @@ public class CthulhuSprite extends CharSprite {
 
 	private void unstick(){
 		Actor cur = Actor.current();
-		if (cur == null || cur instanceof Hero || cur != stuckOn){
+		if (cur == null || cur instanceof Hero || cur instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye || cur != stuckOn){
 			stuckOn = cur;
 			stuckFor = 0;
 			return;

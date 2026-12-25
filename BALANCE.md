@@ -421,7 +421,7 @@ Nothing here is changed until Onyx says so.
 | DM-720 | Magicling | estimate from code | about 12 | about 1.0 | 270 |
 | Code.E | Abyssalnite | estimate from code | about 10 | about 0.5 | 500 |
 | Yog-Zot | Magicling | partly measured, rest estimated | 5.1 measured, at least 20 in play | 0.3 measured, about 1.0 to 1.5 in play | 6 fists and summons |
-| Cthulhu | Abyssalnite final arena | measured, 3 seeds | 16 to 37 in phase 1, 67 to 79 in phase 2, 11 to 18 in phase 3 (2026-12-25, after the file attacks went) | not worked out again since the rework | 1200 in phase 3 |
+| Cthulhu | Abyssalnite final arena | measured, 3 seeds | 23 to 44 in phase 1, 46 to 69 in phase 2, 13 to 37 in phase 3 (2026-12-25, with the breaking floor, without the thief or the eye) | not worked out again since the rework | 1200 in phase 3 |
 
 The yardsticks are Tengu 6.4, DM-300 12.5 and about 22 for floor 25 from the earlier boss check.
 
@@ -433,7 +433,7 @@ The yardsticks are Tengu 6.4, DM-300 12.5 and about 22 for floor 25 from the ear
 4. DM-720 has DM-300's hit (15 to 25, same aim), 270 health, and uses gas or falling rocks every 5 to 9 turns, then pylons supercharge it. Headless it never attacked in 200 turns.
 5. Code.E (Abyssalnite's old Yog) has 500 health, heals 2 a turn, hits for 5 to 25, teleports every 100 health it loses, fires a random cursed wand zap every 3 to 5 turns, and any hit over 20 is cut down (85 becomes 30). It has no fists or larvae, so its fight is about half of Yog-Dzewa's. The cursed zaps are random and can be anything from harmless to a big spike. Headless it did no damage and died in 24 turns.
 6. Yog-Zot was measured for 400 turns but only its larvae ever reached the hero (5.1 a turn), because it stays shielded while a fist is alive and its sweeping beams are screen effects the test cannot run. From the code its beams hit for 30 to 50, 40 to 70 and 50 to 80 a touch, every 20 to 30 turns and every few turns in the last phase, against Shattered's gaze of 20 to 30. It also summons ripper demons, succubi and scorpios. It should be at least Yog-Dzewa's level and likely higher once the beams land.
-7. Cthulhu was measured over its whole script, with the hero on his normal floor 25 health and healed every act. After the 2026-12-25 rework the horde does 60% to 82% of the damage in phase 1 and about 92% in phase 2, and at 67 to 79 a turn a hero with 130 health would last about two turns standing in phase 2. The last phase, with the horde cut to 6 and a roar every 12 turns, takes 11 to 18 a turn, about half or more of it from him.
+7. Cthulhu was measured over its whole script, with the hero on his normal floor 25 health and healed every act. After the 2026-12-25 rework the horde does 72% to 85% of the damage in phase 1 and about 90% in phase 2, and at 46 to 69 a turn a hero with 130 health would last two or three turns standing in phase 2. The last phase, with the horde cut to 6 and a roar every 12 turns, takes 13 to 37 a turn, 23% to 65% of it from him. The test hero has empty quickslots, so the thief is not in these numbers, and neither is the fight with the eye.
 
 Nothing here is changed until Onyx says so.
 

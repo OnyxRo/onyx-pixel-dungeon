@@ -22,7 +22,7 @@ PHASES = [
  ("sleep", "Phase 1", "The sleeper", 1200, 1020,
   "Walking in seals the arena. He dreams in the pit and nothing hurts him directly. You wake him by hurting his tentacles, 60 health each time.", [
   ("idle1", "At rest", "His eyes narrow and his tentacles sway. This face stays through phases 1 and 2.", ""),
-  ("slam", "Slam", "A tentacle rears and marks a line of cells. Next turn it comes down for 20 to 30 and throws you back 2 cells.", "Step off the marks. If it hits nobody, the tip gets stuck in the floor for about 3 turns."),
+  ("slam", "Slam", "A tentacle rears and marks a line of cells. Next turn it comes down for 20 to 30 and throws you back 2 cells. The floor under it breaks and falls into the void (not in this picture yet). His next roar brings a whole floor.", "Step off the marks. A slam never cuts you off from him. If it hits nobody, the tip gets stuck in the floor for about 3 turns."),
   ("strike", "Strike the stuck tip", "He feels it in his sleep. Each hit takes 60 health, calls two monsters and adds a tentacle to the next slam.", "The third hit wakes him."),
   ("summon", "Dream monsters", "Every 4 turns or so a monster rises near you, up to 10 at once.", ""),
   ("gaze", "The light", "Go invisible and his eyes lock on to you until it ends. You stay invisible, but he and nearly everything he commands can see you.", "Works in every phase."),
@@ -32,6 +32,7 @@ PHASES = [
   ("roar", "Purple roar", "Every monster he can see turns into a random one and the ground becomes another world's. The first roar brings up to 8 more, later ones up to 3. He roars again every 12 turns until he dies.", ""),
   ("slam2", "Double slam", "Two tentacles at a time, one aimed at you and one beside you. They hit his own monsters for 60 to 90.", "Lead monsters into the marks. A hit on a stuck tip does double damage, at least 20."),
   ("mind", "Mind blast", "Rings of thought roll out of his head. 6 to 12 damage and 5 turns of vertigo.", ""),
+  ("i_steal", "Quickslot thief", "Every 16 turns or so a tentacle takes an item out of your quickslots and uses it on you, by what kind of item it is. He throws throwables, blows up explosives, fires wands and guns, swings weapons, reads scrolls, and heals or shields himself with food, potions, armor and artifacts. Phases 2 and 3.", "Strike that tentacle to get it back. Nothing is used up or lost."),
   ("bar", "Status crush", "A tentacle wraps round his own health bar and crushes a status effect off it, about every 10 turns. He does this in phase 3 too.", ""),
  ]),
  ("eye3", "Phase 3", "The third eye", 600, 0,
@@ -44,15 +45,19 @@ PHASES = [
   ("slam3", "Triple slam", "Three tentacles, one aimed at you and two near you.", "Three chances at a stuck tip."),
   ("gaze3", "The light, from the eye", "The same lock on, now from the third eye.", ""),
  ]),
+ ("head", "Swallowed", "Inside his head", None, None,
+  "The hit that should kill him makes him swallow you instead. You wake up behind the eye, and it wants to talk. These are pictures from the game, with borrowed art.", [
+  ("talk", "The talk", "Three pages, two answers each. Then you choose.", "Say you don't want to kill it, or try."),
+  ("eyefight", "Try to kill it", "500 health. Marked beams, more of them for each third it loses, rings, and two monsters at each third.", "Winning is the secret ending."),
+  ("spared", "Let him sleep", "He lets you go and gives you the Eye of Yendor. Once a floor it shows the map and every monster for 20 turns, and it can walk you out to this ending.", ""),
+  ("secret", "Nobody is dreaming", "The secret ending, for killing the eye. The dungeon was its dream.", "Either way you can go back and take the exit down."),
+ ]),
  ("end", "The end", "His death", None, None,
   "He crumbles into the pit. The names of the mods float up out of his head, the seal breaks, and the exit opens where he was.", [
   ("death", "Death", "The way on leads to the hall of Yendor.", ""),
  ]),
  ("ideas", "Not in the game yet", "Ideas", None, None,
-  "Previews of four new attacks Onyx picked, to judge before they are built. The numbers are placeholders.", [
-  ("i_steal", "Quickslot thief", "A tentacle takes an item out of your quickslots and uses it on you.", "Hit that tentacle and the item flies back to its slot."),
-  ("i_tiles", "Torn floor", "He rips tiles out of the floor and throws them at you. The holes stay open, so the arena shrinks.", "Step off the mark, and watch where you leave yourself room."),
-  ("i_swallow", "Swallowed", "A tentacle drags you into his mouth and you wake up inside his head, behind the eye.", "Break the back of the eye to get spat out and hurt him badly."),
+  "The last of the four attacks Onyx picked. The numbers are placeholders.", [
   ("i_glass", "Knock on the glass", "He knocks on your screen three times. Every cell under a crack falls away when the glass breaks.", "Read the cracks and walk to a clear cell."),
  ]),
 ]

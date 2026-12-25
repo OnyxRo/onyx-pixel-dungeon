@@ -57,6 +57,11 @@ public class CthulhuLoot {
 		this.boss = boss;
 	}
 
+	/** Whatever was about to be thrown is not. */
+	public void drop(){
+		cells = new int[0];
+	}
+
 	public boolean pending(){
 		return cells.length > 0;
 	}

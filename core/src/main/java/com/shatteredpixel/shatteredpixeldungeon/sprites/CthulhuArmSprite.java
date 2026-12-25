@@ -19,6 +19,34 @@ public class CthulhuArmSprite extends MobSprite {
 		play( idle );
 	}
 
+	//what it took from the hero floats over the tip
+	private ItemSprite item;
+
+	@Override
+	public void update() {
+		super.update();
+		com.shatteredpixel.shatteredpixeldungeon.items.Item i = ch instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm
+				? ((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm) ch).held() : null;
+		if (i != null && item == null && parent != null){
+			item = new ItemSprite( i );
+			parent.add( item );
+		} else if (i == null && item != null){
+			item.killAndErase();
+			item = null;
+		}
+		if (item != null){
+			item.x = x + (width() - item.width()) / 2;
+			item.y = y - 9;
+		}
+	}
+
+	@Override
+	public void kill() {
+		if (item != null) item.killAndErase();
+		item = null;
+		super.kill();
+	}
+
 	@Override
 	public void turnTo( int from, int to ) {
 		//never flipped

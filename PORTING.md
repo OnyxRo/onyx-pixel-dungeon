@@ -946,6 +946,14 @@ Cthulhu fight, eleventh pass (2026-12-25). Onyx asked for every attack animation
 - Boss monsters of the horde seal and unseal the floor they are on, and `FinalLevel.seal` is what calls Cthulhu, so one of them brought him back after his death. `FinalLevel.seal` and `unseal` now only answer to his own fight.
 - Freeze found by letting the fight play itself (`-Donyx.gallery.only=final -Donyx.gallery.soak=true`). A monster that calls `sprite.zap` and returns false waits for the picture to call `onZapComplete`, and a sprite without its own `zap` never does. Fixed in `AdultElementalSprite`, `ThymorSprite` (the gold boss) and `CrivusFruitsLasher` (stronger bosses challenge). `CthulhuSprite.unstick` ends any other stuck turn after 3 seconds and now makes it cost a turn, so the monster can't get stuck again at once.
 
+Cthulhu fight, twelfth pass (2026-12-25). Onyx wanted slams to break the floor, the quickslot thief sorted by kind of item, and the swallow as a talk with two endings. No new animation. Onyx draws this part, so every picture is borrowed (`CthulhuEyeSprite` is Yog's, `EyeOfYendor` is the Eye of Wisdom's icon, the room uses the lovecraft halls tiles).
+
+- `FinalLevel.breakFloor` turns the cells of a slam into void. A cell that would cut the hero off from him or from the caught tip holds, and so do the 3 cells round the pit and cells with somebody or an item on them. Every roar and the end of the fight mend the floor.
+- `ItemKind` sorts all 1981 items by class (throwable 160, explosive 56, wand 237, artifact 63, potion 124, scroll 90, food 158, weapon 363, gun 140, armor 119, ring or trinket 82, misc 355, never taken 34). `scripts/test/ItemKindReport.java [out.tsv]` lists them. A newly ported item gets its kind from its parent class, or misc.
+- `CthulhuThief`, from phase 2, takes a quickslot item every 16 turns and uses it by its kind. The item is only lent. It comes back when the tentacle is struck, when he is bored of it, or at the end, and it is saved with him.
+- The hit that would kill him makes him swallow the hero (`Cthulhu.die`, `FinalLevel.openHead`, a room carved in the empty bottom of the map). `CthulhuEye` talks, then is spared (gives `EyeOfYendor`) or fought. Both show `CthulhuEndScene`, where the run can end or go on. The boss crawl skips the ending scenes.
+- Two old bugs found by letting the fight play itself. `ScrollOfTeleportation.appear` refused to place a monster that another monster had just called, so it stayed in cell 0 and the game crashed when it walked (since the no teleports change). The boss bar's portrait went behind the frame after a status crush, because `Group.add` fills the empty slot the tentacle left.
+
 ## Elemental PD (Meel703), done 2026-10-30
 
 Base is Shattered 0.9.2b (last Evan commit eba806ef5 before Meel703's first). Mod key `elemental`, line added to `scripts/mods.txt`.

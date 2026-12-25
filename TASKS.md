@@ -12,7 +12,9 @@ The cloud routine does the first unchecked task and checks it off. Ports of Summ
 - [x] Cthulhu as a full three phase boss. Pillars, the purple roar that turns every monster into one from anywhere in the game, and the split head that attacks with the game's own files (2026-11-23)
 - [x] Onyx's changes to the Cthulhu fight. No pillars, no holding you in place, no hiding by invisibility, every attack drawn from scratch, the tentacle on his health bar (2026-12-25)
 - [x] Cthulhu without the file attacks, the split head and teleports, and with a new floor at every roar (2026-12-25)
-- [ ] Build the four Cthulhu attacks Onyx picked from the 20 ideas, once Onyx okays the previews on the animation page (Ideas section). Quickslot thief, torn floor, swallowed, knock on the glass (2026-12-25)
+- [x] Cthulhu's slams break the floor, he steals and uses quickslot items by kind, and he swallows you for a talk with two endings (2026-12-25)
+- [ ] Onyx draws the pictures for the eye, the room in his head, the Eye of Yendor and the new attacks (stand-ins for now)
+- [ ] Knock on the glass, the last of the four attacks Onyx picked, is not built
 - [ ] Onyx plays the reworked Cthulhu fight (sandbox, Floors, Special floors, the final arena) and says what to change
 - [x] Balance still to check, hero skills, hero health per level, Tengu second halves, Code.E and Yog-Dzewa (2026-12-21, see BALANCE.md)
 - [x] Fix the boss and hero skill balance findings, approved by Onyx (2026-12-21). Aris and Hoshino can't kill a boss outright, New Tengu's arena spawns are capped, Old and Cursed Tengu, Code.E, Mika, Friar Pious and the Blood Knight brought in line (BALANCE.md, Bosses and hero skills)

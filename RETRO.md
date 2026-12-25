@@ -717,3 +717,5 @@ Most bosses only appear once the hero walks into the arena, and pylons are tagge
 - Inside an anonymous subclass of `Image`, `x` and `y` mean the picture's own position, whatever the method's parameters are called. The beam flew at the wrong cell because of it.
 - Random little symbols can come out as something ugly. Look at every one of them enlarged.
 - Imitating a bug (static, file names, error text) reads as a bug. A trick on the game has to look made, with its own art and a clear cause, so show Onyx a list of ideas before building meta attacks.
+- Blocking one kind of move (teleports) also blocked monsters being placed for the first time. A few self-played fights after a rule like that would have caught the crash before it was pushed.
+- The self-playing fight only ran inside the dungeon scene, so an ending scene looked like a freeze. It now runs there too.

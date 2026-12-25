@@ -214,6 +214,16 @@ public class Gallery {
 
 		//-Donyx.gallery.only=final opens Abyssalnite's final arena (Cthulhu) once and leaves the window open to play
 		if ("final".equals(System.getProperty("onyx.gallery.only"))) {
+			if (Game.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.CthulhuEndScene && Boolean.getBoolean( "onyx.gallery.soak" )) {
+				if (soakEnd == 0) soakEnd = time + 2f;
+				if (time < soakEnd) return;
+				capture( "ending" );
+				System.out.println( "[SOAK] ending shown after " + soakTurns + " turns, hero at " + Dungeon.hero.pos + " exit " + Dungeon.level.exit + " locked " + Dungeon.level.locked + " eye " + (Dungeon.hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.quest.EyeOfYendor.class ) != null) );
+				soakEnd = Float.MAX_VALUE;
+				soakGone = 0;
+				((com.shatteredpixel.shatteredpixeldungeon.scenes.CthulhuEndScene) Game.scene()).stay();
+				return;
+			}
 			if (!stayDone && time > 1.5f && Dungeon.hero != null && Dungeon.hero.ready) {
 				stayDone = true;
 				com.shatteredpixel.shatteredpixeldungeon.levels.SpecialFloors.travel(
@@ -253,7 +263,7 @@ public class Gallery {
 				}
 				//nothing but Cthulhu, anything else that turns up is removed
 				if (finalBuffed) for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : new ArrayList<>( l.mobs )) {
-					if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu || m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm || m.alignment != com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ENEMY) continue;
+					if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu || m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm || m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye || m.alignment != com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ENEMY) continue;
 					m.destroy();
 					if (m.sprite != null) m.sprite.killAndErase();
 				}
@@ -766,8 +776,8 @@ public class Gallery {
 
 	//each thing he does, and how long after it starts to take a picture. The hero is put back in the same place before each
 	private static final Object[][] CTHU = Boolean.getBoolean( "onyx.gallery.looks" ) ? looks() : new Object[][]{
-			{ "rear", .3f, .8f }, { "slam", .12f, .2f, .3f, .6f }, { "caught", .4f }, { "strike", .06f, .25f, .7f },
-			{ "gaze", .3f, .7f }, { "follow", .1f, .5f, 2.5f }, { "unhide", .15f, .6f }, { "wake", .3f, .6f, .9f }, { "mind", .4f, .7f, 1.0f }, { "rear2", .8f }, { "slam", .12f, .3f, .5f },
+			{ "rear", .3f, .8f }, { "slam", .12f, .2f, .3f, .6f }, { "caught", .4f }, { "holes", .3f }, { "strike", .06f, .25f, .7f },
+			{ "gaze", .3f, .7f }, { "follow", .1f, .5f, 2.5f }, { "unhide", .15f, .6f }, { "wake", .3f, .6f, .9f }, { "mind", .4f, .7f, 1.0f }, { "rear2", .8f }, { "slam", .12f, .3f, .5f }, { "steal", .1f, .5f }, { "use", .4f }, { "used", .3f }, { "strike", .3f },
 			{ "cleanse", .3f, .6f, .95f, 1.1f, 1.3f }, { "split", 2f, 4.5f }, { "charge", .9f }, { "beam", .1f, .3f, .6f },
 			{ "gaze", .3f, .7f }, { "follow", .5f }, { "unhide", .6f }, { "file", .25f, .7f, 1.0f, 1.4f }, { "world", .6f }, { "info", .5f }, { "die", 1.5f, 6f } };
 	//-Donyx.gallery.looks=true pictures the arena in every ground his roar can give it
@@ -796,6 +806,17 @@ public class Gallery {
 				for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : new ArrayList<>( l.mobs ))
 					if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm) m.damage( 10, Dungeon.hero );
 				break;
+			case "holes":
+				for (int i = 0; i < 3; i++) { b.rearUp( 41 * (27 + i * 2) + 12 + i * 7, 2 ); b.testSlams(); }
+				break;
+			case "steal":
+				com.shatteredpixel.shatteredpixeldungeon.items.Item wand = new com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFireblast();
+				wand.collect();
+				Dungeon.quickslot.setSlot( 1, wand );
+				int[] grip = { 7, 41 * 23 + 25 };
+				System.out.println( "[CTHU] took the wand " + b.thief().take( Dungeon.hero, wand, grip[0], grip[1] ) );
+				break;
+			case "use": case "used": b.thief().busy(); b.thief().act( Dungeon.hero ); break;
 			case "gaze":
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility.class, 20f );
 				b.testAct();
@@ -837,6 +858,25 @@ public class Gallery {
 	private static void cthuSoak( com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel l ){
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu b = cthuBoss();
 		Dungeon.hero.HP = Dungeon.hero.HT;
+		//inside his head, -Donyx.gallery.spare=true lets the eye live
+		for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : l.mobs.toArray( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob[0] )) {
+			if (!(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye)) continue;
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye eye = (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye) m;
+			if (eye.talking()) {
+				if (soakTalk == 0) soakTalk = time + 1.5f;
+				if (time < soakTalk) return;
+				capture( "talk_" + soakPage );
+				System.out.println( "[SOAK] the eye talks, page " + soakPage );
+				soakTalk = time + 1f;
+				eye.say( soakPage++ < com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye.PAGES ? soakPage % 2 : Boolean.getBoolean( "onyx.gallery.spare" ) ? 0 : 1 );
+				return;
+			}
+			if (eye.fighting() && Dungeon.hero.ready) {
+				if (soakEye++ % 3 == 1) capture( "eye_" + soakEye );
+				eye.damage( 30, Dungeon.hero );
+				if (!eye.isAlive()) System.out.println( "[SOAK] the eye is dead" );
+			}
+		}
 		if (time > soakLog) {
 			soakLog = time + 5;
 			System.out.println( "[SOAK] turns " + soakTurns + " strikes " + soakStrikes + " mobs " + l.mobs.size() + (b == null ? " dead" : " HP " + b.HP + " phase " + b.phase() + " wounds " + b.wounds() + " " + b.debug()) );
@@ -846,6 +886,10 @@ public class Gallery {
 			capture( "soak_" + (int) time );
 		}
 		if (b == null || !b.isAlive()) {
+			//the ending takes over the screen a moment later
+			if (soakGone == 0) soakGone = time + 5f;
+			if (time < soakGone) return;
+			capture( "after" );
 			System.out.println( "[SOAK] he died after " + soakTurns + " turns, longest wait for a turn " + soakLast + " s, exit " + l.exit + " locked " + l.locked );
 			Gdx.app.exit();
 			return;
@@ -854,7 +898,11 @@ public class Gallery {
 		soakWait = 0;
 		soakTurns++;
 		for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : l.mobs.toArray( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob[0] )) {
-			if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm) { m.damage( 12, Dungeon.hero ); soakStrikes++; break; }
+			if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm) {
+				//lets him use what he took for a while first
+				if (((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm) m).held() != null && soakTurns % 7 != 0) { if (soakTurns % 3 == 0) capture( "held_" + soakTurns ); continue; }
+				m.damage( 12, Dungeon.hero ); soakStrikes++; break;
+			}
 		}
 		if (soakTurns % 9 == 0) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility.class, 20f );
 		if (soakTurns % 12 == 0) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( b, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness.class, 50f );
@@ -867,7 +915,9 @@ public class Gallery {
 		if (to < 0 || !Dungeon.hero.handle( to )) Dungeon.hero.rest( false );
 		else Dungeon.hero.next();
 	}
-	private static float soakWait = 0;
+	private static float soakEnd = 0, soakGone = 0;
+	private static float soakWait = 0, soakTalk = 0;
+	private static int soakPage = 0, soakEye = 0;
 
 	private static void cthuPlace( int cell ){
 		Dungeon.hero.pos = cell;

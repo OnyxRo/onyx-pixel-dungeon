@@ -306,6 +306,7 @@ public class BossHealthBar extends Component {
 	private static Image portrait(Mob boss){
 		Image im = boss.sprite();
 		if (im instanceof CthulhuSprite) return new Image( CthulhuSprite.DIR + "idle1.png", 46, 42, 88, 88 );
+		if (im instanceof com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuEyeSprite) return new Image( Assets.Sprites.YOG, 0, 0, 20, 19 );
 		return im;
 	}
 
@@ -323,7 +324,7 @@ public class BossHealthBar extends Component {
 						instance.remove(instance.skull);
 						instance.skull.destroy();
 						instance.skull = portrait(boss);
-						instance.add(instance.skull);
+						instance.addToFront(instance.skull); //the slot his tentacle left is behind the frame
 						instance.layout();
 					}
 				});
@@ -344,7 +345,7 @@ public class BossHealthBar extends Component {
 								instance.skull.destroy();
 							}
 							instance.skull = portrait(boss);
-							instance.add(instance.skull);
+							instance.addToFront(instance.skull); //the slot his tentacle left is behind the frame
 						}
 						if (instance.buffs != null){
 							instance.remove(instance.buffs);
@@ -352,7 +353,7 @@ public class BossHealthBar extends Component {
 						}
 						instance.buffs = new BuffIndicator(boss, instance.large);
 						BuffIndicator.setBossInstance(instance.buffs);
-						instance.add(instance.buffs);
+						instance.addToFront(instance.buffs);
 						instance.layout();
 					}
 				}

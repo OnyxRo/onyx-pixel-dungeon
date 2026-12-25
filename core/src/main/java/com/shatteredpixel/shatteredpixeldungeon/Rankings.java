@@ -533,6 +533,10 @@ public enum Rankings {
 
 		public String desc(){
 			if (win){
+				//endings of their own, Cthulhu's
+				if (cause == com.shatteredpixel.shatteredpixeldungeon.items.quest.EyeOfYendor.class || cause == com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye.class){
+					return Messages.get(cause, "won");
+				}
 				if (ascending){
 					return Messages.get(this, "ascended");
 				} else if (saul) {

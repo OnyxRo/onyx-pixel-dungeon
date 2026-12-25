@@ -50,6 +50,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.EyeOfYendor;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.CthulhuEndScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuArt;
@@ -80,7 +82,10 @@ import java.util.ArrayList;
 //the dungeon's own items (CthulhuLoot). Every roar gives the ground another world's look.
 //A caught tentacle takes double damage for him all through the fight. Nobody hides from him, his eyes light up whoever is
 //invisible for as long as they are. Now and then a tentacle crushes one of the status effects on his health bar.
-//Beating him opens the way to the Yendor hall.
+//Every slam breaks the floor it lands on into the void (FinalLevel.breakFloor), and the new ground of a roar is whole again.
+//From phase 2 a tentacle takes things out of the hero's quickslots and uses them on them (CthulhuThief).
+//The blow that should kill him makes him swallow the hero instead. Inside his head the eye talks (CthulhuEye), and the hero
+//lets it live or kills it, which are two endings. Then the way to the Yendor hall opens.
 public class Cthulhu extends Mob {
 
 	{
@@ -124,6 +129,13 @@ public class Cthulhu extends Mob {
 	private static final int HORDE_EVERY = 2, HORDE_MAX = 18, ROAR_EVERY = 12;
 	private int spawnCD = 3, roarCD = ROAR_EVERY, lootCD = 2;
 	private final CthulhuLoot loot = new CthulhuLoot( this );
+	private int thiefCD = 6;
+	private static final int THIEF_EVERY = 16;
+	private final CthulhuThief thief = new CthulhuThief( this );
+
+	//what the killing blow starts. He takes the hero in, the hero is inside, and then it is over one way or the other
+	private static final int OUT = 0, TAKING = 1, INSIDE = 2, SPARED = 3, SLAIN = 4;
+	private int swallow = OUT;
 	//the final test arena (Gallery "final") can play the boss alone, nothing is called or spawned
 	public static boolean noMonsters = false;
 
@@ -154,10 +166,26 @@ public class Cthulhu extends Mob {
 	//the screenshot tour starts what he does by hand
 	public void testAct(){ busy = 0; act(); }
 	public void testCleanse(){ cleanse(); }
+	public void testSlams(){
+		for (int k = 0; k < rear.length; k++) if (rear[k] >= 0){
+			int c = rear[k];
+			rear[k] = -1;
+			slamHits( k, c );
+		}
+	}
 	public void testReady(){ busy = 0; }
 
 	public CthulhuLoot loot(){
 		return loot;
+	}
+
+	public CthulhuThief thief(){
+		return thief;
+	}
+
+	/** From the killing blow on he only waits for what happens in his head. */
+	public boolean swallowing(){
+		return swallow != OUT;
 	}
 
 	public boolean awake(){
@@ -203,7 +231,7 @@ public class Cthulhu extends Mob {
 		if (changed > 0) GLog.w( Messages.get( this, "roar_change", changed ) );
 	}
 
-	private boolean onScreen(){
+	boolean onScreen(){
 		return sprite != null && sprite.parent != null;
 	}
 
@@ -214,6 +242,12 @@ public class Cthulhu extends Mob {
 		}
 		Dungeon.level.updateFieldOfView( this, fieldOfView );
 
+		if (swallow != OUT){
+			spend( TICK );
+			if (swallow == TAKING) swallowHero();
+			else if (swallow == SPARED || swallow == SLAIN) return wakeUp( swallow == SPARED );
+			return true;
+		}
 		//asleep he only stirs once the arena is sealed
 		if (!awake && !Dungeon.level.locked){
 			spend( TICK );
@@ -232,7 +266,7 @@ public class Cthulhu extends Mob {
 			return true;
 		}
 
-		mindCD--; beamCD--; cleanseCD--; slamCD--; lootCD--;
+		mindCD--; beamCD--; cleanseCD--; slamCD--; lootCD--; thiefCD--;
 
 		//attacks already marked land where they were marked
 		for (int c : rear) if (c >= 0) return resolveSlams();
@@ -289,17 +323,31 @@ public class Cthulhu extends Mob {
 			return true;
 		}
 
-		if (phase >= 3 && lootCD <= 0){
+		//what he took from the hero goes to use before anything of his own
+		if (thief.busy()){
+			spend( TICK );
+			return thief.act( enemy );
+		}
+		if (thiefCD <= 0 && enemy == Dungeon.hero && thief.start( Dungeon.hero )){
+			thiefCD = THIEF_EVERY;
+			spend( TICK );
+			return true;
+		}
+
+		//of everything that is ready, what has waited longest, or the slams would hardly ever get their turn
+		int wait = Math.min( mindCD, slamCD );
+		if (phase >= 3) wait = Math.min( wait, Math.min( lootCD, beamCD ) );
+		if (slamCD <= 0 && slamCD == wait && rearUp( enemy.pos, phase )){
+			slamCD = 5;
+		} else if (phase >= 3 && lootCD <= 0 && lootCD <= Math.min( beamCD, mindCD )){
 			loot.start( enemy );
 			lootCD = 6;
-		} else if (phase >= 3 && beamCD <= 0){
+		} else if (phase >= 3 && beamCD <= 0 && beamCD <= mindCD){
 			chargeBeam( enemy.pos );
 			beamCD = 6;
 		} else if (mindCD <= 0){
 			mindBlast();
 			mindCD = phase >= 3 ? 9 : 11;
-		} else if (slamCD <= 0 && rearUp( enemy.pos, phase )){
-			slamCD = 5;
 		}
 
 		spend( TICK );
@@ -322,7 +370,7 @@ public class Cthulhu extends Mob {
 
 	/** Whether his light is on this one now, also read by his sprite every frame. */
 	public boolean lights( Char ch ){
-		return ch != null && ch.invisible > 0 && ch.alignment != alignment && isAlive() && (awake || Dungeon.level.locked) && seen( ch );
+		return swallow == OUT && ch != null && ch.invisible > 0 && ch.alignment != alignment && isAlive() && (awake || Dungeon.level.locked) && seen( ch );
 	}
 
 	/** Whether being invisible hides this one from monsters. In his light it does not. */
@@ -424,6 +472,7 @@ public class Cthulhu extends Mob {
 	public void armStruck( int arm, int dmg, Object src ){
 		if (arm < 0 || arm >= stuck.length) return;
 		stuck[arm] = -1;
+		if (arm == thief.arm()) thief.giveBack( "steal_back" );
 		if (onScreen()){
 			if (sprite instanceof CthulhuSprite) ((CthulhuSprite) sprite).wound( arm );
 			Camera.main.shake( 3, 0.5f );
@@ -451,7 +500,9 @@ public class Cthulhu extends Mob {
 
 	/** A caught tentacle worked itself free. */
 	public void armFree( int arm ){
-		if (arm >= 0 && arm < stuck.length) stuck[arm] = -1;
+		if (arm < 0 || arm >= stuck.length) return;
+		stuck[arm] = -1;
+		if (arm == thief.arm()) thief.giveBack( "steal_bored" );
 	}
 
 	//a monster claws its way up through the floor
@@ -529,6 +580,33 @@ public class Cthulhu extends Mob {
 		return best;
 	}
 
+	/** A free tentacle and a cell near its hole where the hero can get at it, or null. */
+	int[] gripSpot( int hero ){
+		int best = -1, spot = -1;
+		float near = Float.MAX_VALUE;
+		for (int k = 0; k < rear.length; k++){
+			if (rear[k] >= 0 || stuck[k] >= 0) continue;
+			for (int c = 0; c < Dungeon.level.length(); c++){
+				if (!Dungeon.level.passable[c] || Dungeon.level.solid[c] || Dungeon.level.pit[c] || Actor.findChar( c ) != null) continue;
+				int d = Dungeon.level.distance( c, hero );
+				if (Dungeon.level.distance( c, hole( k ) ) > 5 || d < 3) continue;
+				if (d + Random.Float() < near && FinalLevel.reaches( hero, c )){
+					near = d;
+					best = k;
+					spot = c;
+				}
+			}
+		}
+		return best < 0 ? null : new int[]{ best, spot };
+	}
+
+	void grip( int k, int cell ){
+		CthulhuArm a = new CthulhuArm( k ).holding();
+		a.pos = cell;
+		stuck[k] = cell;
+		GameScene.add( a );
+	}
+
 	//The first tentacle takes aim at the cell itself, the others at cells round it, so a step aside has to be the right one
 	public boolean rearUp( int cell, int count ){
 		ArrayList<Integer> round = new ArrayList<>();
@@ -601,12 +679,16 @@ public class Cthulhu extends Mob {
 			Sample.INSTANCE.play( Assets.Sounds.BLAST );
 		}
 		//it hit bare floor, and the tip is caught there
-		if (softened || !isAlive()) return;
+		if (softened || !isAlive()){
+			FinalLevel.breakFloor( cells, -1 );
+			return;
+		}
 		int at = -1;
 		if (cells.contains( tip ) && Actor.findChar( tip ) == null) at = tip;
 		else for (int c : cells){
 			if (Actor.findChar( c ) == null && !Dungeon.level.pit[c] && (at < 0 || Dungeon.level.distance( c, tip ) < Dungeon.level.distance( at, tip ))) at = c;
 		}
+		FinalLevel.breakFloor( cells, at );
 		if (at < 0) return;
 		CthulhuArm arm = new CthulhuArm( k );
 		arm.pos = at;
@@ -686,19 +768,19 @@ public class Cthulhu extends Mob {
 
 	@Override
 	public boolean isInvulnerable( Class effect ) {
-		return !awake || busy > 0 || super.isInvulnerable( effect );
+		return !awake || busy > 0 || swallow != OUT || super.isInvulnerable( effect );
 	}
 
 	@Override
 	public void damage( int dmg, Object src ) {
-		if (!awake || busy > 0) return;
+		if (!awake || busy > 0 || swallow != OUT) return;
 		int before = HP;
 		super.damage( dmg, src );
 
 		LockedFloor lock = Dungeon.hero.buff( LockedFloor.class );
 		if (lock != null) lock.addTime( before - HP );
 
-		if (phase <= 2 && HP <= HT / 2){
+		if (swallow == OUT && phase <= 2 && HP <= HT / 2){
 			HP = Math.max( HP, HT / 2 );
 			phase = 3;
 			busy = 4;
@@ -716,12 +798,70 @@ public class Cthulhu extends Mob {
 
 	@Override
 	public void die( Object cause ) {
+		//the blow that should end it. He is still here, and the hero goes down his throat on his next turn
+		if (swallow == OUT && Dungeon.level instanceof FinalLevel && Dungeon.hero != null && Dungeon.hero.isAlive()){
+			HP = 1;
+			phase = 3;
+			swallow = TAKING;
+			busy = 0;
+			rear = none();
+			beamTarget = -1;
+			loot.drop();
+			thief.giveBack( "steal_bored" );
+			GLog.n( Messages.get( this, "swallow" ) );
+			if (onScreen()) Camera.main.shake( 3, 1f );
+			return;
+		}
+		if (swallow == TAKING || swallow == INSIDE){
+			HP = 1;
+			return;
+		}
 		super.die( cause );
 		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m instanceof CthulhuArm) ((CthulhuArm) m).leave();
 		CthulhuLoot.credits( this );
-		GameScene.bossSlain();
-		yell( Messages.get( this, "defeated" ) );
+		if (swallow != SPARED) GameScene.bossSlain();
+		yell( Messages.get( this, swallow == SPARED ? "spared" : "defeated" ) );
 		if (Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).cthulhuDefeated();
+	}
+
+	// ---- inside his head
+
+	private void swallowHero(){
+		if (Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
+		swallow = INSIDE;
+		if (Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).openHead( this );
+	}
+
+	//The eye is dead. The rest waits for a turn of its own, so whatever killed it can finish first
+	void eyeSlain(){
+		swallow = SLAIN;
+		Actor.add( new Actor() {
+			{
+				actPriority = VFX_PRIO;
+			}
+			@Override
+			protected boolean act() {
+				Actor.remove( this );
+				return !isAlive() || swallow != SLAIN || wakeUp( false );
+			}
+			private boolean isAlive(){ return Cthulhu.this.isAlive(); }
+		} );
+	}
+
+	/** The hero comes out of his head and the fight is over. False when the ending took over the screen. */
+	boolean wakeUp( boolean spare ){
+		swallow = spare ? SPARED : SLAIN;
+		if (Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).closeHead();
+		die( Dungeon.hero );
+		if (spare){
+			EyeOfYendor eye = new EyeOfYendor();
+			if (!eye.collect()) Dungeon.level.drop( eye, Dungeon.hero.pos );
+			GLog.p( Messages.get( this, "gift" ) );
+		}
+		//a boss crawl goes on to its next boss, the endings are for a run that ends here
+		if (Dungeon.bossCrawl || !(com.watabou.noosa.Game.scene() instanceof GameScene)) return true;
+		CthulhuEndScene.show( spare );
+		return false;
 	}
 
 	@Override
@@ -758,6 +898,9 @@ public class Cthulhu extends Mob {
 		bundle.put( SPAWN, spawnCD );
 		bundle.put( "horde_cds", new int[]{ roarCD, lootCD, 0 } );
 		loot.store( bundle );
+		bundle.put( "thief_cd", thiefCD );
+		bundle.put( "swallow", swallow );
+		thief.store( bundle );
 	}
 
 	@Override
@@ -784,6 +927,9 @@ public class Cthulhu extends Mob {
 		int[] h = bundle.contains( "horde_cds" ) ? bundle.getIntArray( "horde_cds" ) : null;
 		if (h != null && h.length >= 3){ roarCD = h[0]; lootCD = h[1]; }
 		loot.restore( bundle );
+		if (bundle.contains( "thief_cd" )) thiefCD = bundle.getInt( "thief_cd" );
+		if (bundle.contains( "swallow" )) swallow = bundle.getInt( "swallow" );
+		thief.restore( bundle );
 		//saves from before the roar had an awake first phase, he goes straight to the second now
 		if (awake && phase < 2) phase = 2;
 		if (awake || wounds > 0) BossHealthBar.assignBoss( this );

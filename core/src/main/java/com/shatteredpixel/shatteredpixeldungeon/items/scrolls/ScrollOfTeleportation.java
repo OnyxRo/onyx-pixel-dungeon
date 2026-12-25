@@ -291,7 +291,7 @@ public class ScrollOfTeleportation extends Scroll {
 	public static void appear( Char ch, int pos ) {
 
 		//a new monster coming in where it already stands is fine
-		if (ch.pos != pos && com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.noTeleport()) return;
+		if (ch.pos != pos && Dungeon.level.insideMap( ch.pos ) && com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.noTeleport()) return; //a newly called monster still at cell 0 is being placed, not teleported
 
 		ch.sprite.interruptMotion();
 

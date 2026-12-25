@@ -33,6 +33,16 @@ import com.watabou.noosa.Image;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.watabou.noosa.Camera;
+import com.watabou.utils.BArray;
+import com.watabou.utils.PathFinder;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -104,6 +114,7 @@ public class FinalLevel extends Level{
             tiles = "environment/worlds/tiles_" + Random.element( GROUNDS ) + ".png";
         } while (tiles.equals( tilesTex() ));
         loadWorld( tiles, Assets.Environment.WATER_HALLS );
+        mendFloor();
     }
 
     public void loadWorld( String tiles, String water ){
@@ -302,6 +313,7 @@ public class FinalLevel extends Level{
         if (pro != null) bundle.put("fight_state", pro); //abyssalnite never saved it, a reload lost the fight's progress
         if (worldTiles != null) bundle.put("world_tiles", worldTiles);
         if (worldWater != null) bundle.put("world_water", worldWater);
+        bundle.put("head", head);
 
     }
     /** 重新载入游戏后也可以工作 */
@@ -310,6 +322,7 @@ public class FinalLevel extends Level{
         super.restoreFromBundle(bundle);
         worldTiles = bundle.contains("world_tiles") ? bundle.getString("world_tiles") : null;
         worldWater = bundle.contains("world_water") ? bundle.getString("world_water") : null;
+        head = bundle.contains("head") && bundle.getBoolean("head");
         if (bundle.contains("fight_state")) pro = bundle.getEnum("fight_state", State.class);
         else if (locked) pro = State.BrokenSeal; //older saves
         if (pro == State.PillarsNext || pro == State.PillarsFinal) pro = State.BrokenSeal;
@@ -411,6 +424,156 @@ public class FinalLevel extends Level{
         return now instanceof Mob && ((Mob) now).alignment == Char.Alignment.ENEMY;
     }
 
+    // ---- the floor breaks under his slams
+
+    //cells of floor a slam can break
+    private static boolean breakable( int c ){
+        Level l = Dungeon.level;
+        if (!l.insideMap( c ) || !l.passable[c] || l.solid[c] || l.pit[c] || fight_map[c] != F) return false;
+        //the rim round his pit holds, or nobody could get at him
+        if (l.distance( c, CENTRE ) <= 3) return false;
+        return Actor.findChar( c ) == null && l.heaps.get( c ) == null;
+    }
+
+    /** Whether somebody on foot can walk from one cell to another, whoever is in the way. */
+    public static boolean reaches( int from, int to ){
+        Level l = Dungeon.level;
+        boolean[] seen = new boolean[l.length()];
+        ArrayDeque<Integer> open = new ArrayDeque<>();
+        open.add( from );
+        seen[from] = true;
+        while (!open.isEmpty()){
+            int c = open.poll();
+            if (c == to) return true;
+            for (int n : PathFinder.NEIGHBOURS8){
+                int d = c + n;
+                if (!l.insideMap( d ) || seen[d] || !l.passable[d] || l.pit[d]) continue;
+                seen[d] = true;
+                open.add( d );
+            }
+        }
+        return false;
+    }
+
+    //a cell of the rim, the hero can always get there and so to him
+    private static final int RIM = CENTRE + WIDTH * 3;
+
+    /** A slam came down on these cells and they fall into the void. keep is where the tentacle is caught, or -1. It never cuts
+     *  the hero off from him or from the caught tentacle, a cell that would do that stays. */
+    public static void breakFloor( ArrayList<Integer> cells, int keep ){
+        if (!(Dungeon.level instanceof FinalLevel) || Dungeon.hero == null) return;
+        int hero = Dungeon.hero.pos;
+        boolean toRim = reaches( hero, RIM ), toTip = keep >= 0 && reaches( hero, keep );
+        for (int c : cells){
+            if (c == keep || !breakable( c )) continue;
+            int was = Dungeon.level.map[c];
+            set( c, V );
+            if ((toRim && !reaches( hero, RIM )) || (toTip && !reaches( hero, keep ))){
+                set( c, was );
+                continue;
+            }
+            GameScene.updateMap( c );
+            if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 3 );
+        }
+        Dungeon.observe();
+    }
+
+    //a new world comes with a whole floor
+    private void mendFloor(){
+        if (pro == State.Default || Dungeon.level != this) return;
+        for (int i = 0; i < length(); i++){
+            if (fight_map[i] == F && map[i] == V){
+                set( i, F );
+                GameScene.updateMap( i );
+            }
+        }
+        buildFlagMaps();
+    }
+
+    // ---- the room inside his head, down in the empty part of the map
+
+    private static final int HEAD = WIDTH*49+20;
+    private static final String HEAD_TILES = "environment/worlds/tiles_lovecraft_halls.png";
+    private boolean head = false;
+
+    private static float fromHead( int cell ){
+        int x = cell % WIDTH - 20, y = cell / WIDTH - 49;
+        return (float) Math.sqrt( x * x + y * y );
+    }
+
+    public static boolean inHead( int cell ){
+        return fromHead( cell ) <= 5.4f;
+    }
+
+    /** The hero is swallowed. His monsters are gone, allies wait in the arena. */
+    public void openHead( Cthulhu boss ){
+        head = true;
+        for (Mob m : mobs.toArray( new Mob[0] )){
+            if (m == boss || m.alignment == Char.Alignment.ALLY) continue;
+            m.destroyWithoutRewards();
+        }
+        for (Blob b : blobs.values()) b.fullyClear();
+        carveHead( true );
+        moveHero( HEAD + WIDTH * 4 );
+        loadWorld( HEAD_TILES, Assets.Environment.WATER_HALLS );
+        CthulhuEye eye = new CthulhuEye();
+        eye.pos = HEAD - WIDTH * 3;
+        GameScene.add( eye );
+    }
+
+    /** And comes back out, beside the pit. */
+    public void closeHead(){
+        if (!head) return;
+        head = false;
+        for (Mob m : mobs.toArray( new Mob[0] )){
+            if (inHead( m.pos ) && !(m instanceof Cthulhu)) m.destroyWithoutRewards();
+        }
+        for (Heap h : heaps.valueList()){
+            //nothing dropped in there is lost
+            if (!inHead( h.pos )) continue;
+            for (Item i : h.items.toArray( new Item[0] )) drop( i, RIM );
+            h.destroy();
+        }
+        for (Blob b : blobs.values()) b.fullyClear();
+        carveHead( false );
+        int to = RIM;
+        for (int i = 0; i < length(); i++){
+            if (Actor.findChar( to ) == null) break;
+            if (passable[i] && !pit[i] && Actor.findChar( i ) == null && distance( i, CENTRE ) == 4) to = i;
+        }
+        moveHero( to );
+        nextWorld();
+    }
+
+    private void carveHead( boolean open ){
+        for (int i = 0; i < length(); i++){
+            float d = fromHead( i );
+            if (d <= 7) map[i] = !open ? V : d <= 5.4f ? F : Terrain.WALL;
+            //the near half of the arena is out of sight from in there, even with the whole map revealed
+            else if (i / WIDTH >= 26 && Actor.findChar( i ) == null && heaps.get( i ) == null) map[i] = open ? V : fight_map[i];
+        }
+        buildFlagMaps();
+        cleanWalls();
+        BArray.setFalse( visited );
+        BArray.setFalse( mapped );
+        GameScene.resetMap();
+    }
+
+    private void moveHero( int to ){
+        Hero hero = Dungeon.hero;
+        hero.interrupt();
+        hero.pos = to;
+        if (hero.sprite != null && hero.sprite.parent != null){
+            hero.sprite.interruptMotion();
+            hero.sprite.place( to );
+            Camera.main.snapTo( hero.sprite.center() );
+            GameScene.flash( 0xFFFFFF );
+        }
+        occupyCell( hero );
+        Dungeon.observe();
+        GameScene.updateFog();
+    }
+
     private void lightUp(){
         //his slams need to be seen coming
         viewDistance = 8;
@@ -425,6 +588,7 @@ public class FinalLevel extends Level{
 
     //opens the pit and puts the way to the Yendor hall where he was
     public void cthulhuDefeated(){
+        mendFloor();
         pro = State.End;
         unseal();
         map[CENTRE] = Terrain.EXIT;

@@ -363,89 +363,6 @@ public class Showcase {
 				words( g, "18", x, y - 14 - 10 * ph( t, 2.5, 3.2 ), 0xFF4040, 1 - ph( t, 2.9, 3.3 ) );
 			}
 		} );
-		scene( "i_tiles", 5.2, ( g, t ) -> {
-			ground( g, floor );
-			int[][] from = { { 232, 408 }, { 408, 408 } }, to = { { 312, 424 }, { 344, 440 } };
-			for (int n = 0; n < 2; n++) if (t > n * 2.3 + 0.75) hole( g, from[n][0], from[n][1], true );
-			body( g, t, true, 3, 0 );
-			for (int n = 0; n < 2; n++){ double q = t - n * 2.3; if (q > 0.9 && q < 2.05) mark( g, to[n][0], to[n][1], 0xFF3030, t ); }
-			double s1 = ph( t, 1.5, 1.8 ), s2 = ph( t, 3.8, 4.1 );
-			hero( g, mix( mix( 312, 344, s1 ), 312, s2 ), mix( mix( 424, 440, s1 ), 440, s2 ), 1 );
-			for (int n = 0; n < 2; n++){
-				double q = t - n * 2.3, s = n == 0 ? 1 : -1;
-				double rx = T[n][0] - s * 2, ry = 335, ux = T[n][0] + s * 14, uy = 318, cx = from[n][0], cy = from[n][1];
-				double in = ease( ph( q, 0.1, 0.4 ) ), up = ease( ph( q, 0.75, 1.15 ) ), fling = ph( q, 1.95, 2.1 ), rest = ease( ph( q, 2.2, 2.7 ) );
-				double pry = q > 0.4 && q < 0.75 ? Math.sin( q * 60 ) * 1.5 : 0;
-				double tx = mix( mix( rx, cx, in ), ux, up ) + pry, ty = mix( mix( ry, cy, in ), uy, up );
-				tx = mix( mix( tx, ux + (to[n][0] - ux) * .35, fling ), rx, rest ); ty = mix( mix( ty, uy + 40, fling ), ry, rest );
-				double lx = tx, ly = ty, fly = ph( q, 2.0, 2.25 );
-				if (fly > 0){ lx = mix( ux, to[n][0], fly ); ly = mix( uy, to[n][1], fly ); }
-				limb( g, T[n][0], T[n][1] + 1, tx, ty, 0.6, 5.5, 0, true );
-				if (q > 0.4 && fly < 1) slab( g, from[n], q < 0.75 ? cx + pry : lx, q < 0.75 ? cy - 2 : ly, fly * 9 * s );
-				if (fly >= 1) debris( g, to[n][0], to[n][1], q - 2.25 );
-				if (q > 0.7) debris( g, cx, cy, q - 0.75 );
-			}
-		} );
-		final BufferedImage flesh = new BufferedImage( 64, 64, BufferedImage.TYPE_INT_ARGB );
-		for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++){
-			double n = Math.sin( x * 6.283 / 32 + 2 * Math.sin( y * 6.283 / 64 ) ) + Math.sin( y * 6.283 / 16 + 2 * Math.sin( x * 6.283 / 32 ) );
-			int c = Math.abs( n ) < 0.16 ? 0x2A1030 : n > 1.1 ? 0x6A2F4E : n > 0 ? 0x57243F : 0x481C38;
-			flesh.setRGB( x, y, 0xFF000000 | c );
-		}
-		scene( "i_swallow", 7.0, ( g, t ) -> {
-			double mx = 328, my = 352;
-			if (t < 2.1 || t > 5.2){
-				boolean out = t > 5.2;
-				him( g, t, true, 1, out ? 6.2 - t : 0 );
-				if (t < 0.9) mark( g, 248, 424, 0xAA44FF, t );
-				double in = ease( ph( t, 0.7, 1.0 ) ), up = ease( ph( t, 1.1, 1.8 ) );
-				double x = mix( 248, mx, up ), y = mix( 424, my, up ) - 20 * Math.sin( up * Math.PI );
-				if (out){ double f = ph( t, 5.3, 5.8 ); x = mix( mx, 296, f ); y = mix( my, 440, f ) - 34 * Math.sin( f * Math.PI ); }
-				if (t < 1.85 || t > 5.3) hero( g, x, y, 1 );
-				double tx = out ? 261 : mix( 261, x, in ), ty = out ? 335 : mix( 335, y + 2, in );
-				limb( g, 263, 372, tx, ty, 0.6, 5.5, 0, true );
-				if (out){ debris( g, 296, 440, t - 5.8 ); words( g, "150", mx, 268 - 14 * ph( t, 5.3, 6.4 ), 0xFF4040, 1 - ph( t, 6.1, 6.6 ) ); }
-				if (t > 1.7 && !out) iris( g, mx - X, my - Y, 230 * (1 - ph( t, 1.75, 2.1 )) );
-				if (out) flash( g, 0xFFFFFF, 1 - (t - 5.2) * 4 );
-				return;
-			}
-			//inside his head
-			g.setColor( new Color( 0x0C040C ) );
-			g.fillRect( 0, 0, W, H );
-			double beat = Math.pow( Math.max( 0, Math.sin( t * 5 ) ), 3 ), cx = W / 2.0, cy = H / 2.0 + 4;
-			java.awt.Shape room = new java.awt.geom.Ellipse2D.Double( cx - 104 - 2 * beat, cy - 84 - 2 * beat, 208 + 4 * beat, 168 + 4 * beat );
-			g.setColor( new Color( 0x8A3F5C ) );
-			g.fill( new java.awt.geom.Ellipse2D.Double( cx - 109 - 2 * beat, cy - 92 - 2 * beat, 218 + 4 * beat, 180 + 4 * beat ) );
-			g.setColor( new Color( 0x35142C ) );
-			g.fill( new java.awt.geom.Ellipse2D.Double( cx - 106 - 2 * beat, cy - 88 - 2 * beat, 212 + 4 * beat, 172 + 4 * beat ) );
-			java.awt.Shape clip = g.getClip();
-			g.setClip( room );
-			for (int y = 0; y < H; y += 64) for (int x = 0; x < W; x += 64) g.drawImage( flesh, x, y, null );
-			g.setClip( clip );
-			for (int i = 0; i < 9; i++){
-				double q = i * 6.283 / 9 + 0.3, r = 0.62 + 0.05 * Math.sin( t * 3 + i * 2 );
-				limb( g, X + cx + Math.cos( q ) * 112, Y + cy + Math.sin( q ) * 92, X + cx + Math.cos( q + 0.18 * Math.sin( t * 2 + i ) ) * 112 * r, Y + cy + Math.sin( q + 0.18 * Math.sin( t * 2 + i ) ) * 92 * r, 0.1, 4.5, 0, false );
-			}
-			//the back of the eye is the thing to hit
-			int hits = (t > 3.4 ? 1 : 0) + (t > 3.95 ? 1 : 0) + (t > 4.5 ? 1 : 0);
-			double since = t > 4.5 ? t - 4.5 : t > 3.95 ? t - 3.95 : t - 3.4;
-			double ex = cx + (hits > 0 && since < 0.2 ? 2 * Math.sin( since * 90 ) : 0), ey = cy - 10, R = 20 + beat;
-			boolean white = hits > 0 && since < 0.08;
-			limb( g, X + ex, Y + 18, X + ex, Y + ey - 14, 0.2, 7, 0, false );
-			disc( g, ex + 2, ey + 5, R + 1, 0x1A0814 ); disc( g, ex, ey, R + 1, 0x1A0814 ); disc( g, ex, ey, R, white ? 0xFFFFFF : 0xB9A98F );
-			if (!white){
-				disc( g, ex - 2, ey - 2, R - 3, 0xE6DCC0 ); disc( g, ex, ey + 3, 10, 0x5A1C96 ); disc( g, ex, ey + 3, 8, 0xA050F0 );
-				g.setColor( new Color( 0x12041C ) ); g.fillRect( (int) ex - 1, (int) ey - 4, 3, 14 );
-				g.setColor( new Color( 0xC02838 ) );
-				for (int i = 0; i < 6 + hits * 4; i++){ double q = i * 2.4; for (int k = 0; k < 5 + hits; k++) g.fillRect( (int)(ex + Math.cos( q + k * 0.05 ) * (R - 2 - k)), (int)(ey + Math.sin( q + k * 0.05 ) * (R - 2 - k)), 1, 1 ); }
-			}
-			g.setColor( new Color( 0x1A0814 ) ); g.fillRect( (int) cx - 21, (int) cy - 42, 42, 5 );
-			g.setColor( new Color( 0xCC2222 ) ); g.fillRect( (int) cx - 20, (int) cy - 41, 40 * (3 - hits) / 3, 3 );
-			double walk = ph( t, 2.5, 3.2 ), jab = hits < 3 || since < 0.2 ? Math.max( Math.max( 1 - Math.abs( t - 3.4 ) * 10, 1 - Math.abs( t - 3.95 ) * 10 ), Math.max( 0, 1 - Math.abs( t - 4.5 ) * 10 ) ) : 0;
-			hero( g, X + cx - 6, Y + mix( cy + 62, cy + 24, walk ) - 6 * Math.max( 0, jab ), 1 );
-			if (t < 2.5) iris( g, cx, cy, 180 * ph( t, 2.1, 2.5 ) );
-			flash( g, 0xFFFFFF, (t - 4.8) * 3 );
-		} );
 		//three knocks on the glass of the screen
 		final double kx = 280, ky = 400;
 		final java.util.List<double[]> glass = new java.util.ArrayList<>();
@@ -570,19 +487,6 @@ public class Showcase {
 	}
 
 	//the piece of floor that came out of it
-	static void slab( Graphics2D g, int[] from, double x, double y, double turn ){
-		Graphics2D r = (Graphics2D) g.create();
-		r.translate( x - X, y - Y );
-		r.rotate( turn );
-		int sx = (from[0] - 8) % 64, sy = (from[1] - 8) % 64;
-		r.setColor( new Color( 0x120C0D ) ); r.fillRect( -9, -9, 18, 22 );
-		r.setColor( new Color( 0x5E4B48 ) ); r.fillRect( -8, 8, 16, 4 );
-		r.drawImage( floor, -8, -8, 8, 8, sx, sy, sx + 16, sy + 16, null );
-		r.setColor( new Color( 255, 230, 210, 45 ) ); r.fillRect( -8, -8, 16, 16 );
-		r.setColor( new Color( 0x8A7470 ) ); r.fillRect( -8, -8, 16, 1 ); r.fillRect( -8, -8, 1, 16 );
-		r.dispose();
-	}
-
 	static void debris( Graphics2D g, double x, double y, double t ){
 		if (t < 0 || t > 0.6) return;
 		for (int i = 0; i < 12; i++){

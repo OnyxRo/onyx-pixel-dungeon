@@ -28,6 +28,8 @@ public class CthulhuArm extends Mob {
 	//which of the eight tentacles this is
 	private int arm = -1;
 	private int left = CAUGHT;
+	//this one holds something of the hero's (CthulhuThief) and lies there longer
+	public static final int HOLDING = 9;
 
 	public CthulhuArm(){
 		super();
@@ -40,6 +42,23 @@ public class CthulhuArm extends Mob {
 
 	public int arm(){
 		return arm;
+	}
+
+	public CthulhuArm holding(){
+		left = HOLDING;
+		return this;
+	}
+
+	/** The item in its grip, or null. Read by its sprite. */
+	public com.shatteredpixel.shatteredpixeldungeon.items.Item held(){
+		Cthulhu b = boss();
+		return b != null && b.thief().arm() == arm ? b.thief().held() : null;
+	}
+
+	@Override
+	public String description() {
+		com.shatteredpixel.shatteredpixeldungeon.items.Item i = held();
+		return i == null ? super.description() : com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( this, "desc_holding", i.name() );
 	}
 
 	private Cthulhu boss(){
