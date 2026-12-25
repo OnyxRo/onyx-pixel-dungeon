@@ -198,6 +198,7 @@ public class CthulhuSprite extends CharSprite {
 				a.act( Act.FREE );
 			}
 		}
+		gaze();
 		if (boss.charging() && (charge == null || !charge.alive)){
 			charge = new CthulhuFx( CthulhuArt.EYE_X - 60, CthulhuArt.EYE_Y - 52, CthulhuArt.EYE_X + 60, CthulhuArt.EYE_Y + 52, 1e9 ){
 				@Override
@@ -328,9 +329,26 @@ public class CthulhuSprite extends CharSprite {
 		GameScene.effectOverFog( CthulhuFx.beam( cx( cell ), cy( cell ) ) );
 	}
 
-	/** The light of his eyes falls on somebody who hides. */
-	public void gaze( int cell ){
-		GameScene.effectOverFog( CthulhuFx.gaze( cx( cell ), cy( cell ) - 2, phase >= 3 ) );
+	//The light stays on the hero for as long as they are invisible, and follows them. It starts over from the eye in his
+	//split head when that opens
+	private CthulhuFx.Gaze gaze;
+
+	private PointF litHero(){
+		Hero h = Dungeon.hero;
+		if (h == null || h.sprite == null || !ch.isAlive() || curAnim == die || !((Cthulhu) ch).lights( h )) return null;
+		return new PointF( h.sprite.x + h.sprite.width() / 2, h.sprite.y + h.sprite.height() - 2 );
+	}
+
+	private void gaze(){
+		if (gaze != null && gaze.held()) return;
+		PointF p = litHero();
+		if (p == null) return;
+		final boolean centre = phase >= 3;
+		gaze = new CthulhuFx.Gaze( p.x, p.y, centre ){
+			@Override
+			protected PointF target(){ return centre == (phase >= 3) ? litHero() : null; }
+		};
+		GameScene.effectOverFog( gaze );
 	}
 
 	//where the beam leaves his third eye

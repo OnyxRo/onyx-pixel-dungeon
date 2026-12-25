@@ -509,7 +509,17 @@ public class CthulhuPaint {
 	/** The light of his eyes on somebody who hides. eyes are x, y pairs. */
 	public static final double GAZE = 1.3;
 	public static void gaze( Buf b, double[] eyes, double tx, double ty, double t, int hot, int mid, int deep ){
-		double grow = ease( ph( t, 0.12, 0.38 ) ), fade = 1 - ph( t, 1.0, GAZE ), flick = 0.92 + 0.08 * Math.sin( t * 40 );
+		gaze( b, eyes, tx, ty, t, 1.0, hot, mid, deep );
+	}
+
+	//the light is thin over whoever stands in it, or a see-through hero could not be made out
+	private static double thin( double dx, double dy ){
+		return lerp( 0.12, 1, ph( Math.hypot( dx / 10, (dy + 1) / 13 ), 0.75, 1.15 ) );
+	}
+
+	/** The same light, held until it is let go at a time of its own. It fades over the 0.3 seconds after. */
+	public static void gaze( Buf b, double[] eyes, double tx, double ty, double t, double end, int hot, int mid, int deep ){
+		double grow = ease( ph( t, 0.12, 0.38 ) ), fade = 1 - ph( t, end, end + GAZE - 1 ), flick = 0.92 + 0.08 * Math.sin( t * 40 );
 		for (int e = 0; e < eyes.length; e += 2){
 			double ex = eyes[e], ey = eyes[e + 1], dx = tx - ex, dy = ty - ey, len = Math.hypot( dx, dy );
 			if (len < 1) continue;
@@ -520,7 +530,7 @@ public class CthulhuPaint {
 				double hw = lerp( 1.2, 13, u );
 				if (v > hw) continue;
 				double k = (1 - v / hw) * fade * flick;
-				b.dither( x + b.ox, y + b.oy, v < hw * 0.35 ? hot : mid, 0.2 + k * 0.55, (int)(fade * 120) );
+				b.dither( x + b.ox, y + b.oy, v < hw * 0.35 ? hot : mid, 0.2 + k * 0.55, (int)(fade * 120 * thin( x + b.ox - tx, y + b.oy - ty )) );
 			}
 		}
 		//the pool of light he is caught in
@@ -530,7 +540,7 @@ public class CthulhuPaint {
 				double d = Math.hypot( i / 18.0, j / 10.0 );
 				if (d > 1) continue;
 				if (d > 0.86){ if (((int)((Math.atan2( j, i ) + 4 + t * 2) * 5)) % 3 != 0) b.px( tx + i, ty + 5 + j, hot, (int)(k * 230) ); }
-				else b.dither( tx + i, ty + 5 + j, mid, 0.3 + 0.3 * d, (int)(k * 130) );
+				else b.dither( tx + i, ty + 5 + j, mid, 0.3 + 0.3 * d, (int)(k * 130 * thin( i, 5 + j )) );
 			}
 			//rays going up round him
 			for (int n = 0; n < 9; n++){

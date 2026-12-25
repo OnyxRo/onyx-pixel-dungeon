@@ -5,6 +5,7 @@ import com.watabou.gltextures.SmartTexture;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.utils.Callback;
+import com.watabou.utils.PointF;
 
 import java.nio.ByteOrder;
 
@@ -138,18 +139,66 @@ public abstract class CthulhuFx extends Image {
 		};
 	}
 
-	/** The light of his eyes, or of the eye in his split head, falling on a place. */
-	public static CthulhuFx gaze( final double tx, final double ty, final boolean centre ){
-		final double[] eyes = centre ? new double[]{ CthulhuArt.EYE_X, CthulhuArt.EYE_Y }
-				: new double[]{ CthulhuArt.EYES[0], CthulhuArt.EYES[1], CthulhuArt.EYES[2], CthulhuArt.EYES[3] };
-		double ex = CthulhuArt.EYE_X, ey = centre ? CthulhuArt.EYE_Y : CthulhuArt.EYES[1];
-		return new CthulhuFx( Math.min( ex, tx ) - 40, Math.min( ey, ty ) - 34, Math.max( ex, tx ) + 40, Math.max( ey, ty ) + 34, CthulhuPaint.GAZE ){
-			@Override
-			protected void paint( CthulhuPaint.Buf b, float t ){
-				if (centre) CthulhuPaint.gaze( b, eyes, tx, ty, t, 0xFFFFFF, 0xC070FF, 0x7A20C8 );
-				else CthulhuPaint.gaze( b, eyes, tx, ty, t, 0xFFF0B0, 0xFF6A3A, 0xC01818 );
+	/** The light of his eyes, or of the eye in his split head. It follows somebody for as long as it is held on them. */
+	public static abstract class Gaze extends CthulhuFx {
+		public final boolean centre;
+		private final double[] eyes;
+		private final double ex, ey;
+		private double tx, ty, end = 1e9;
+		//the box it covers now, it only changes when the light leaves it
+		private double x0, y0, x1, y1;
+
+		public Gaze( double tx, double ty, boolean centre ){
+			super( tx, ty, tx + 1, ty + 1, 1e9 );
+			this.centre = centre;
+			this.tx = tx;
+			this.ty = ty;
+			eyes = centre ? new double[]{ CthulhuArt.EYE_X, CthulhuArt.EYE_Y }
+					: new double[]{ CthulhuArt.EYES[0], CthulhuArt.EYES[1], CthulhuArt.EYES[2], CthulhuArt.EYES[3] };
+			ex = CthulhuArt.EYE_X;
+			ey = centre ? CthulhuArt.EYE_Y : CthulhuArt.EYES[1];
+			cover();
+		}
+
+		/** Where the light should be now, or null to let go. */
+		protected abstract PointF target();
+
+		public boolean held(){
+			return alive && end > 1e8;
+		}
+
+		private void cover(){
+			double l = Math.min( ex, tx ) - 40, t = Math.min( ey, ty ) - 34, r = Math.max( ex, tx ) + 40, b = Math.max( ey, ty ) + 34;
+			if (x1 > x0 && l >= x0 && t >= y0 && r <= x1 && b <= y1 && (x1 - x0) * (y1 - y0) < 2 * (r - l + 48) * (b - t + 48)) return;
+			x0 = Math.floor( l / 48 ) * 48;
+			y0 = Math.floor( t / 48 ) * 48;
+			x1 = Math.ceil( r / 48 ) * 48;
+			y1 = Math.ceil( b / 48 ) * 48;
+			box( x0, y0, x1, y1 );
+		}
+
+		@Override
+		protected boolean tick( float dt ){
+			if (held()){
+				PointF p = target();
+				if (p == null){
+					end = time;
+				} else {
+					//a step behind, like something heavy turning
+					double k = 1 - Math.exp( -dt * 14 );
+					tx += (p.x - tx) * k;
+					ty += (p.y - ty) * k;
+					cover();
+				}
 			}
-		};
+			return time < end + CthulhuPaint.GAZE - 1;
+		}
+
+		@Override
+		protected void paint( CthulhuPaint.Buf b, float t ){
+			if (centre) CthulhuPaint.gaze( b, eyes, tx, ty, t, end, 0xFFFFFF, 0xC070FF, 0x7A20C8 );
+			else CthulhuPaint.gaze( b, eyes, tx, ty, t, end, 0xFFF0B0, 0xFF6A3A, 0xC01818 );
+		}
 	}
 
 	/** The tentacle round his health bar. This one is the part in front, it carries the part behind with it. */

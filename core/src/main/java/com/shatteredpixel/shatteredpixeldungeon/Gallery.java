@@ -767,9 +767,9 @@ public class Gallery {
 	//each thing he does, and how long after it starts to take a picture. The hero is put back in the same place before each
 	private static final Object[][] CTHU = {
 			{ "rear", .3f, .8f }, { "slam", .12f, .2f, .3f, .6f }, { "caught", .4f }, { "strike", .06f, .25f, .7f },
-			{ "gaze", .3f, .7f }, { "wake", .3f, .6f, .9f }, { "mind", .4f, .7f, 1.0f }, { "rear2", .8f }, { "slam", .12f, .3f, .5f },
+			{ "gaze", .3f, .7f }, { "follow", .1f, .5f, 2.5f }, { "unhide", .15f, .6f }, { "wake", .3f, .6f, .9f }, { "mind", .4f, .7f, 1.0f }, { "rear2", .8f }, { "slam", .12f, .3f, .5f },
 			{ "cleanse", .3f, .6f, .95f, 1.1f, 1.3f }, { "split", 2f, 4.5f }, { "charge", .9f }, { "beam", .1f, .3f, .6f },
-			{ "gaze", .3f, .7f }, { "file", .25f, .7f, 1.0f, 1.4f }, { "crash", .5f }, { "info", .5f }, { "die", 1.5f, 6f } };
+			{ "gaze", .3f, .7f }, { "follow", .5f }, { "unhide", .6f }, { "file", .25f, .7f, 1.0f, 1.4f }, { "crash", .5f }, { "info", .5f }, { "die", 1.5f, 6f } };
 	private static int cthuShotAt = 0, cthuUi;
 
 	private static void cthuDo( String what, com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel l, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu b ){
@@ -788,7 +788,14 @@ public class Gallery {
 			case "gaze":
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility.class, 20f );
 				b.testAct();
-				System.out.println( "[CTHU] invisible after his look " + Dungeon.hero.invisible );
+				System.out.println( "[CTHU] invisible in his light " + Dungeon.hero.invisible + " lit " + b.lights( Dungeon.hero ) );
+				break;
+			case "follow":
+				cthuPlace( 41 * 25 + 27 );
+				break;
+			case "unhide":
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.detach( Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility.class );
+				System.out.println( "[CTHU] lit once seen " + b.lights( Dungeon.hero ) );
 				break;
 			case "wake": l.cthulhuWakes(); b.wake(); break;
 			case "mind":

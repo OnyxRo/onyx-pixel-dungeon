@@ -175,12 +175,23 @@ public class CthulhuFightTest {
 		if (phase1 < 3) fail( "seed " + seed + " only " + phase1 + " monsters came in phase 1", null );
 		for (Mob m : new ArrayList<>( l.mobs )) if (m != b) kill( m, hero );
 
-		// invisible, he looks and it is over, and he aims at the hero all the same
+		// invisible, the hero stays that way in his light, and he and his monsters see them for as long as it lasts
 		hero.pos = 41 * 27 + 20;
 		Buff.affect( hero, Invisibility.class, 50f );
 		if (hero.invisible <= 0) fail( "seed " + seed + " the hero never turned invisible, the check means nothing", null );
 		act( b );
-		if (hero.invisible > 0 || hero.buff( Invisibility.class ) != null) fail( "seed " + seed + " the hero is still invisible after he looked", null );
+		for (int i = 0; i < 5; i++) act( b );
+		if (hero.invisible <= 0 || hero.buff( Invisibility.class ) == null) fail( "seed " + seed + " his light took the invisibility away", null );
+		if (!b.lights( hero )) fail( "seed " + seed + " his light is not on the invisible hero", null );
+		if (Cthulhu.hidden( hero )) fail( "seed " + seed + " his monsters can't see the hero in his light", null );
+		Buff.detach( hero, Invisibility.class );
+		if (b.lights( hero )) fail( "seed " + seed + " his light stays on a hero who is not invisible", null );
+		l.locked = false;
+		Buff.affect( hero, Invisibility.class, 50f );
+		if (b.lights( hero ) || !Cthulhu.hidden( hero )) fail( "seed " + seed + " his light works before the arena is sealed", null );
+		l.locked = true;
+		hero.HP = hero.HT;
+		Buff.detach( hero, Invisibility.class );
 
 		// whatever a monster of his holds the hero with is gone after his turn
 		Buff.affect( hero, Paralysis.class, 20f );

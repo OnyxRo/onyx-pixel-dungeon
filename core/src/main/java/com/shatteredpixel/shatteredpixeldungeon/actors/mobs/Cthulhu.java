@@ -26,7 +26,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Disabled;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Electrified;
@@ -112,7 +111,7 @@ public class Cthulhu extends Mob {
 	//turns left in a phase change, he cannot be hurt and does nothing
 	private int busy = 0;
 
-	private int mindCD = 4, beamCD = 2, cleanseCD = 4, slamCD = 1, gazeCD = 0;
+	private int mindCD = 4, beamCD = 2, cleanseCD = 4, slamCD = 1;
 	private int wounds = 0;
 	//for each of the eight floor tentacles, the cell it is reared up over and the cell it is caught in, or -1
 	private int[] rear = none(), stuck = none();
@@ -310,25 +309,33 @@ public class Cthulhu extends Mob {
 		return true;
 	}
 
-	//The light of his eyes. Anybody who hides from him is lit up and is not hidden any more, he does not spend a turn on it
+	//The light of his eyes. It stays on anybody invisible for as long as they are (Onyx, 2026-12-25). They keep the look and
+	//the bonuses of being invisible, but he and every monster of his see them. His sprite draws the light, this says it came on
+	private boolean heroLit = false;
+
 	private void gaze(){
-		gazeCD--;
-		for (Char ch : Actor.chars().toArray( new Char[0] )){
-			if (ch == this || ch.alignment == alignment || ch.invisible <= 0 || !seen( ch )) continue;
-			int before = ch.invisible;
-			Invisibility.dispel( ch );
-			//something keeps this one hidden whatever happens, he still sees it, but does not say so every turn
-			if (ch.invisible >= before && gazeCD > 0) continue;
-			gazeCD = 5;
-			if (onScreen()){
-				if (sprite instanceof CthulhuSprite) ((CthulhuSprite) sprite).gaze( ch.pos );
-				Sample.INSTANCE.play( Assets.Sounds.CHARGEUP );
-			}
-			if (ch == Dungeon.hero){
-				((Hero) ch).interrupt();
-				GLog.n( Messages.get( this, phase >= 3 ? "gaze_eye" : "gaze" ) );
-			}
+		boolean lit = lights( Dungeon.hero );
+		if (lit && !heroLit){
+			if (onScreen()) Sample.INSTANCE.play( Assets.Sounds.CHARGEUP );
+			Dungeon.hero.interrupt();
+			GLog.n( Messages.get( this, phase >= 3 ? "gaze_eye" : "gaze" ) );
 		}
+		heroLit = lit;
+	}
+
+	/** Whether his light is on this one now, also read by his sprite every frame. */
+	public boolean lights( Char ch ){
+		return ch != null && ch.invisible > 0 && ch.alignment != alignment && isAlive() && (awake || Dungeon.level.locked) && seen( ch );
+	}
+
+	/** Whether being invisible hides this one from monsters. In his light it does not. */
+	public static boolean hidden( Char ch ){
+		if (ch.invisible <= 0) return false;
+		if (!(Dungeon.level instanceof FinalLevel)) return true;
+		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
+			if (m instanceof Cthulhu && ((Cthulhu) m).lights( ch )) return false;
+		}
+		return true;
 	}
 
 	//Nothing holds the hero in place in this fight (Onyx, 2026-12-25). His horde comes from every mod, and between them its
