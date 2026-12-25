@@ -3,24 +3,28 @@ package com.shatteredpixel.shatteredpixeldungeon;
 import com.badlogic.gdx.Gdx;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.*;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.windows.*;
+import com.watabou.input.PointerEvent;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
+import com.watabou.noosa.PointerArea;
 import com.watabou.noosa.ui.Component;
+import com.watabou.utils.Point;
 
 import java.util.ArrayList;
 
 /**
  * The menu part of the screenshot tour, -Donyx.gallery=folder -Donyx.gallery.only=menus -Donyx.gallery.size=1366x745.
  * Opens every menu screen and its windows, pictures each one and prints a [CUT] line for any button or text that
- * runs past the screen or past its window. The hero select is checked with every hero.
+ * runs past the screen or past its window, and a [DEAD] line for any button a click would not reach. The hero select is checked with every hero.
  */
 public class GalleryMenus {
 
@@ -39,6 +43,8 @@ public class GalleryMenus {
 	private static int at = -1;
 	private static int frames = 0;
 	private static int cut = 0;
+	private static int pressed = 0;
+	private static int dead = 0;
 	private static int hero = -1;
 
 	public static boolean on(){
@@ -111,7 +117,7 @@ public class GalleryMenus {
 		at++;
 		frames = 0;
 		if (at >= steps.size()) {
-			System.out.println( "[MENU] done, " + steps.size() + " screens, " + cut + " cut off" );
+			System.out.println( "[MENU] done, " + steps.size() + " screens, " + cut + " cut off, " + pressed + " buttons tried, " + dead + " can't be clicked" );
 			Gdx.app.exit();
 			return;
 		}
@@ -197,6 +203,7 @@ public class GalleryMenus {
 		for (int i = 0; i < g.length; i++) {
 			Gizmo m = g.getByIndex( i );
 			if (m == null || !m.exists || !m.visible) continue;
+			if (m instanceof Button && m.isActive()) checkClick( (Button) m, name );
 			if (m instanceof StyledButton || m instanceof RenderedTextBlock || m instanceof IconButton) {
 				Component b = (Component) m;
 				Camera c = b.camera();
@@ -214,6 +221,25 @@ public class GalleryMenus {
 			}
 			if (m instanceof Group && !(m instanceof RenderedTextBlock) && !(m instanceof Window)) walk( (Group) m, name );
 		}
+	}
+
+	/** Would a press on the middle of this button reach it, and not something lying over it. */
+	private static void checkClick( Button b, String name ){
+		Camera c = b.camera();
+		if (c == null || b.width() == 0 || b.height() == 0) return;
+		Point p = c.cameraToScreen( b.centerX(), b.centerY() );
+		if (scrolls( b ) && !c.hitTest( p.x, p.y )) return; //scrolled out of sight
+		pressed++;
+		ArrayList<PointerArea> hit = PointerEvent.areasAt( p.x, p.y );
+		for (PointerArea a : hit) {
+			for (Gizmo g = a; g != null; g = g.parent) if (g == b) return;
+			//a list with its own onClick hands the press to its buttons itself
+			if (a.parent instanceof ScrollPane && a.parent.getClass() != ScrollPane.class && scrolls( b )) return;
+		}
+		String text = b instanceof StyledButton ? ((StyledButton) b).text() : b.getClass().getSimpleName();
+		dead++;
+		System.out.println( "[DEAD] " + name + ", \"" + text + "\" can't be clicked, "
+				+ (hit.isEmpty() ? "nothing" : hit.get( hit.size() - 1 ).getClass().getName()) + " takes the press" );
 	}
 
 	private static boolean scrolls( Gizmo g ){

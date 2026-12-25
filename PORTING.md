@@ -42,7 +42,7 @@ Update this at the end of every task. Details live in CLAUDE.md.
 - `Window` moves its contents into a scroll pane when it would be taller than the screen, so no window can be cut off. Windows that already hold a scroll pane, and tabbed ones, size themselves. The Game Modes grid (`WndModeGrid`) adds columns until it fits, then scrolls.
 - `ModeWins` remembers what was beaten (each game mode, boss crawl difficulty, crawl boss, tower defense arena, and with which hero) and gives it a gold background. Wins before this date were not tied to a mode, so only plain hero wins (from the badges) and the tower story count from earlier.
 - `BadgeBanner.withIcon` shows the diamond for a badge whose spot on `badges.png` is empty (Zealot unlock and Jackpot had none, All armor skins was an empty frame).
-- `GalleryMenus` is the check for this. `-Donyx.gallery.only=menus -Donyx.gallery.size=1366x745` with `-Donyx.hidden=true` pictures every menu and prints a `[CUT]` line for anything past an edge. Run it at 720x400 too after changing a menu.
+- `GalleryMenus` is the check for this. `-Donyx.gallery.only=menus -Donyx.gallery.size=1366x745` with `-Donyx.hidden=true` pictures every menu and prints a `[CUT]` line for anything past an edge and a `[DEAD]` line for any button a click would not reach. A `ScrollPane` made after its buttons takes their clicks, call `contentTakesClicks()` on it. Run it at 720x400 too after changing a menu.
 - Java is blocked from writing in Documents by Windows' Controlled Folder Access since about 2026-12-21, so Gradle and the desktop update fail with Access is denied until java.exe is allowed.
 
 ## Left to do

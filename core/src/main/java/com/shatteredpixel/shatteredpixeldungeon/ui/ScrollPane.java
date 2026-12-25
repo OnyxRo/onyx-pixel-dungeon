@@ -31,6 +31,9 @@ import com.watabou.input.ScrollEvent;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.Gizmo;
+import com.watabou.noosa.Group;
+import com.watabou.noosa.PointerArea;
 import com.watabou.noosa.ScrollArea;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.GameMath;
@@ -151,6 +154,19 @@ public class ScrollPane extends Component {
 			thumb.scale.set( 2, height * height / content.height() );
 			thumb.x = right() - thumb.width();
 			thumb.y = y + height * content.camera.scroll.y / content.height();
+		}
+	}
+
+	//clicks go to whatever was made last, so a pane made after its buttons has to hand them back their clicks
+	public void contentTakesClicks() {
+		giveClicks( content );
+	}
+
+	private static void giveClicks( Group g ) {
+		for (int i = 0; i < g.length; i++) {
+			Gizmo m = g.getByIndex( i );
+			if (m instanceof PointerArea) ((PointerArea) m).givePointerPriority();
+			else if (m instanceof Group) giveClicks( (Group) m );
 		}
 	}
 

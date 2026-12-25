@@ -165,6 +165,7 @@ public class WndModeGrid extends Window {
 		add( pane );
 		content.setSize( width, gridH );
 		pane.setRect( 0, top, width, paneH );
+		pane.contentTakesClicks();
 		refresh();
 	}
 

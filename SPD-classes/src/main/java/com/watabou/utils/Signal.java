@@ -60,6 +60,11 @@ public class Signal<T> {
 		add( listener );
 	}
 	
+	/** The listeners in the order they hear a signal. */
+	public synchronized LinkedList<Listener<T>> inOrder() {
+		return new LinkedList<>( listeners );
+	}
+
 	public synchronized int numListeners() {
 		return listeners.size();
 	}

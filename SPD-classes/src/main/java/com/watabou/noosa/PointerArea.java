@@ -53,6 +53,21 @@ public class PointerArea extends Visual implements Signal.Listener<PointerEvent>
 		PointerEvent.addPointerListener( this );
 	}
 	
+	/** Whether what lies under this still hears a press. An area with its own onSignal only listens in (the title and hero select fades). */
+	public boolean passesOn(){
+		if (blockLevel == NEVER_BLOCK) return true;
+		try {
+			return getClass().getMethod( "onSignal", PointerEvent.class ).getDeclaringClass() != PointerArea.class;
+		} catch (NoSuchMethodException e) {
+			return false;
+		}
+	}
+
+	/** Whether a press at this spot on the screen would do something here, or stop here. */
+	public boolean hears( int px, int py ){
+		return target.overlapsScreenPoint( px, py ) && (isActive() || blockLevel == ALWAYS_BLOCK);
+	}
+
 	@Override
 	public boolean onSignal( PointerEvent event ) {
 

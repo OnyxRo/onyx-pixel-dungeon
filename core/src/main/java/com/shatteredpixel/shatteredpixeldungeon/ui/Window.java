@@ -157,6 +157,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 			pane.content().add( g );
 		}
 		add( pane );
+		pane.contentTakesClicks();
 		fitPane = pane;
 		resize( width, height );
 	}

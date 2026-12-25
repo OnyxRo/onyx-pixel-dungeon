@@ -23,6 +23,7 @@ package com.watabou.input;
 
 import com.badlogic.gdx.Input;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.PointerArea;
 import com.watabou.noosa.ui.Cursor;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Signal;
@@ -107,6 +108,19 @@ public class PointerEvent {
 		pointerSignal.remove(listener);
 	}
 	
+	/** Everything a press at this spot on the screen would reach, for checking that buttons can be clicked. */
+	public static ArrayList<PointerArea> areasAt( int x, int y ){
+		ArrayList<PointerArea> hit = new ArrayList<>();
+		for (Signal.Listener<PointerEvent> l : pointerSignal.inOrder()){
+			if (!(l instanceof PointerArea)) continue;
+			PointerArea a = (PointerArea) l;
+			if (!a.hears( x, y )) continue;
+			hit.add( a );
+			if (!a.passesOn()) break;
+		}
+		return hit;
+	}
+
 	public static void clearListeners(){
 		pointerSignal.removeAll();
 	}
