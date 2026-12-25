@@ -765,14 +765,25 @@ public class Gallery {
 	}
 
 	//each thing he does, and how long after it starts to take a picture. The hero is put back in the same place before each
-	private static final Object[][] CTHU = {
+	private static final Object[][] CTHU = Boolean.getBoolean( "onyx.gallery.looks" ) ? looks() : new Object[][]{
 			{ "rear", .3f, .8f }, { "slam", .12f, .2f, .3f, .6f }, { "caught", .4f }, { "strike", .06f, .25f, .7f },
 			{ "gaze", .3f, .7f }, { "follow", .1f, .5f, 2.5f }, { "unhide", .15f, .6f }, { "wake", .3f, .6f, .9f }, { "mind", .4f, .7f, 1.0f }, { "rear2", .8f }, { "slam", .12f, .3f, .5f },
 			{ "cleanse", .3f, .6f, .95f, 1.1f, 1.3f }, { "split", 2f, 4.5f }, { "charge", .9f }, { "beam", .1f, .3f, .6f },
-			{ "gaze", .3f, .7f }, { "follow", .5f }, { "unhide", .6f }, { "file", .25f, .7f, 1.0f, 1.4f }, { "crash", .5f }, { "info", .5f }, { "die", 1.5f, 6f } };
+			{ "gaze", .3f, .7f }, { "follow", .5f }, { "unhide", .6f }, { "file", .25f, .7f, 1.0f, 1.4f }, { "world", .6f }, { "info", .5f }, { "die", 1.5f, 6f } };
+	//-Donyx.gallery.looks=true pictures the arena in every ground his roar can give it
+	private static Object[][] looks(){
+		Object[][] all = new Object[com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.GROUNDS.length][];
+		for (int i = 0; i < all.length; i++) all[i] = new Object[]{ "ground " + i, .25f };
+		return all;
+	}
 	private static int cthuShotAt = 0, cthuUi;
 
 	private static void cthuDo( String what, com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel l, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu b ){
+		if (what.startsWith( "ground " )){
+			l.loadWorld( "environment/worlds/tiles_" + com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.GROUNDS[Integer.parseInt( what.substring( 7 ) )] + ".png", com.shatteredpixel.shatteredpixeldungeon.Assets.Environment.WATER_HALLS );
+			b.rearUp( Dungeon.hero.pos, 1 );
+			return;
+		}
 		switch (what){
 			case "rear": b.rearUp( Dungeon.hero.pos, 1 ); break;
 			case "rear2": b.rearUp( Dungeon.hero.pos, 3 ); break;
@@ -809,8 +820,8 @@ public class Gallery {
 			case "split": b.testReady(); b.damage( b.HP - b.HT / 2 + 1, Dungeon.hero ); break;
 			case "charge": b.chargeBeam( Dungeon.hero.pos ); break;
 			case "beam": b.fireBeam(); break;
-			case "file": b.files().start( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuFiles.File.ITEMS, Dungeon.hero ); break;
-			case "crash": b.files().start( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuFiles.File.CRASH, Dungeon.hero ); b.files().resolve(); break;
+			case "file": b.loot().start( Dungeon.hero ); break;
+			case "world": b.loot().resolve(); b.roar( false ); break;
 			case "info":
 				cthuWnd = new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob( b );
 				com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show( cthuWnd );

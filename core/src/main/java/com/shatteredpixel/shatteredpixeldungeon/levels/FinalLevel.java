@@ -22,7 +22,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Snake;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -75,7 +75,7 @@ public class FinalLevel extends Level{
         viewDistance = Math.min(4, viewDistance);
     }
 
-    //Cthulhu's third phase can load another world's look over the arena (CthulhuFiles), kept in the save
+    //every roar of his gives the ground another world's look, kept in the save
     private String worldTiles = null, worldWater = null;
 
     @Override
@@ -86,6 +86,24 @@ public class FinalLevel extends Level{
     @Override
     public String waterTex() {
         return worldWater != null ? worldWater : Assets.Environment.WATER_HALLS;
+    }
+
+    //The worlds whose floor looks right here, picked by eye. The others are too bright to see his targets on, or their
+    //tiles do not fit this arena and look broken
+    public static final String[] GROUNDS = {
+            "necropolis", "spider_nest", "coldhouse", "citadel", "frost_archive", "gothic_castle",
+            "arrangedtemple", "arena",
+            "diedlands", "abyssalcaves", "dragonlair", "towermages", "deep_forest", "deep_gnoll",
+            "spacebase_engineeringdeck", "sps_magiccave", "hallow", "hollowsewers"
+    };
+
+    /** The ground turns into another world's, never the one it already is. */
+    public void nextWorld(){
+        String tiles;
+        do {
+            tiles = "environment/worlds/tiles_" + Random.element( GROUNDS ) + ".png";
+        } while (tiles.equals( tilesTex() ));
+        loadWorld( tiles, Assets.Environment.WATER_HALLS );
     }
 
     public void loadWorld( String tiles, String water ){
@@ -359,22 +377,38 @@ public class FinalLevel extends Level{
         }
     }
 
-    //the void throws the hero back into the fight instead of down a floor, called from Chasm.heroFall
+    //Over the edge the hero catches hold and climbs back to the nearest floor, hurt, instead of falling a floor. Called
+    //from Chasm.heroFall
     public boolean voidFall( int pos ){
         if (!locked || !bossAlive()) return false;
         Hero hero = Dungeon.hero;
-        ArrayList<Integer> cells = new ArrayList<>();
+        int best = -1;
         for (int i = 0; i < length(); i++){
-            if (passable[i] && !avoid[i] && !pit[i] && Actor.findChar( i ) == null && distance( i, CENTRE ) >= 4 && distance( i, CENTRE ) <= 9) cells.add( i );
+            if (!passable[i] || avoid[i] || pit[i] || (Actor.findChar( i ) != null && Actor.findChar( i ) != hero)) continue;
+            if (best < 0 || trueDistance( i, pos ) < trueDistance( best, pos )) best = i;
         }
-        if (cells.isEmpty()) return false;
+        if (best < 0) return false;
         hero.interrupt();
-        ScrollOfTeleportation.appear( hero, Random.element( cells ) );
+        int from = hero.pos;
+        hero.pos = best;
+        if (hero.sprite != null && hero.sprite.parent != null){
+            if (from != best) Actor.add( new Pushing( hero, from, best ) );
+            else hero.sprite.place( best );
+        }
+        occupyCell( hero );
         Dungeon.observe();
+        GameScene.updateFog();
         GLog.n( Messages.get( Cthulhu.class, "voidfall" ) );
         hero.damage( Math.max( 1, hero.HT / 6 ), Chasm.class );
         if (!hero.isAlive()) Dungeon.fail( Chasm.class );
         return true;
+    }
+
+    /** No monster of his moves itself or the hero by teleporting (Onyx, 2026-12-25). The hero's own scrolls still work. */
+    public static boolean noTeleport(){
+        if (!(Dungeon.level instanceof FinalLevel) || !Dungeon.level.locked) return false;
+        Actor now = Actor.current();
+        return now instanceof Mob && ((Mob) now).alignment == Char.Alignment.ENEMY;
     }
 
     private void lightUp(){

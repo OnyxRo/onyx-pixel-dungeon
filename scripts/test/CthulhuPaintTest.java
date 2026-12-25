@@ -68,7 +68,7 @@ public class CthulhuPaintTest {
 		out = new File( args[1] );
 		out.mkdirs();
 		face = ImageIO.read( new File( d + "idle1.png" ) );
-		face3 = ImageIO.read( new File( d + "idle3s.png" ) );
+		face3 = ImageIO.read( new File( d + "idle3.png" ) );
 		arms = ImageIO.read( new File( d + "arms.png" ) );
 		sheet( "rest", 2, new double[]{ 0, 1 }, false, 255, ( b, t ) -> { if (t > 0) for (int k = 0; k < 8; k++){ Arm a = new Arm( T[k][0], T[k][1] ); a.tick( 0.5 ); a.paint( b ); } } );
 		sheet( "slam", 5, new double[]{ .1, .25, .5, 1.04, 1.1, 1.14, 1.18, 1.22, 1.27, 1.4, 1.6, 1.9, 2.05, 2.2, 2.45 }, false, 1, arm( 0, 216, 440, 0.0, Arm.Act.REAR, 1.0, Arm.Act.WHIP, 1.5, Arm.Act.STUCK, 2.0, Arm.Act.FREE ) );

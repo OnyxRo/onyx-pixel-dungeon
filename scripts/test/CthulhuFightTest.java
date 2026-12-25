@@ -5,7 +5,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuFiles;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuHorde;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -27,7 +26,7 @@ import java.util.TreeMap;
 /**
  * Walks the final fight headless. Phase 1 (slams baited into bare floor, the caught tentacles struck, invisibility
  * seen through), the purple roar that wakes him and turns
- * every monster into one from anywhere in the game, phase 2 with the horde, the head split, every file attack of
+ * every monster into one from anywhere in the game, phase 2 with the horde, the third eye, the thrown loot and roars of
  * phase 3, a save and reload of the boss and the level, and the death. Fails on any crash in Cthulhu's own code.
  * A horde monster that crashes on its own turn is listed but not counted, that is the monster's own problem.
  */
@@ -258,22 +257,21 @@ public class CthulhuFightTest {
 		copy.restoreFromBundle( bb );
 		if (copy.phase() != 2 || !copy.awake()) fail( "seed " + seed + " phase 2 did not survive a reload", null );
 
-		// half health, the head splits
+		// half health, the third eye opens
 		int before = b.HP;
 		for (int i = 0; i < 20 && b.phase() == 2; i++) b.damage( b.HP - b.HT / 2 + 20, hero );
 		System.out.println( "[seed " + seed + "] hit for half, HP " + before + " to " + b.HP + " of " + b.HT + ", paralysed " + b.paralysed + " buffs " + b.buffs() );
 		if (b.phase() != 3) fail( "seed " + seed + " half health did not start phase 3, phase " + b.phase(), null );
 		for (Mob m : new ArrayList<>( l.mobs )) if (m != b && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
 
-		// each file attack by hand, then let him fight on his own
-		for (CthulhuFiles.File f : CthulhuFiles.File.values()){
-			try {
-				b.files().start( f, hero );
-				b.files().resolve();
-				for (Mob m : new ArrayList<>( l.mobs )) if (m.paralysed > 0) m.paralysed = 0;
-			} catch (Throwable t){
-				fail( "seed " + seed + " file attack " + f + " crashed", t );
-			}
+		// the thrown loot by hand, a roar changes the ground every time, then let him fight on his own
+		b.loot().start( hero );
+		if (!b.loot().pending()) fail( "seed " + seed + " the loot was never aimed", null );
+		b.loot().resolve();
+		for (int i = 0; i < 4; i++){
+			String tiles = l.tilesTex();
+			b.roar( false );
+			if (tiles.equals( l.tilesTex() )) fail( "seed " + seed + " a roar left the ground as it was, " + tiles, null );
 		}
 		for (int i = 0; i < 80; i++){
 			turn( l, b, hero );

@@ -716,3 +716,4 @@ Most bosses only appear once the hero walks into the arena, and pylons are tagge
 - Painting the attacks in plain Java first gave a 3 second preview loop. Almost all of the look was settled before the game was started once.
 - Inside an anonymous subclass of `Image`, `x` and `y` mean the picture's own position, whatever the method's parameters are called. The beam flew at the wrong cell because of it.
 - Random little symbols can come out as something ugly. Look at every one of them enlarged.
+- Imitating a bug (static, file names, error text) reads as a bug. A trick on the game has to look made, with its own art and a clear cause, so show Onyx a list of ideas before building meta attacks.

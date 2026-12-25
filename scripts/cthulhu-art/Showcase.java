@@ -16,11 +16,12 @@ import javax.imageio.ImageIO;
 
 /** Draws every animation of the Cthulhu fight as a run of pictures, no game needed. showcase.py makes the page from them.
  *  Showcase <repo> <out folder>. His face, tentacles, light, beam and rings come from the game's own drawing code, the
- *  file attacks are put together here from the game's art the way CthulhuFiles does it. */
+ *  thrown loot and the changing ground are put together here from the game's art. */
 public class Showcase {
 	static final int X = 188, Y = 232, W = 280, H = 232, FPS = 20;
 	static final int[][] T = CthulhuArt.TENTACLES;
-	static BufferedImage idle1, idle3, eye, split, death, arms, pit, floor, other, hero, banners, items, bar, wound;
+	static BufferedImage idle1, idle3, eye, death, arms, pit, floor, hero, items, bar, wound;
+	static BufferedImage[] worlds;
 	static final double EX = CthulhuArt.EYE_X, EY = CthulhuArt.EYE_Y;
 	static Font font;
 
@@ -133,19 +134,6 @@ public class Showcase {
 		}, t );
 	}
 
-	static void grab( Graphics2D g, int k, double tx, double ty, double t ){
-		layer( g, ( b, q ) -> {
-			Arm a = new Arm( T[k][0], T[k][1] ).aim( EX, EY );
-			a.start( Act.GRAB );
-			boolean thrown = false;
-			for (double n = 0; n < t; n += 1 / 60.0){
-				if (n > 1 && !thrown){ thrown = true; a.aim( tx, ty ); a.start( Act.THROW ); }
-				a.tick( 1 / 60.0 );
-			}
-			a.paint( b );
-		}, t );
-	}
-
 	static void gaze( Graphics2D g, double tx, double ty, double t, double end, boolean third ){
 		if (t < 0 || t > end + 0.3) return;
 		layer( g, ( b, q ) -> {
@@ -173,25 +161,23 @@ public class Showcase {
 	static File out;
 	static String only;
 
-	//where a file attack starts, the path floats up from his head and a tentacle goes in for it
-	static void file( Graphics2D g, double t, String path, double tx, double ty ){
-		grab( g, tx < EX ? 4 : 5, tx, ty, t );
-		words( g, path, EX, EY - 24 - 14 * ph( t, 0, 1.2 ), 0x44FF77, 1 - ph( t, 1.0, 1.4 ) );
-	}
-
 	public static void main( String[] v ) throws Exception {
 		repo = v[0];
 		out = new File( v[1] );
 		only = v.length > 2 ? v[2] : null;
 		String a = repo + "/core/src/main/assets/", d = a + "sprites/cthulhu/";
-		idle1 = read( new File( d + "idle1.png" ) ); idle3 = read( new File( d + "idle3s.png" ) ); eye = read( new File( d + "eye.png" ) );
-		split = read( new File( d + "split.png" ) ); death = read( new File( d + "death.png" ) ); arms = read( new File( d + "arms.png" ) );
+		idle1 = read( new File( d + "idle1.png" ) ); idle3 = read( new File( d + "idle3.png" ) ); eye = read( new File( d + "eye.png" ) );
+		death = read( new File( d + "death.png" ) ); arms = read( new File( d + "arms.png" ) );
 		pit = read( new File( d + "pit.png" ) ); hero = read( new File( a + "sprites/warrior.png" ) ); wound = read( new File( d + "wound.png" ) );
-		banners = read( new File( a + "interfaces/banners.png" ) ); items = read( new File( a + "sprites/items.png" ) ); bar = read( new File( a + "interfaces/boss_hp.png" ) );
+		items = read( new File( a + "sprites/items.png" ) ); bar = read( new File( a + "interfaces/boss_hp.png" ) );
 		floor = read( new File( repo + "/scripts/cthulhu-art/floor.png" ) );
-		BufferedImage caves = read( new File( a + "environment/tiles_caves.png" ) );
-		other = new BufferedImage( 64, 64, BufferedImage.TYPE_INT_ARGB );
-		for (int i = 0; i < 16; i++) other.createGraphics().drawImage( caves, i % 4 * 16, i / 4 * 16, i % 4 * 16 + 16, i / 4 * 16 + 16, 0, 0, 16, 16, null );
+		String[] grounds = { "gothic_castle", "diedlands", "spacebase_engineeringdeck" };
+		worlds = new BufferedImage[grounds.length];
+		for (int w = 0; w < grounds.length; w++){
+			BufferedImage from = read( new File( a + "environment/worlds/tiles_" + grounds[w] + ".png" ) );
+			worlds[w] = new BufferedImage( 64, 64, BufferedImage.TYPE_INT_ARGB );
+			for (int i = 0; i < 16; i++) worlds[w].createGraphics().drawImage( from, i % 4 * 16, i / 4 * 16, i % 4 * 16 + 16, i / 4 * 16 + 16, 0, 0, 16, 16, null );
+		}
 		font = Font.createFont( Font.TRUETYPE_FONT, new File( a + "fonts/pixel_font.ttf" ) ).deriveFont( 8f );
 
 		final int hx = 248, hy = 424;
@@ -231,7 +217,8 @@ public class Showcase {
 
 		// ---- phase 2
 		scene( "roar", 2.4, ( g, t ) -> {
-			him( g, t, false, 255, t < 1.3 ? 1.3 - t : 0 );
+			ground( g, t < 0.25 ? floor : worlds[0] );
+			body( g, t, false, 255, t < 1.3 ? 1.3 - t : 0 );
 			hero( g, 312, 440, 1 );
 			int[][] at = { { 232, 424 }, { 392, 424 }, { 264, 456 } };
 			String[][] to = { { "crab", "16", "16" }, { "rat", "16", "15" }, { "gnoll", "12", "15" } };
@@ -277,13 +264,12 @@ public class Showcase {
 
 		// ---- phase 3
 		int[] eyes = CthulhuArt.EYE;
-		scene( "split", eyes.length / 30.0 + 20 / 12.0 + 1.4, ( g, t ) -> {
+		scene( "eye", eyes.length / 30.0 + 1.6, ( g, t ) -> {
 			ground( g, floor );
 			rest( g, 0, 0 );
-			double e = eyes.length / 30.0, s = 20 / 12.0, sh = t < 3 ? 3 - t : 0;
-			if (t < e) frame( g, eye, eyes[(int)(t * 30)], sh );
-			else if (t < e + s) frame( g, split, Math.min( 19, (int)((t - e) * 12) ), sh );
-			else frame( g, idle3, idleRow( t - e - s ), 0 );
+			double e = eyes.length / 30.0;
+			if (t < e) frame( g, eye, eyes[(int)(t * 30)], t < 2 ? 2 - t : 0 );
+			else frame( g, idle3, idleRow( t - e ), 0 );
 			hero( g, hx, hy, 1 );
 		} );
 		scene( "idle3", idle, ( g, t ) -> { him( g, t, true, 0, 0 ); hero( g, hx, hy, 1 ); } );
@@ -309,15 +295,14 @@ public class Showcase {
 			arm( g, 1, 344, 442, t, 0.0, Act.REAR, 1.32, Act.WHIP, 1.82, Act.STUCK, 2.4, Act.FREE );
 		} );
 
-		// ---- the files
 		final int[][] cells = { { 248, 424 }, { 232, 408 }, { 264, 440 }, { 280, 424 }, { 216, 440 }, { 248, 456 } };
 		//war hammer, greataxe, ankh, honeypot, amulet, bomb
 		final int[] pics = { 8 * 16 + 1, 8 * 16 + 3, sheetIndex( "ANKH" ), sheetIndex( "HONEYPOT" ), sheetIndex( "AMULET" ), 5 * 16 };
-		scene( "f_items", 3.0, ( g, t ) -> {
+		scene( "loot", 3.0, ( g, t ) -> {
 			him( g, t, true, 16, 0 );
 			if (t > 0.5 && t < 2.0) for (int[] c : cells) mark( g, c[0], c[1], 0xFF3030, t );
 			hero( g, mix( 248, 296, ph( t, 1.1, 1.5 ) ), mix( 424, 408, ph( t, 1.1, 1.5 ) ), 1 );
-			file( g, t, "assets/sprites/items.png", 248, 424 );
+			arm( g, 4, 248, 424, t, 0.0, Act.THROW );
 			for (int i = 0; i < 6; i++){
 				double u = ph( t, 1.7 + i * 0.04, 2.1 + i * 0.06 );
 				if (u <= 0 || t > 2.6) continue;
@@ -329,77 +314,16 @@ public class Showcase {
 				r.dispose();
 			}
 		} );
-		final String[] lines = { line( "rat" ), line( "crab" ), line( "gnoll" ) };
-		scene( "f_strings", 3.0, ( g, t ) -> {
-			him( g, t, true, 16, 0 );
-			hero( g, hx, hy, 1 );
-			file( g, t, "messages/actors/actors.properties", hx, hy );
-			for (int i = 0; i < 3; i++){
-				double u = ph( t, 1.1 + i * 0.35, 1.65 + i * 0.35 );
-				if (u > 0 && u < 1) words( g, lines[i], mix( EX, hx, u ), mix( EY, hy, u ), 0x44FF77, 1 );
-			}
-		} );
-		scene( "f_banner", 3.4, ( g, t ) -> {
-			him( g, t, true, 16, 0 );
-			if (t > 0.4 && t < 2.2) for (int i = 0; i < 9; i++) mark( g, 232 + i % 3 * 16, 408 + i / 3 * 16, 0xFFCC44, t );
-			hero( g, mix( 248, 312, ph( t, 1.0, 1.7 ) ), 424, 1 );
-			file( g, t, "assets/interfaces/banners.png", hx, hy );
-			if (t > 1.7){
-				double p = ph( t, 1.7, 2.2 ), al = 1 - ph( t, 2.3, 2.9 );
-				g.setComposite( AlphaComposite.getInstance( AlphaComposite.SRC_OVER, (float) al ) );
-				int w = 58, h = 42, x = 248 - 29 - X, y = (int)(424 - 21 - Y - 140 * (1 - p * p));
-				g.drawImage( banners, x, y, x + w, y + h, 0, 0, 139, 100, null );
-				g.setComposite( AlphaComposite.SrcOver );
-			}
-		} );
-		scene( "f_crash", 3.0, ( g, t ) -> {
-			him( g, t, true, 16, 0 );
-			int[][] plus = { { 248, 424 }, { 232, 424 }, { 264, 424 }, { 248, 408 }, { 248, 440 } };
-			if (t > 0.4 && t < 1.7) for (int[] c : plus) mark( g, c[0], c[1], 0xB0B0D8, t );
-			hero( g, hx, hy, 1 );
-			file( g, t, "crashes/crashes.jsonl", hx, hy );
-			if (t > 1.7){
-				flash( g, 0x404050, 1 - ph( t, 1.7, 2.1 ) );
-				words( g, "java.lang.NullPointerException", hx, hy - 14 - 12 * ph( t, 1.7, 2.7 ), 0xFF5555, 1 - ph( t, 2.5, 2.9 ) );
-			}
-		} );
-		scene( "f_seed", 3.0, ( g, t ) -> {
-			him( g, t, true, 16, 0 );
-			boolean after = t > 1.4;
-			hero( g, after ? 392 : hx, after ? 440 : hy, 1 );
-			mob( g, after ? "crab" : "rat", 16, after ? 16 : 15, 296, 440, 1 );
-			mob( g, after ? "gnoll" : "crab", after ? 12 : 16, after ? 15 : 16, 216, 456, 1 );
-			file( g, t, "Dungeon.seed", hx, hy );
-			if (after) flash( g, 0x103020, 1.2 - (t - 1.4) * 3 );
-		} );
-		scene( "f_hero", 3.2, ( g, t ) -> {
-			him( g, t, true, 16, 0 );
-			hero( g, hx, hy, 1 );
-			file( g, t, "actors/hero/Hero.java", hx, hy );
-			String[] code = { "hero.defense = 0;", "hero.STR -= 3;", "hero.luck = -1;" };
-			for (int i = 0; i < 3; i++){ double s = 1.1 + i * 0.6; if (t > s && t < s + 0.6) words( g, code[i], hx, hy - 12 - 10 * ph( t, s, s + 0.6 ), 0x44FF77, 1 - ph( t, s + 0.45, s + 0.6 ) ); }
-		} );
-		scene( "f_bestiary", 3.0, ( g, t ) -> {
-			him( g, t, true, 16, 0 );
-			hero( g, 296, 440, 1 );
-			int[][] at = { { 248, 424 }, { 344, 440 }, { 264, 456 } };
-			for (int i = 0; i < 3; i++) mob( g, horde[i][0], Integer.parseInt( horde[i][1] ), Integer.parseInt( horde[i][2] ), at[i][0], at[i][1], (float) ph( t, 1.2 + i * 0.2, 1.6 + i * 0.2 ) );
-			file( g, t, "actors/mobs/ModRoster.java", hx, hy );
-		} );
-		scene( "f_world", 3.2, ( g, t ) -> {
-			ground( g, t > 1.2 ? other : floor );
-			body( g, t, true, 16, 0 );
-			hero( g, 296, 440, 1 );
-			if (t > 1.4) mob( g, "crab", 16, 16, 248, 440, (float) ph( t, 1.4, 1.8 ) );
-			if (t > 1.6) mob( g, "gnoll", 12, 15, 360, 440, (float) ph( t, 1.6, 2.0 ) );
-			file( g, t, "levels/WorldShuffle.java", hx, hy );
-			if (t > 1.2) flash( g, 0x202040, 1.2 - (t - 1.2) * 3 );
-		} );
-		scene( "f_save", 3.4, ( g, t ) -> {
-			him( g, t, true, 16, t > 1.3 && t < 1.9 ? 1.9 - t : 0 );
-			hero( g, hx, hy, 1 );
-			file( g, t, "saves/game1.dat", hx, hy );
-			if (t > 1.3) words( g, "Permission denied", EX, EY - 28 - 8 * ph( t, 1.3, 2.4 ), 0xFF5555, 1 - ph( t, 2.9, 3.3 ) );
+		//three roars, three worlds
+		scene( "world", 4.5, ( g, t ) -> {
+			int n = (int)(t / 1.5);
+			double q = t - n * 1.5;
+			ground( g, worlds[q < 0.25 ? (n + 2) % 3 : n] );
+			body( g, t, true, 255, q < 1.2 ? 1.2 - q : 0 );
+			hero( g, 312, 440, 1 );
+			for (int k = 0; k < 8; k++) arm( g, k, 0, 0, q, 0.0, Act.LASH );
+			flash( g, 0x3A0E5A, 0.5 - q * 2 );
+			layer( g, ( b, z ) -> CthulhuPaint.roar( b, EX, CthulhuArt.EYES[1] + 14, z ), q );
 		} );
 
 		// ---- the end
@@ -411,7 +335,7 @@ public class Showcase {
 			hero( g, hx, hy, 1 );
 			for (int i = 0; i < names.length; i++){
 				double u = ph( t, i * 0.4, i * 0.4 + 3 );
-				if (u > 0 && u < 1) words( g, names[i], EX + (i * 37 % 90 - 45), EY - 60 * u, i == 0 ? 0xFFFFFF : 0x44FF77, u > 0.6 ? (1 - u) / 0.4 : 1 );
+				if (u > 0 && u < 1) words( g, names[i], EX + (i * 37 % 90 - 45), EY - 60 * u, i == 0 ? 0xFFFFFF : 0xB98AF0, u > 0.6 ? (1 - u) / 0.4 : 1 );
 			}
 		} );
 	}
@@ -420,17 +344,6 @@ public class Showcase {
 		BufferedImage i = new BufferedImage( b.w, b.h, BufferedImage.TYPE_INT_ARGB );
 		for (int k = 0; k < b.p.length; k++) i.setRGB( k % b.w, k / b.w, (b.p[k] << 24) | (b.p[k] >>> 8) );
 		return i;
-	}
-
-	//the first sentence of a monster's description, cut the way the game cuts it
-	static String line( String mob ) throws Exception {
-		for (String s : java.nio.file.Files.readAllLines( new File( repo + "/core/src/main/assets/messages/actors/actors.properties" ).toPath() )) if (s.startsWith( "actors.mobs." + mob + ".desc=" )){
-			s = s.substring( s.indexOf( '=' ) + 1 );
-			int dot = s.indexOf( '.' );
-			if (dot > 0) s = s.substring( 0, dot + 1 );
-			return "\"" + (s.length() > 46 ? s.substring( 0, 44 ) + "..." : s) + "\"";
-		}
-		return "";
 	}
 
 	//MISC_CONSUMABLE + n, the start of that row is read from the game's own list

@@ -29,30 +29,20 @@ PHASES = [
  ]),
  ("horde", "Phase 2", "The horde", 1020, 600,
   "He is awake and can be hurt. A new monster from anywhere in the game arrives every 2 turns, up to 18. This is the most dangerous stretch.", [
-  ("roar", "Purple roar", "Every monster he can see turns into a random one. The first roar brings up to 8 more, later ones up to 3. He roars again every 12 turns.", ""),
+  ("roar", "Purple roar", "Every monster he can see turns into a random one and the ground becomes another world's. The first roar brings up to 8 more, later ones up to 3. He roars again every 12 turns until he dies.", ""),
   ("slam2", "Double slam", "Two tentacles at a time, one aimed at you and one beside you. They hit his own monsters for 60 to 90.", "Lead monsters into the marks. A hit on a stuck tip does double damage, at least 20."),
   ("mind", "Mind blast", "Rings of thought roll out of his head. 6 to 12 damage and 5 turns of vertigo.", ""),
   ("bar", "Status crush", "A tentacle wraps round his own health bar and crushes a status effect off it, about every 10 turns. He does this in phase 3 too.", ""),
  ]),
- ("code", "Phase 3", "The split head", 600, 0,
-  "At half health his head opens. The constant horde and the roars stop, and he starts attacking with the game itself.", [
-  ("split", "The third eye", "The eye tears open, then the whole head splits. He can't be hurt for 4 turns.", "Use the turns to heal or move."),
-  ("idle3", "Split head at rest", "Inside there is no brain, only code.", ""),
+ ("eye3", "Phase 3", "The third eye", 600, 0,
+  "At half health his forehead tears open and a third eye looks out. The constant horde stops. The roars go on, and he starts throwing things.", [
+  ("eye", "The eye opens", "He can't be hurt for 4 turns while it opens.", "Use the turns to heal or move."),
+  ("idle3", "At rest", "One open eye, and it stays that way until he dies.", ""),
+  ("world", "Every roar is another world", "The floor changes to one of 18 worlds from the mods, never the same one twice in a row. Three monsters climb out of it.", ""),
+  ("loot", "Thrown loot", "Every 6 turns a tentacle flings six of the dungeon's own items at marked cells, 12 to 20 each.", "One is always under your feet, so move."),
   ("beam", "Eye beam", "The eye charges and marks a purple line, then fires along it next turn for 25 to 40.", "Step off the line."),
   ("slam3", "Triple slam", "Three tentacles, one aimed at you and two near you.", "Three chances at a stuck tip."),
-  ("gaze3", "The light, from the eye", "The same lock on, now from the eye in the middle of his head.", ""),
- ]),
- ("files", "Phase 3", "The nine files", None, None,
-  "Every 3 turns or so a tentacle reaches into his head, pulls out one of the game's own files and throws it at you. He goes through all nine in a random order, then shuffles.", [
-  ("f_items", "items.png", "Throws the game's own items at 6 marked cells, 12 to 20 each.", "One is always under your feet, so move."),
-  ("f_strings", "actors.properties", "Tears out three lines of monster text and hurls them, 6 to 10 each. They can miss.", ""),
-  ("f_banner", "banners.png", "Drops the title banner on a 3x3 for 24 to 34 and throws you 2 cells.", "You get two turns to walk out."),
-  ("f_crash", "crashes.jsonl", "A crash hits a plus shape for 14 to 22 and blinds you for 3 turns.", "Step diagonally."),
-  ("f_seed", "Dungeon.seed", "Rerolls the floor. You land somewhere else and every monster changes.", ""),
-  ("f_hero", "Hero.java", "Edits your code. You get one of these for 8 to 10 turns: vulnerable, weakened or hexed.", ""),
-  ("f_bestiary", "ModRoster.java", "Opens the monster list and three climb out.", ""),
-  ("f_world", "WorldShuffle.java", "Loads another world's look over the arena, along with two monsters.", ""),
-  ("f_save", "game1.dat", "Tries to delete your save. The game refuses, and he is stunned for 3 turns.", "Your save is safe. Hit him now."),
+  ("gaze3", "The light, from the eye", "The same lock on, now from the third eye.", ""),
  ]),
  ("end", "The end", "His death", None, None,
   "He crumbles into the pit. The names of the mods float up out of his head, the seal breaks, and the exit opens where he was.", [
@@ -95,6 +85,6 @@ footer{{color:var(--dim);font-size:15px;padding:36px 0 60px;max-width:68ch}}
 <div class="top"><h1>Cthulhu, the whole fight</h1><p>Every phase and animation in order. Yellow lines say what to do about it.</p></div>
 <nav aria-label="Phases"><div>{nav}</div></nav>
 <main>{"".join(map(section, PHASES))}
-<footer>His face, tentacles, light, beam and rings are drawn by the game's own code. The nine file attacks and the monsters are small re-creations with the game's art, so timing in play can differ a little.</footer></main></html>'''
+<footer>His face, tentacles, light, beam and rings are drawn by the game's own code. The thrown loot, the changing ground and the monsters are small re-creations with the game's art, so timing in play can differ a little.</footer></main></html>'''
 open(out + "/index.html", "w", encoding="utf8").write(html)
 print(len(names), "animations", sum(os.path.getsize(f"{out}/anim/{n}.webp") for n in names) // 1024, "KB")

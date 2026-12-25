@@ -139,7 +139,7 @@ public abstract class CthulhuFx extends Image {
 		};
 	}
 
-	/** The light of his eyes, or of the eye in his split head. It follows somebody for as long as it is held on them. */
+	/** The light of his eyes, or of the eye in his forehead. It follows somebody for as long as it is held on them. */
 	public static abstract class Gaze extends CthulhuFx {
 		public final boolean centre;
 		private final double[] eyes;
@@ -259,8 +259,6 @@ public abstract class CthulhuFx extends Image {
 		private float wait = 0;
 		private CthulhuPaint.Arm.Act then;
 		private Callback onHit;
-		private float throwAt = -1;
-		private double throwX, throwY;
 
 		public Arm( int k ){
 			super( CthulhuArt.TENTACLES[k][0] - 95, CthulhuArt.TENTACLES[k][1] - 95, CthulhuArt.TENTACLES[k][0] + 95, CthulhuArt.TENTACLES[k][1] + 24, 1e9 );
@@ -286,14 +284,6 @@ public abstract class CthulhuFx extends Image {
 			this.onHit = onHit;
 		}
 
-		public synchronized void grab( double x, double y ){
-			aim( CthulhuArt.EYE_X, CthulhuArt.EYE_Y );
-			arm.start( CthulhuPaint.Arm.Act.GRAB );
-			throwAt = 1.0f;
-			throwX = x;
-			throwY = y;
-		}
-
 		@Override
 		protected synchronized boolean tick( float dt ){
 			//a slow frame must not skip over a whole whip
@@ -306,11 +296,6 @@ public abstract class CthulhuFx extends Image {
 				Callback c = onHit;
 				onHit = null;
 				c.call();
-			}
-			if (throwAt > 0 && arm.act == CthulhuPaint.Arm.Act.GRAB && arm.t >= throwAt){
-				throwAt = -1;
-				aim( throwX, throwY );
-				arm.start( CthulhuPaint.Arm.Act.THROW );
 			}
 			return !arm.done();
 		}

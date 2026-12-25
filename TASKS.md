@@ -11,6 +11,8 @@ The cloud routine does the first unchecked task and checks it off. Ports of Summ
 - [x] Check why Hollow's vengefly and wandering husk, Matt's elder gnoll, the Gold Collector and Summoning's Slime never hurt the hero in the game fights (build/monster-list.html). Vengefly, husk and the Abyss slime fixed, elder gnoll and Gold Collector harmless by design (2026-12-21, see BALANCE.md)
 - [x] Cthulhu as a full three phase boss. Pillars, the purple roar that turns every monster into one from anywhere in the game, and the split head that attacks with the game's own files (2026-11-23)
 - [x] Onyx's changes to the Cthulhu fight. No pillars, no holding you in place, no hiding by invisibility, every attack drawn from scratch, the tentacle on his health bar (2026-12-25)
+- [x] Cthulhu without the file attacks, the split head and teleports, and with a new floor at every roar (2026-12-25)
+- [ ] Onyx picks new Cthulhu mechanics from the list of 20 ideas (2026-12-25), aimed at game-breaking on purpose, never looking like a bug
 - [ ] Onyx plays the reworked Cthulhu fight (sandbox, Floors, Special floors, the final arena) and says what to change
 - [x] Balance still to check, hero skills, hero health per level, Tengu second halves, Code.E and Yog-Dzewa (2026-12-21, see BALANCE.md)
 - [x] Fix the boss and hero skill balance findings, approved by Onyx (2026-12-21). Aris and Hoshino can't kill a boss outright, New Tengu's arena spawns are capped, Old and Cursed Tengu, Code.E, Mika, Friar Pious and the Blood Knight brought in line (BALANCE.md, Bosses and hero skills)

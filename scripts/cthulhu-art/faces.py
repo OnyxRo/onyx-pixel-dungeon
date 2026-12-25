@@ -1,15 +1,13 @@
 # Makes the sheets the game uses from the ones build.py exports to art-for-design/cthulhu-animations/sheets.
 # Run it after build.py:  python -I scripts/cthulhu-art/faces.py
 # The eight resting floor tentacles come out of his picture into arms.png (8 across, 2 rows, at rest and one pixel up),
-# so the game can move each on its own. idle1, eye, idle3s and split are his face without them, the last two with
-# the head cracked open. Every attack is drawn by the game itself (sprites/CthulhuPaint.java).
+# so the game can move each on its own. idle1, eye and idle3 (the third eye open) are his face
+# without them. Every attack is drawn by the game itself (sprites/CthulhuPaint.java).
 import os, sys
 import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import split
 
 SRC = os.path.join(HERE, '..', '..', 'art-for-design', 'cthulhu-animations', 'sheets')
 DEST = os.path.join(HERE, '..', '..', 'core', 'src', 'main', 'assets', 'sprites', 'cthulhu')
@@ -51,12 +49,7 @@ def bare(n):
 
 save(bare('idle1'), 'idle1')
 save(bare('eye'), 'eye')
-three = Image.fromarray(bare('idle3'))
-open3 = Image.new('RGBA', three.size)
-for i in range(4):
-    open3.paste(split.split(three.crop((i * W, 0, i * W + W, H)), split.GAP, i), (i * W, 0))
-save(open3, 'idle3s')
-save(split.opening(three.crop((0, 0, W, H))), 'split')
+save(bare('idle3'), 'idle3')
 print('faces and arms written')
 
 # the soft spot of a caught tentacle, a raw sucker that swells and glows, 4 frames

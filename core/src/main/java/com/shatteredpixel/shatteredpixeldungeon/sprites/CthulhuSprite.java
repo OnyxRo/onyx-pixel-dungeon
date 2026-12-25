@@ -38,7 +38,7 @@ import com.watabou.utils.PointF;
 import com.watabou.utils.RectF;
 
 //Cthulhu. His face and body are pictures from the animation page in art-for-design/cthulhu-animations, one sheet each for
-//his face, the third eye tearing open, the head splitting and his death, fixed over the pit whatever cell he is linked to.
+//his face, the third eye tearing open and his death, fixed over the pit whatever cell he is linked to.
 //Everything he does in the fight is drawn live over that (CthulhuPaint, CthulhuFx). His eight floor tentacles rest as
 //pictures (arms.png), and one that has something to do becomes a drawn one until it is done.
 public class CthulhuSprite extends CharSprite {
@@ -47,10 +47,7 @@ public class CthulhuSprite extends CharSprite {
 
 	private static final int ARM_W = 40, ARM_H = 46;
 
-	//the frames of split.png, the crack opening
-	private static final int[] SPLIT = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19};
-
-	private Animation idle1, idle3, eye, split;
+	private Animation idle1, idle3, eye;
 	private int phase = 1;
 
 	private final Image[] resting = new Image[8];
@@ -64,11 +61,10 @@ public class CthulhuSprite extends CharSprite {
 		perspectiveRaise = 0;
 
 		idle1 = sheet( "idle1", CthulhuArt.IDLE1, true );
-		idle3 = sheet( "idle3s", CthulhuArt.IDLE3, true );
+		idle3 = sheet( "idle3", CthulhuArt.IDLE3, true );
 		eye = sheet( "eye", CthulhuArt.EYE, false );
 		//faster than the page
 		eye.delay = 1f / 30f;
-		split = sheet( "split", SPLIT, false );
 		die = sheet( "death", CthulhuArt.DEATH, false );
 		for (int k = 0; k < 8; k++) resting[k] = new Image( DIR + "arms.png", k * ARM_W, 0, ARM_W, ARM_H );
 
@@ -261,20 +257,14 @@ public class CthulhuSprite extends CharSprite {
 		if (wasIdle) play( idle );
 	}
 
-	//the third eye tears open, then the whole head splits down the middle
-	public void splitHead(){
+	//the third eye tears open
+	public void openEye(){
 		play( eye, true );
-		tremble = 3f;
+		tremble = 2f;
 		animCallback = new Callback() {
 			@Override
 			public void call() {
-				play( split, true );
-				animCallback = new Callback() {
-					@Override
-					public void call() {
-						idle();
-					}
-				};
+				idle();
 			}
 		};
 	}
@@ -314,13 +304,14 @@ public class CthulhuSprite extends CharSprite {
 		GameScene.effectOverFog( CthulhuFx.mind() );
 	}
 
-	/** One tentacle goes into his split head, comes out with a file and flings it. */
-	public void reach( int cell ){
+	/** One tentacle flings something at a cell. */
+	public void fling( int cell ){
 		int k = cell % Dungeon.level.width() < 20 ? 4 : 5;
 		for (int i = 0; i < 2; i++, k = 9 - k){
 			CthulhuFx.Arm a = live[k];
 			if (a != null && a.alive && a.arm.act != Act.LASH && a.arm.act != Act.STIFF && a.arm.act != Act.FREE) continue;
-			arm( k ).grab( cx( cell ), cy( cell ) );
+			arm( k ).aim( cx( cell ), cy( cell ) );
+			arm( k ).act( Act.THROW );
 			return;
 		}
 	}
@@ -330,7 +321,7 @@ public class CthulhuSprite extends CharSprite {
 	}
 
 	//The light stays on the hero for as long as they are invisible, and follows them. It starts over from the eye in his
-	//split head when that opens
+	//forehead when that opens
 	private CthulhuFx.Gaze gaze;
 
 	private PointF litHero(){

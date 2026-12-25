@@ -70,6 +70,7 @@ public class ScrollOfTeleportation extends Scroll {
 	}
 	
 	public static boolean teleportToLocation(Char ch, int pos){
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.noTeleport()) return false;
 		PathFinder.buildDistanceMap(pos, BArray.or(Dungeon.level.passable, Dungeon.level.avoid, null));
 		if (PathFinder.distance[ch.pos] == Integer.MAX_VALUE
 				|| (!Dungeon.level.passable[pos] && !Dungeon.level.avoid[pos])
@@ -96,6 +97,7 @@ public class ScrollOfTeleportation extends Scroll {
 	}
 
 	public static boolean teleportChar( Char ch, Class source ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.noTeleport()) return false;
 
 		//in locked levels, we must do a pathfind check, so just default to non-regular level logic
 		if (!(Dungeon.level instanceof RegularLevel) || Dungeon.level.locked){
@@ -287,6 +289,9 @@ public class ScrollOfTeleportation extends Scroll {
 	}
 
 	public static void appear( Char ch, int pos ) {
+
+		//a new monster coming in where it already stands is fine
+		if (ch.pos != pos && com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.noTeleport()) return;
 
 		ch.sprite.interruptMotion();
 
