@@ -39,6 +39,11 @@ public abstract class CthulhuFx extends Image {
 		step = -1;
 	}
 
+	/** Paints it again at this update, without waiting for its next step. */
+	protected final void redraw(){
+		step = -1;
+	}
+
 	protected abstract void paint( CthulhuPaint.Buf b, float t );
 
 	/** Runs every frame before painting, false ends it early. */
@@ -184,11 +189,13 @@ public abstract class CthulhuFx extends Image {
 				if (p == null){
 					end = time;
 				} else {
-					//a step behind, like something heavy turning
-					double k = 1 - Math.exp( -dt * 14 );
-					tx += (p.x - tx) * k;
-					ty += (p.y - ty) * k;
-					cover();
+					//always right on them, redrawn every frame while they move so they never leave the middle
+					if (p.x != tx || p.y != ty){
+						tx = p.x;
+						ty = p.y;
+						cover();
+						redraw();
+					}
 				}
 			}
 			return time < end + CthulhuPaint.GAZE - 1;

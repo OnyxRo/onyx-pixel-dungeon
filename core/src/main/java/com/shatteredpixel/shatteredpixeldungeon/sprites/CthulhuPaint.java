@@ -514,7 +514,7 @@ public class CthulhuPaint {
 
 	//the light is thin over whoever stands in it, or a see-through hero could not be made out
 	private static double thin( double dx, double dy ){
-		return lerp( 0.12, 1, ph( Math.hypot( dx / 10, (dy + 1) / 13 ), 0.75, 1.15 ) );
+		return lerp( 0.12, 1, ph( Math.hypot( dx / 10, dy / 13 ), 0.75, 1.15 ) );
 	}
 
 	/** The same light, held until it is let go at a time of its own. It fades over the 0.3 seconds after. */
@@ -533,19 +533,19 @@ public class CthulhuPaint {
 				b.dither( x + b.ox, y + b.oy, v < hw * 0.35 ? hot : mid, 0.2 + k * 0.55, (int)(fade * 120 * thin( x + b.ox - tx, y + b.oy - ty )) );
 			}
 		}
-		//the pool of light he is caught in
+		//the ring of light, whoever is caught is right in the middle of it
 		if (grow > 0.8){
 			double k = ph( grow, 0.8, 1 ) * fade;
-			for (int j = -12; j <= 12; j++) for (int i = -19; i <= 19; i++){
-				double d = Math.hypot( i / 18.0, j / 10.0 );
+			for (int j = -16; j <= 16; j++) for (int i = -19; i <= 19; i++){
+				double d = Math.hypot( i / 18.0, j / 15.0 );
 				if (d > 1) continue;
-				if (d > 0.86){ if (((int)((Math.atan2( j, i ) + 4 + t * 2) * 5)) % 3 != 0) b.px( tx + i, ty + 5 + j, hot, (int)(k * 230) ); }
-				else b.dither( tx + i, ty + 5 + j, mid, 0.3 + 0.3 * d, (int)(k * 130 * thin( i, 5 + j )) );
+				if (d > 0.86){ if (((int)((Math.atan2( j, i ) + 4 + t * 2) * 5)) % 3 != 0) b.px( tx + i, ty + j, hot, (int)(k * 230) ); }
+				else b.dither( tx + i, ty + j, mid, 0.3 + 0.3 * d, (int)(k * 130 * thin( i, j )) );
 			}
 			//rays going up round him
 			for (int n = 0; n < 9; n++){
 				double q = (t * 1.6 + hash( n, 3 )) % 1, a = n * 0.7;
-				for (int l = 0; l < 4; l++) b.px( tx + Math.cos( a ) * 15, ty + 5 + Math.sin( a ) * 8 - q * 22 - l, hot, (int)(k * 220 * (1 - q)) );
+				for (int l = 0; l < 4; l++) b.px( tx + Math.cos( a ) * 15, ty + 4 + Math.sin( a ) * 11 - q * 20 - l, hot, (int)(k * 220 * (1 - q)) );
 			}
 		}
 		//the eyes themselves, blazing

@@ -327,7 +327,7 @@ public class CthulhuSprite extends CharSprite {
 	private PointF litHero(){
 		Hero h = Dungeon.hero;
 		if (h == null || h.sprite == null || !ch.isAlive() || curAnim == die || !((Cthulhu) ch).lights( h )) return null;
-		return new PointF( h.sprite.x + h.sprite.width() / 2, h.sprite.y + h.sprite.height() - 2 );
+		return new PointF( h.sprite.x + h.sprite.width() / 2, h.sprite.y + h.sprite.height() / 2 );
 	}
 
 	private void gaze(){

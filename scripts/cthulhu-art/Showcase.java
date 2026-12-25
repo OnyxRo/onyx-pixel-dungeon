@@ -210,9 +210,8 @@ public class Showcase {
 			him( g, t, false, 0, 0 );
 			boolean inv = t > 0.4 && t < 3.3;
 			double x = 248 + 160 * ph( t, 1.2, 2.8 ), y = 424 + 16 * Math.sin( ph( t, 1.2, 2.8 ) * 3.14 );
-			double q = ph( t - 0.08, 1.2, 2.8 );
 			hero( g, x, y, inv ? 0.4f : 1 );
-			gaze( g, 248 + 160 * q, 424 + 16 * Math.sin( q * 3.14 ), t - 0.4, 2.9, false );
+			gaze( g, (int) x, (int) y - 4, t - 0.4, 2.9, false );
 		} );
 
 		// ---- phase 2
@@ -282,9 +281,9 @@ public class Showcase {
 		} );
 		scene( "gaze3", 4.0, ( g, t ) -> {
 			him( g, t, true, 0, 0 );
-			double x = 408 - 160 * ph( t, 1.2, 2.8 ), q = ph( t - 0.08, 1.2, 2.8 );
+			double x = 408 - 160 * ph( t, 1.2, 2.8 );
 			hero( g, x, 424, t > 0.4 && t < 3.3 ? 0.4f : 1 );
-			gaze( g, 408 - 160 * q, 424, t - 0.4, 2.9, true );
+			gaze( g, (int) x, 420, t - 0.4, 2.9, true );
 		} );
 		scene( "slam3", 3.0, ( g, t ) -> {
 			him( g, t, true, 1 | 16 | 2, 0 );
