@@ -719,3 +719,7 @@ Most bosses only appear once the hero walks into the arena, and pylons are tagge
 - Imitating a bug (static, file names, error text) reads as a bug. A trick on the game has to look made, with its own art and a clear cause, so show Onyx a list of ideas before building meta attacks.
 - Blocking one kind of move (teleports) also blocked monsters being placed for the first time. A few self-played fights after a rule like that would have caught the crash before it was pushed.
 - The self-playing fight only ran inside the dungeon scene, so an ending scene looked like a freeze. It now runs there too.
+
+## 2026-12-26 Cthulhu glitches
+- Onyx played a Cthulhu a day old. `scripts/gallery.sh` never compiled, so `final` ran whatever classes were last built, and the copy of it that added `desktop/build/resources/main` to find a missing picture was a sign of that, the new code no longer used that picture. The tour now compiles first (`NOCOMPILE=1` skips it) and takes the newest release jar instead of the oldest.
+- A sprite that draws extra parts round itself also gets drawn by the attack button beside the quickslots, which makes its own copy of every target's sprite. Any big boss sprite needs a small picture for that button, the monster window and the boss bar.

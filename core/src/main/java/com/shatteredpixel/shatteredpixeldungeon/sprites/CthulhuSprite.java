@@ -137,8 +137,9 @@ public class CthulhuSprite extends CharSprite {
 
 	@Override
 	public void draw() {
-		//the resting tentacles stand behind his body. The death sheet has its own
-		if (!portrait && curAnim != die){
+		//the resting tentacles stand behind his body. The death sheet has its own. A copy that is not him in the
+		//dungeon (a button or window picture) never draws them, they would sit round the toolbar
+		if (!portrait && ch != null && curAnim != die){
 			int row = curAnim == idle && CthulhuArt.IDLE1[curFrame % CthulhuArt.IDLE1.length] >= 2 ? 1 : 0;
 			for (int k = 0; k < 8; k++){
 				if (live[k] != null) continue;

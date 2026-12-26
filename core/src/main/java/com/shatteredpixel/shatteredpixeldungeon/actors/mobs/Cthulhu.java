@@ -44,7 +44,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.watabou.noosa.tweeners.AlphaTweener;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel;
@@ -697,7 +696,7 @@ public class Cthulhu extends Mob {
 		if (!awake && wounds == 0) GLog.p( Messages.get( this, "caught" ) );
 	}
 
-	//Rings of thought from his head throw the minds of everything he can see into chaos
+	//Rings of thought from his head hurt the minds of everything he can see
 	public void mindBlast(){
 		if (sprite instanceof CthulhuSprite && onScreen()){
 			((CthulhuSprite) sprite).mindBlast();
@@ -712,11 +711,6 @@ public class Cthulhu extends Mob {
 		for (Char ch : minds){
 			hurt( ch, Random.NormalIntRange( 6, 12 ) );
 			if (!ch.isAlive()) continue;
-			if (onScreen()){
-				PointF p = DungeonTilemap.tileCenterToWorld( ch.pos );
-				GameScene.effectOverFog( CthulhuFx.daze( p.x, p.y - 12 ) );
-			}
-			Buff.prolong( ch, Vertigo.class, 5f );
 		}
 		if (minds.contains( Dungeon.hero )) GLog.w( Messages.get( this, "mind" ) );
 	}

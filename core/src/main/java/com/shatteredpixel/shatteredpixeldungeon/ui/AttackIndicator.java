@@ -153,6 +153,8 @@ public class AttackIndicator extends Tag {
 		active = true;
 		sprite.linkVisuals(lastTarget);
 		sprite.idle();
+		//Cthulhu's sprite is the whole pit with eight tentacles round it, the button shows his head
+		if (sprite instanceof com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuSprite) ((com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuSprite) sprite).portrait();
 		sprite.paused = true;
 		sprite.visible = bg.visible;
 
