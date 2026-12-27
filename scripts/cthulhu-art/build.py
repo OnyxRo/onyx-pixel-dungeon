@@ -1,3 +1,5 @@
+# DO NOT RUN THIS ANY MORE (2026-12-27). The sheets in the game are newer than what it makes, with the new tentacles and void
+# where the gray was, and it would write the old ones over them. restore.py is the one that makes eye, idle3, death and pit now.
 # Rebuilds Cthulhu's sprite sheets from the animation page in art-for-design/cthulhu-animations.
 # Run it after the page changes:  python -I scripts/cthulhu-art/build.py
 # It runs the page's own drawing code in node (export.js), draws every frame on black and on white to get

@@ -15,7 +15,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -27,14 +26,18 @@ import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
 import com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuFx;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
+import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -49,7 +52,7 @@ public class CthulhuThief {
 
 	private final Cthulhu boss;
 	private Item held;
-	private int arm = -1, cell = -1, slot = -1;
+	private int cell = -1, slot = -1;
 	//worn when it was taken, it goes back on
 	private boolean worn;
 	private int useCD;
@@ -60,7 +63,8 @@ public class CthulhuThief {
 	}
 
 	public Item held(){ return held; }
-	public int arm(){ return arm; }
+	/** Whether it is aimed and lands on his next turn. */
+	public boolean aiming(){ return held != null && cells.length > 0; }
 
 	// ---- taking it
 
@@ -79,13 +83,12 @@ public class CthulhuThief {
 			if (canTake( h, q )) can.add( q );
 		}
 		if (can.isEmpty()) return false;
-		int[] at = boss.gripSpot( h.pos );
-		if (at == null) return false;
-		return take( h, Random.element( can ), at[0], at[1] );
+		int at = boss.gripSpot( h.pos );
+		return at >= 0 && take( h, Random.element( can ), at );
 	}
 
 	//also called by the test, with an item of its choice
-	public boolean take( Hero h, Item i, int arm, int cell ){
+	public boolean take( Hero h, Item i, int cell ){
 		int s = Dungeon.quickslot.getSlot( i );
 		boolean on = i.isEquipped( h );
 		Item got = i;
@@ -103,15 +106,15 @@ public class CthulhuThief {
 		held = got;
 		slot = s;
 		worn = on;
-		this.arm = arm;
 		this.cell = cell;
 		useCD = 1;
-		boss.grip( arm, cell );
+		boss.grip( cell );
 		h.interrupt();
 		GLog.n( Messages.get( Cthulhu.class, "steal", held.name() ) );
 		if (boss.onScreen()){
 			Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.6f );
-			missile( h.pos, cell, null );
+			//out of the slot, over the buttons
+			QuickSlotButton.snatch( s, held );
 		}
 		return true;
 	}
@@ -125,7 +128,7 @@ public class CthulhuThief {
 		boolean on = worn;
 		held = null;
 		cells = new int[0];
-		arm = cell = slot = -1;
+		cell = slot = -1;
 		worn = false;
 		Hero h = Dungeon.hero;
 		if (on && putOn( h, i )){
@@ -254,7 +257,9 @@ public class CthulhuThief {
 		switch (kind){
 			case WAND:
 			case GUN:
-				boss.sprite.parent.add( new Beam.DeathRay( DungeonTilemap.tileCenterToWorld( cell ), DungeonTilemap.tileCenterToWorld( hit[hit.length - 1] ) ) );
+				//out of the tip that holds it
+				PointF from = DungeonTilemap.tileCenterToWorld( cell ), to = DungeonTilemap.tileCenterToWorld( hit[hit.length - 1] );
+				GameScene.effectOverFog( CthulhuFx.beam( from.x, from.y - 33, to.x, to.y, 0.45, 0xFFF0A0, 0xFF8A20, 0xB02A08 ) );
 				Sample.INSTANCE.play( kind == ItemKind.WAND ? Assets.Sounds.ZAP : Assets.Sounds.HIT_CRUSH );
 				for (int c : hit) land( kind, used, c );
 				return true;
@@ -357,7 +362,7 @@ public class CthulhuThief {
 	public void store( Bundle b ){
 		if (held == null) return;
 		b.put( "thief_item", held );
-		b.put( "thief_state", new int[]{ arm, cell, slot, worn ? 1 : 0, useCD } );
+		b.put( "thief_state", new int[]{ 0, cell, slot, worn ? 1 : 0, useCD } );
 		b.put( "thief_cells", cells );
 	}
 
@@ -366,7 +371,7 @@ public class CthulhuThief {
 		held = (Item) b.get( "thief_item" );
 		int[] s = b.getIntArray( "thief_state" );
 		if (held == null || s == null || s.length < 5){ held = null; return; }
-		arm = s[0]; cell = s[1]; slot = s[2]; worn = s[3] == 1; useCD = s[4];
+		cell = s[1]; slot = s[2]; worn = s[3] == 1; useCD = s[4];
 		cells = b.getIntArray( "thief_cells" );
 		if (cells == null) cells = new int[0];
 	}

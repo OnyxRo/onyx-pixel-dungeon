@@ -121,6 +121,119 @@ public class Showcase {
 		g.fillRect( 0, 0, W, H );
 	}
 
+	/** The hole of one burst, cracking for a while before t 0 and open after it. */
+	static void bed( Graphics2D g, int[] c, int kind, double t, double before ){
+		if (t >= 0) layer( g, ( b, q ) -> CthulhuPaint.hole( b, kind % 30, c[0], c[1] ), t );
+		else if (t > -before) layer( g, ( b, q ) -> CthulhuPaint.cracking( b, kind % 30, c[0], c[1], 1 + t / before ), t );
+	}
+	//a walk of a quarter second, in four steps
+	static double step( double t, double at ){ return Math.floor( ph( t, at, at + 0.25 ) * 4 ) / 4; }
+	static double shook( double t, double... at ){
+		for (double a : at) if (t >= a && t < a + 0.25) return a + 0.25 - t;
+		return 0;
+	}
+	static double[] tipOf( int k, double down ){ return CthulhuPaint.tip( T[k][0], T[k][1], k % 2 == 0 ? 1 : -1, down, 0, 0 ); }
+	static void core( Graphics2D g, int k, double t, double down, double lx, double ly ){
+		layer( g, ( b, q ) -> CthulhuPaint.stands( b, T[k][0], T[k][1], k % 2 == 0 ? 1 : -1, down, lx, ly, 0 ), t );
+	}
+	static BufferedImage buffs;
+	static void buff( Graphics2D g, int n, double x, double y, int w, int h ){
+		int dx = (int) x - w / 2 - X, dy = (int) y - h / 2 - Y;
+		g.drawImage( buffs, dx, dy, dx + w, dy + h, n % 16 * 16, n / 16 * 16, n % 16 * 16 + 16, n / 16 * 16 + 16, null );
+	}
+	/** One shot from the tip of a tentacle, it gathers for a second and goes off at t 1. */
+	static void shot( Graphics2D g, int k, double tx, double ty, double t, boolean red ){
+		if (t < 0 || t > 2) return;
+		double[] p = tipOf( k, 0 );
+		int c1 = red ? 0xFFC8A0 : 0xEBC2FF, c2 = red ? 0xFF3A20 : 0xB04CFF, c3 = red ? 0xA00C0C : 0x6A1FB0;
+		if (t < 1){
+			int n = (int)(Math.hypot( tx - p[0], ty - p[1] ) / 16);
+			java.util.HashSet<String> seen = new java.util.HashSet<>();
+			for (int i = 1; i <= n + 1; i++){
+				int cx = (int)(mix( p[0], tx, Math.min( 1, i / (double) n ) )) / 16 * 16 + 8, cy = (int)(mix( p[1], ty, Math.min( 1, i / (double) n ) )) / 16 * 16 + 8;
+				if (seen.add( cx + "," + cy )) mark( g, cx, cy, c2, t );
+			}
+			layer( g, ( b, q ) -> CthulhuPaint.gather( b, p[0], p[1], t, 0xFFFFFF, c1, c2 ), t );
+		} else layer( g, ( b, q ) -> CthulhuPaint.beam( b, p[0], p[1], tx, ty, t - 1, 0.6, c1, c2, c3 ), t );
+	}
+
+	static final double HOLD = 1.6;
+	//what stands at rest rises a pixel in the second half of the wait
+	static boolean high( double t, double from ){ return t >= from + 0.8 || t < 0; }
+	static void him2( Graphics2D g, boolean up, boolean third, int skip, double shake ){
+		rest( g, up ? 1 : 0, skip );
+		frame( g, third ? idle3 : idle1, up ? 2 : 0, shake );
+	}
+	static void dyed( Graphics2D g, int k, int[] c, double t, double down, double lx, double ly ){
+		CthulhuPaint.TINT = c;
+		CthulhuPaint.FILL = 1;
+		core( g, k, t, down, lx, ly );
+		CthulhuPaint.TINT = null;
+	}
+	static void aim( Graphics2D g, int k, double tx, double ty, int color, double t ){
+		double[] p = tipOf( k, 0 );
+		int n = (int)(Math.hypot( tx - p[0], ty - p[1] ) / 16);
+		java.util.HashSet<String> seen = new java.util.HashSet<>();
+		for (int i = 1; i <= n + 1; i++){
+			int cx = (int) mix( p[0], tx, Math.min( 1, i / (double) n ) ) / 16 * 16 + 8, cy = (int) mix( p[1], ty, Math.min( 1, i / (double) n ) ) / 16 * 16 + 8;
+			if (seen.add( cx + "," + cy )) mark( g, cx, cy, color, t );
+		}
+	}
+	static void charge( Graphics2D g, int k, int[] c, double t ){
+		double[] p = tipOf( k, 0 );
+		layer( g, ( b, q ) -> CthulhuPaint.gather( b, p[0], p[1], q, c[4], c[0], c[1] ), t );
+	}
+	static void whirl( Graphics2D g, int k, int[] c, double t ){
+		double[] p = tipOf( k, 0 );
+		layer( g, ( b, q ) -> CthulhuPaint.vortex( b, p[0], p[1], q, c ), t );
+	}
+	static void pour( Graphics2D g, int k, double tx, double ty, double t, int[] c ){
+		double[] p = tipOf( k, 0 );
+		layer( g, ( b, q ) -> CthulhuPaint.stream( b, p[0], p[1], tx, ty, t, c ), t );
+	}
+	static void roused( Graphics2D g, double t ){
+		double big = ph( t, 0, 0.3 ) * (1 - ph( t, 1.1, 1.4 ));
+		for (int k : new int[]{ 2, 3, 6, 7, 4, 5, 0, 1 }){ final int n = k; layer( g, ( b, q ) -> CthulhuPaint.wriggles( b, T[n][0], T[n][1], n % 2 == 0 ? 1 : -1, big, t + n * 0.13 ), t ); }
+	}
+	static void ray( Graphics2D g, int k, double tx, double ty, double t, int c1, int c2, int c3 ){
+		double[] p = tipOf( k, 0 );
+		layer( g, ( b, q ) -> CthulhuPaint.beam( b, p[0], p[1], tx, ty, t, 0.6, c1, c2, c3 ), t );
+	}
+	/** One that has burst up at 0, leans back in two steps, slides along and stands up again. go is when it sets off. */
+	static void plough( Graphics2D g, int[] c, double end, int dx, int dy, int side, double t, double since, double go ){
+		double far = Math.max( 0, Math.min( end, (since - go) * 76 ) ), stop = go + end / 76.0;
+		double lean = since < go - 0.2 ? 0 : since < go - 0.1 ? 0.34 : since < go ? 0.67 : since < stop ? 1 : since < stop + 0.1 ? 0.67 : since < stop + 0.2 ? 0.34 : 0;
+		if (since < go - 0.2 && go > 0.6) layer( g, ( b, q ) -> CthulhuPaint.burst( b, c[0], c[1], side, since, 1e9 ), t );
+		else layer( g, ( b, q ) -> CthulhuPaint.drags( b, c[0] + dx * far, c[1] + dy * far, side, dx, dy, lean, since ), t );
+	}
+
+	/** The arena with cells broken into the void. */
+	static void broken( Graphics2D g, double t, boolean third, int skip, double shake, int[][] cells ){
+		ground( g, floor );
+		if (cells != null) layer( g, ( b, q ) -> CthulhuPaint.voids( b, cells, 5 ), t );
+		body( g, t, third, skip, shake );
+	}
+
+	/** A plain piece of floor with something painted on it. */
+	static void sheet( String name, int w, int h, java.util.function.Consumer<Buf> p ) throws Exception {
+		BufferedImage o = new BufferedImage( w, h, BufferedImage.TYPE_INT_RGB );
+		Graphics2D g = o.createGraphics();
+		for (int y = 0; y < h; y += 64) for (int x = 0; x < w; x += 64) g.drawImage( floor, x, y, null );
+		Buf b = new Buf( w, h, 0, 0 );
+		p.accept( b );
+		BufferedImage i = new BufferedImage( w, h, BufferedImage.TYPE_INT_ARGB );
+		for (int k = 0; k < b.p.length; k++) i.setRGB( k % w, k / w, (b.p[k] << 24) | (b.p[k] >>> 8) );
+		g.drawImage( i, 0, 0, null );
+		new File( out, name ).mkdirs();
+		ImageIO.write( o, "png", new File( out, name + "/000.png" ) );
+	}
+
+	static int[][] block( int x, int y, int w, int h ){
+		int[][] c = new int[w * h][];
+		for (int i = 0; i < c.length; i++) c[i] = new int[]{ (x + i % w) * 16 + 8, (y + i / w) * 16 + 8 };
+		return c;
+	}
+
 	/** A tentacle run through a list of times and acts. */
 	static void arm( Graphics2D g, int k, double tx, double ty, double t, Object... script ){
 		layer( g, ( b, q ) -> {
@@ -170,6 +283,7 @@ public class Showcase {
 		death = read( new File( d + "death.png" ) ); arms = read( new File( d + "arms.png" ) );
 		pit = read( new File( d + "pit.png" ) ); hero = read( new File( a + "sprites/warrior.png" ) ); wound = read( new File( d + "wound.png" ) );
 		items = read( new File( a + "sprites/items.png" ) ); bar = read( new File( a + "interfaces/boss_hp.png" ) );
+		buffs = read( new File( a + "interfaces/large_buffs.png" ) );
 		floor = read( new File( repo + "/scripts/cthulhu-art/floor.png" ) );
 		String[] grounds = { "gothic_castle", "diedlands", "spacebase_engineeringdeck" };
 		worlds = new BufferedImage[grounds.length];
@@ -180,25 +294,45 @@ public class Showcase {
 		}
 		font = Font.createFont( Font.TRUETYPE_FONT, new File( a + "fonts/pixel_font.ttf" ) ).deriveFont( 8f );
 
-		final int hx = 248, hy = 424;
+		sheet( "cracks30", 264, 200, b -> { for (int n = 0; n < 30; n++) CthulhuPaint.hole( b, n, 22 + n % 6 * 44, 20 + n / 6 * 40 ); } );
+		sheet( "voidsizes", 272, 208, b -> {
+			CthulhuPaint.voids( b, block( 1, 2, 1, 1 ), 1 );
+			CthulhuPaint.voids( b, block( 4, 2, 2, 1 ), 2 );
+			CthulhuPaint.voids( b, block( 8, 1, 1, 3 ), 3 );
+			CthulhuPaint.voids( b, block( 12, 1, 3, 3 ), 4 );
+			CthulhuPaint.voids( b, block( 1, 7, 2, 2 ), 5 );
+			CthulhuPaint.voids( b, new int[][]{ {104,120}, {88,136}, {104,136}, {120,136}, {104,152} }, 6 );
+			CthulhuPaint.voids( b, block( 10, 6, 5, 4 ), 7 );
+		} );
+
+		final int hx = 248, hy = 424, wand8 = 13 * 16 + 1;
 		double idle = CthulhuArt.IDLE1.length / 12.0;
 		String[][] horde = { { "rat", "16", "15" }, { "gnoll", "12", "15" }, { "crab", "16", "16" } };
 
 		// ---- phase 1
 		scene( "idle1", idle, ( g, t ) -> { him( g, t, false, 0, 0 ); hero( g, hx, hy, 1 ); } );
-		scene( "slam", 3.4, ( g, t ) -> {
-			him( g, t, false, 1, 0 );
-			if (t < 1.1) for (int[] c : new int[][]{ {264,392}, {248,408}, {248,424}, {232,424}, {264,424}, {248,440} }) mark( g, c[0], c[1], 0xFF3030, t );
-			double step = ph( t, 0.55, 0.8 );
-			hero( g, mix( hx, hx + 48, step ), hy, 1 );
-			arm( g, 0, hx, hy + 2, t, 0.0, Act.REAR, 1.0, Act.WHIP, 1.5, Act.STUCK, 2.7, Act.FREE );
+		// the floor bursts open, three times after him, and two of them stay
+		final int[][] chase = { {248,424}, {296,424}, {344,440} };
+		final double[] when = { 1.0, 2.2, 3.4 }, stay = { 1e9, 0.8, 1e9 };
+		scene( "burst", 5.6, ( g, t ) -> {
+			ground( g, floor );
+			for (int i = 0; i < 3; i++) bed( g, chase[i], i * 7 + 2, t - when[i], 0.7 );
+			body( g, t, false, 0, shook( t, when ) );
+			double x = 248 + 48 * step( t, 0.6 ) + 48 * step( t, 1.8 ) + 48 * step( t, 3.0 );
+			for (int i = 0; i < 3; i++) if (t > when[i] - 0.7 && t < when[i]) mark( g, chase[i][0], chase[i][1], 0xFF3030, t );
+			if (t < 3) hero( g, x, 424 + 16 * step( t, 1.8 ), 1 );
+			for (int i = 0; i < 3; i++){ final int n = i; layer( g, ( b, q ) -> CthulhuPaint.burst( b, chase[n][0], chase[n][1], n == 1 ? -1 : 1, q - when[n], stay[n] ), t ); }
+			if (t >= 3) hero( g, x, 440, 1 );
 		} );
-		scene( "strike", 3.2, ( g, t ) -> {
-			him( g, t, false, 1, t > 0.7 && t < 1.1 ? 1.1 - t : 0 );
-			double lunge = ph( t, 0.55, 0.65 ) - ph( t, 0.7, 0.85 );
-			hero( g, hx + 18 - 8 * lunge, hy, 1 );
-			arm( g, 0, hx, hy + 2, t + 1.2, 0.0, Act.REAR, 0.6, Act.WHIP, 1.0, Act.STUCK, 1.9, Act.HURT );
-			if (t > 0.7) words( g, "60", 328, 262 - 14 * ph( t, 0.7, 1.7 ), 0xFF4040, 1 - ph( t, 1.4, 1.8 ) );
+		scene( "strike", 3.4, ( g, t ) -> {
+			ground( g, floor );
+			bed( g, new int[]{ 280, 424 }, 2, 1, 1 );
+			body( g, t, false, 0, t > 0.9 && t < 1.3 ? 1.3 - t : 0 );
+			double lunge = t > 0.8 && t < 0.95 ? 8 : 0, h = t - 0.9;
+			if (h < 0) layer( g, ( b, q ) -> CthulhuPaint.stands( b, 280, 424, 1, 0, 0, 0, 0 ), t );
+			else layer( g, ( b, q ) -> CthulhuPaint.sinks( b, null, null, 280, 424, 1, h ), t );
+			hero( g, 304 - lunge, 424, 1 );
+			if (h > 0) words( g, "60", 328, 262 - 14 * ph( h, 0, 1 ), 0xFF4040, 1 - ph( h, 0.8, 1.2 ) );
 		} );
 		scene( "summon", 2.4, ( g, t ) -> {
 			him( g, t, false, 0, 0 );
@@ -206,60 +340,276 @@ public class Showcase {
 			int[][] at = { { 232, 424 }, { 392, 424 }, { 264, 456 } };
 			for (int i = 0; i < 3; i++) mob( g, horde[i][0], Integer.parseInt( horde[i][1] ), Integer.parseInt( horde[i][2] ), at[i][0], at[i][1], (float) ph( t, 0.3 + i * 0.4, 0.7 + i * 0.4 ) );
 		} );
-		scene( "gaze", 4.0, ( g, t ) -> {
+		// red, only his tentacles know where the hero is. Purple, everybody does
+		final int[][] stroll = { { 232, 456, 24, 0 }, { 376, 408, 0, 32 }, { 424, 456, -24, 0 } };
+		scene( "gaze", 5.0, ( g, t ) -> {
+			double go = step( t, 1.4 ) + step( t, 1.9 ) + step( t, 2.8 ) + step( t, 3.3 ), x = 264 + 24 * go, y = 440;
+			ground( g, floor );
+			bed( g, new int[]{ 312, 440 }, 4, t - 2.7, 0.7 );
+			body( g, t, false, 0, shook( t, 2.7 ) );
+			for (int i = 0; i < 3; i++){ double u = 0.5 - 0.5 * Math.cos( t * 6.2832 / 5 * (i == 1 ? 2 : 1) ); u = Math.floor( u * 8 ) / 8; mob( g, horde[i][0], Integer.parseInt( horde[i][1] ), Integer.parseInt( horde[i][2] ), stroll[i][0] + stroll[i][2] * u, stroll[i][3] * u + stroll[i][1], 1 ); }
+			if (t > 2.0 && t < 2.7) mark( g, 312, 440, 0xFF3030, t );
+			hero( g, x, y, t > 0.4 && t < 4.5 ? 0.45f : 1 );
+			layer( g, ( b, z ) -> CthulhuPaint.burst( b, 312, 440, 1, z - 2.7, 0.8 ), t );
+			double[] p = tipOf( 0, 0 ), o = tipOf( 4, 0 );
+			double z0 = t - 0.4;
+			if (z0 > 0 && z0 < 4.3) layer( g, ( b, z ) -> CthulhuPaint.gaze( b, new double[]{ p[0], p[1], o[0], o[1] }, (int) x, (int) y - 4, z0, 4.0, 0xFFF0B0, 0xFF6A3A, 0xC01818, false ), t );
+		} );
+		scene( "gaze3", 5.0, ( g, t ) -> {
+			double x = 392 - 24 * (step( t, 1.0 ) + step( t, 1.5 ) + step( t, 3.0 ) + step( t, 3.5 )), y = 440;
+			boolean seen = t > 1.9;
+			him( g, t, true, 0, 0 );
+			double run = Math.floor( ph( t, 2.4, 4.4 ) * 16 ) / 16;
+			int[][] near = { { 280, 448 }, { 296, 416 }, { 322, 456 } };
+			for (int i = 0; i < 3; i++){
+				double u = Math.floor( (0.5 - 0.5 * Math.cos( Math.min( t, 1.9 ) * 2.5 )) * 8 ) / 8, mx = mix( stroll[i][0] + stroll[i][2] * u, near[i][0], run ), my = mix( stroll[i][1] + stroll[i][3] * u, near[i][1], run );
+				mob( g, horde[i][0], Integer.parseInt( horde[i][1] ), Integer.parseInt( horde[i][2] ), mx, my, 1 );
+				if (seen && t < 3.0) words( g, "!", mx, my - 14 - (t < 2.1 ? 3 : 0), 0xFF4040, 1 );
+			}
+			hero( g, x, y, t > 0.4 && !seen ? 0.45f : 1 );
+			double[] p = tipOf( 1, 0 ), o = tipOf( 5, 0 );
+			double z0 = t - 0.9;
+			if (z0 > 0) layer( g, ( b, z ) -> CthulhuPaint.gaze( b, new double[]{ p[0], p[1], o[0], o[1] }, (int) x, (int) y - 4, z0, 9, 0xFFFFFF, 0xC070FF, 0x7A20C8, true ), t );
+		} );
+		// the one that was hit, eaten from below by the void
+		final int[][] dye = { null, CthulhuPaint.POISON, CthulhuPaint.FIRE, CthulhuPaint.FROST, CthulhuPaint.PARALYSIS, CthulhuPaint.BLEEDING, CthulhuPaint.OOZE, CthulhuPaint.BLINDNESS, CthulhuPaint.CHARM };
+		scene( "sinks", 3.2, ( g, t ) -> {
+			for (int y = 0; y < H; y += 64) for (int x = 0; x < W; x += 64) g.drawImage( floor, x, y, null );
+			for (int i = 0; i < 9; i++){
+				final int n = i, cx = i < 5 ? 216 + i * 56 : 244 + (i - 5) * 56, cy = i < 5 ? 318 : 430;
+				layer( g, ( b, z ) -> CthulhuPaint.hole( b, n * 3 + 1, cx, cy ), t );
+				if (t < 0.9){ CthulhuPaint.TINT = dye[i]; CthulhuPaint.FILL = 1; layer( g, ( b, z ) -> CthulhuPaint.stands( b, cx, cy, 1, 0, 0, 0, 0 ), t ); CthulhuPaint.TINT = null; }
+				else layer( g, ( b, z ) -> CthulhuPaint.sinks( b, dye[n], null, cx, cy, 1, z - 0.9 ), t );
+			}
+		} );
+		final int[][] eat = { null, { 0x141414, 0x0C0C0C, 0x060606, 0x000000, 0x2A2A2A, 0 }, { 0xB060F0, 0x7A35D0, 0x4E1E96, 0x2C0E5C, 0xE8C8FF, 0x14052E }, { 0xE04030, 0xA01C18, 0x640E10, 0x38060A, 0xFFB090, 0x1C0204 }, { 0xB8B4B0, 0x8C888A, 0x625F64, 0x3E3C42, 0xE4E0DC, 0x1C1A20 } };
+		scene( "climbs", 3.2, ( g, t ) -> {
+			for (int y = 0; y < H; y += 64) for (int x = 0; x < W; x += 64) g.drawImage( floor, x, y, null );
+			for (int i = 0; i < 5; i++){
+				final int n = i, cx = 216 + i * 56, cy = 364;
+				layer( g, ( b, z ) -> CthulhuPaint.hole( b, n * 3 + 1, cx, cy ), t );
+				if (t < 0.9) layer( g, ( b, z ) -> CthulhuPaint.stands( b, cx, cy, 1, 0, 0, 0, 0 ), t );
+				else layer( g, ( b, z ) -> CthulhuPaint.sinks( b, null, eat[n], cx, cy, 1, z - 0.9 ), t );
+				words( g, "" + (i + 1), cx, cy + 22, 0xEFE8DF, 1 );
+			}
+		} );
+		// red beams from the tips, one after another and then all at once
+		scene( "tbeam", 6.2, ( g, t ) -> {
 			him( g, t, false, 0, 0 );
-			boolean inv = t > 0.4 && t < 3.3;
-			double x = 248 + 160 * ph( t, 1.2, 2.8 ), y = 424 + 16 * Math.sin( ph( t, 1.2, 2.8 ) * 3.14 );
-			hero( g, x, y, inv ? 0.4f : 1 );
-			gaze( g, (int) x, (int) y - 4, t - 0.4, 2.9, false );
+			double x = 248 + 48 * step( t, 0.9 ) + 48 * step( t, 1.7 ) + 32 * step( t, 2.5 );
+			hero( g, x, 440 - 16 * step( t, 4.4 ), 1 );
+			shot( g, 0, 248, 440, t - 0.2, true );
+			shot( g, 4, 296, 440, t - 1.0, true );
+			shot( g, 1, 344, 440, t - 1.8, true );
+			shot( g, 0, 328, 456, t - 3.6, true );
+			shot( g, 1, 376, 440, t - 3.6, true );
+			shot( g, 5, 344, 440, t - 3.6, true );
+			shot( g, 4, 280, 440, t - 3.6, true );
 		} );
 
 		// ---- phase 2
 		scene( "roar", 2.4, ( g, t ) -> {
 			ground( g, t < 0.25 ? floor : worlds[0] );
-			body( g, t, false, 255, t < 1.3 ? 1.3 - t : 0 );
+			roused( g, t );
+			body( g, t, false, 255, t < 0.4 ? 0.4 - t : 0 );
 			hero( g, 312, 440, 1 );
 			int[][] at = { { 232, 424 }, { 392, 424 }, { 264, 456 } };
 			String[][] to = { { "crab", "16", "16" }, { "rat", "16", "15" }, { "gnoll", "12", "15" } };
 			for (int i = 0; i < 3; i++){ String[] m = t < 0.8 ? horde[i] : to[i]; mob( g, m[0], Integer.parseInt( m[1] ), Integer.parseInt( m[2] ), at[i][0], at[i][1], 1 ); }
-			for (int k = 0; k < 8; k++) arm( g, k, 0, 0, t, 0.0, Act.LASH );
 			flash( g, 0x3A0E5A, 0.5 - t * 2 );
 			if (t < 1.5) layer( g, ( b, q ) -> CthulhuPaint.roar( b, EX, CthulhuArt.EYES[1] + 14, q ), t );
 		} );
-		scene( "slam2", 3.0, ( g, t ) -> {
-			him( g, t, false, 1 | 16, 0 );
-			if (t < 1.1) for (int[] c : new int[][]{ {264,392}, {248,408}, {248,424}, {216,392}, {232,360}, {216,408}, {200,392} }) mark( g, c[0], c[1], 0xFF3030, t );
-			double up = ph( t, 0.5, 0.8 );
-			hero( g, mix( 248, 296, up ), 424, 1 );
-			arm( g, 4, 216, 394, t, 0.0, Act.REAR, 1.0, Act.WHIP, 1.5, Act.STUCK, 2.4, Act.FREE );
-			arm( g, 0, 248, 426, t, 0.0, Act.REAR, 1.16, Act.WHIP, 1.66, Act.STUCK, 2.4, Act.FREE );
+		// phase 2, one of them bursts and ploughs on through the floor
+		final int[][][] rows = { new int[7][], new int[5][] };
+		for (int i = 0; i < 7; i++) rows[0][i] = new int[]{ 216 + i * 16, 424 };
+		for (int i = 0; i < 5; i++) rows[1][i] = new int[]{ 344, 392 + i * 16 };
+		scene( "burst2", 6.0, ( g, t ) -> {
+			ground( g, floor );
+			double[] at = { 1.0, 3.2 };
+			for (int r = 0; r < 2; r++){
+				if (t < at[r]){ if (t > at[r] - 0.7) bed( g, rows[r][0], 11 + r, t - at[r], 0.7 ); continue; }
+				final int n = r;
+				final double end = (rows[r].length - 1) * 16, far = Math.max( 0, Math.min( end, (t - at[r] - 0.7) * 76 ) );
+				layer( g, ( b, q ) -> { CthulhuPaint.hole( b, 11 + n, rows[n][0][0], rows[n][0][1] ); if (far > 0) CthulhuPaint.trench( b, rows[n], 3, n == 0 ? 1 : 0, n, far, far >= end ); }, t );
+			}
+			body( g, t, false, 0, shook( t, 1, 3.2 ) );
+			for (int r = 0; r < 2; r++) if (t > at[r] - 0.8 && t < at[r] + 0.6) for (int[] c : rows[r]) mark( g, c[0], c[1], 0xFF3030, t );
+			double hy2 = 424 + 32 * step( t, 0.5 ), hx2 = 264 + 80 * ph( t, 2.0, 2.8 ) - 48 * step( t, 3.3 );
+			hero( g, hx2, hy2, 1 );
+			for (int r = 0; r < 2; r++) if (t >= at[r]) plough( g, rows[r][0], (rows[r].length - 1) * 16, r == 0 ? 1 : 0, r, r == 0 ? 1 : -1, t, t - at[r], 0.7 );
 		} );
-		scene( "mind", 2.2, ( g, t ) -> {
-			him( g, t, false, 255, t < 0.5 ? 0.5 - t : 0 );
-			hero( g, hx + (t > 0.5 ? 3 * Math.sin( t * 6 ) : 0), hy, 1 );
-			for (int k = 0; k < 8; k++) arm( g, k, 0, 0, t, 0.0, Act.STIFF );
-			if (t < 1.5) layer( g, ( b, q ) -> CthulhuPaint.mind( b, EX, EY + 6, q ), t );
-			if (t > 0.5 && t < 1.9) layer( g, ( b, q ) -> CthulhuPaint.daze( b, hx, hy - 12, q - 0.5 ), t );
+		// the old patterns, a whole line or field of them at once
+		final int[][][] fields = new int[3][][];
+		java.util.ArrayList<int[]> li = new java.util.ArrayList<>();
+		for (int i = 0; i < 5; i++) li.add( new int[]{ 216 + i * 16, 392 + i * 16 } );
+		for (int i = 0; i < 5; i++) li.add( new int[]{ 440 - i * 16, 392 + i * 16 } );
+		fields[0] = li.toArray( new int[0][] ); li.clear();
+		for (int i = -2; i <= 2; i++){ li.add( new int[]{ 328 + i * 16, 424 + i * 16 } ); if (i != 0) li.add( new int[]{ 328 + i * 16, 424 - i * 16 } ); }
+		li.sort( ( a1, a2 ) -> a1[1] - a2[1] );
+		fields[1] = li.toArray( new int[0][] ); li.clear();
+		for (int r = 0; r < 3; r++) for (int i = 0; i < 6 - r % 2; i++) li.add( new int[]{ 248 + r % 2 * 16 + i * 32, 408 + r * 16 } );
+		fields[2] = li.toArray( new int[0][] );
+		final int[][] walk = { { 248, 424, 280, 424 }, { 328, 424, 328, 456 }, { 312, 424, 312, 408 } };
+		final int[] rest2 = { 4, 8, 16 };
+		for (int m = 0; m < 3; m++){
+			final int[][] f = fields[m];
+			final int[] w = walk[m];
+			final int stays = rest2[m], kind = m;
+			scene( "field" + (m + 1), 3.8, ( g, t ) -> {
+				ground( g, floor );
+				for (int i = 0; i < f.length; i++) bed( g, f[i], i * 7 + kind, t - 1.1 - (kind == 0 ? i % 5 * 0.1 : 0), 0.7 );
+				body( g, t, false, 0, shook( t, 1.1 ) );
+				if (t > 0.2) for (int i = 0; i < f.length; i++) if (t < 1.1 + (kind == 0 ? i % 5 * 0.1 : 0)) mark( g, f[i][0], f[i][1], 0xFF3030, t );
+				double u = step( t, 0.6 );
+				boolean drawn = false;
+				for (int i = 0; i < f.length; i++){
+					final int[] c = f[i];
+					final double go = 1.1 + (kind == 0 ? i % 5 * 0.1 : 0), s2 = i == stays ? 1e9 : 1.0;
+					if (!drawn && kind > 0 && c[1] > w[3]){ hero( g, mix( w[0], w[2], u ), mix( w[1], w[3], u ), 1 ); drawn = true; }
+					layer( g, ( b, q ) -> CthulhuPaint.burst( b, c[0], c[1], c[0] < 328 ? 1 : -1, q - go, s2 ), t );
+				}
+				if (!drawn) hero( g, mix( w[0], w[2], u ), mix( w[1], w[3], u ), 1 );
+			} );
+		}
+		// every colour one of them can take
+		final int[][] pal = { null, CthulhuPaint.POISON, CthulhuPaint.FIRE, CthulhuPaint.FROST, CthulhuPaint.PARALYSIS, CthulhuPaint.BLEEDING, CthulhuPaint.OOZE, CthulhuPaint.BLINDNESS, CthulhuPaint.CHARM };
+		final String[] called = { "Normal", "Poison", "Burning", "Frost", "Paralysis", "Bleeding", "Ooze", "Blindness", "Charm" };
+		final int[] icons = { -1, 3, 2, 15, 4, 26, 8, 16, 21 };
+		scene( "colors", 3.0, ( g, t ) -> {
+			for (int y = 0; y < H; y += 64) for (int x = 0; x < W; x += 64) g.drawImage( floor, x, y, null );
+			for (int i = 0; i < 9; i++){
+				final int n = i, cx = i < 5 ? 216 + i * 56 : 244 + (i - 5) * 56, cy = i < 5 ? 318 : 430;
+				layer( g, ( b, q ) -> CthulhuPaint.hole( b, n * 3 + 1, cx, cy ), t );
+				CthulhuPaint.TINT = pal[i]; CthulhuPaint.FILL = 1;
+				layer( g, ( b, q ) -> CthulhuPaint.stands( b, cx, cy, 1, t < 1.5 ? 0 : -1, 0, 0, 0 ), t );
+				CthulhuPaint.TINT = null;
+				if (icons[i] >= 0) buff( g, icons[i], cx + 3, cy - 49, 16, 16 );
+				words( g, called[i], cx, cy + 18, 0xEFE8DF, 1 );
+			}
 		} );
 		final int[] icon = new int[2 + 49];
 		icon[0] = icon[1] = 7;
 		for (int i = 0; i < 49; i++) icon[2 + i] = 0xFF7030FF;
-		scene( "bar", 2.4, ( g, t ) -> {
-			g.setColor( new Color( 0x17121A ) );
-			g.fillRect( 0, 0, W, H );
-			double q = t - 0.3;
-			int bx = 76, by = 90;
-			double cx = bx + 40, cy = by + 21;
-			Buf back = new Buf( W, H, 0, 0 ), front = new Buf( W, H, 0, 0 );
-			if (q > 0 && q < CthulhuPaint.BAR) CthulhuPaint.bar( back, front, cx, cy, by, by + 30, 5, q, icon );
-			int sh = q > 0.62 && q < CthulhuPaint.BAR_BREAK ? (int)(q * 40) % 2 : 0;
-			g.drawImage( pic( back ), 0, 0, null );
-			g.drawImage( bar, bx + sh, by, bx + sh + 128, by + 30, 0, 16, 128, 46, null );
-			g.drawImage( bar, bx + sh + 30, by + 3, bx + sh + 30 + 90, by + 12, 0, 48, 90, 57, null );
-			g.drawImage( idle1, bx + sh + 3, by + 3, bx + sh + 27, by + 27, 46, 42, 134, 130, null );
-			if (q < CthulhuPaint.BAR_BREAK){ g.setColor( new Color( 0x7030FF ) ); g.fillRect( (int) cx - 3 + sh, (int) cy - 3, 7, 7 ); }
-			g.drawImage( pic( front ), 0, 0, null );
+		// two tentacles pinch a status effect off him
+		scene( "crush", 4.0, ( g, t ) -> {
+			double pinch = t < 0.9 ? 0 : t < 1.0 ? 0.4 : t < 1.1 ? 0.8 : t < 2.5 ? 1 : t < 2.6 ? 0.6 : t < 2.7 ? 0.25 : 0;
+			ground( g, floor );
+			int f = idleRow( t );
+			rest( g, f >= 2 ? 1 : 0, pinch > 0 ? 12 : 0 );
+			frame( g, idle1, f, t > 1.2 && t < 1.9 ? 0.1 : 0 );
+			hero( g, hx, hy, 1 );
+			for (int i = 0; i < 2; i++){ double q = t - i * 0.5; if (q > 0 && q < 0.6 && t < 1.2) words( g, "8", 344 + i * 8, 290 - 14 * q, 0xC79BFF, 1 - ph( q, 0.4, 0.6 ) ); }
+			int squash = t < 1.1 ? 16 : t < 1.3 ? 14 : t < 1.5 ? 11 : t < 1.7 ? 8 : t < 1.9 ? 5 : 0;
+			int in = t < 1.1 ? 0 : 16 - squash;
+			if (squash > 0) buff( g, 3, 328, 250, squash, 16 + in / 3 );
+			if (pinch > 0) for (int i = 0; i < 2; i++){
+				double reach = 11 + (t < 2.3 ? in / 2.0 : 0);
+				CthulhuPaint.TINT = CthulhuPaint.POISON;
+				CthulhuPaint.FILL = 1;
+				if (t < 1.2 || t > 2.5) CthulhuPaint.TINT = null;
+				core( g, 2 + i, t, 0, (i == 0 ? 1 : -1) * reach * pinch, 3 * pinch );
+				CthulhuPaint.TINT = null;
+			}
+			if (t >= 1.9 && t < 2.2) layer( g, ( b, q ) -> CthulhuPaint.puddle( b, 328, 250, q - 1.9, CthulhuPaint.POISON ), t );
 		} );
+		// colour first, the laser some turns later. One scene for every turn
+		final int[][] hue = { CthulhuPaint.POISON, CthulhuPaint.FIRE, CthulhuPaint.FROST };
+		final int[] who = { 0, 4, 1 }, icon3 = { 3, 2, 15 };
+		final int[][] goal = { { 248, 440 }, { 248, 440 }, { 280, 440 } };
+		final int[] herox = { 248, 248, 248, 248, 280, 312 };
+		for (int m = 0; m < 6; m++){
+			final int n = m;
+			scene( "spit" + (m + 1), 1.2 + HOLD, ( g, t ) -> {
+				boolean up = high( t, 1.2 );
+				ground( g, floor );
+				int skip = 0;
+				boolean[] on = new boolean[3], lock = new boolean[3], fire = new boolean[3];
+				for (int i = 0; i < 3; i++){
+					on[i] = n > i && n < i + 3 || n == i && t >= 0.3 || n == i + 3 && t < 1.0;
+					lock[i] = n == i + 2 && t >= 0.4;
+					fire[i] = n == i + 3 && t >= 0.3;
+					if (on[i]) skip |= 1 << who[i];
+				}
+				him2( g, up, false, skip, 0 );
+				double x = n == 0 ? herox[0] : mix( herox[n - 1], herox[n], step( t, 0.0 ) );
+				for (int i = 0; i < 3; i++) if (lock[i] || n == i + 3 && t < 0.3) aim( g, who[i], goal[i][0], goal[i][1], hue[i][1], t );
+				hero( g, x, 440, 1 );
+				for (int i = 0; i < 3; i++) if (on[i]) dyed( g, who[i], hue[i], t, up ? -1 : 0, 0, 0 );
+				for (int i = 0; i < 3; i++){
+					if (lock[i] || n == i + 3 && t < 0.3) whirl( g, who[i], hue[i], t );
+					if (fire[i]) pour( g, who[i], goal[i][0], goal[i][1], t - 0.3, hue[i] );
+				}
+				if (n == 3 && t > 0.5 || n == 4){ buff( g, 3, x, 440 - 23, 16, 16 ); double w = n == 3 ? t - 0.5 : 9; if (w < 0.8) words( g, "5", x + 16, 430 - 10 * w, 0xFF4040, 1 ); }
+			} );
+		}
+		// all eight at once, turn by turn
+		final int[][] at8 = { { 328, 440 }, { 328, 456 }, { 344, 456 }, { 328, 456 }, { 328, 456 } };
+		final int[][] cut = { {296,440}, {312,440}, {328,440}, {344,440} };
+		for (int m = 0; m < 5; m++){
+			final int n = m;
+			final double A = 1.3;
+			scene( "combo" + (m + 1), A + HOLD, ( g, t ) -> {
+				boolean up = high( t, A );
+				double bob = up ? -1 : 0;
+				ground( g, floor );
+				if (n == 0) bed( g, cut[0], 9, t < 0.3 ? -9 : Math.min( -0.05, t - 1 ), 0.75 );
+				if (n == 1 && t < 0.3) bed( g, cut[0], 9, -0.05, 0.7 );
+				if (n == 1 && t >= 0.3 || n == 2) layer( g, ( b, q ) -> CthulhuPaint.hole( b, 9, cut[0][0], cut[0][1] ), t );
+				final double far = n < 2 ? 0 : n > 2 ? 48 : Math.max( 0, Math.min( 48, (t - 0.5) * 76 ) );
+				if (far > 0) layer( g, ( b, q ) -> CthulhuPaint.trench( b, cut, 3, 1, 0, far, far >= 48 ), t );
+				him2( g, up, false, 255, n == 1 && t >= 0.3 && t < 0.55 ? 0.55 - t : 0 );
+				int[] from = at8[Math.max( 0, n - 1 )], to = at8[n];
+				double go = step( t, 0 ), hx8 = mix( from[0], to[0], go ), hy8 = mix( from[1], to[1], go );
+				boolean go3 = t >= 0.3;
+				// lines on the floor
+				if (n == 0 && go3 || n == 1 && !go3) for (int c = 0; c < 2; c++) aim( g, c, 328, 440, 0xFF3A20, t );
+				if (n == 0 && go3 || n == 1 && !go3) mark( g, 296, 440, 0xFF3030, t );
+				if (n == 1 && t > 0.9 || n == 2 && !go3) aim( g, 4, 328, 456, CthulhuPaint.POISON[1], t );
+				if (n == 1 && t > 0.9 || n == 2 && t < 0.5) for (int c = 1; c < 4; c++) mark( g, cut[c][0], 440, 0xFF3030, t );
+				if (n == 2 && t > 1.0 || n == 3 && !go3){ for (int c = 0; c < 2; c++) aim( g, c, 344, 456, 0xFF3A20, t ); aim( g, 5, 360, 456, CthulhuPaint.FROST[1], t ); }
+				// him, unless one of theirs stands in front
+				hero( g, hx8 + (n == 3 && t > 0.4 && t < 0.55 ? 5 : 0), hy8, 1 );
+				// 0 and 1, red beams, every other turn
+				for (int c = 0; c < 2; c++){
+					core( g, c, t, bob, 0, 0 );
+					if (n == 0 && go3 || n == 2 && t > 1.0 || (n == 1 || n == 3) && !go3) charge( g, c, new int[]{ 0xFFC8A0, 0xFF3A20, 0xA00C0C, 0, 0xFFFFFF, 0 }, t );
+					if ((n == 1 || n == 3) && go3) ray( g, c, n == 1 ? 328 : 344, n == 1 ? 440 : 456, t - 0.3, 0xFFC8A0, 0xFF3A20, 0xA00C0C );
+				}
+				// 2 and 3, squeezing a status off him, then loading a new one
+				double lean = n == 0 ? (t < 0.3 ? 0 : t < 0.4 ? 0.4 : t < 0.5 ? 0.8 : 1) : n == 1 ? 1 : n == 2 ? (t < 0.7 ? 1 : t < 0.8 ? 0.6 : t < 0.9 ? 0.25 : 0) : 0;
+				int sq = n == 0 ? 16 : n == 1 ? (t < 0.3 ? 16 : t < 0.5 ? 13 : t < 0.7 ? 10 : 8) : n == 2 ? (t < 0.3 ? 8 : 0) : 0, in = lean > 0 ? 16 - sq : 0;
+				if (sq > 0) buff( g, 3, 328, 250, sq, 16 + in / 3 );
+				for (int c = 2; c < 4; c++){
+					int[] h = n == 1 && go3 || n == 2 && t < 0.7 ? CthulhuPaint.POISON : n == 3 && go3 || n == 4 ? CthulhuPaint.FIRE : null;
+					dyed( g, c, h, t, lean > 0 ? 0 : bob, (c == 2 ? 1 : -1) * (11 + in / 2.0) * lean, 3 * lean );
+				}
+				if (n == 2 && t >= 0.3 && t < 0.6) layer( g, ( b, q ) -> CthulhuPaint.puddle( b, 328, 250, q - 0.3, CthulhuPaint.POISON ), t );
+				// 4 poison, then paralysis
+				dyed( g, 4, n == 0 && go3 || n == 1 || n == 2 && t < 1.0 ? CthulhuPaint.POISON : n == 3 && go3 || n == 4 ? CthulhuPaint.PARALYSIS : null, t, bob, 0, 0 );
+				if (n == 1 && t > 0.9 || n == 2 && !go3) whirl( g, 4, CthulhuPaint.POISON, t );
+				if (n == 2 && go3) pour( g, 4, 328, 456, t - 0.3, CthulhuPaint.POISON );
+				// 5 frost, a turn later
+				dyed( g, 5, n == 0 && go3 || n == 1 || n == 2 || n == 3 && t < 1.0 ? CthulhuPaint.FROST : null, t, bob, 0, 0 );
+				if (n == 2 && t > 1.0 || n == 3 && !go3) whirl( g, 5, CthulhuPaint.FROST, t );
+				if (n == 3 && go3) pour( g, 5, 360, 456, t - 0.3, CthulhuPaint.FROST );
+				// 6 goes under and comes up beside the hero, and is back at the end
+				double d6 = n == 0 ? (t < 0.3 ? bob : t < 0.4 ? 10 : t < 0.5 ? 22 : 99) : n == 4 ? (t < 1.7 ? 99 : t < 1.8 ? 22 : t < 1.9 ? 10 : bob) : 99;
+				core( g, 6, t, d6, 0, 0 );
+				// 7 has the hero's wand
+				core( g, 7, t, n == 3 && t > 0.3 && t < 0.4 ? 5 : bob, 0, 0 );
+				double[] w = tipOf( 7, n == 3 && t > 0.3 && t < 0.4 ? 5 : bob );
+				item( g, wand8, w[0] - X, w[1] - 6 - Y, 0 );
+				if (n == 1 && t > 0.9 || n == 2 || n == 3 && !go3) layer( g, ( b, q ) -> CthulhuPaint.gather( b, w[0] - 6, w[1] - 12, q, 0xFFF0A0, 0xFFB030, 0xFF6A20 ), t );
+				if (n == 3 && go3 && t < 1.2) layer( g, ( b, q ) -> CthulhuPaint.beam( b, w[0] - 6, w[1] - 12, 328, 452, t - 0.3, 0.45, 0xFFF0A0, 0xFF8A20, 0xB02A08 ), t );
+				if (n == 3 && t > 0.4 && t < 1.2) words( g, "18", 310, 446 - 10 * (t - 0.4), 0xFF4040, 1 );
+				// the one that came up
+				if (n == 1 && go3) layer( g, ( b, q ) -> CthulhuPaint.burst( b, 296, 440, 1, Math.min( q - 0.3, 1.2 ), 1e9 ), t );
+				if (n == 2) plough( g, cut[0], 48, 1, 0, 1, t, t, 0.5 );
+				if (n == 3) layer( g, ( b, q ) -> CthulhuPaint.stands( b, 344, 440, 1, bob, 0, 0, 0 ), t );
+				if (n == 4) layer( g, ( b, q ) -> { if (t < 0.4) CthulhuPaint.stands( b, 344, 440, 1, 0, 0, 0, 0 ); else CthulhuPaint.sinks( b, null, null, 344, 440, 1, t - 0.4 ); }, t );
+				if (n == 4 && t > 0.4 && t < 1.3) words( g, "60", 328, 262 - 14 * (t - 0.4), 0xFF4040, 1 );
+			} );
+		}
 
 		// ---- phase 3
 		int[] eyes = CthulhuArt.EYE;
@@ -274,53 +624,19 @@ public class Showcase {
 		scene( "idle3", idle, ( g, t ) -> { him( g, t, true, 0, 0 ); hero( g, hx, hy, 1 ); } );
 		scene( "beam", 2.6, ( g, t ) -> {
 			him( g, t, true, 0, 0 );
-			if (t < 1.4) for (int i = 1; i <= 6; i++) mark( g, 328 - i * 16, 344 + i * 16, 0xAA44FF, t );
-			hero( g, mix( 232, 296, ph( t, 0.8, 1.15 ) ), 440, 1 );
+			if (t < 1.4) for (int i = 1; i <= 6; i++) for (int e = -1; e <= 1; e++) mark( g, 328 - i * 16 + e * 16, 344 + i * 16, 0xAA44FF, t );
+			hero( g, mix( 232, 328, ph( t, 0.7, 1.2 ) ), 440, 1 );
 			if (t < 1.4) layer( g, ( b, q ) -> CthulhuPaint.charge( b, EX, EY, q ), t );
-			else if (t < 1.4 + CthulhuPaint.BEAM) layer( g, ( b, q ) -> CthulhuPaint.beam( b, EX, EY, 232, 440, q - 1.4 ), t );
-		} );
-		scene( "gaze3", 4.0, ( g, t ) -> {
-			him( g, t, true, 0, 0 );
-			double x = 408 - 160 * ph( t, 1.2, 2.8 );
-			hero( g, x, 424, t > 0.4 && t < 3.3 ? 0.4f : 1 );
-			gaze( g, (int) x, 420, t - 0.4, 2.9, true );
-		} );
-		scene( "slam3", 3.0, ( g, t ) -> {
-			him( g, t, true, 1 | 16 | 2, 0 );
-			if (t < 1.1) for (int[] c : new int[][]{ {264,392}, {280,408}, {296,424}, {216,392}, {232,360}, {376,392}, {360,424}, {344,440} }) mark( g, c[0], c[1], 0xFF3030, t );
-			hero( g, mix( 296, 312, ph( t, 0.5, 0.8 ) ), mix( 424, 392 + 16, ph( t, 0.5, 0.8 ) ), 1 );
-			arm( g, 4, 216, 394, t, 0.0, Act.REAR, 1.0, Act.WHIP, 1.5, Act.STUCK, 2.4, Act.FREE );
-			arm( g, 0, 280, 442, t, 0.0, Act.REAR, 1.16, Act.WHIP, 1.66, Act.STUCK, 2.4, Act.FREE );
-			arm( g, 1, 344, 442, t, 0.0, Act.REAR, 1.32, Act.WHIP, 1.82, Act.STUCK, 2.4, Act.FREE );
-		} );
-
-		final int[][] cells = { { 248, 424 }, { 232, 408 }, { 264, 440 }, { 280, 424 }, { 216, 440 }, { 248, 456 } };
-		//war hammer, greataxe, ankh, honeypot, amulet, bomb
-		final int[] pics = { 8 * 16 + 1, 8 * 16 + 3, sheetIndex( "ANKH" ), sheetIndex( "HONEYPOT" ), sheetIndex( "AMULET" ), 5 * 16 };
-		scene( "loot", 3.0, ( g, t ) -> {
-			him( g, t, true, 16, 0 );
-			if (t > 0.5 && t < 2.0) for (int[] c : cells) mark( g, c[0], c[1], 0xFF3030, t );
-			hero( g, mix( 248, 296, ph( t, 1.1, 1.5 ) ), mix( 424, 408, ph( t, 1.1, 1.5 ) ), 1 );
-			arm( g, 4, 248, 424, t, 0.0, Act.THROW );
-			for (int i = 0; i < 6; i++){
-				double u = ph( t, 1.7 + i * 0.04, 2.1 + i * 0.06 );
-				if (u <= 0 || t > 2.6) continue;
-				double x = mix( EX, cells[i][0], u ), y = mix( EY, cells[i][1], u );
-				Graphics2D r = (Graphics2D) g.create();
-				r.translate( x - X, y - Y );
-				if (u < 1) r.rotate( t * 14 + i );
-				r.drawImage( items, -8, -8, 8, 8, pics[i] % 16 * 16, pics[i] / 16 * 16, pics[i] % 16 * 16 + 16, pics[i] / 16 * 16 + 16, null );
-				r.dispose();
-			}
+			else if (t < 1.4 + CthulhuPaint.BEAM) layer( g, ( b, q ) -> CthulhuPaint.beam( b, EX, EY, 232, 440, q - 1.4, 2.1, 0xEBC2FF, 0xB04CFF, 0x6A1FB0 ), t );
 		} );
 		//three roars, three worlds
 		scene( "world", 4.5, ( g, t ) -> {
 			int n = (int)(t / 1.5);
 			double q = t - n * 1.5;
 			ground( g, worlds[q < 0.25 ? (n + 2) % 3 : n] );
-			body( g, t, true, 255, q < 1.2 ? 1.2 - q : 0 );
+			roused( g, q );
+			body( g, t, true, 255, q < 0.4 ? 0.4 - q : 0 );
 			hero( g, 312, 440, 1 );
-			for (int k = 0; k < 8; k++) arm( g, k, 0, 0, q, 0.0, Act.LASH );
 			flash( g, 0x3A0E5A, 0.5 - q * 2 );
 			layer( g, ( b, z ) -> CthulhuPaint.roar( b, EX, CthulhuArt.EYES[1] + 14, z ), q );
 		} );
@@ -328,40 +644,40 @@ public class Showcase {
 		// ---- ideas for new attacks, not in the game yet
 		final int wand = 13 * 16 + 1;
 		final int[] slots = { 5 * 16, wand, sheetIndex( "HONEYPOT" ), sheetIndex( "ANKH" ) };
-		scene( "i_steal", 6.0, ( g, t ) -> {
-			him( g, t, true, 2, 0 );
-			double hit = 3.9, go = ph( t, 3.1, 3.7 );
-			double x = mix( 328, 376, go ), y = mix( 408, 392, go );
+		scene( "i_steal", 6.6, ( g, t ) -> {
+			final double hit = 4.6;
+			double x = 312 + 32 * step( t, 3.6 ) + 24 * step( t, 3.9 ), y = 408 - 8 * step( t, 3.9 ) - 8 * step( t, 4.1 );
+			ground( g, floor );
+			bed( g, new int[]{ 328, 424 }, 8, t - 0.8, 0.6 );
+			body( g, t, true, t > 1.8 ? 2 : 0, 0 );
+			if (t > 0.3 && t < 0.8) mark( g, 328, 424, 0xFF3030, t );
+			//out of the floor beside him, over his shoulder, and down again with the item
+			double rise = t < 0.8 ? 99 : t < 0.9 ? 18 : t < 1.5 ? 6 : t < 1.6 ? 12 : t < 1.7 ? 22 : 99, lx = t < 0.9 ? 0 : t < 1.0 ? -8 : t < 1.2 ? -16 : t < 1.3 ? -9 : 0, ly = t > 0.9 && t < 1.3 ? 8 : 0;
 			hero( g, x + (t > hit - 0.1 && t < hit + 0.05 ? 6 : 0), y, 1 );
+			boolean has = t > 1.1 && t < 1.7;
+			double[] grab = CthulhuPaint.tip( 328, 424, -1, rise, lx, ly );
+			if (has) item( g, wand, grab[0] - X, grab[1] - 5 - Y, 0 );
+			layer( g, ( b, q ) -> { if (t > 0.8) CthulhuPaint.rubble( b, 328, 424, q - 0.8, 7 ); CthulhuPaint.stands( b, 328, 424, -1, rise, lx, ly, 0 ); }, t );
+			//one of the eight ducks, and comes back up holding it
+			double duck = t < 1.9 ? 12 : t < 2.0 ? 26 : t < 2.1 ? 99 : t < 2.3 ? 99 : t < 2.4 ? 20 : t < 2.5 ? 6 : t < 3.0 ? 0 : t < 3.1 ? 5 : t < hit ? 0 : t < hit + 0.4 ? 0 : t < hit + 0.5 ? 10 : t < hit + 0.6 ? 24 : t < 5.8 ? 99 : t < 5.9 ? 24 : t < 6.0 ? 10 : 0;
+			double w = t > hit && t < hit + 0.4 ? ((int)(t * 10) % 2 == 0 ? 6 : -6) : 0;
+			double[] p = CthulhuPaint.tip( T[1][0], T[1][1], -1, duck, 0, 0 );
+			if (t > 2.3 && t < hit) item( g, wand, p[0] - X, p[1] - 6 - Y, 0 );
+			if (t > 1.8) layer( g, ( b, q ) -> CthulhuPaint.stands( b, T[1][0], T[1][1], -1, duck, w, 0, t > hit && t < hit + 0.1 ? 0.35 : 0 ), t );
+			//and uses it, a wand fires at him
+			if (t > 2.5 && t < 3.0) layer( g, ( b, q ) -> CthulhuPaint.gather( b, p[0] - 6, p[1] - 12, t - 2.5, 0xFFF0A0, 0xFFB030, 0xFF6A20 ), t );
+			if (t > 3.0 && t < 3.8) layer( g, ( b, q ) -> CthulhuPaint.beam( b, p[0] - 6, p[1] - 12, 312, 404, t - 3.0, 0.45, 0xFFF0A0, 0xFF8A20, 0xB02A08 ), t );
+			if (t > 3.15 && t < 3.9) words( g, "18", x, y - 14 - 10 * ph( t, 3.15, 3.9 ), 0xFF4040, 1 - ph( t, 3.5, 3.9 ) );
 			//the quickslots
 			for (int i = 0; i < 4; i++){
-				int sx = 92 + i * 24, sy = H - 26;
+				int sx = 92 + i * 24, sy = H - 25;
+				boolean empty = i == 1 && t > 1.1 && t < 5.3;
 				g.setColor( new Color( 0x2B2A25 ) ); g.fillRect( sx, sy, 24, 24 );
 				g.setColor( new Color( 0x7B7D73 ) ); g.fillRect( sx + 1, sy + 1, 22, 22 );
-				g.setColor( new Color( i == 1 && t > 1.0 && t < 4.7 ? 0x3A1D1D : 0x54564E ) ); g.fillRect( sx + 2, sy + 2, 20, 20 );
-				if (i != 1) item( g, slots[i], sx + 12, sy + 12, 0 );
+				g.setColor( new Color( empty ? 0x3A1D1D : 0x54564E ) ); g.fillRect( sx + 2, sy + 2, 20, 20 );
+				if (!empty) item( g, slots[i], sx + 12, sy + 12, 0 );
 			}
-			double wx = 92 + 24 + 12 + X, wy = H - 14 + Y, ux = 388, uy = 322;
-			double in = ease( ph( t, 0.4, 0.8 ) ), back = ease( ph( t, 1.1, 1.6 ) ), away = ease( ph( t, hit + 0.1, hit + 0.6 ) );
-			double tipx = mix( mix( 386, wx, in ), ux, back ), tipy = mix( mix( 335, wy, in ), uy, back );
-			if (t > 1.7 && t < hit){ tipx += 3 * Math.sin( t * 5 ); tipy += 2 * Math.cos( t * 4 ); }
-			double recoil = t > 2.2 && t < 2.5 ? 6 * (1 - ph( t, 2.2, 2.5 )) : 0;
-			tipx += recoil; tipy -= recoil;
-			if (t > hit){ tipx = mix( tipx, 398, away ) + 5 * Math.sin( t * 40 ) * (1 - away); tipy = mix( tipy, 366, away ); }
-			if (away < 1) limb( g, 393, 372, tipx, tipy, 0.6, 5.5, t > hit && t < hit + 0.12 ? 0.8 : 0, true );
-			else if (t > 5.2) limb( g, 393, 372, mix( 398, 386, ph( t, 5.2, 5.8 ) ), mix( 364, 335, ph( t, 5.2, 5.8 ) ), 0.6, 5, 0, true );
-			double fall = ph( t, hit, 4.7 );
-			double ix = t < 0.8 ? wx : mix( tipx, wx, fall ), iy = t < 0.8 ? wy : mix( tipy, wy, fall ) - 40 * Math.sin( fall * Math.PI );
-			if (t > hit){ ix = mix( ux, wx, fall ); iy = mix( uy, wy, fall ) - 30 * Math.sin( fall * Math.PI ); }
-			item( g, wand, ix - X, iy - Y, t > hit ? fall * 12.566 : 0 );
-			//it fires your own wand at you
-			if (t > 1.8 && t < 2.2) glow( g, ux - 6, uy - 6, 4 + 6 * ph( t, 1.8, 2.2 ), 0xFFB030 );
-			double f = ph( t, 2.2, 2.5 );
-			if (f > 0 && f < 1) for (int i = 0; i < 6; i++) glow( g, mix( ux, 328, Math.max( 0, f - i * 0.05 ) ), mix( uy, 408, Math.max( 0, f - i * 0.05 ) ), 7 - i, i < 2 ? 0xFFF0A0 : 0xFF6A20 );
-			if (t > 2.5 && t < 3.3){
-				for (int i = 0; i < 14; i++){ double q = (t * 1.6 + i * 0.37) % 1; glow( g, x - 6 + i * 5 % 13, y + 4 - q * 16, 2.6 * (1 - q), i % 3 == 0 ? 0xFFE070 : 0xFF6020 ); }
-				words( g, "18", x, y - 14 - 10 * ph( t, 2.5, 3.2 ), 0xFF4040, 1 - ph( t, 2.9, 3.3 ) );
-			}
+			if (t >= hit && t < 5.3){ double u = Math.floor( ph( t, hit, 5.3 ) * 8 ) / 8; item( g, wand, mix( p[0], 128 + X, u ) - X, mix( 338, H - 14 + Y, u ) - 26 * Math.sin( u * 3.1416 ) - Y, 0 ); }
 		} );
 		//three knocks on the glass of the screen
 		final double kx = 280, ky = 400;
@@ -387,51 +703,14 @@ public class Showcase {
 			int cx = e.getKey() % 1000 * 16 + 8, cy = e.getKey() / 1000 * 16 + 8;
 			if (e.getValue() >= 18 && cy > 376 && cx < 344) weak.add( new int[]{ cx, cy } );
 		}
-		scene( "i_glass", 5.4, ( g, t ) -> {
-			double[] knock = { 0.7, 1.15, 1.6 };
-			int n = 0; double last = 9;
-			for (double k : knock) if (t >= k){ n++; last = t - k; }
-			double fell = t - 3.2;
-			ground( g, floor );
-			if (fell > 0) for (int[] c : weak) hole( g, c[0], c[1], weak.stream().noneMatch( o -> o[0] == c[0] && o[1] == c[1] - 16 ) );
-			body( g, t, true, 0, 0 );
-			if (n == 3 && fell < 0) for (int[] c : weak) mark( g, c[0], c[1], 0xFF3030, t );
-			double w = ph( t, 2.1, 2.9 );
-			hero( g, mix( 280, 360, w ), mix( 408, 424, w ), 1 );
-			if (fell > 0) for (int[] c : weak) debris( g, c[0], c[1], fell );
-			//the cracks sit on the screen, over everything
-			if (n > 0 && fell < 0) for (double[] p : glass) if (p[2] < n * 32){
-				g.setColor( new Color( 0, 0, 0, 120 ) ); g.fillRect( (int)(p[0] - X) + 1, (int)(p[1] - Y) + 1, 1, 1 );
-				g.setColor( new Color( 0xDD, 0xF0, 0xFF, 235 ) ); g.fillRect( (int)(p[0] - X), (int)(p[1] - Y), 1, 1 );
-			}
-			if (last < 0.12) glow( g, kx, ky, 16 - last * 60, 0xFFFFFF );
-			//a tentacle right up against the glass, from the bottom corner of the screen
-			double near = ease( ph( t, 0.1, 0.45 ) ), off = ease( ph( t, 1.85, 2.4 ) );
-			double pull = 0;
-			for (double k : knock) if (t < k && t > k - 0.3) pull = Math.sin( ph( t, k - 0.3, k ) * Math.PI );
-			if (off < 1) limb( g, 452, 500, mix( mix( 470, kx + 5, near ) + pull * 22, 480, off ), mix( mix( 470, ky + 4, near ) + pull * 12, 490, off ), 0.45, 21, 0, false );
-			//and the glass comes down in pieces
-			if (fell > 0 && fell < 1.3) for (int i = 0; i < 46; i++){
-				double q = i * 2.399, r = 5 + 8.5 * Math.sqrt( i ), vy = 20 + i * 37 % 50;
-				double x = kx + Math.cos( q ) * r + Math.cos( q ) * vy * fell * 0.5 - X, y = ky + Math.sin( q ) * r - vy * fell + 190 * fell * fell - Y, s = 3 + i % 4, spin = q + fell * (4 + i % 5);
-				int[] xs = new int[3], ys = new int[3];
-				for (int k = 0; k < 3; k++){ xs[k] = (int)(x + Math.cos( spin + k * 2.1 ) * s); ys[k] = (int)(y + Math.sin( spin + k * 2.1 ) * s); }
-				g.setColor( new Color( 0xC8, 0xE4, 0xF4, (int)(190 * (1 - fell / 1.3)) ) ); g.fillPolygon( xs, ys, 3 );
-				g.setColor( new Color( 255, 255, 255, (int)(230 * (1 - fell / 1.3)) ) ); g.drawLine( xs[0], ys[0], xs[1], ys[1] );
-			}
-		} );
 
 		// ---- the end
 		final int[] dead = CthulhuArt.DEATH;
-		final String[] names = { "Shattered Pixel Dungeon", "Abyssalnite PD", "Cursed PD", "Devoted PD", "Deep PD", "Greedy PD", "Tower PD" };
 		scene( "death", dead.length / 12.0 + 1.5, ( g, t ) -> {
 			ground( g, floor );
-			frame( g, death, dead[Math.min( dead.length - 1, (int)(t * 12) )], 0 );
+frame( g, death, dead[Math.min( dead.length - 1, (int)(t * 12) )], 0 );
+			for (int k = 0; k < 8; k++){ double go = t - 0.8 - (k * 3 % 8) * 0.25; core( g, k, t, go < 0 ? 0 : Math.floor( go * 10 ) * 5, 0, 0 ); }
 			hero( g, hx, hy, 1 );
-			for (int i = 0; i < names.length; i++){
-				double u = ph( t, i * 0.4, i * 0.4 + 3 );
-				if (u > 0 && u < 1) words( g, names[i], EX + (i * 37 % 90 - 45), EY - 60 * u, i == 0 ? 0xFFFFFF : 0xB98AF0, u > 0.6 ? (1 - u) / 0.4 : 1 );
-			}
 		} );
 	}
 

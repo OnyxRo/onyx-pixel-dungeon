@@ -132,7 +132,7 @@ public class CthulhuDamage {
 		System.out.println( where( l, b, hero ) );
 		System.out.println( "CTHULHU\t" + seed + "\t" + phase( "phase1", 30 ) + "\thealth " + hero.HT );
 		//three struck tentacles wake him
-		for (int k = 0; k < 3 && !b.awake(); k++) b.armStruck( k, 10, hero );
+		for (int k = 0; k < 3 && !b.awake(); k++){ CthulhuArm a = new CthulhuArm(); a.pos = 41 * 28 + 12 + k; b.armStruck( a, 10, hero ); }
 		total = 0; max = 0; src.clear();
 		for (int i = 0; i < 40; i++) turn( l, b, hero );
 		System.out.println( where( l, b, hero ) );

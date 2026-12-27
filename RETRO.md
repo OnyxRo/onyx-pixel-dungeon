@@ -723,3 +723,7 @@ Most bosses only appear once the hero walks into the arena, and pylons are tagge
 ## 2026-12-26 Cthulhu glitches
 - Onyx played a Cthulhu a day old. `scripts/gallery.sh` never compiled, so `final` ran whatever classes were last built, and the copy of it that added `desktop/build/resources/main` to find a missing picture was a sign of that, the new code no longer used that picture. The tour now compiles first (`NOCOMPILE=1` skips it) and takes the newest release jar instead of the oldest.
 - A sprite that draws extra parts round itself also gets drawn by the attack button beside the quickslots, which makes its own copy of every target's sprite. Any big boss sprite needs a small picture for that button, the monster window and the boss bar.
+
+## 2026-12-27 Cthulhu, one attack at a time
+- Without a game screen `GameScene.add` puts a monster on the floor but not among the actors, so `Actor.findChar` misses it and a check like "is one there already" adds another every turn. Look in `level.mobs` for that, and have tests add the actors themselves.
+- Hitting everything the moment an attack lands, and letting the picture finish by itself, keeps his turns as short as any monster's and is much easier to test than damage that waits for an animation.

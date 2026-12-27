@@ -1,3 +1,5 @@
+# DO NOT RUN THIS ANY MORE (2026-12-27). The sheets in the game are newer than what it makes, with the new tentacles and void
+# where the gray was, and it would write the old ones over them. restore.py is the one that makes eye, idle3, death and pit now.
 # Makes the sheets the game uses from the ones build.py exports to art-for-design/cthulhu-animations/sheets.
 # Run it after build.py:  python -I scripts/cthulhu-art/faces.py
 # The eight resting floor tentacles come out of his picture into arms.png (8 across, 2 rows, at rest and one pixel up),

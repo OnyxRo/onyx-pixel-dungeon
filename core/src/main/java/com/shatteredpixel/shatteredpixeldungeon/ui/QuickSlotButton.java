@@ -311,6 +311,19 @@ public class QuickSlotButton extends Button {
 		slot.setMargins(left, top, right, bottom);
 	}
 
+	/** A tentacle of Cthulhu's comes in over the interface and pulls the item out of a slot (CthulhuThief). */
+	public static void snatch( final int slot, final Item item ){
+		com.watabou.noosa.Game.runOnRenderThread( new com.watabou.utils.Callback() {
+			@Override
+			public void call() {
+				QuickSlotButton b = slot >= 0 && slot < lastVisible ? instance[slot] : null;
+				if (b == null || b.parent == null || !b.isVisible() || b.camera() == null) return;
+				com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite s = new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite( item );
+				GameScene.overUi( new com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuFx.Grab( b.camera().width, b.centerX(), b.centerY(), Math.max( 9, b.height() / 2 - 1 ), s ) );
+			}
+		} );
+	}
+
 	public static void useTargeting(int idx){
 		instance[idx].useTargeting();
 	}

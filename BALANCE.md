@@ -421,7 +421,7 @@ Nothing here is changed until Onyx says so.
 | DM-720 | Magicling | estimate from code | about 12 | about 1.0 | 270 |
 | Code.E | Abyssalnite | estimate from code | about 10 | about 0.5 | 500 |
 | Yog-Zot | Magicling | partly measured, rest estimated | 5.1 measured, at least 20 in play | 0.3 measured, about 1.0 to 1.5 in play | 6 fists and summons |
-| Cthulhu | Abyssalnite final arena | measured, 3 seeds | 23 to 44 in phase 1, 46 to 69 in phase 2, 13 to 37 in phase 3 (2026-12-25, with the breaking floor, without the thief or the eye) | not worked out again since the rework | 1200 in phase 3 |
+| Cthulhu | Abyssalnite final arena | measured, 3 seeds | about 6 in phase 1, 44 to 66 in phase 2 (he does 6 to 7 of it, the horde the rest), 11 to 14 in phase 3 (2026-12-27, the hero never steps aside) | not worked out again since the rework | 1200 in phase 3 |
 
 The yardsticks are Tengu 6.4, DM-300 12.5 and about 22 for floor 25 from the earlier boss check.
 

@@ -1,9 +1,12 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.badlogic.gdx.graphics.Pixmap;
+import com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Image;
+import com.watabou.noosa.MovieClip;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 
@@ -14,13 +17,13 @@ import java.nio.ByteOrder;
 public abstract class CthulhuFx extends Image {
 
 	protected static final float FPS = 20;
+	private static final int[][] T = CthulhuArt.TENTACLES;
 
 	protected CthulhuPaint.Buf buf;
 	protected float time = 0, life;
-	private int step = -1;
+	private long step = -1;
 	private Pixmap pixmap;
 	private SmartTexture tex;
-	private Callback onEnd;
 	private volatile boolean over = false;
 
 	/** Covers a box of the world, from its top left corner. */
@@ -49,10 +52,8 @@ public abstract class CthulhuFx extends Image {
 	/** Runs every frame before painting, false ends it early. */
 	protected boolean tick( float dt ){ return true; }
 
-	public CthulhuFx onEnd( Callback c ){
-		onEnd = c;
-		return this;
-	}
+	/** It is only painted again when this changes. */
+	protected long step(){ return (long)(time * FPS); }
 
 	/** Ends it at its next update. */
 	public void stop(){
@@ -66,12 +67,9 @@ public abstract class CthulhuFx extends Image {
 		if (over || !tick( Game.elapsed ) || time >= life){
 			free();
 			killAndErase();
-			Callback c = onEnd;
-			onEnd = null;
-			if (c != null && !over) c.call();
 			return;
 		}
-		int s = (int)(time * FPS);
+		long s = step();
 		if (s == step && tex != null) return;
 		step = s;
 		buf.clear();
@@ -110,15 +108,30 @@ public abstract class CthulhuFx extends Image {
 		free();
 	}
 
-	// ---- the ones that need nothing but a place
+	// ---- waiting
 
-	public static CthulhuFx mind(){
-		final double cx = CthulhuArt.EYE_X, cy = CthulhuArt.EYE_Y + 6, r = CthulhuPaint.MIND_REACH * 1.12;
-		return new CthulhuFx( cx - r, cy - r * 0.82, cx + r, cy + r * 0.82, CthulhuPaint.MIND ){
-			@Override
-			protected void paint( CthulhuPaint.Buf b, float t ){ CthulhuPaint.mind( b, cx, cy, t ); }
-		};
+	/** Calls back after a moment. His attacks hold the turn about as long as any monster's does, never for the whole picture. */
+	public static class Wait extends Gizmo {
+		private float left;
+		private Callback then;
+
+		public Wait( float seconds, Callback then ){
+			left = seconds;
+			this.then = then;
+		}
+
+		@Override
+		public void update(){
+			left -= Game.elapsed;
+			if (left > 0 || then == null) return;
+			Callback c = then;
+			then = null;
+			killAndErase();
+			c.call();
+		}
 	}
+
+	// ---- the ones that need nothing but a place
 
 	public static CthulhuFx roar(){
 		final double cx = CthulhuArt.EYE_X, cy = CthulhuArt.EYES[1] + 14, r = CthulhuPaint.ROAR_REACH + 12;
@@ -128,42 +141,53 @@ public abstract class CthulhuFx extends Image {
 		};
 	}
 
-	//the target is tx, ty, inside these classes x and y are the picture's own place
-	public static CthulhuFx daze( final double tx, final double ty ){
-		return new CthulhuFx( tx - 18, ty - 22, tx + 18, ty + 12, CthulhuPaint.SPIN ){
+	/** The tip of one of the eight while it stands at rest. */
+	public static PointF tip( int k ){
+		double[] p = CthulhuPaint.tip( T[k][0], T[k][1], k % 2 == 0 ? 1 : -1, 0, 0, 0 );
+		return new PointF( (float) p[0], (float) p[1] );
+	}
+
+	/** c1, c2, c3 run from the pale middle to the edge. */
+	public static CthulhuFx beam( final double fx, final double fy, final double tx, final double ty, final double wide, final int c1, final int c2, final int c3 ){
+		double m = 20 + 26 * wide;
+		return new CthulhuFx( Math.min( fx, tx ) - m, Math.min( fy, ty ) - m, Math.max( fx, tx ) + m, Math.max( fy, ty ) + m, 0.65 ){
 			@Override
-			protected void paint( CthulhuPaint.Buf b, float t ){ CthulhuPaint.daze( b, tx, ty, t ); }
+			protected void paint( CthulhuPaint.Buf b, float t ){ CthulhuPaint.beam( b, fx, fy, tx, ty, t, wide, c1, c2, c3 ); }
 		};
 	}
 
-	public static CthulhuFx beam( final double tx, final double ty ){
-		final double ex = CthulhuArt.EYE_X, ey = CthulhuArt.EYE_Y;
-		return new CthulhuFx( Math.min( ex, tx ) - 34, Math.min( ey, ty ) - 34, Math.max( ex, tx ) + 34, Math.max( ey, ty ) + 34, CthulhuPaint.BEAM ){
+	/** The laser of a status effect. */
+	public static CthulhuFx stream( final double fx, final double fy, final double tx, final double ty, final int[] c ){
+		return new CthulhuFx( Math.min( fx, tx ) - 16, Math.min( fy, ty ) - 16, Math.max( fx, tx ) + 16, Math.max( fy, ty ) + 16, 0.8 ){
 			@Override
-			protected void paint( CthulhuPaint.Buf b, float t ){ CthulhuPaint.beam( b, ex, ey, tx, ty, t ); }
+			protected void paint( CthulhuPaint.Buf b, float t ){ CthulhuPaint.stream( b, fx, fy, tx, ty, t, c ); }
 		};
 	}
 
-	/** The light of his eyes, or of the eye in his forehead. It follows somebody for as long as it is held on them. */
+	/** His light on somebody who hides, out of the tips of the two of the eight nearest to them. It follows them for as long as it is held. */
 	public static abstract class Gaze extends CthulhuFx {
-		public final boolean centre;
-		private final double[] eyes;
-		private final double ex, ey;
+		public final boolean purple;
+		private final double[] from;
 		private double tx, ty, end = 1e9;
 		//the box it covers now, it only changes when the light leaves it
 		private double x0, y0, x1, y1;
 
-		public Gaze( double tx, double ty, boolean centre ){
+		public Gaze( double tx, double ty, boolean purple ){
 			super( tx, ty, tx + 1, ty + 1, 1e9 );
-			this.centre = centre;
+			this.purple = purple;
 			this.tx = tx;
 			this.ty = ty;
-			eyes = centre ? new double[]{ CthulhuArt.EYE_X, CthulhuArt.EYE_Y }
-					: new double[]{ CthulhuArt.EYES[0], CthulhuArt.EYES[1], CthulhuArt.EYES[2], CthulhuArt.EYES[3] };
-			ex = CthulhuArt.EYE_X;
-			ey = centre ? CthulhuArt.EYE_Y : CthulhuArt.EYES[1];
+			int a = -1, b = -1;
+			for (int k = 0; k < T.length; k++){
+				if (a < 0 || far( k ) < far( a )){ b = a; a = k; }
+				else if (b < 0 || far( k ) < far( b )) b = k;
+			}
+			PointF p = tip( a ), q = tip( b );
+			from = new double[]{ p.x, p.y, q.x, q.y };
 			cover();
 		}
+
+		private double far( int k ){ return Math.hypot( T[k][0] - tx, T[k][1] - ty ); }
 
 		/** Where the light should be now, or null to let go. */
 		protected abstract PointF target();
@@ -173,7 +197,8 @@ public abstract class CthulhuFx extends Image {
 		}
 
 		private void cover(){
-			double l = Math.min( ex, tx ) - 40, t = Math.min( ey, ty ) - 34, r = Math.max( ex, tx ) + 40, b = Math.max( ey, ty ) + 34;
+			double l = Math.min( Math.min( from[0], from[2] ), tx ) - 40, t = Math.min( Math.min( from[1], from[3] ), ty ) - 34,
+					r = Math.max( Math.max( from[0], from[2] ), tx ) + 40, b = Math.max( Math.max( from[1], from[3] ), ty ) + 34;
 			if (x1 > x0 && l >= x0 && t >= y0 && r <= x1 && b <= y1 && (x1 - x0) * (y1 - y0) < 2 * (r - l + 48) * (b - t + 48)) return;
 			x0 = Math.floor( l / 48 ) * 48;
 			y0 = Math.floor( t / 48 ) * 48;
@@ -188,133 +213,254 @@ public abstract class CthulhuFx extends Image {
 				PointF p = target();
 				if (p == null){
 					end = time;
-				} else {
+				} else if (p.x != tx || p.y != ty){
 					//always right on them, redrawn every frame while they move so they never leave the middle
-					if (p.x != tx || p.y != ty){
-						tx = p.x;
-						ty = p.y;
-						cover();
-						redraw();
-					}
+					tx = p.x;
+					ty = p.y;
+					cover();
+					redraw();
 				}
 			}
-			return time < end + CthulhuPaint.GAZE - 1;
+			return time < end + 0.25;
 		}
 
 		@Override
 		protected void paint( CthulhuPaint.Buf b, float t ){
-			if (centre) CthulhuPaint.gaze( b, eyes, tx, ty, t, end, 0xFFFFFF, 0xC070FF, 0x7A20C8 );
-			else CthulhuPaint.gaze( b, eyes, tx, ty, t, end, 0xFFF0B0, 0xFF6A3A, 0xC01818 );
+			if (purple) CthulhuPaint.gaze( b, from, tx, ty, t, end, 0xFFFFFF, 0xC070FF, 0x7A20C8, true );
+			else CthulhuPaint.gaze( b, from, tx, ty, t, end, 0xFFF0B0, 0xFF6A3A, 0xC01818, false );
 		}
 	}
 
-	/** The tentacle round his health bar. This one is the part in front, it carries the part behind with it. */
-	public static class Bar extends CthulhuFx {
-		public final CthulhuFx behind;
-		private final double cx, cy, top, bottom, thick;
-		private final int[] icon;
-		private Callback onBreak;
+	// ---- the eight round him, while they do something
 
-		public Bar( double left, double cx, double cy, double top, double bottom, double thick, int[] icon, Callback onBreak ){
-			super( left - 24, top - 24, cx + 60, bottom + 60, CthulhuPaint.BAR );
-			this.cx = cx; this.cy = cy; this.top = top; this.bottom = bottom; this.thick = thick;
-			this.icon = icon;
-			this.onBreak = onBreak;
-			behind = new CthulhuFx( left - 24, top - 24, cx + 60, bottom + 60, CthulhuPaint.BAR ){
-				@Override
-				protected void paint( CthulhuPaint.Buf b, float t ){
-					CthulhuPaint.bar( b, new CthulhuPaint.Buf( 1, 1, 0, 0 ), Bar.this.cx, Bar.this.cy, Bar.this.top, Bar.this.bottom, Bar.this.thick, t, null );
-				}
-			};
+	/** One of the eight, away from its resting picture. It ends by itself once there is nothing left for it to do. */
+	public static class Ring extends CthulhuFx {
+		public static final int NONE = 0, RED = 1, WHIRL = 2;
+		private static final float ROAR = 1.4f;
+		private final int k;
+		//the colour of the status effect it carries, or null
+		public int[] dye;
+		public int glow = NONE;
+		//half of the time it stands a pixel higher, like the others
+		public boolean up;
+		private float glowAt = 0, roarAt = -9, sinkAt = -1;
+		private int glowed = NONE;
+
+		public Ring( int k ){
+			super( T[k][0] - 34, T[k][1] - 78, T[k][0] + 34, T[k][1] + 18, 1e9 );
+			this.k = k;
 		}
 
-		/** How hard it squeezes right now, the bar trembles with it. */
+		public void lash(){ roarAt = time; }
+
+		/** He is dead, it goes down its hole after a while. */
+		public void sink( float after ){ sinkAt = time + after; }
+
+		@Override
+		protected boolean tick( float dt ){
+			if (glow != glowed){ glowed = glow; glowAt = time; }
+			return dye != null || glow != NONE || time - roarAt < ROAR || (sinkAt >= 0 && time - sinkAt < 0.9f);
+		}
+
+		@Override
+		protected void paint( CthulhuPaint.Buf b, float t ){
+			int x = T[k][0], y = T[k][1], side = k % 2 == 0 ? 1 : -1;
+			float r = t - roarAt;
+			int down = sinkAt >= 0 && t > sinkAt ? (int)((t - sinkAt) * 10) * 5 : up ? -1 : 0;
+			CthulhuPaint.TINT = dye;
+			CthulhuPaint.FILL = 1;
+			if (r < ROAR) CthulhuPaint.wriggles( b, x, y, side, CthulhuPaint.ph( r, 0, 0.3 ) * (1 - CthulhuPaint.ph( r, 1.1, 1.4 )), r + k * 0.13 );
+			else CthulhuPaint.stands( b, x, y, side, down, 0, 0, 0 );
+			CthulhuPaint.TINT = null;
+			PointF p = tip( k );
+			if (glow == RED) CthulhuPaint.gather( b, p.x, p.y, t - glowAt, 0xFFFFFF, 0xFFC8A0, 0xFF3A20 );
+			else if (glow == WHIRL && dye != null) CthulhuPaint.vortex( b, p.x, p.y, t - glowAt, dye );
+		}
+	}
+
+	// ---- the ones that come up through the floor. Their pictures are in CthulhuArmSprite
+
+	/** One that bursts up and goes straight down again. */
+	public static MovieClip pop( int cell ){
+		MovieClip m = new MovieClip( CthulhuArmSprite.sheet() );
+		int side = CthulhuArmSprite.side( cell );
+		CthulhuArmSprite.place( m, cell );
+		m.listener = new MovieClip.Listener() {
+			@Override
+			public void onComplete( MovieClip.Animation anim ) { m.killAndErase(); }
+		};
+		m.play( CthulhuArmSprite.pop( side ) );
+		return m;
+	}
+
+	/** One that bursts up at the first cell and ploughs through the others. each runs as it gets to a cell, done at the end. */
+	public static class Plough extends MovieClip {
+		public interface Each { void at( int i ); }
+		//the burst, then this long for every cell
+		private static final float RISE = 0.22f, CELL = 0.07f;
+		private final int[] cells;
+		private final Each each;
+		private Callback done;
+		private final int side, dx, dy;
+		private int next = 0;
+		private float time = 0;
+		private boolean leans = false;
+
+		public Plough( int[] cells, Each each, Callback done ){
+			super( CthulhuArmSprite.sheet() );
+			this.cells = cells;
+			this.each = each;
+			this.done = done;
+			int w = com.shatteredpixel.shatteredpixeldungeon.Dungeon.level.width(), d = cells[1] - cells[0];
+			dx = d == 1 ? 1 : d == -1 ? -1 : 0;
+			dy = d == w ? 1 : d == -w ? -1 : 0;
+			side = CthulhuArmSprite.side( cells[cells.length - 1] );
+			CthulhuArmSprite.place( this, cells[0] );
+			play( CthulhuArmSprite.burst( side ) );
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			if (done == null) return;
+			time += Math.min( Game.elapsed, 0.1f );
+			float far = Math.max( 0, (time - RISE) / CELL );
+			if (far > 0 && !leans){
+				leans = true;
+				play( CthulhuArmSprite.lean( side, dx, dy ) );
+			}
+			far = Math.min( far, cells.length - 1 );
+			CthulhuArmSprite.place( this, cells[0] );
+			x += Math.round( far * 16 ) * dx;
+			y += Math.round( far * 16 ) * dy;
+			while (next < cells.length && next <= far) each.at( next++ );
+			if (next < cells.length) return;
+			Callback c = done;
+			done = null;
+			killAndErase();
+			c.call();
+		}
+	}
+
+	/** Every hole in the arena, one solid black shape over the void, and the cracks where something is about to come up. */
+	public static class Voids extends CthulhuFx {
+		private final FinalLevel level;
+		private long now = 0;
+		private float since = 0;
+
+		public Voids( FinalLevel level ){
+			super( 0, 0, 41 * 16, 41 * 16, 1e9 );
+			this.level = level;
+		}
+
+		@Override
+		protected long step(){
+			long h = 7;
+			int[] a = level.holes(), c = level.cracking();
+			for (int i : a) h = h * 31 + i;
+			h = h * 31 + 5;
+			for (int i : c) h = h * 31 + i;
+			if (h != now){
+				now = h;
+				since = time;
+			}
+			return h * 8 + (c.length == 0 ? 0 : Math.min( 4, (int)((time - since) * 10) ));
+		}
+
+		@Override
+		protected void paint( CthulhuPaint.Buf b, float t ){
+			int[] a = level.holes();
+			int[][] at = new int[a.length][];
+			for (int i = 0; i < a.length; i++) at[i] = new int[]{ a[i] % 41 * 16 + 8, a[i] / 41 * 16 + 8 };
+			CthulhuPaint.voids( b, at, 5 );
+			for (int c : level.cracking())
+				CthulhuPaint.cracking( b, c * 7 % CthulhuPaint.CRACKS, c % 41 * 16 + 8, c / 41 * 16 + 8, Math.min( 1, (time - since) * 2.5 ) );
+		}
+	}
+
+	// ---- over the interface
+
+	/**
+	 * A tentacle comes in from the right edge of the screen, over the buttons, and winds round something there. It pulls it
+	 * out of the screen, or squeezes it until it bursts and leaves in its colour. Everything is in interface pixels.
+	 */
+	public static class Grab extends CthulhuFx {
+		private static final float REACH = 0.35f, HOLD = 0.45f, SQUEEZE = 0.4f, PULL = 0.4f;
+		private final double x0, y0, cx, cy, rx, ry, thick;
+		private final Image taken;
+		private final int[] dye;
+		private Callback onBreak;
+
+		/** Pulls the picture away with it. */
+		public Grab( double edge, double cx, double cy, double r, Image taken ){
+			this( edge, cx, cy, r, 1.2, taken, null, null );
+		}
+
+		/** Crushes what is there, onBreak runs when it bursts. */
+		public Grab( double edge, double cx, double cy, double r, int[] dye, Callback onBreak ){
+			this( edge, cx, cy, r, 0, null, dye, onBreak );
+		}
+
+		private Grab( double edge, double cx, double cy, double r, double thick, Image taken, int[] dye, Callback onBreak ){
+			super( cx - r - 16, cy - r - 16, edge + 2, cy + r + 34, HOLD + PULL + (dye != null ? SQUEEZE : 0) );
+			x0 = edge + 10;
+			y0 = cy + r + 6;
+			this.cx = cx; this.cy = cy; this.thick = thick;
+			rx = ry = r;
+			this.taken = taken;
+			this.dye = dye;
+			this.onBreak = onBreak;
+		}
+
+		/** Whatever it holds trembles now. */
 		public boolean squeezing(){
-			return time > 0.62f && time < CthulhuPaint.BAR_BREAK;
+			return alive && dye != null && time > HOLD && time < HOLD + SQUEEZE;
+		}
+
+		//how far it has pulled, from 0 to 1
+		private double pulled( float t ){
+			double u = CthulhuPaint.ph( t, dye != null ? HOLD + SQUEEZE : HOLD, life );
+			return u * u;
 		}
 
 		@Override
 		protected boolean tick( float dt ){
-			if (onBreak != null && time >= CthulhuPaint.BAR_BREAK){
-				Callback c = onBreak;
-				onBreak = null;
-				c.call();
-			}
+			if (onBreak != null && time >= HOLD + SQUEEZE) burst();
 			return true;
+		}
+
+		private void burst(){
+			Callback c = onBreak;
+			onBreak = null;
+			if (c != null) c.call();
 		}
 
 		@Override
 		protected void paint( CthulhuPaint.Buf b, float t ){
-			CthulhuPaint.bar( new CthulhuPaint.Buf( 1, 1, 0, 0 ), b, cx, cy, top, bottom, thick, t, icon );
+			boolean broken = dye != null && t >= HOLD + SQUEEZE;
+			double go = pulled( t ) * (x0 - cx + rx + 12), tight = dye == null ? 1 : 1 - 0.45 * CthulhuPaint.ph( t, HOLD, HOLD + SQUEEZE );
+			if (broken && t < HOLD + SQUEEZE + 0.25f) CthulhuPaint.puddle( b, cx, cy, t - HOLD - SQUEEZE, dye );
+			CthulhuPaint.coil( b, x0, y0, cx + go, cy, rx * tight, ry * tight, CthulhuPaint.ph( t, 0, REACH ), thick, broken ? dye : null );
+		}
+
+		@Override
+		public void draw(){
+			if (taken != null){
+				taken.camera = camera;
+				taken.x = (float)(cx - taken.width() / 2 + Math.round( pulled( time ) * (x0 - cx + rx + 12) ));
+				taken.y = (float)(cy - taken.height() / 2);
+				taken.update();
+				taken.draw();
+			}
+			super.draw();
 		}
 
 		@Override
 		public void destroy(){
 			super.destroy();
-			//the bar went away with the tentacle still on it, the status effect still goes
-			if (onBreak != null){
-				Callback c = onBreak;
-				onBreak = null;
-				c.call();
-			}
-		}
-	}
-
-	/** One of the eight floor tentacles, away from its resting picture. */
-	public static class Arm extends CthulhuFx {
-		public final CthulhuPaint.Arm arm;
-		private float wait = 0;
-		private CthulhuPaint.Arm.Act then;
-		private Callback onHit;
-
-		public Arm( int k ){
-			super( CthulhuArt.TENTACLES[k][0] - 95, CthulhuArt.TENTACLES[k][1] - 95, CthulhuArt.TENTACLES[k][0] + 95, CthulhuArt.TENTACLES[k][1] + 24, 1e9 );
-			arm = new CthulhuPaint.Arm( CthulhuArt.TENTACLES[k][0], CthulhuArt.TENTACLES[k][1] );
-		}
-
-		private void cover( double tx, double ty ){
-			box( Math.min( arm.bx - 95, tx - 45 ), Math.min( arm.by - 95, ty - 45 ), Math.max( arm.bx + 95, tx + 45 ), Math.max( arm.by + 24, ty + 40 ) );
-		}
-
-		public synchronized void act( CthulhuPaint.Arm.Act a ){
-			arm.start( a );
-		}
-
-		public synchronized void aim( double tx, double ty ){
-			arm.aim( tx, ty );
-			cover( tx, ty );
-		}
-
-		public synchronized void whip( float delay, Callback onHit ){
-			wait = delay;
-			then = CthulhuPaint.Arm.Act.WHIP;
-			this.onHit = onHit;
-		}
-
-		@Override
-		protected synchronized boolean tick( float dt ){
-			//a slow frame must not skip over a whole whip
-			for (float left = Math.min( dt, 0.25f ); left > 0; left -= 0.02f) arm.tick( Math.min( left, 0.02f ) );
-			if (then != null && (wait -= dt) <= 0){
-				arm.start( then );
-				then = null;
-			}
-			if (onHit != null && then == null && arm.act == CthulhuPaint.Arm.Act.WHIP && arm.t >= CthulhuPaint.Arm.HIT){
-				Callback c = onHit;
-				onHit = null;
-				c.call();
-			}
-			return !arm.done();
-		}
-
-		/** Its slam has landed or is about to, nothing else may take it over. */
-		public boolean whipping(){
-			return then != null || onHit != null;
-		}
-
-		@Override
-		protected synchronized void paint( CthulhuPaint.Buf b, float t ){
-			arm.paint( b );
+			if (taken != null) taken.destroy();
+			//the screen went away with it still there, what it was crushing still goes
+			burst();
 		}
 	}
 }

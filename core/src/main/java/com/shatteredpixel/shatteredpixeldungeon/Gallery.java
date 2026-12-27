@@ -776,10 +776,11 @@ public class Gallery {
 
 	//each thing he does, and how long after it starts to take a picture. The hero is put back in the same place before each
 	private static final Object[][] CTHU = Boolean.getBoolean( "onyx.gallery.looks" ) ? looks() : new Object[][]{
-			{ "rear", .3f, .8f }, { "slam", .12f, .2f, .3f, .6f }, { "caught", .4f }, { "holes", .3f }, { "strike", .06f, .25f, .7f },
-			{ "gaze", .3f, .7f }, { "follow", .1f, .5f, 2.5f }, { "unhide", .15f, .6f }, { "wake", .3f, .6f, .9f }, { "mind", .4f, .7f, 1.0f }, { "rear2", .8f }, { "slam", .12f, .3f, .5f }, { "steal", .1f, .5f }, { "use", .4f }, { "used", .3f }, { "strike", .3f },
-			{ "cleanse", .3f, .6f, .95f, 1.1f, 1.3f }, { "split", 2f, 4.5f }, { "charge", .9f }, { "beam", .1f, .3f, .6f },
-			{ "gaze", .3f, .7f }, { "follow", .5f }, { "unhide", .6f }, { "file", .25f, .7f, 1.0f, 1.4f }, { "world", .6f }, { "info", .5f }, { "die", 1.5f, 6f } };
+			{ "burst", .1f, .5f }, { "land", .06f, .15f, .3f, .8f }, { "root", .2f }, { "strike", .06f, .3f, .7f, 1.2f }, { "drag", .4f }, { "land", .15f, .3f, .5f, .9f },
+			{ "burst3", .5f }, { "land", .15f, .5f, 1.1f }, { "gaze", .3f, .7f }, { "follow", .1f, .5f, 2.5f }, { "unhide", .15f, .6f }, { "wake", .3f, .6f, .9f },
+			{ "beams", .3f, .8f }, { "land", .1f, .25f, .5f }, { "steal", .1f, .25f, .4f, .55f, .7f, 1f }, { "use", .4f }, { "used", .1f, .3f }, { "strike", .3f },
+			{ "sick", .3f }, { "cleanse", .15f, .3f, .5f, .7f, .9f, 1.1f, 1.4f }, { "status", .4f, .8f }, { "land", .1f, .3f, .6f }, { "split", 2f, 4.5f },
+			{ "blast", .3f, .9f }, { "land", .1f, .3f, .6f }, { "gaze", .3f, .7f }, { "follow", .5f }, { "unhide", .6f }, { "colours", .3f, .6f }, { "world", .6f }, { "info", .5f }, { "die", 1f, 1.8f, 2.6f, 6f } };
 	//-Donyx.gallery.looks=true pictures the arena in every ground his roar can give it
 	private static Object[][] looks(){
 		Object[][] all = new Object[com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.GROUNDS.length][];
@@ -791,31 +792,40 @@ public class Gallery {
 	private static void cthuDo( String what, com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel l, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu b ){
 		if (what.startsWith( "ground " )){
 			l.loadWorld( "environment/worlds/tiles_" + com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.GROUNDS[Integer.parseInt( what.substring( 7 ) )] + ".png", com.shatteredpixel.shatteredpixeldungeon.Assets.Environment.WATER_HALLS );
-			b.rearUp( Dungeon.hero.pos, 1 );
+			b.testAim( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu.BURST, Dungeon.hero.pos );
 			return;
 		}
 		switch (what){
-			case "rear": b.rearUp( Dungeon.hero.pos, 1 ); break;
-			case "rear2": b.rearUp( Dungeon.hero.pos, 3 ); break;
-			case "slam":
-				//out from under it, so it hits the floor
-				cthuPlace( 41 * 28 + 24 );
+			case "burst": case "burst3": b.testAim( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu.BURST, Dungeon.hero.pos ); break;
+			case "drag": b.testAim( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu.DRAG, Dungeon.hero.pos ); break;
+			case "beams": b.testAim( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu.BEAMS, Dungeon.hero.pos ); break;
+			case "blast": b.testAim( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu.BLAST, Dungeon.hero.pos ); break;
+			case "status": b.testLoad( b.loaded() ); b.testAim( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu.STATUS, Dungeon.hero.pos ); break;
+			case "land":
+				//out from under it, so it finds nobody
+				cthuPlace( 41 * 28 + 25 );
 				b.testAct();
 				break;
 			case "strike":
 				for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : new ArrayList<>( l.mobs ))
-					if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm) m.damage( 10, Dungeon.hero );
+					if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm && !(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuRoot)) m.damage( 10, Dungeon.hero );
 				break;
-			case "holes":
-				for (int i = 0; i < 3; i++) { b.rearUp( 41 * (27 + i * 2) + 12 + i * 7, 2 ); b.testSlams(); }
+			case "root":
+				for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : new ArrayList<>( l.mobs ))
+					if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuRoot) m.damage( 10, Dungeon.hero );
 				break;
 			case "steal":
 				com.shatteredpixel.shatteredpixeldungeon.items.Item wand = new com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFireblast();
 				wand.collect();
 				Dungeon.quickslot.setSlot( 1, wand );
-				int[] grip = { 7, 41 * 23 + 25 };
-				System.out.println( "[CTHU] took the wand " + b.thief().take( Dungeon.hero, wand, grip[0], grip[1] ) );
+				System.out.println( "[CTHU] took the wand " + b.thief().take( Dungeon.hero, wand, 41 * 26 + 25 ) );
 				break;
+			case "colours": {
+				int n = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuStatus.values().length;
+				b.testLoad( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuStatus.values()[com.watabou.utils.Random.Int( n )] );
+				b.testAim( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu.STATUS, Dungeon.hero.pos );
+				break;
+			}
 			case "use": case "used": b.thief().busy(); b.thief().act( Dungeon.hero ); break;
 			case "gaze":
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility.class, 20f );
@@ -830,8 +840,7 @@ public class Gallery {
 				System.out.println( "[CTHU] lit once seen " + b.lights( Dungeon.hero ) );
 				break;
 			case "wake": l.cthulhuWakes(); b.wake(); break;
-			case "mind":
-				b.mindBlast();
+			case "sick":
 				//on his bar in time for the cleanse
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( b, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness.class, 50f );
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( b, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable.class, 50f );
@@ -839,10 +848,7 @@ public class Gallery {
 				break;
 			case "cleanse": b.testCleanse(); break;
 			case "split": b.testReady(); b.damage( b.HP - b.HT / 2 + 1, Dungeon.hero ); break;
-			case "charge": b.chargeBeam( Dungeon.hero.pos ); break;
-			case "beam": b.fireBeam(); break;
-			case "file": b.loot().start( Dungeon.hero ); break;
-			case "world": b.loot().resolve(); b.roar( false ); break;
+			case "world": b.roar( false ); break;
 			case "info":
 				cthuWnd = new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob( b );
 				com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show( cthuWnd );
@@ -854,7 +860,7 @@ public class Gallery {
 	private static int soakTurns = 0, soakStrikes = 0;
 	private static float soakLog = 0, soakLast = 0;
 
-	//steps about near the pit, strikes every caught tentacle, hides now and then, and wears him down a little each turn
+	//steps about near the pit, strikes every standing tentacle, hides now and then, and wears him down a little each turn
 	private static void cthuSoak( com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel l ){
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu b = cthuBoss();
 		Dungeon.hero.HP = Dungeon.hero.HT;
@@ -898,7 +904,7 @@ public class Gallery {
 		soakWait = 0;
 		soakTurns++;
 		for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : l.mobs.toArray( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob[0] )) {
-			if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm) {
+			if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm && !(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuRoot)) {
 				//lets him use what he took for a while first
 				if (((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm) m).held() != null && soakTurns % 7 != 0) { if (soakTurns % 3 == 0) capture( "held_" + soakTurns ); continue; }
 				m.damage( 12, Dungeon.hero ); soakStrikes++; break;

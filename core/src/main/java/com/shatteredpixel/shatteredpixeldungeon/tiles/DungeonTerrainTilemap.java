@@ -41,6 +41,8 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 
 	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat) {
+		//the holes in Cthulhu's arena are one black shape drawn over the floor (CthulhuFx.Voids)
+		if (tile == Terrain.CHASM && com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.broken( pos )) tile = Terrain.EMPTY;
 		int visual = DungeonTileSheet.directVisuals.get(tile, -1);
 		if (visual != -1) {
 			if (visual == DungeonTileSheet.FLOOR_DECO && Dungeon.level instanceof MiningLevel) {

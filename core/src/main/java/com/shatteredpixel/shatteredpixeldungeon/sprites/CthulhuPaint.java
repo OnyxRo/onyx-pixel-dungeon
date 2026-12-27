@@ -199,12 +199,379 @@ public class CthulhuPaint {
 		}
 	}
 
+
+	// ---- the tentacle the way arms.png draws it, five flat colours, one outline, the light on the left
+
+	private static final int STEP = 10; //pictures a second, he moves in steps like every other sprite
+
+	//a curve through points, as x, y and distance from its root
+	static ArrayList<double[]> curve( double bx, double by, double[][] p, double part ){
+		ArrayList<double[]> out = new ArrayList<>();
+		double s = 0, ox = 0, oy = 0;
+		for (int i = 0; i + 1 < p.length; i++){
+			double[] a = p[Math.max( 0, i - 1 )], c = p[i], d = p[i + 1], e = p[Math.min( p.length - 1, i + 2 )];
+			int n = (int) Math.max( 4, Math.hypot( d[0] - c[0], d[1] - c[1] ) * 5 );
+			for (int k = 0; k < n; k++){
+				double u = k / (double) n, u2 = u * u, u3 = u2 * u;
+				double x = 0.5 * (2 * c[0] + (d[0] - a[0]) * u + (2 * a[0] - 5 * c[0] + 4 * d[0] - e[0]) * u2 + (3 * c[0] - a[0] - 3 * d[0] + e[0]) * u3);
+				double y = 0.5 * (2 * c[1] + (d[1] - a[1]) * u + (2 * a[1] - 5 * c[1] + 4 * d[1] - e[1]) * u2 + (3 * c[1] - a[1] - 3 * d[1] + e[1]) * u3);
+				if (!out.isEmpty()) s += Math.hypot( x - ox, y - oy );
+				out.add( new double[]{ bx + x, by + y, 0, s } );
+				ox = x; oy = y;
+			}
+		}
+		if (part < 1) while (out.size() > 8 && out.get( out.size() - 1 )[3] > s * part) out.remove( out.size() - 1 );
+		return out;
+	}
+
+	/** A tentacle filled with something, from the root up to part of its length, or from the tip down when below 0. */
+	public static int[] TINT = null;
+	public static double FILL = 0, THICK = 0;
+	public static int[] UNDER = null;
+	public static int EDGE = -1;
+	public static final int[] POISON = { 0xC79BFF, 0x9A5BE8, 0x6A32B0, 0x44207A, 0xE8D4FF, 0x1C0A36 };
+	public static final int[] FIRE = { 0xFFC060, 0xF5812A, 0xC04A14, 0x7E280C, 0xFFE9B0, 0x300C04 };
+	public static final int[] FROST = { 0xC8F0FF, 0x86C8F0, 0x4A8CC8, 0x2C5A92, 0xFFFFFF, 0x0C1C34 };
+
+	public static final int[] PARALYSIS = { 0xFFF6A0, 0xF0D040, 0xB89018, 0x705408, 0xFFFFFF, 0x2A1E02 };
+	public static final int[] BLEEDING = { 0xFF9A8A, 0xE04038, 0xA01C20, 0x5E0C14, 0xFFD8D0, 0x240408 };
+	public static final int[] OOZE = { 0xE4FF70, 0xA8E020, 0x6A9A10, 0x3C5C08, 0xFBFFD0, 0x141E02 };
+	public static final int[] BLINDNESS = { 0x8A86A0, 0x5A5670, 0x3A3650, 0x221F34, 0xC8C4E0, 0x08070E };
+	public static final int[] CHARM = { 0xFFC0E8, 0xF078C0, 0xB04088, 0x682050, 0xFFFFFF, 0x28081E };
+
+	public static final int[] WEAKNESS = { 0xC8BE96, 0x968A60, 0x645A3C, 0x3C3420, 0xF0E8C8, 0x181408 };
+	public static final int[] VULNERABLE = { 0xFFC8A0, 0xE8885A, 0xA8502E, 0x662C16, 0xFFEEDC, 0x281008 };
+	public static final int[] HEX = { 0xE090FF, 0xB040D8, 0x742094, 0x44105A, 0xFFD8FF, 0x1C0428 };
+	public static final int[] CRIPPLE = { 0xE8D8C8, 0xB8A090, 0x7C6658, 0x4A3A30, 0xFFFFFF, 0x1C1410 };
+	public static final int[] SLOW = { 0xA8F0E0, 0x58C0B0, 0x2C8478, 0x184E48, 0xE8FFFA, 0x061C1A };
+	public static final int[] VERTIGO = { 0xFFF0A8, 0xA0E070, 0x50A090, 0x34507C, 0xFFFFFF, 0x0C1826 };
+	public static final int[] CORROSION = { 0xFFE07A, 0xD8A028, 0x966210, 0x583608, 0xFFF6C8, 0x201202 };
+	public static final int[] ROOTS = { 0xC8E08A, 0x86A848, 0x6A5A2C, 0x3E3218, 0xF0FFC8, 0x161004 };
+
+	/** side is the side its suckers are on, 1 right, -1 left. in is the hole its tip has gone down, or null. */
+	static void tentacle( Buf b, ArrayList<double[]> pts, int side, double flash, double[] hole, double[] in, double root ){
+		int n = pts.size(), w = b.w, h = b.h;
+		if (n < 4) return;
+		double len = pts.get( n - 1 )[3];
+		double[] top = new double[w * h], near = new double[w * h];
+		int[] at = new int[w * h];
+		Arrays.fill( top, -1 );
+		Arrays.fill( near, 1e9 );
+		double[] rad = new double[n];
+		for (int k = 0; k < n; k++){
+			double s = pts.get( k )[3], left = len - s;
+			rad[k] = s < 13 ? lerp( 3.8, 2.9, s / 13 ) : len > 44 ? 2.9 : Math.max( 2.6, 2.9 - (s - 13) * 0.02 );
+			rad[k] += THICK * (1 - 0.6 * s / len);
+			if (in == null && left < 2.6) rad[k] = Math.min( rad[k], 1.1 + left * 0.58 );
+		}
+		//what lies on top where it crosses itself, then the nearest point of that stretch
+		for (int pass = 0; pass < 2; pass++) for (int k = 0; k < n; k++){
+			double[] q = pts.get( k );
+			for (int y = (int) Math.floor( q[1] - 6 ); y <= q[1] + 6; y++) for (int x = (int) Math.floor( q[0] - 6 ); x <= q[0] + 6; x++){
+				int X = (int)(x - b.ox), Y = (int)(y - b.oy);
+				if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
+				double d = Math.hypot( x + 0.5 - q[0], y + 0.5 - q[1] );
+				if (d > rad[k] || (q[3] < root && under( hole, x, y )) || (in != null && len - q[3] < 16 && under( in, x, y ))) continue;
+				int i = Y * w + X;
+				if (pass == 0) top[i] = Math.max( top[i], q[3] );
+				else if (top[i] - q[3] < 8 && d < near[i]){ near[i] = d; at[i] = k; }
+			}
+		}
+		int[] tone = new int[w * h];
+		for (int i = 0; i < tone.length; i++){
+			if (top[i] < 0) continue;
+			int k = at[i];
+			double[] q = pts.get( k ), a = pts.get( Math.max( 0, k - 4 ) ), c = pts.get( Math.min( n - 1, k + 4 ) );
+			double dx = c[0] - a[0], dy = c[1] - a[1], l = Math.max( 0.01, Math.hypot( dx, dy ) );
+			double u = ((i % w + b.ox + 0.5 - q[0]) * -dy / l + (i / w + b.oy + 0.5 - q[1]) * dx / l) / rad[k];
+			double v = -(-dy / l * u * 0.8 + dx / l * u * 0.62);
+			tone[i] = v > 0.72 ? 1 : v > 0.4 ? 2 : v > 0.1 ? 3 : 4;
+		}
+		//no pixel stands alone
+		for (int pass = 0; pass < 2; pass++){
+			int[] old = tone.clone();
+			for (int y = 1; y < h - 1; y++) for (int x = 1; x < w - 1; x++){
+				int i = y * w + x, t = old[i];
+				if (t == 0 || old[i - 1] == t || old[i + 1] == t || old[i - w] == t || old[i + w] == t) continue;
+				tone[i] = old[i - w] != 0 ? old[i - w] : old[i + w] != 0 ? old[i + w] : t;
+			}
+		}
+		//the suckers are counted from the tip, so they never slide along it
+		for (double back = 3; back < len - 9; back += back == 3 ? 3.5 : 4){
+			if (in != null && back < 9) continue;
+			int k = n - 1;
+			while (k > 0 && len - pts.get( k )[3] < back) k--;
+			double[] q = pts.get( k ), a = pts.get( Math.max( 0, k - 4 ) ), c = pts.get( Math.min( n - 1, k + 4 ) );
+			double dx = c[0] - a[0], dy = c[1] - a[1], l = Math.max( 0.01, Math.hypot( dx, dy ) );
+			int x = (int) Math.floor( q[0] - dy / l * side * 1.5 - b.ox ), y = (int) Math.floor( q[1] + dx / l * side * 1.5 - b.oy );
+			int[][] spots = back == 3 ? new int[][]{ {0,0,5} } : new int[][]{ {0,0,5}, {1,0,5}, {1,1,5}, {0,1,3} };
+			for (int[] o : spots){
+				int X = x + o[0], Y = y + o[1], i = Y * w + X;
+				if (X >= 0 && Y >= 0 && X < w && Y < h && tone[i] > 0 && Math.abs( top[i] - q[3] ) < 9) tone[i] = o[2];
+			}
+		}
+		//its shadow on the floor, the outline, then itself
+		for (int i = 0; i < tone.length; i++) if (tone[i] > 0){
+			int x = i % w + 2, y = i / w + 3;
+			if (x < w && y < h && tone[y * w + x] == 0 && b.p[y * w + x] == 0 && !under( hole, x + b.ox, y + b.oy - 3 )) b.p[y * w + x] = 115;
+		}
+		int out = EDGE >= 0 ? EDGE : light( OUTLINE, flash );
+		for (int i = 0; i < tone.length; i++) if (tone[i] > 0){
+			int x = i % w, y = i / w;
+			for (int d = 0; d < 4; d++){
+				int X = x + (d == 0 ? 1 : d == 1 ? -1 : 0), Y = y + (d == 2 ? 1 : d == 3 ? -1 : 0);
+				if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
+				int j = Y * w + X;
+				double wx = X + b.ox, wy = Y + b.oy;
+				boolean gone = (top[i] < root && under( hole, wx, wy )) || (in != null && len - top[i] < 16 && under( in, wx, wy ));
+				if ((tone[j] == 0 && !gone) || (tone[j] > 0 && top[i] - top[j] > 14)) b.p[j] = out << 8 | 255;
+				if (tone[j] > 0 && top[i] - top[j] > 14) tone[j] = -1;
+			}
+		}
+		for (int i = 0; i < tone.length; i++) if (tone[i] > 0){
+			boolean full = TINT != null && (FILL >= 0 ? top[i] <= FILL * len : top[i] >= (1 + FILL) * len);
+			int c = full ? TINT[tone[i] - 1 == 4 ? 4 : tone[i] - 1] : UNDER != null ? UNDER[tone[i] - 1] : tone[i] == 5 ? SUCKER : SKIN[tone[i] - 1];
+			double wy = i / w + b.oy, deep = 0;
+			if (hole != null && (root > 900 || top[i] < Math.min( root, 16 ))) deep = cl( (wy - hole[1] + 3) / 6 );
+			if (in != null && len - top[i] < 16) deep = Math.max( deep, cl( (wy - in[1] + 5) / 7 ) );
+			b.p[i] = light( dark( c, 1 - 0.92 * Math.floor( deep * 6 ) / 6 ), flash ) << 8 | 255;
+		}
+	}
+
+	// ---- the void under the floor
+
+	/** How many different ways the floor can crack. */
+	public static final int CRACKS = 30;
+
+	private static void crack( Buf b, int n, double x, double y, double dx, double dy, int len ){
+		//jagged runs of pixels, each one touching the last
+		int X = (int) Math.floor( x ), Y = (int) Math.floor( y );
+		double ex = 0, ey = 0;
+		for (int k = 0; k < len; k++){
+			b.px( X, Y, 0, 255 );
+			if (k < 3) b.px( X, Y + 1, 0, 255 );
+			double bend = (hash( n * 3 + k / 3, len ) - 0.5) * 1.5;
+			double sx = dx - dy * bend, sy = dy + dx * bend, m = Math.max( 0.01, Math.max( Math.abs( sx ), Math.abs( sy ) ) );
+			ex += sx / m; ey += sy / m;
+			int mx = (int) Math.round( ex ), my = (int) Math.round( ey );
+			ex -= mx; ey -= my;
+			X += mx; Y += my;
+		}
+	}
+
+	//a long crack looks sloppy, so it keeps two thirds of what shows. inside is how much of it is hidden in the hole
+	private static int trim( int len, int inside ){
+		int shows = len - inside;
+		return shows > 4 ? inside + Math.max( 3, shows * 2 / 3 ) : len;
+	}
+
+	/** One of the thirty holes a single broken cell can leave, x and y are the middle of the cell. */
+	public static void hole( Buf b, int kind, double x, double y ){
+		int s = kind * 7 + 3;
+		for (int j = -4; j <= 4; j++){
+			double half = 7.6 * Math.sqrt( 1 - j * j / (17.0 + hash( s, 9 ) * 7) );
+			int l = (int) Math.round( half + hash( s, j ) * 2.6 - 1.3 ), r = (int) Math.round( half + hash( j, s ) * 2.6 - 1.3 );
+			for (int i = -l; i <= r; i++) b.px( x + i, y + j, 0, 255 );
+		}
+		int n = 4 + (int)(hash( s, 41 ) * 2.99);
+		double turn = hash( s, 42 ) * 6.283;
+		for (int k = 0; k < n; k++){
+			double a = turn + (k + hash( s, k + 50 ) * 0.5) * 6.283 / n, c = Math.cos( a ), d = Math.sin( a );
+			int len = (int)((5 + hash( s, k + 60 ) * 9) * (0.6 + 0.4 * Math.abs( c )));
+			crack( b, s + k * 11, x + c * 6.5, y + d * 2.6, c, d * 0.75, trim( len, 2 ) );
+		}
+	}
+
+	/** Broken cells next to each other become one hole. The middle is nothing but black, only the outer edge is torn. */
+	public static void voids( Buf b, int[][] cells, int seed ){
+		java.util.HashSet<Long> set = new java.util.HashSet<>();
+		for (int[] c : cells) set.add( key( Math.floorDiv( c[0], 16 ), Math.floorDiv( c[1], 16 ) ) );
+		for (int[] c : cells){
+			int cx = Math.floorDiv( c[0], 16 ), cy = Math.floorDiv( c[1], 16 ), s = (int)(hash( cx * 5 + seed, cy * 3 ) * CRACKS) * 7 + 3;
+			boolean l = set.contains( key( cx - 1, cy ) ), r = set.contains( key( cx + 1, cy ) ), u = set.contains( key( cx, cy - 1 ) ), d = set.contains( key( cx, cy + 1 ) );
+			if (!l && !r && !u && !d){
+				hole( b, (s - 3) / 7, cx * 16 + 8, cy * 16 + 8 );
+				continue;
+			}
+			for (int j = 0; j < 16; j++) for (int i = 0; i < 16; i++){
+				//the edge wanders by a pixel or two, in runs, and corners are knocked off
+				double li = l ? -9 : Math.floor( hash( s, j / 3 ) * 4 ), ri = r ? 99 : 15 - Math.floor( hash( s + 1, j / 3 ) * 4 );
+				double ui = u ? -9 : Math.floor( hash( s + 2, i / 3 ) * 4 ), di = d ? 99 : 15 - Math.floor( hash( s + 3, i / 3 ) * 4 );
+				if (i < li || i > ri || j < ui || j > di) continue;
+				int fromL = l ? 99 : i, fromR = r ? 99 : 15 - i, fromU = u ? 99 : j, fromD = d ? 99 : 15 - j;
+				if (Math.min( fromL, fromR ) + Math.min( fromU, fromD ) < 6) continue;
+				b.px( cx * 16 + i, cy * 16 + j, 0, 255 );
+			}
+			boolean[] open = { !l, !r, !u, !d };
+			double[][] way = { {-1,0}, {1,0}, {0,-1}, {0,1} };
+			for (int e = 0; e < 4; e++) if (open[e]) for (int k = 0; k < (hash( s, e + 20 ) < 0.18 ? 0 : hash( s, e + 20 ) > 0.8 ? 2 : 1); k++){
+				double along = k == 0 ? -4 + hash( s, e + 30 ) * 8 : along0( s, e ), lean = (hash( s + k, e + 80 ) - 0.5) * 1.2;
+				double dx = way[e][0], dy = way[e][1];
+				crack( b, s + e * 13 + k * 5, cx * 16 + 8 + dx * 4 - dy * along, cy * 16 + 8 + dy * 4 + dx * along, dx - dy * lean, dy + dx * lean, trim( 8 + (int)(hash( s + k, e + 90 ) * 8), 4 ) );
+			}
+		}
+	}
+	private static double along0( int s, int e ){ return hash( s, e + 30 ) > 0.5 ? -5 : 5; }
+	// ---- tentacles that come up through the floor, and the eight round him when they do something
+
+	private static final double[][] STAND = { {-1.5,16}, {-0.5,6}, {0.5,-1}, {2.5,-8}, {4.5,-14}, {5.5,-19}, {5,-24}, {4,-28}, {3,-32}, {2.5,-35} };
+
+	private static double slide( double down ){
+		if (down <= 0) return 0;
+		for (int i = 1; i < STAND.length; i++) if (STAND[i][1] + down < 0){
+			double u = (-down - STAND[i - 1][1]) / (STAND[i][1] - STAND[i - 1][1]);
+			return Math.round( lerp( STAND[i - 1][0], STAND[i][0], u ) );
+		}
+		return 2;
+	}
+
+	private static double[][] stand( int side, double down, double leanx, double leany ){
+		double[][] p = new double[STAND.length][];
+		double slide = slide( down );
+		for (int i = 0; i < p.length; i++){
+			double k = i / (p.length - 1.0);
+			p[i] = new double[]{ (STAND[i][0] - slide) * side + leanx * k * k, STAND[i][1] + down + leany * k * k };
+		}
+		return p;
+	}
+
+	/** A tentacle standing in a hole. down pushes it into the hole, lean moves its tip. */
+	public static void stands( Buf b, double x, double y, int side, double down, double leanx, double leany, double flash ){
+		if (down > 37) return;
+		tentacle( b, curve( x, y + 1, stand( side, down, leanx, leany ), 1 ), side, flash, new double[]{ x, y, 8, 3 }, null, 999 );
+	}
+
+	/** Where the tip of one is. */
+	public static double[] tip( double x, double y, int side, double down, double leanx, double leany ){
+		return new double[]{ x + (2.5 - slide( down )) * side + leanx, y - 33 + down + leany };
+	}
+
+	/** The floor gives way under a cell before anything comes out of it, t runs from 0 to 1. */
+	public static void cracking( Buf b, int kind, double x, double y, double t ){
+		int f = (int)(t * 4), s = kind * 7 + 3;
+		if (f < 1) return;
+		int n = 4 + (int)(hash( s, 41 ) * 2.99);
+		double turn = hash( s, 42 ) * 6.283;
+		for (int k = 0; k < n; k++){
+			double a = turn + (k + hash( s, k + 50 ) * 0.5) * 6.283 / n;
+			crack( b, s + k * 11, x, y, Math.cos( a ), Math.sin( a ) * 0.75, 3 + f * 2 );
+		}
+	}
+
+	/** It bursts out of the floor at t 0. stay is how long it stands there, 1e9 for good. The hole it made is drawn apart. */
+	public static void burst( Buf b, double x, double y, int side, double t, double stay ){
+		if (t < 0) return;
+		int f = (int)(t * STEP + 0.001);
+		double up = f < 1 ? 20 : f < 2 ? -9 : f < 3 ? -4 : 0, end = t - stay;
+		if (f >= 4) up = (int)(t / 1.5) % 2 == 0 ? 0 : -1;
+		if (end >= 0) up = end < 0.1 ? 5 : end < 0.2 ? 14 : end < 0.3 ? 26 : 99;
+		rubble( b, x, y, t, (int) x );
+		stands( b, x, y, side, up, 0, 0, 0 );
+	}
+
+	/** Light gathering on the tip of a tentacle, in steps. */
+	public static void gather( Buf b, double x, double y, double t, int hot, int mid, int deep ){
+		orb( b, x, y, Math.min( 5, 2 + Math.floor( t * 8 ) * 0.5 ) + (int)(t * 8) % 2 * 0.7, 6, t, hot, mid, deep );
+	}
+
+	private static void orb( Buf b, double x, double y, double r, double reach, double t, int hot, int mid, int deep ){
+		double ring = r + 2 + reach * (1 - ((int)(t * 12) % 6) / 6.0);
+		int R = (int) Math.ceil( Math.max( r, ring ) + 2 );
+		x = Math.floor( x ); y = Math.floor( y );
+		for (int j = -R; j <= R; j++) for (int i = -R; i <= R; i++){
+			double d = Math.hypot( i, j );
+			if (d < r * 0.5) b.px( x + i, y + j, hot, 255 );
+			else if (d < r * 0.8) b.px( x + i, y + j, mid, 255 );
+			else if (d < r + 0.4) b.px( x + i, y + j, deep, 255 );
+			else if (reach > 0 && d >= ring - 0.7 && d < ring + 1) b.px( x + i, y + j, deep, 255 );
+		}
+	}
+
+	/** A stream of goo, straight and thick, with drops hanging off it. */
+	public static void goo( Buf b, double x0, double y0, double x1, double y1, double t, int[] c ){
+		int f = (int)(t * 12);
+		if (f < 0 || f > 9) return;
+		double dx = x1 - x0, dy = y1 - y0, len = Math.max( 1, Math.hypot( dx, dy ) ), head = len * Math.min( 1, (f + 1) / 3.0 ), tail = f < 7 ? 0 : len * (f - 6) / 4.0;
+		dx /= len; dy /= len;
+		boolean[] in = new boolean[b.w * b.h];
+		for (int y = 0; y < b.h; y++) for (int x = 0; x < b.w; x++){
+			double px = x + b.ox + 0.5 - x0, py = y + b.oy + 0.5 - y0, s = px * dx + py * dy, v = Math.abs( -px * dy + py * dx );
+			double hw = 3.6 + 1.5 * Math.sin( s * 0.28 - f * 1.9 );
+			double past = Math.max( tail - s, s - head );
+			if (past > 0) v = Math.hypot( v, past * 1.2 );
+			in[y * b.w + x] = v < hw;
+		}
+		for (int n = 0; n < len / 18; n++){
+			double s = 12 + n * 18, hang = 3 + ((f + n * 2) % 5) * 1.6;
+			if (s > head - 4 || s < tail + 4) continue;
+			for (double k = 0; k < hang + 3; k += 0.5) disc( b, in, x0 + dx * s, y0 + dy * s + k, k > hang ? 2.1 : 1.4 );
+		}
+		fill( b, in, c );
+	}
+
+	/** Where it hits, a puddle that spreads, and stays for as long as it is asked for. */
+	public static void puddle( Buf b, double x, double y, double t, int[] c ){
+		int f = (int)(t * 12);
+		if (f < 0) return;
+		double k = f < 1 ? 0.5 : f < 2 ? 1.25 : f < 3 ? 1.1 : 1;
+		boolean[] in = new boolean[b.w * b.h];
+		double[][] lobes = { {0,0,7}, {-8,1,4.4}, {8,-1,4.6}, {-3,-3.5,4}, {4,4,4.2}, {-6,4.5,3}, {10,3,2.6} };
+		for (double[] l : lobes) for (int j = -9; j <= 9; j++) for (int i = -9; i <= 9; i++)
+			if (Math.hypot( i, j * 1.6 ) < l[2] * k) mark( b, in, x + l[0] * k + i, y + l[1] * k * 0.8 + j );
+		fill( b, in, c );
+	}
+
+	private static void mark( Buf b, boolean[] in, double x, double y ){
+		int X = (int) Math.floor( x - b.ox ), Y = (int) Math.floor( y - b.oy );
+		if (X >= 0 && Y >= 0 && X < b.w && Y < b.h) in[Y * b.w + X] = true;
+	}
+	private static void disc( Buf b, boolean[] in, double x, double y, double r ){
+		for (int j = -3; j <= 3; j++) for (int i = -3; i <= 3; i++) if (i * i + j * j <= r * r) mark( b, in, x + i, y + j );
+	}
+
+	//one shape in flat colours, outlined, lit from the top left like everything else
+	private static void fill( Buf b, boolean[] in, int[] c ){
+		int w = b.w, h = b.h;
+		for (int y = 1; y < h - 1; y++) for (int x = 1; x < w - 1; x++){
+			int i = y * w + x;
+			double wx = x + b.ox, wy = y + b.oy;
+			if (!in[i]){
+				if (in[i - 1] || in[i + 1] || in[i - w] || in[i + w]) b.px( wx, wy, c[5], 255 );
+				continue;
+			}
+			boolean lit = !in[i - w] || !in[i - 1], low = !in[i + w] || !in[i + 1];
+			boolean lit2 = y > 1 && (!in[i - 2 * w] || !in[i - 2]);
+			b.px( wx, wy, low ? c[2] : lit ? c[1] : lit2 ? c[0] : c[1], 255 );
+		}
+	}
+
+	/** One tentacle slides through the floor. lean goes from 0, standing, to 1, all the way back while it moves. */
+	public static void drags( Buf b, double x, double y, int side, double dx, double dy, double lean, double t ){
+		int f = (int)(t * STEP);
+		double l = Math.round( lean * 3 ) / 3.0;
+		stands( b, x, y, side, l > 0.9 ? f % 2 : 0, l * (-dx * 12 - (dx == 0 ? side * 3 : 0)), l * (dy > 0 ? -3 : dy < 0 ? 5 : 4), 0 );
+	}
+
+	/** The trench it leaves, open as far as it has come. from is the first cell, far the distance in pixels. */
+	public static void trench( Buf b, int[][] cells, int seed, double dx, double dy, double far, boolean done ){
+		Buf all = new Buf( b.w, b.h, b.ox, b.oy );
+		voids( all, cells, seed );
+		for (int y = 0; y < b.h; y++) for (int x = 0; x < b.w; x++){
+			int i = y * b.w + x;
+			if (all.p[i] == 0) continue;
+			double wx = x + b.ox + 0.5 - cells[0][0], wy = y + b.oy + 0.5 - cells[0][1], along = wx * dx + wy * dy, off = Math.abs( wx * dy + wy * dx );
+			if (done || along < far + 8 * Math.sqrt( Math.max( 0, 1 - off * off / 90 ) )) b.p[i] = all.p[i];
+		}
+	}
+
+	private static long key( int x, int y ){ return (long) x << 32 | (y & 0xffffffffL); }
+
 	/** One of the eight floor tentacles while it does something. Each act bends towards its own shape from wherever it was. */
 	public static class Arm {
 		public enum Act { REST, REAR, WHIP, STUCK, FREE, HURT, LASH, STIFF, GRAB, THROW }
 
 		//the whip hits the floor this long after it starts
-		public static final double HIT = 0.24;
+		public static final double HIT = 0.60;
 
 		public final double bx, by, side;
 		private final double[] hole;
@@ -390,46 +757,50 @@ public class CthulhuPaint {
 			}
 		}
 
+		//the way it stands in arms.png
+		private double[][] still( double down ){
+			double[][] p = { {0,3}, {0,-5}, {2.5,-8}, {4,-11}, {5.5,-15}, {6,-19}, {5,-24}, {4,-28}, {3,-32}, {2.5,-35} };
+			for (double[] q : p){ q[0] *= side; q[1] += down; }
+			return p;
+		}
+
+		private boolean slams(){
+			return act == Act.REST || act == Act.REAR || act == Act.WHIP || act == Act.STUCK || act == Act.FREE;
+		}
+
+		private ArrayList<double[]> picture(){
+			return curve( bx, by, still( 0 ), 1 );
+		}
+
+		private boolean down(){
+			return false;
+		}
+
+		private Pose shown;
+		private int beat = -1;
+
 		public void paint( Buf b ){
-			//the crack it left, under it
-			if (landed >= 0){
-				double since = clock - landed;
-				boolean held = act == Act.WHIP || act == Act.STUCK;
-				double fade = held ? 1 : 1 - ph( t, 0, 0.8 );
-				if (fade > 0) cracks( b, lx, ly, fade, (int) (lx + ly * 7) );
+			double flash = act == Act.HURT ? (t < 0.1 ? 0.35 : t < 0.2 ? 0 : t < 0.3 ? 0.2 : 0) : 0;
+			ArrayList<double[]> s;
+			if (slams()) s = picture();
+			else {
+				//everything else he does with them moves in steps too
+				int q = (int)(clock * STEP);
+				if (shown == null || q != beat){ shown = now; beat = q; }
+				s = spine( bx, by, shown, 5 );
 			}
-			double thick = 5 + Math.max( 0, Math.min( 1.6, (now.len - 45) / 40 ) );
-			ArrayList<double[]> s = spine( bx, by, now, thick );
-			if (act == Act.WHIP && t > 0.10 && t < HIT + 0.05){
-				double keep = t;
-				Pose was = now;
-				for (int n = 3; n >= 1; n--){
-					double q = ph( keep - n * 0.022, 0.10, HIT );
-					Pose end = flat( 0.5 ), over = new Pose( end.len * 0.95, dir() * -.45, dir() * -.5, dir() * -.35, dir() * -.5, dir() * -1.1, dir() * -1.7 ), g = Pose.mix( over, end, q * q );
-					for (int i = 0; i < 6; i++) g.a[i] = lerp( over.a[i], end.a[i], cl( q * q * (1.55 - i * 0.11) ) );
-					smear( b, spine( bx, by, g, 5 ), 200 - n * 40 );
-				}
-				now = was;
-			}
-			double flash = act == Act.HURT ? (t < 0.09 ? 0.85 : t < 0.18 ? 0 : t < 0.26 ? 0.5 : 0) : 0;
-			if (act == Act.STUCK) flash = 0.05 + 0.05 * Math.sin( clock * 9 );
-			tube( b, s, true, flash, hole );
+			if (landed < 0 && down()){ landed = clock; lx = tx; ly = ty; }
+			tentacle( b, s, side > 0 ? 1 : -1, flash, hole, null, 24 );
 			double[] tip = s.get( s.size() - 1 );
 			if (page) page( b, tip[0], tip[1] );
-			if (landed >= 0){
-				double since = clock - landed;
-				if (act == Act.WHIP || act == Act.STUCK) buried( b, lx, ly );
-				rocks( b, lx, ly, since, 16, (int) lx );
-				puff( b, lx, ly, since, 0.55, 17, (int) ly );
-				//a ring of dust runs out along the floor
-				if (since < 0.3) for (double a = 0; a < 6.283; a += 0.06){
-					double r = 6 + since * 90;
-					b.dither( lx + Math.cos( a ) * r, ly + Math.sin( a ) * r * 0.55, DUST, 1 - since / 0.3, 230 );
-				}
-			}
-			if (act == Act.HURT) ichor( b, bx, by, t );
-			if (act == Act.FREE && landed >= 0) puff( b, lx, ly, t, 0.45, 9, 3 );
+			if (landed >= 0) rubble( b, lx, ly, clock - landed, (int) lx );
+			if (act == Act.HURT) ichor( b, bx, by, Math.floor( t * 12 ) / 12 );
 		}
+	}
+
+	//a few chips of floor hop out of the hole and are gone
+	public static void rubble( Buf b, double x0, double y0, double t, int seed ){
+		//nothing flies about, the hole and its cracks are enough
 	}
 
 	private static void cracks( Buf b, double x, double y, double fade, int seed ){
@@ -518,105 +889,69 @@ public class CthulhuPaint {
 	}
 
 	/** The same light, held until it is let go at a time of its own. It fades over the 0.3 seconds after. */
-	public static void gaze( Buf b, double[] eyes, double tx, double ty, double t, double end, int hot, int mid, int deep ){
-		double grow = ease( ph( t, 0.12, 0.38 ) ), fade = 1 - ph( t, end, end + GAZE - 1 ), flick = 0.92 + 0.08 * Math.sin( t * 40 );
-		for (int e = 0; e < eyes.length; e += 2){
-			double ex = eyes[e], ey = eyes[e + 1], dx = tx - ex, dy = ty - ey, len = Math.hypot( dx, dy );
-			if (len < 1) continue;
-			dx /= len; dy /= len;
-			for (int y = 0; y < b.h; y++) for (int x = 0; x < b.w; x++){
-				double px = x + b.ox - ex, py = y + b.oy - ey, u = (px * dx + py * dy) / len, v = Math.abs( -px * dy + py * dx );
-				if (u < 0 || u > grow) continue;
-				double hw = lerp( 1.2, 13, u );
-				if (v > hw) continue;
-				double k = (1 - v / hw) * fade * flick;
-				b.dither( x + b.ox, y + b.oy, v < hw * 0.35 ? hot : mid, 0.2 + k * 0.55, (int)(fade * 120 * thin( x + b.ox - tx, y + b.oy - ty )) );
+	public static void gaze( Buf b, double[] eyes, double tx, double ty, double t, double end, int hot, int mid, int deep, boolean turns ){
+		int f = (int)(t * 12), beat = turns ? 0 : (int)(t * 4) % 2;
+		double grow = Math.min( 1, f / 4.0 );
+		boolean going = t >= end;
+		if (t > end + 0.2) return;
+		tx = Math.floor( tx ); ty = Math.floor( ty );
+		double rx = 15 + beat, ry = 12 + beat;
+		//the cones are one flat shape, a pale middle and a coloured edge, and they stop at the ring
+		for (int y = 0; y < b.h; y++) for (int x = 0; x < b.w; x++){
+			double wx = x + b.ox, wy = y + b.oy, o = Math.hypot( (wx - tx) / rx, (wy - ty) / ry );
+			if (o < 1) continue;
+			int best = 0;
+			for (int e = 0; e < eyes.length; e += 2){
+				double dx = tx - eyes[e], dy = ty - eyes[e + 1], len = Math.hypot( dx, dy );
+				if (len < 1) continue;
+				dx /= len; dy /= len;
+				double px = wx + 0.5 - eyes[e], py = wy + 0.5 - eyes[e + 1], s = (px * dx + py * dy) / len, v = Math.abs( -px * dy + py * dx );
+				if (s < 0 || s > grow) continue;
+				double hw = 1.5 + 9.5 * s;
+				if (v < hw * 0.5) best = 2;
+				else if (v < hw && best < 1) best = 1;
 			}
+			if (best > 0) b.px( wx, wy, best == 2 ? hot : mid, going ? 45 : best == 2 ? 105 : 80 );
 		}
-		//the ring of light, whoever is caught is right in the middle of it
-		if (grow > 0.8){
-			double k = ph( grow, 0.8, 1 ) * fade;
-			for (int j = -16; j <= 16; j++) for (int i = -19; i <= 19; i++){
-				double d = Math.hypot( i / 18.0, j / 15.0 );
-				if (d > 1) continue;
-				if (d > 0.86){ if (((int)((Math.atan2( j, i ) + 4 + t * 2) * 5)) % 3 != 0) b.px( tx + i, ty + j, hot, (int)(k * 230) ); }
-				else b.dither( tx + i, ty + j, mid, 0.3 + 0.3 * d, (int)(k * 130 * thin( i, j )) );
-			}
-			//rays going up round him
-			for (int n = 0; n < 9; n++){
-				double q = (t * 1.6 + hash( n, 3 )) % 1, a = n * 0.7;
-				for (int l = 0; l < 4; l++) b.px( tx + Math.cos( a ) * 15, ty + 4 + Math.sin( a ) * 11 - q * 20 - l, hot, (int)(k * 220 * (1 - q)) );
-			}
+		if (grow >= 1) for (int j = -20; j <= 20; j++) for (int i = -22; i <= 22; i++){
+			double o = Math.hypot( i / rx, j / ry ), in = Math.hypot( i / (rx - 2), j / (ry - 2) ), out = Math.hypot( i / (rx + 1.3), j / (ry + 1.3) );
+			if (turns){ if (o < 1) b.px( tx + i, ty + j, mid, 45 ); }
+			else if (o >= 1 && out < 1) b.px( tx + i, ty + j, deep, 255 );
+			else if (o < 1 && in >= 1) b.px( tx + i, ty + j, going ? mid : hot, 255 );
+			else if (in < 1) b.px( tx + i, ty + j, mid, 45 );
 		}
-		//the eyes themselves, blazing
-		double glow = ph( t, 0, 0.15 ) * fade;
-		for (int e = 0; e < eyes.length; e += 2){
-			double ex = eyes[e], ey = eyes[e + 1];
-			boolean big = eyes.length == 2;
-			int R = big ? 13 : 9;
-			for (int j = -R; j <= R; j++) for (int i = -R; i <= R; i++){
-				double d = Math.hypot( i, j * (big ? 0.8 : 1.4) ) / R;
-				if (d < 1) b.dither( ex + i, ey + j, d < 0.4 ? hot : d < 0.7 ? mid : deep, (1 - d) * 1.3 * glow, (int)(glow * 220) );
-			}
-			int ray = (int)((big ? 26 : 18) * glow * flick);
-			for (int i = -ray; i <= ray; i++){
-				int a = (int)(255 * glow * (1 - Math.abs( i ) / (double)(ray + 1)));
-				b.px( ex + i, ey, hot, a );
-				if (Math.abs( i ) < ray / 2) b.px( ex, ey + i, hot, a );
-				if (Math.abs( i ) < ray / 3) b.px( ex + i, ey + (i & 1), 0xFFFFFF, a );
-			}
-		}
+		if (turns && grow >= 1) dashes( b, tx, ty, rx + 1, ry + 1, f, hot, mid, deep );
+		for (int e = 0; e < eyes.length; e += 2) orb( b, eyes[e], eyes[e + 1], (going ? 3 : 4.5) + beat * 0.8, -99, 0, hot, mid, deep );
 	}
 
 	/** Light falling into the eye while the beam charges, it keeps going until the beam goes off. */
 	public static void charge( Buf b, double ex, double ey, double t ){
-		double up = ease( ph( t, 0, 0.8 ) );
-		for (int n = 0; n < 34; n++){
-			double q = (t * 1.3 + hash( n, 1 )) % 1, r = (1 - q) * (30 + hash( n, 2 ) * 22), a = hash( n, 3 ) * 6.283 + q * 2.6;
-			double x = ex + Math.cos( a ) * r, y = ey + Math.sin( a ) * r * 0.85;
-			int c = q > 0.7 ? 0xFFFFFF : q > 0.35 ? 0xE6B4FF : 0xA24AF0, al = (int)(up * 255 * Math.min( 1, q * 3 ));
-			b.px( x, y, c, al );
-			//a short tail pointing the way it came
-			for (int l = 1; l < 4; l++) b.px( ex + Math.cos( a - l * 0.05 ) * (r + l * 1.6), ey + Math.sin( a - l * 0.05 ) * (r + l * 1.6) * 0.85, 0x7A30C0, al * (4 - l) / 6 );
-		}
-		double R = up * (7 + 1.4 * Math.sin( t * 22 ));
-		int m = (int) Math.ceil( R * 2 );
-		for (int j = -m; j <= m; j++) for (int i = -m; i <= m; i++){
-			double d = Math.hypot( i, j );
-			if (d < R * 0.5) b.px( ex + i, ey + j, 0xFFFFFF, 255 );
-			else if (d < R * 0.8) b.px( ex + i, ey + j, 0xE6B4FF, 255 );
-			else if (d < R) b.px( ex + i, ey + j, 0xA24AF0, 255 );
-			else if (d < R * 1.9) b.dither( ex + i, ey + j, 0x7A30C0, 1.6 - d / R * 0.8, 200 );
-		}
+		orb( b, ex, ey, Math.min( 8, 2 + Math.floor( t * 10 ) * 0.8 ) + (int)(t * 10) % 2, 12, t, 0xFFFFFF, 0xE6B4FF, 0xA24AF0 );
 	}
 
 	public static final double BEAM = 0.85;
 	public static void beam( Buf b, double x0, double y0, double x1, double y1, double t ){
+		beam( b, x0, y0, x1, y1, t, 1, 0xEBC2FF, 0xB04CFF, 0x6A1FB0 );
+	}
+	public static void beam( Buf b, double x0, double y0, double x1, double y1, double t, double wide, int c1, int c2, int c3 ){
 		double dx = x1 - x0, dy = y1 - y0, len = Math.max( 1, Math.hypot( dx, dy ) );
 		dx /= len; dy /= len;
-		int f = (int)(t * 20);
-		double w = t < 0.06 ? 0.8 : t < 0.14 ? 9.5 : t < 0.5 ? 6.5 + Math.sin( t * 60 ) : 6.5 * (1 - ph( t, 0.5, 0.68 ));
-		if (w > 0.2) for (int y = 0; y < b.h; y++) for (int x = 0; x < b.w; x++){
-			double px = x + b.ox - x0, py = y + b.oy - y0, s = px * dx + py * dy, v = Math.abs( -px * dy + py * dx );
-			if (s < 0 || s > len + 3) continue;
-			double hw = w * Math.min( 1, 0.4 + s / 26 ) + (w > 2 ? 1.5 * Math.sin( s * 0.32 - t * 55 ) + 1.6 * (hash( Math.floor( s / 3 ), f ) - 0.5) : 0);
-			if (v < hw * 0.42) b.px( x + b.ox, y + b.oy, 0xFFFFFF, 255 );
-			else if (v < hw * 0.7) b.px( x + b.ox, y + b.oy, 0xEBC2FF, 255 );
-			else if (v < hw) b.px( x + b.ox, y + b.oy, 0xB04CFF, 255 );
-			else if (v < hw * 1.8) b.dither( x + b.ox, y + b.oy, 0x6A1FB0, 1.5 - v / hw * 0.8, 210 );
-		}
-		//where it ends it bursts, and the floor under it burns
-		if (t > 0.06 && t < 0.7) for (int n = 0; n < 14; n++){
-			double a = hash( n, f ) * 6.283, r = w * (1 + hash( f, n ) * 2);
-			for (double l = 0; l < r; l++) b.px( x1 + Math.cos( a ) * l, y1 + Math.sin( a ) * l * 0.7, l < r * 0.5 ? 0xFFFFFF : 0xD890FF, 255 );
-		}
-		for (int n = 0; n < len / 4; n++){
-			double st = 0.1 + hash( n, 8 ) * 0.3, tau = t - st;
-			if (tau < 0) continue;
-			double life = 0.25 + hash( n, 9 ) * 0.3;
-			if (tau > life) continue;
-			double s = hash( n, 10 ) * len, off = (hash( n, 11 ) - 0.5) * 12;
-			b.px( x0 + dx * s - dy * off, y0 + dy * s + dx * off - tau * 34, tau < life * 0.4 ? 0xFFFFFF : tau < life * 0.7 ? 0xD890FF : 0x7A30C0, 255 );
+		int f = (int)(t * 14);
+		double w = f < 1 ? 3 : f < 2 ? 10 : f < 7 ? 7 + f % 2 * 0.8 : f < 8 ? 5 : f < 9 ? 2.5 : 0;
+		if (w <= 0) return;
+		w = Math.max( 1.8, w * wide );
+		for (int y = 0; y < b.h; y++) for (int x = 0; x < b.w; x++){
+			double px = x + b.ox + 0.5 - x0, py = y + b.oy + 0.5 - y0, s = px * dx + py * dy, v = Math.abs( -px * dy + py * dx );
+			double hw = w * Math.min( 1, 0.6 + Math.max( 0, s ) / 40 ) + (w > 2.5 ? 1.6 * Math.sin( s * 0.34 - f * 2.1 ) : 0);
+			if (s < 0) v = Math.hypot( v, s );
+			else if (s > len) v = Math.hypot( v, s - len );
+			//it bursts where it ends, a ball with eight soft points that flicker
+			double ex = px - dx * len, ey = (py - dy * len) * 1.3, d = Math.hypot( ex, ey ), ball = w * 1.5 * (1 + 0.28 * Math.cos( Math.atan2( ey, ex ) * 8 + f % 2 * Math.PI ));
+			double k = Math.min( v / hw, d / ball );
+			if (k < 0.45) b.px( x + b.ox, y + b.oy, 0xFFFFFF, 255 );
+			else if (k < 0.72) b.px( x + b.ox, y + b.oy, c1, 255 );
+			else if (k < 1) b.px( x + b.ox, y + b.oy, c2, 255 );
+			else if (k < 1.28) b.px( x + b.ox, y + b.oy, c3, 255 );
 		}
 	}
 
@@ -632,65 +967,199 @@ public class CthulhuPaint {
 	public static final double MIND = 1.5, MIND_REACH = 145;
 	/** The mind blast, wobbling rings of thought with signs riding on them. */
 	public static void mind( Buf b, double cx, double cy, double t ){
+		t = Math.floor( t * 14 ) / 14;
+		double g = t < 0.9 ? 1 : 0;
+		if (g > 0) for (int j = -20; j <= 20; j++) for (int i = -26; i <= 26; i++){
+			double d = Math.hypot( i / 24.0, j / 18.0 ) / (0.7 + 0.15 * ((int)(t * 7) % 2));
+			if (d < 0.6) b.px( cx + i, cy + j, 0xE9C8FF, 150 );
+			else if (d < 1) b.px( cx + i, cy + j, 0xA24AF0, 110 );
+		}
 		for (int i = 0; i < 4; i++){
 			double q = ph( t, 0.2 + i * 0.16, 0.95 + i * 0.16 );
 			if (q <= 0 || q >= 1) continue;
 			double r = 8 + (MIND_REACH - 8) * (1 - (1 - q) * (1 - q));
-			int a = (int)(255 * Math.min( 1, (1 - q) * 1.6 ));
-			for (double an = 0; an < 6.2832; an += 0.6 / r){
-				double rr = r * (1 + 0.06 * Math.sin( an * 9 + t * 11 + i * 2 ) + 0.03 * Math.sin( an * 23 - t * 17 ));
-				double c = Math.cos( an ), s = Math.sin( an ) * 0.8;
-				b.px( cx + c * rr, cy + s * rr, 0xF2DCFF, a );
-				b.px( cx + c * (rr - 1), cy + s * (rr - 1), 0xC47BF5, a );
-				b.px( cx + c * (rr - 2), cy + s * (rr - 2), 0x8A3FD0, a );
-				for (int l = 3; l < 11; l++) b.dither( cx + c * (rr - l), cy + s * (rr - l), 0x5A2394, (11 - l) / 13.0, a );
-			}
-			for (int n = 0; n < 7; n++){
-				double an = n * 0.8976 + i * 0.5 + t * 0.7;
-				sign( b, n * 3 + i, cx + Math.cos( an ) * (r - 9), cy + Math.sin( an ) * (r - 9) * 0.8, 0xFFFFFF, a );
+			ring( b, cx, cy, 0.8, r, r * 0.07, 9, t * 6 + i * 2, false, q > 0.85 ? 3 : 6, 0xF2DCFF, 0xC47BF5, 0x6A2CAA, q > 0.85 ? 150 : 255 );
+		}
+	}
+
+	public static void gaze( Buf b, double[] from, double tx, double ty, double t, double end, int hot, int mid, int deep ){
+		gaze( b, from, tx, ty, t, end, hot, mid, deep, false );
+	}
+
+	//six thick pieces of a ring, each one is a single flat shape with an outline and round ends
+	private static void dashes( Buf b, double cx, double cy, double rx, double ry, int f, int hot, int mid, int deep ){
+		boolean[] in = new boolean[b.w * b.h];
+		for (int n = 0; n < 6; n++) for (double a = 0; a <= 0.62; a += 0.02){
+			double q = n * 1.0472 + f * 0.12 + a;
+			int X = (int) Math.round( cx + Math.cos( q ) * rx ), Y = (int) Math.round( cy + Math.sin( q ) * ry );
+			for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) mark( b, in, X + i, Y + j );
+		}
+		//a notch or a bump of one pixel is evened out
+		for (int pass = 0; pass < 3; pass++){
+			boolean[] was = in.clone();
+			for (int i = b.w + 1; i < in.length - b.w - 1; i++){
+				int c = (was[i - 1] ? 1 : 0) + (was[i + 1] ? 1 : 0) + (was[i - b.w] ? 1 : 0) + (was[i + b.w] ? 1 : 0);
+				in[i] = was[i] ? c > 1 : c > 2;
 			}
 		}
-		//the thought gathers in his head first
-		double g = ph( t, 0, 0.2 ) * (1 - ph( t, 0.7, 1.1 ));
-		if (g > 0) for (int j = -20; j <= 20; j++) for (int i = -26; i <= 26; i++){
-			double d = Math.hypot( i / 26.0, j / 20.0 );
-			if (d < 1) b.dither( cx + i, cy + j, d < 0.5 ? 0xE9C8FF : 0xA24AF0, (1 - d) * g * 1.2, 170 );
+		for (int i = b.w; i < in.length - b.w; i++) if (in[i]){
+			for (int d : new int[]{ -1, 1, -b.w, b.w }) if (!in[i + d]) b.p[i + d] = deep << 8 | 255;
+			b.p[i] = mid << 8 | 255;
+		}
+	}
+
+	private static void star( Buf b, double x, double y ){
+		int X = (int) Math.floor( x ), Y = (int) Math.floor( y );
+		for (int j = -6; j <= 6; j++) for (int i = -6; i <= 6; i++){
+			int d = Math.abs( i ) + Math.abs( j );
+			if (d <= 2 || (d <= 6 && (i == 0 || j == 0)) || (Math.abs( i ) < 2 && Math.abs( j ) < 2)) b.px( X + i, Y + j, d < 4 ? 0xFFFFFF : 0xF0C8FF, 255 );
+		}
+	}
+
+	/** One of the eight while he roars, it grows and wriggles. big runs from 0 to 1. */
+	public static void wriggles( Buf b, double x, double y, int side, double big, double t ){
+		int f = (int)(t * 8);
+		double g = 1 + 0.65 * Math.round( big * 3 ) / 3.0, amp = 4 + 4 * big;
+		double[][] p = new double[11][];
+		for (int i = 0; i < p.length; i++){
+			double u = i / 10.0, h = 12 - (12 + 35 * g) * u;
+			p[i] = new double[]{ side * (3 * Math.min( 1, u * 3 ) + amp * Math.sin( u * 6.5 - f * 1.25 ) * Math.min( 1, u * 1.6 )), h };
+		}
+		THICK = 0.7 * big;
+		tentacle( b, curve( x, y + 1, p, 1 ), side, 0, new double[]{ x, y, 8, 3 }, null, 999 );
+		THICK = 0;
+	}
+
+	// ---- the laser of a status effect, straight, with streaks running through it and bits of it all round
+
+	private static double[] flow( double x0, double y0, double x1, double y1 ){
+		double dx = x1 - x0, dy = y1 - y0, l = Math.max( 1, Math.hypot( dx, dy ) );
+		return new double[]{ dx / l, dy / l, l };
+	}
+
+	public static void stream( Buf b, double x0, double y0, double x1, double y1, double t, int[] c ){
+		int f = (int)(t * 14);
+		double w = f < 1 ? 1 : f < 2 ? 3 : f < 9 ? 2.5 : f < 10 ? 1.8 : f < 11 ? 1 : 0;
+		if (f < 0 || w <= 0) return;
+		double[] d = flow( x0, y0, x1, y1 );
+		//bits of it streaming along both sides
+		if (f > 0) for (int n = 0; n < d[2] / 9; n++){
+			double s = (n * 9 + f * 7) % d[2], o = (n % 2 == 0 ? 1 : -1) * (w + 3 + n * 5 % 5 + (f + n) % 2);
+			bit( b, x0 + d[0] * s - d[1] * o, y0 + d[1] * s + d[0] * o, n % 3, c );
+		}
+		for (int y = 0; y < b.h; y++) for (int x = 0; x < b.w; x++){
+			double px = x + b.ox + 0.5 - x0, py = y + b.oy + 0.5 - y0, s = px * d[0] + py * d[1], v = -px * d[1] + py * d[0];
+			double cap = s < 0 ? -s : s > d[2] ? s - d[2] : 0;
+			v = Math.hypot( v, cap ) * (v < 0 ? -1 : 1);
+			if (Math.abs( v ) > w + 1) continue;
+			int k;
+			if (Math.abs( v ) > w) k = 5;
+			else {
+				int lane = (int) Math.floor( Math.min( 1.99, v / w + 1 ) * 2.5 );
+				double q = ((s - f * 8 + lane * 17 + v * 1.5) % 34 + 34) % 34;
+				k = lane == 2 ? (q < 22 ? 4 : 0) : q < 15 ? 0 : q < 26 ? 1 : 2;
+			}
+			b.px( x + b.ox, y + b.oy, c[k], 255 );
+		}
+	}
+
+	private static void bit( Buf b, double x, double y, int kind, int[] c ){
+		int X = (int) Math.floor( x ), Y = (int) Math.floor( y );
+		if (kind == 0){
+			for (int k = -2; k <= 2; k++){ b.px( X + k, Y, k == 0 ? c[4] : c[0], 255 ); b.px( X, Y + k, k == 0 ? c[4] : c[0], 255 ); }
+		} else for (int j = 0; j < 4 - kind; j++) for (int i = 0; i < 4 - kind; i++) b.px( X + i, Y + j, i + j < 2 ? c[0] : c[1], 255 );
+	}
+
+	/** It winds up as a whirl that spins on the tip and tightens. */
+	public static void vortex( Buf b, double x, double y, double t, int[] c ){
+		int f = (int)(t * 12);
+		double r = 12 - (f % 6) * 0.7;
+		x = Math.floor( x ); y = Math.floor( y );
+		for (int arm = 0; arm < 3; arm++) for (double q = 1; q > 0.25; q -= 0.03){
+			double a = arm * 2.094 + f * 0.7 + (1 - q) * 3.4, X = x + Math.cos( a ) * r * q, Y = y + Math.sin( a ) * r * q;
+			int k = q > 0.75 ? 1 : 0;
+			b.px( X, Y, c[k], 255 ); b.px( X + 1, Y, c[k], 255 ); b.px( X, Y + 1, c[k], 255 ); b.px( X + 1, Y + 1, c[k], 255 );
+		}
+	}
+
+	// ---- over the interface, one that comes in from the right edge of the screen and winds round something
+
+	/**
+	 * It reaches from x0, y0 to cx, cy and loops round it, rx and ry are how wide the loop is. part is how much of it is
+	 * there yet, from 0 to 1, thick makes it heavier.
+	 */
+	public static void coil( Buf b, double x0, double y0, double cx, double cy, double rx, double ry, double part, double thick, int[] dye ){
+		ArrayList<double[]> p = new ArrayList<>();
+		double sx = cx + Math.cos( 1.05 ) * rx - x0, sy = cy + Math.sin( 1.05 ) * ry - y0;
+		int n = Math.max( 1, (int)(Math.abs( sx ) / 45) );
+		//it hangs a little on the way in
+		for (int i = 0; i <= n; i++){
+			double u = i / (double)(n + 1);
+			p.add( new double[]{ sx * u, sy * u + Math.sin( u * 3.1416 ) * Math.min( 9, Math.abs( sx ) * 0.08 ) } );
+		}
+		for (double a = 1.05; a < 1.05 + 7.2; a += 0.45){
+			double k = 1 - 0.12 * (a - 1.05) / 7.2;
+			p.add( new double[]{ cx + Math.cos( a ) * rx * k - x0, cy + Math.sin( a ) * ry * k - y0 } );
+		}
+		TINT = dye;
+		FILL = 1;
+		THICK = thick;
+		if (part > 0) tentacle( b, curve( x0, y0, p.toArray( new double[0][] ), part ), 1, 0, null, null, 0 );
+		THICK = 0;
+		TINT = null;
+	}
+
+	// ---- how one goes down when it has been hit
+
+	private static final int[] VOID = { 0x3A3048, 0x282034, 0x1A1424, 0x0E0A14, 0x584A6C, 0x000000 };
+
+	/** The void climbs up it and takes it, t starts at the blow. skin is the colour it had, climb what eats it, or null. */
+	public static void sinks( Buf b, int[] skin, int[] climb, double x, double y, int side, double t ){
+		int f = (int)(t * 10);
+		if (f > 12) return;
+		TINT = climb == null ? VOID : climb; UNDER = skin; FILL = Math.min( 1, f / 6.0 );
+		stands( b, x, y, side, f < 7 ? 0 : (f - 6) * 6, 0, 0, f == 0 ? 0.35 : 0 );
+		TINT = null; UNDER = null;
+	}
+
+	private static void ring( Buf b, double cx, double cy, double flat, double r, double wave, int teeth, double turn, boolean sharp, double thick, int c1, int c2, int c3, int a ){
+		for (int y = 0; y < b.h; y++) for (int x = 0; x < b.w; x++){
+			double px = x + b.ox + 0.5 - cx, py = (y + b.oy + 0.5 - cy) / flat, d = Math.hypot( px, py );
+			if (d < r - wave - thick - 2 || d > r + wave * 2 + 2) continue;
+			double an = Math.atan2( py, px ), k = sharp ? Math.abs( (((an + Math.PI) * teeth / 6.28319 + turn) % 1) - 0.5 ) * 2 : Math.sin( an * teeth + turn );
+			double in = r + wave * k - d;
+			if (in < 0 || in > thick) continue;
+			b.px( x + b.ox, y + b.oy, in < 1.5 ? c1 : in < thick * 0.55 ? c2 : c3, a );
 		}
 	}
 
 	public static final double SPIN = 1.4;
 	/** What the blast leaves over the heads it reached. */
 	public static void daze( Buf b, double x, double y, double t ){
-		int a = (int)(255 * Math.min( 1, t * 8 ) * (1 - ph( t, 1.0, SPIN )));
-		for (double s = 0; s < 13; s += 0.12){
-			double r = 0.8 + s * 0.62, an = s + t * 11;
-			b.px( x + Math.cos( an ) * r, y + Math.sin( an ) * r * 0.6, s < 5 ? 0xFFFFFF : s < 9 ? 0xE0B0FF : 0xA24AF0, a );
+		//three little stars going round his head
+		int f = (int)(t * 10);
+		if (t > SPIN - 0.1) return;
+		int[] star = { 4, 14, 31, 14, 10 };
+		for (int n = 0; n < 3; n++){
+			double an = f * 0.7 + n * 2.094;
+			int X = (int) Math.round( x + Math.cos( an ) * 11 ), Y = (int) Math.round( y - 2 + Math.sin( an ) * 4 );
+			for (int j = 0; j < 5; j++) for (int i = 0; i < 5; i++) if ((star[j] >> i & 1) == 1) b.px( X - 2 + i, Y - 2 + j, j < 2 ? 0xFFFFFF : 0xE0B0FF, 255 );
 		}
-		for (int n = 0; n < 3; n++) sign( b, n * 2 + 1, x + Math.cos( t * 4 + n * 2.1 ) * 13, y - 4 - t * 7 + Math.sin( t * 4 + n * 2.1 ) * 4, 0xD9A6FF, a );
 	}
 
 	public static final double ROAR = 1.5, ROAR_REACH = 150;
 	/** The purple roar, three hard walls of sound with torn edges. */
 	public static void roar( Buf b, double cx, double cy, double t ){
+		t = Math.floor( t * 14 ) / 14;
 		for (int i = 0; i < 3; i++){
 			double q = ph( t, 0.12 + i * 0.28, 0.80 + i * 0.28 );
 			if (q <= 0 || q >= 1) continue;
-			double r = 6 + (ROAR_REACH - 6) * q, thick = 5 + 9 * q;
-			int a = (int)(255 * Math.min( 1, (1 - q) * 2 ));
-			for (double an = 0; an < 6.2832; an += 0.55 / r){
-				//torn teeth along the front
-				double saw = Math.abs( ((an * 26 / 6.2832 + i * 0.37) % 1) - 0.5 ) * 2, rr = r + saw * (3 + 7 * q);
-				double c = Math.cos( an ), s = Math.sin( an ) * 0.82;
-				b.px( cx + c * rr, cy + s * rr, 0xFFFFFF, a );
-				b.px( cx + c * (rr - 1), cy + s * (rr - 1), 0xE3B0FF, a );
-				for (int l = 2; l < thick * 0.5; l++) b.px( cx + c * (rr - l), cy + s * (rr - l), 0xA040FF, a );
-				for (int l = (int)(thick * 0.5); l < thick * 1.6; l++) b.dither( cx + c * (rr - l), cy + s * (rr - l), 0x5A1E96, 1 - l / (thick * 1.6), a );
-			}
-		}
-		//lines torn out of the air
-		if (t < 1.1) for (int n = 0; n < 40; n++){
-			double an = hash( n, 21 ) * 6.283, q = (t * 1.9 + hash( n, 22 )) % 1, r = 20 + q * 125, l = 5 + 14 * q;
-			for (double k = 0; k < l; k++) b.px( cx + Math.cos( an ) * (r + k), cy + Math.sin( an ) * (r + k) * 0.82, k > l * 0.6 ? 0xFFFFFF : 0xB060FF, (int)(200 * (1 - q)) );
+			double r = 8 + (ROAR_REACH - 8) * (1 - (1 - q) * (1 - q));
+			int a = q > 0.85 ? 130 : 255;
+			//smooth round waves of magic, a thick one and its echo, with stars riding on it
+			ring( b, cx, cy, 0.82, r, 0, 1, 0, false, q > 0.85 ? 3 : 7, 0xFFFFFF, 0xDDA8FF, 0x9A4CF0, a );
+			if (r > 24) ring( b, cx, cy, 0.82, r - 12, 0, 1, 0, false, 2, 0xB070F5, 0x7A35D0, 0x7A35D0, a );
+			if (q < 0.85) for (int n = 0; n < 8; n++) star( b, cx + Math.cos( n * 0.785 + i * 0.4 + t * 1.6 ) * (r - 3), cy + Math.sin( n * 0.785 + i * 0.4 + t * 1.6 ) * (r - 3) * 0.82 );
 		}
 	}
 

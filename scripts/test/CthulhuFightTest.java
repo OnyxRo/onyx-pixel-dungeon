@@ -18,6 +18,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuRoot;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuStatus;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CthulhuLight;
 import com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
@@ -28,9 +31,9 @@ import java.util.HashSet;
 import java.util.TreeMap;
 
 /**
- * Walks the final fight headless. Phase 1 (slams baited into bare floor, the caught tentacles struck, invisibility
- * seen through), the purple roar that wakes him and turns
- * every monster into one from anywhere in the game, phase 2 with the horde, the third eye, the thrown loot and roars of
+ * Walks the final fight headless. Phase 1 (no monsters, tentacles baited into bare floor and struck, the eight round him
+ * never hurt, the red light), one attack at a time in every phase, the purple roar that wakes him and turns
+ * every monster into one from anywhere in the game, phase 2 with the horde, the third eye, the purple light and roars of
  * phase 3, a save and reload of the boss and the level, and the death. Fails on any crash in Cthulhu's own code.
  * A horde monster that crashes on its own turn is listed but not counted, that is the monster's own problem.
  */
@@ -86,9 +89,19 @@ public class CthulhuFightTest {
 			m.die( hero );
 		} catch (Throwable t){
 			if (!(t instanceof NullPointerException)) fail( m.getClass().getSimpleName() + " died badly", t );
-			m.destroy();
+			gone( m );
 			Dungeon.level.mobs.remove( m );
 		}
+	}
+
+	//a broken one leaves, even when its own leaving breaks without a scene
+	static void gone( Mob m ){
+		try {
+			m.destroy();
+		} catch (NullPointerException e){
+			Actor.remove( m );
+		}
+		Dungeon.level.mobs.remove( m );
 	}
 
 	static Cthulhu boss( Level l ){
@@ -97,6 +110,8 @@ public class CthulhuFightTest {
 	}
 
 	static void act( Char c ) throws Throwable {
+		//without a scene a new monster is on the floor but not among the actors, and nobody would see it standing there
+		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m.isAlive() && !Actor.all().contains( m )) Actor.add( m );
 		try {
 			java.lang.reflect.Method m = Actor.class.getDeclaredMethod( "act" );
 			m.setAccessible( true );
@@ -112,8 +127,45 @@ public class CthulhuFightTest {
 	}
 
 	static CthulhuArm caught( Level l ){
-		for (Mob m : l.mobs) if (m instanceof CthulhuArm && m.isAlive()) return (CthulhuArm) m;
+		for (Mob m : l.mobs) if (m instanceof CthulhuArm && !(m instanceof CthulhuRoot) && m.isAlive()) return (CthulhuArm) m;
 		return null;
+	}
+
+	//Every attack is marked the turn before, there is never more than one, and a volley is no longer than his phase.
+	//Every kind he used is counted
+	static void sequence( int seed, FinalLevel l, Cthulhu b, Hero hero, int turns, TreeMap<Integer, Integer> used ) throws Throwable {
+		int row = 0;
+		//only his own attacks here
+		for (Mob m : new ArrayList<>( l.mobs )) if (m != b && !(m instanceof CthulhuArm) && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
+		Cthulhu.noMonsters = true;
+		for (int i = 0; i < turns; i++){
+			hero.HP = hero.HT = 100000;
+			hero.invisible = 0;
+			int phase = b.phase();
+			Buff.detach( b, Paralysis.class );
+			act( b );
+			for (Actor a : Actor.all().toArray( new Actor[0] )) if (a instanceof com.shatteredpixel.shatteredpixeldungeon.effects.Pushing) Actor.remove( a );
+			//where the push would have put them does not matter here
+			hero.pos = 41 * 29 + 12 + (i * 5) % 17;
+			if (b.phase() != phase){ row = 0; continue; }
+			if (b.marked() == Cthulhu.NOTHING){ row = 0; continue; }
+			row++;
+			used.put( b.marked(), used.containsKey( b.marked() ) ? used.get( b.marked() ) + 1 : 1 );
+			if (b.struck().isEmpty()) fail( "seed " + seed + " an attack of kind " + b.marked() + " hits nothing", null );
+			for (int c : b.struck()) if (l.solid[c]) fail( "seed " + seed + " an attack of kind " + b.marked() + " is marked on a wall, cell " + c, null );
+			if (row > phase){ fail( "seed " + seed + " " + row + " attacks in a row in phase " + phase, null ); row = 0; }
+			int up = 0;
+			for (Mob m : l.mobs) if (m instanceof CthulhuArm && !(m instanceof CthulhuRoot) && !((CthulhuArm) m).isHolding()) up++;
+			if (up > phase + 1) fail( "seed " + seed + " " + up + " tentacles stand at once in phase " + phase, null );
+			for (Mob m : new ArrayList<>( l.mobs )) if (m != b && !(m instanceof CthulhuArm) && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
+		}
+		Cthulhu.noMonsters = false;
+	}
+
+	static int buffsHeld( Hero h ){
+		int n = 0;
+		for (Buff f : h.buffs()) if (f instanceof CthulhuLight) n++;
+		return n;
 	}
 
 	//one turn, the boss acts and so does every other monster. Boss crashes fail, horde crashes are listed
@@ -121,7 +173,21 @@ public class CthulhuFightTest {
 		hero.HP = hero.HT = 100000;
 		hero.invisible = 0;
 		boolean held = ownBuff( hero );
-		act( b );
+		try {
+			act( b );
+		} catch (Throwable t){
+			//one of the horde that broke while he hit it, with no scene to draw in
+			String at = "";
+			for (StackTraceElement e : t.getStackTrace()){
+				if (e.getClassName().contains( ".mobs.Cthulhu" )) break;
+				if (e.getClassName().contains( ".actors.mobs." ) && !e.getClassName().endsWith( ".Mob" )) at = e.getClassName().substring( e.getClassName().lastIndexOf( '.' ) + 1 );
+			}
+			//or what one he killed drops, which has no picture here
+			if (at.isEmpty() && t instanceof NullPointerException && t.getStackTrace()[0].getMethodName().equals( "rollToDropLoot" )) at = "a drop";
+			if (at.isEmpty()) throw t;
+			mobCrashes.put( at, "when he hit it, " + t.getClass().getSimpleName() );
+			for (Mob m : new ArrayList<>( l.mobs )) if (m != b && (m.HP <= 0 || m.getClass().getSimpleName().equals( at )))gone( m );
+		}
 		if (!held && ownBuff( hero )) fail( "Cthulhu held the hero in place, buffs " + hero.buffs(), null );
 		for (Mob m : new ArrayList<>( l.mobs )){
 			if (m == b || !m.isAlive() || !l.mobs.contains( m )) continue;
@@ -133,7 +199,7 @@ public class CthulhuFightTest {
 				String name = m.getClass().getSimpleName();
 				if (!mobCrashes.containsKey( name )) mobCrashes.put( name, String.valueOf( t ).substring( 0, Math.min( 100, String.valueOf( t ).length() ) ) );
 				//a broken one leaves, so it does not crash every turn after
-				m.destroy();
+				gone( m );
 				l.mobs.remove( m );
 			}
 		}
@@ -168,7 +234,7 @@ public class CthulhuFightTest {
 		for (Mob m : l.mobs) if (!Actor.all().contains( m )) Actor.add( m );
 
 		holes( l ); //the first call remembers how it was
-		// phase 1, he sleeps and his monsters come. The hero stays out of reach, so nothing is struck
+		// phase 1, he sleeps and nothing comes but his tentacles. The hero stays out of reach, so nothing is struck
 		hero.pos = 41 * 21 + 4;
 		int full = b.HP;
 		b.damage( 500, hero );
@@ -176,8 +242,19 @@ public class CthulhuFightTest {
 		for (int i = 0; i < 30; i++) turn( l, b, hero );
 		int phase1 = CthulhuHorde.count( b );
 		if (b.awake()) fail( "seed " + seed + " he woke on his own", null );
-		if (phase1 < 3) fail( "seed " + seed + " only " + phase1 + " monsters came in phase 1", null );
-		for (Mob m : new ArrayList<>( l.mobs )) if (m != b) kill( m, hero );
+		if (phase1 > 0) fail( "seed " + seed + " " + phase1 + " monsters came in phase 1", null );
+
+		// the eight round him are there and nothing hurts them
+		int eight = 0;
+		for (Mob m : new ArrayList<>( l.mobs )) if (m instanceof CthulhuRoot){
+			eight++;
+			int hp = b.HP;
+			m.damage( 500, hero );
+			m.damage( 500, new com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFireblast() );
+			Buff.affect( m, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison.class );
+			if (!m.isAlive() || b.HP != hp || !m.isInvulnerable( Hero.class ) || !m.buffs().isEmpty()) fail( "seed " + seed + " one of the eight was hurt", null );
+		}
+		if (eight != 8) fail( "seed " + seed + " " + eight + " tentacles round him, not 8", null );
 
 		// invisible, the hero stays that way in his light, and he and his monsters see them for as long as it lasts
 		hero.pos = 41 * 27 + 20;
@@ -187,9 +264,12 @@ public class CthulhuFightTest {
 		for (int i = 0; i < 5; i++) act( b );
 		if (hero.invisible <= 0 || hero.buff( Invisibility.class ) == null) fail( "seed " + seed + " his light took the invisibility away", null );
 		if (!b.lights( hero )) fail( "seed " + seed + " his light is not on the invisible hero", null );
-		if (Cthulhu.hidden( hero )) fail( "seed " + seed + " his monsters can't see the hero in his light", null );
+		if (!Cthulhu.hidden( hero )) fail( "seed " + seed + " his monsters see the hero in the red light", null );
+		if (hero.buff( CthulhuLight.Seen.class ) == null || buffsHeld( hero ) != 1) fail( "seed " + seed + " the hero is not Seen, " + hero.buffs(), null );
 		Buff.detach( hero, Invisibility.class );
 		if (b.lights( hero )) fail( "seed " + seed + " his light stays on a hero who is not invisible", null );
+		if (hero.buff( CthulhuLight.Seen.class ) != null) hero.buff( CthulhuLight.Seen.class ).act();
+		if (buffsHeld( hero ) > 0) fail( "seed " + seed + " Seen outlasts his light", null );
 		l.locked = false;
 		Buff.affect( hero, Invisibility.class, 50f );
 		if (b.lights( hero ) || !Cthulhu.hidden( hero )) fail( "seed " + seed + " his light works before the arena is sealed", null );
@@ -204,36 +284,34 @@ public class CthulhuFightTest {
 		act( b );
 		if (hero.paralysed > 0 || hero.rooted) fail( "seed " + seed + " the hero is still held after his turn, buffs " + hero.buffs(), null );
 
-		// the slams, dodged one step at a time. A hit softens it, bare floor catches it
-		int caughtSeen = 0, standing = 0;
+		// one attack at a time while he sleeps
+		TreeMap<Integer, Integer> used = new TreeMap<>();
+		sequence( seed, l, b, hero, 60, used );
+		System.out.println( "[seed " + seed + "] asleep he used " + used );
+		if (used.size() != 1 || !used.containsKey( Cthulhu.BURST )) fail( "seed " + seed + " asleep and unhurt he used " + used, null );
+
+		// the bursts, dodged one step at a time. One that finds nobody stays up until it is struck
+		int caughtSeen = 0;
 		for (int i = 0; i < 200 && !b.awake(); i++){
-			boolean up = false;
-			for (int k = 0; k < 8; k++) if (b.rearing( k ) >= 0) up = true;
-			hero.pos = 41 * 27 + (up ? 9 : 20);
+			hero.pos = 41 * 27 + (b.marked() != Cthulhu.NOTHING ? 9 : 20);
 			hero.HP = hero.HT = 100000;
 			act( b );
 			hero.pos = 41 * 27 + 20;
 			CthulhuArm a = caught( l );
 			if (a != null){
 				caughtSeen++;
-				if (l.solid[a.pos] || !l.passable[a.pos]) fail( "seed " + seed + " a tentacle is caught where nobody can stand, cell " + a.pos, null );
+				if (l.solid[a.pos] || !l.passable[a.pos] || !FinalLevel.reaches( hero.pos, a.pos )) fail( "seed " + seed + " a tentacle stands where nobody can get at it, cell " + a.pos, null );
 				if (caughtSeen == 1){
-					//saved and loaded with a tentacle in the floor
-					Bundle s = new Bundle();
-					b.storeInBundle( s );
-					Cthulhu c = new Cthulhu();
-					c.restoreFromBundle( s );
-					if (c.stuck( a.arm() ) != a.pos) fail( "seed " + seed + " the caught tentacle did not survive a reload", null );
-					//left alone it works itself free
-					for (int t = 0; t <= CthulhuArm.CAUGHT + 1; t++) if (a.isAlive()) act( a );
-					if (a.isAlive() || b.stuck( a.arm() ) >= 0) fail( "seed " + seed + " the tentacle never came free", null );
-					continue;
+					//left alone it stays
+					for (int t = 0; t <= 30; t++) act( a );
+					if (!a.isAlive()) fail( "seed " + seed + " the tentacle did not stay", null );
 				}
-				int before = b.wounds(), hp = b.HP;
+				int before = b.wounds(), hp = b.HP, at = a.pos;
 				a.damage( 5, hero );
 				if (b.wounds() != before + 1 || b.HP >= hp) fail( "seed " + seed + " striking the tentacle did not hurt him", null );
+				//the hole can only be missing where it would cut somebody off
+				if (!b.awake() && l.map[at] != com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CHASM) System.out.println( "[seed " + seed + "] no hole at " + at );
 			}
-			for (Mob m : new ArrayList<>( l.mobs )) if (m != b && !(m instanceof CthulhuArm) && !b.awake()) kill( m, hero );
 		}
 		System.out.println( "[seed " + seed + "] tentacles caught " + caughtSeen + ", wounds " + b.wounds() + ", woke at " + b.HP + " health" );
 		if (!b.awake() || b.phase() != 2) fail( "seed " + seed + " he did not wake into phase 2 after three wounds, phase " + b.phase(), null );
@@ -248,19 +326,66 @@ public class CthulhuFightTest {
 		if (gods( l ) != 1) fail( "seed " + seed + " " + gods( l ) + " of him after a monster sealed the floor", null );
 
 		// phase 2, the horde grows and he roars again
-		for (int i = 0; i < 40; i++) turn( l, b, hero );
+		//everything that ever came, his own attacks and broken monsters thin them out all the time
+		HashSet<Mob> came = new HashSet<>();
+		for (int i = 0; i < 40; i++){
+			turn( l, b, hero );
+			for (Mob m : l.mobs) if (m != b && !(m instanceof CthulhuArm) && m.alignment == Char.Alignment.ENEMY) came.add( m );
+		}
 		kinds.clear();
 		for (Mob m : l.mobs) if (m != b) kinds.add( m.getClass().getSimpleName() );
 		int horde = CthulhuHorde.count( b );
-		System.out.println( "[seed " + seed + "] phase 2 horde " + horde + " of " + kinds.size() + " kinds " + kinds );
-		if (horde < 10) fail( "seed " + seed + " the phase 2 horde is only " + horde, null );
+		System.out.println( "[seed " + seed + "] phase 2, " + came.size() + " monsters came, horde " + horde + " of " + kinds.size() + " kinds " + kinds );
+		if (came.size() < 20) fail( "seed " + seed + " only " + came.size() + " monsters came in phase 2", null );
 
-		// save and reload him in phase 2
+		// two attacks one after the other now, and red beams
+		used.clear();
+		sequence( seed, l, b, hero, 160, used );
+		System.out.println( "[seed " + seed + "] in phase 2 he used " + used );
+		if (!used.containsKey( Cthulhu.DRAG ) || !used.containsKey( Cthulhu.BEAMS ) || used.containsKey( Cthulhu.BLAST )) fail( "seed " + seed + " phase 2 attacks were " + used, null );
+
+		// save and reload him in phase 2, in the middle of an attack
+		b.testLoad( CthulhuStatus.FROST );
+		b.testAim( Cthulhu.STATUS, hero.pos );
 		Bundle bb = new Bundle();
 		b.storeInBundle( bb );
 		Cthulhu copy = new Cthulhu();
 		copy.restoreFromBundle( bb );
 		if (copy.phase() != 2 || !copy.awake()) fail( "seed " + seed + " phase 2 did not survive a reload", null );
+		if (copy.marked() != Cthulhu.STATUS || copy.aimed().length != 1 || copy.aimed()[0] != hero.pos || copy.loaded() != CthulhuStatus.FROST) fail( "seed " + seed + " the marked attack did not survive a reload", null );
+		//one from before 2026-12-27 has slams in it
+		Bundle ob = new Bundle();
+		b.storeInBundle( ob );
+		for (String k : new String[]{ "marked", "aimed", "cracked", "times", "loaded" }) ob.remove( k );
+		ob.put( "cooldowns", new int[]{ 0, 0, 3, 3, 3, 3 } );
+		ob.put( "rear", new int[]{ -1, 900, -1, -1, -1, -1, -1, -1 } );
+		ob.put( "stuck", new int[]{ 950, -1, -1, -1, -1, -1, -1, -1 } );
+		ob.put( "beam_target", 900 );
+		copy = new Cthulhu();
+		copy.restoreFromBundle( ob );
+		if (copy.marked() != Cthulhu.NOTHING || copy.phase() != 2 || copy.HP != b.HP) fail( "seed " + seed + " an old save did not load, marked " + copy.marked(), null );
+
+		// every status effect he can fire does something, and what he crushes is what he fires next
+		b.testAct();
+		for (CthulhuStatus st : CthulhuStatus.values()){
+			for (Buff f : hero.buffs().toArray( new Buff[0] )) if (f.type == Buff.buffType.NEGATIVE) f.detach();
+			int had = hero.buffs().size();
+			st.apply( hero, b );
+			if (hero.buffs().size() <= had) fail( "seed " + seed + " " + st + " does nothing to the hero", null );
+			boolean known = false;
+			for (Buff f : hero.buffs()) if (CthulhuStatus.of( f ) == st) known = true;
+			if (!known) fail( "seed " + seed + " " + st + " is not known by its own buff, " + hero.buffs(), null );
+		}
+		for (Buff f : hero.buffs().toArray( new Buff[0] )) if (f.type == Buff.buffType.NEGATIVE) f.detach();
+		for (Buff f : b.buffs().toArray( new Buff[0] )) if (f.type == Buff.buffType.NEGATIVE) f.detach();
+		Buff.affect( b, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable.class, 50f );
+		b.testCleanse();
+		if (b.loaded() != CthulhuStatus.VULNERABLE || b.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable.class ) != null) fail( "seed " + seed + " he crushed his own Vulnerable and carries " + b.loaded(), null );
+		b.testLoad( b.loaded() );
+		hero.pos = 41 * 29 + 20;
+		b.testAim( Cthulhu.STATUS, hero.pos );
+		b.testAct();
+		if (hero.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable.class ) == null || b.loaded() != null) fail( "seed " + seed + " the hero never got what he crushed", null );
 
 		// half health, the third eye opens
 		int before = b.HP;
@@ -269,10 +394,7 @@ public class CthulhuFightTest {
 		if (b.phase() != 3) fail( "seed " + seed + " half health did not start phase 3, phase " + b.phase(), null );
 		for (Mob m : new ArrayList<>( l.mobs )) if (m != b && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
 
-		// the thrown loot by hand, a roar changes the ground every time, then let him fight on his own
-		b.loot().start( hero );
-		if (!b.loot().pending()) fail( "seed " + seed + " the loot was never aimed", null );
-		b.loot().resolve();
+		// a roar changes the ground every time
 		for (int i = 0; i < 4; i++){
 			String tiles = l.tilesTex();
 			b.roar( false );
@@ -285,7 +407,7 @@ public class CthulhuFightTest {
 		for (int i = 0; i < 25; i++){
 			ArrayList<Integer> line = new ArrayList<>();
 			for (int c = 0; c < l.length(); c++) if (l.distance( c, 41 * (27 + i % 6) + 12 + i % 17 ) <= 2) line.add( c );
-			FinalLevel.breakFloor( line, -1 );
+			FinalLevel.breakFloor( line );
 			if (!FinalLevel.reaches( hero.pos, 41 * 24 + 20 )) { fail( "seed " + seed + " the broken floor cut the hero off", null ); break; }
 		}
 		int broken = holes( l );
@@ -294,8 +416,24 @@ public class CthulhuFightTest {
 		if (holes( l ) > 0) fail( "seed " + seed + " the roar did not mend the floor", null );
 		for (Mob m : new ArrayList<>( l.mobs )) if (m != b && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
 
+		// three attacks one after the other, everything he has, and the purple light shows the hero to everybody
+		b.testReady();
+		used.clear();
+		sequence( seed, l, b, hero, 260, used );
+		System.out.println( "[seed " + seed + "] in phase 3 he used " + used );
+		if (used.size() != 5) fail( "seed " + seed + " phase 3 attacks were " + used, null );
+		hero.pos = 41 * 27 + 20;
+		Buff.affect( hero, Invisibility.class, 50f );
+		act( b );
+		if (Cthulhu.hidden( hero ) || hero.buff( CthulhuLight.Revealed.class ) == null || buffsHeld( hero ) != 1) fail( "seed " + seed + " the purple light does not reveal the hero, " + hero.buffs(), null );
+		Buff.detach( hero, Invisibility.class );
+		for (Buff f : hero.buffs().toArray( new Buff[0] )) if (f instanceof CthulhuLight) f.detach();
+		if (b.thief().held() != null) b.thief().giveBack( null );
+		b.roar( false );
+		for (Mob m : new ArrayList<>( l.mobs )) if (m != b && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
+
 		// he takes one of every kind of thing, uses it, and the same thing comes back
-		int[] at = { 0, 41 * 27 + 15 };
+		int at = 41 * 27 + 15;
 		for (Item it : new Item[]{ new com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingKnife(), new com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb(),
 				new com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFireblast(), new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HornOfPlenty(),
 				new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLiquidFlame(), new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing(),
@@ -309,10 +447,10 @@ public class CthulhuFightTest {
 			int had = mine.quantity();
 			Dungeon.quickslot.setSlot( 2, mine );
 			hero.pos = 41 * 30 + 20;
-			if (!b.thief().take( hero, mine, 0, at[1] )){ fail( "seed " + seed + " he could not take " + what, null ); continue; }
+			if (!b.thief().take( hero, mine, at )){ fail( "seed " + seed + " he could not take " + what, null ); continue; }
 			if (hero.belongings.contains( mine )) fail( "seed " + seed + " the hero still has " + what, null );
 			CthulhuArm grip = null;
-			for (Mob m : l.mobs) if (m instanceof CthulhuArm && ((CthulhuArm) m).held() != null) grip = (CthulhuArm) m;
+			for (Mob m : l.mobs) if (m instanceof CthulhuArm && ((CthulhuArm) m).isHolding()) grip = (CthulhuArm) m;
 			if (grip == null){ fail( "seed " + seed + " no tentacle holds " + what, null ); continue; }
 			//a save in the middle keeps it
 			Bundle tb = new Bundle();

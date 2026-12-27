@@ -2,11 +2,13 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuArmSprite;
 import com.watabou.utils.Bundle;
 
-//The tip of one of Cthulhu's floor tentacles, caught in the floor after a slam that hit nobody. It is the soft spot of
-//the whole fight, one hit on it hurts him wherever he is in it. It works itself free after a few turns.
+//One of Cthulhu's tentacles that burst up through the floor and stayed. Hitting these is how he is hurt, one hit goes
+//straight through to him wherever he is in the fight, and it sinks into the void it came out of.
 public class CthulhuArm extends Mob {
 
 	{
@@ -23,45 +25,34 @@ public class CthulhuArm extends Mob {
 		properties.add(Property.MINIBOSS);
 	}
 
-	public static final int CAUGHT = 3;
-
-	//which of the eight tentacles this is
-	private int arm = -1;
-	private int left = CAUGHT;
-	//this one holds something of the hero's (CthulhuThief) and lies there longer
+	//how long one stays that holds something of the hero's (CthulhuThief)
 	public static final int HOLDING = 9;
 
-	public CthulhuArm(){
-		super();
-	}
-
-	public CthulhuArm( int arm ){
-		this();
-		this.arm = arm;
-	}
-
-	public int arm(){
-		return arm;
-	}
+	//turns it has stood here
+	private int age = 0;
+	private boolean holding = false;
 
 	public CthulhuArm holding(){
-		left = HOLDING;
+		holding = true;
 		return this;
 	}
 
+	public boolean isHolding(){ return holding; }
+	public int age(){ return age; }
+
 	/** The item in its grip, or null. Read by its sprite. */
-	public com.shatteredpixel.shatteredpixeldungeon.items.Item held(){
-		Cthulhu b = boss();
-		return b != null && b.thief().arm() == arm ? b.thief().held() : null;
+	public Item held(){
+		Cthulhu b = holding ? boss() : null;
+		return b == null ? null : b.thief().held();
 	}
 
 	@Override
 	public String description() {
-		com.shatteredpixel.shatteredpixeldungeon.items.Item i = held();
-		return i == null ? super.description() : com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( this, "desc_holding", i.name() );
+		Item i = held();
+		return i == null ? super.description() : Messages.get( this, "desc_holding", i.name() );
 	}
 
-	private Cthulhu boss(){
+	protected Cthulhu boss(){
 		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m instanceof Cthulhu && m.isAlive()) return (Cthulhu) m;
 		return null;
 	}
@@ -69,21 +60,24 @@ public class CthulhuArm extends Mob {
 	@Override
 	protected boolean act() {
 		spend( TICK );
-		if (left-- <= 0 || boss() == null) free();
+		age++;
+		if (boss() == null || (holding && (age > HOLDING || held() == null))) retreat();
 		return true;
 	}
 
-	private void free(){
+	/** It goes back down by itself. */
+	public void retreat(){
 		Cthulhu b = boss();
-		if (b != null) b.armFree( arm );
 		leave();
+		if (b != null) b.armGone( this );
 	}
 
 	/** Takes it off the floor. */
 	public void leave(){
 		HP = 0;
 		destroy();
-		if (sprite != null) sprite.killAndErase();
+		if (sprite instanceof CthulhuArmSprite) ((CthulhuArmSprite) sprite).leave();
+		else if (sprite != null) sprite.killAndErase();
 	}
 
 	@Override
@@ -91,8 +85,10 @@ public class CthulhuArm extends Mob {
 		//his own horde does not count
 		if (!isAlive() || (src instanceof Char && ((Char) src).alignment == alignment)) return;
 		Cthulhu b = boss();
-		leave();
-		if (b != null) b.armStruck( arm, dmg, src );
+		HP = 0;
+		destroy();
+		if (sprite != null) sprite.die();
+		if (b != null) b.armStruck( this, dmg, src );
 	}
 
 	@Override
@@ -105,20 +101,21 @@ public class CthulhuArm extends Mob {
 		return true;
 	}
 
-	private static final String ARM = "arm";
-	private static final String LEFT = "left";
+	private static final String AGE = "age";
+	private static final String HELD = "holding";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
-		bundle.put( ARM, arm );
-		bundle.put( LEFT, left );
+		bundle.put( AGE, age );
+		bundle.put( HELD, holding );
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
-		arm = bundle.getInt( ARM );
-		left = bundle.getInt( LEFT );
+		//one from before 2026-12-27, still caught in the floor after a slam, counts as one that has stood here a while
+		age = bundle.contains( AGE ) ? bundle.getInt( AGE ) : HOLDING;
+		holding = bundle.getBoolean( HELD );
 	}
 }

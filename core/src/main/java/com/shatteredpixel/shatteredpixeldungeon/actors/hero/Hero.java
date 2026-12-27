@@ -2831,7 +2831,8 @@ public class Hero extends Char {
 				Notes.add(m.landmark());
 			}
 
-			if (fieldOfView[ m.pos ] && m.alignment == Alignment.ENEMY) {
+			//the eight tentacles round Cthulhu are always there and never a danger by themselves
+			if (fieldOfView[ m.pos ] && m.alignment == Alignment.ENEMY && !(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuRoot)) {
 				visible.add(m);
 				if (!visibleEnemies.contains( m )) {
 					newMob = true;

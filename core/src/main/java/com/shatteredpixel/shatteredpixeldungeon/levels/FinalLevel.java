@@ -14,6 +14,8 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuRoot;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DwarfKing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Golem;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
@@ -26,7 +28,9 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuArmSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuArt;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuFx;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuSprite;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Image;
@@ -424,15 +428,64 @@ public class FinalLevel extends Level{
         return now instanceof Mob && ((Mob) now).alignment == Char.Alignment.ENEMY;
     }
 
-    // ---- the floor breaks under his slams
+    // ---- the floor breaks where something comes up through it
 
-    //cells of floor a slam can break
+    //cells of floor that can fall
     private static boolean breakable( int c ){
         Level l = Dungeon.level;
         if (!l.insideMap( c ) || !l.passable[c] || l.solid[c] || l.pit[c] || fight_map[c] != F) return false;
         //the rim round his pit holds, or nobody could get at him
-        if (l.distance( c, CENTRE ) <= 3) return false;
-        return Actor.findChar( c ) == null && l.heaps.get( c ) == null;
+        return l.distance( c, CENTRE ) > 3 && l.heaps.get( c ) == null;
+    }
+
+    /** Whether this cell was floor and is void now. The hole is drawn over it (CthulhuFx.Voids). */
+    public static boolean broken( int c ){
+        return Dungeon.level instanceof FinalLevel && ((FinalLevel) Dungeon.level).pro != State.Default
+                && c < fight_map.length && fight_map[c] == F && Dungeon.level.map[c] == V && !inHeadRow( c );
+    }
+
+    //the near half of the arena is all void while the hero is in his head
+    private static boolean inHeadRow( int c ){
+        return ((FinalLevel) Dungeon.level).head && c / WIDTH >= 26;
+    }
+
+    private Cthulhu boss(){
+        for (Mob m : mobs.toArray( new Mob[0] )) if (m instanceof Cthulhu && m.isAlive()) return (Cthulhu) m;
+        return null;
+    }
+
+    /** Every cell with a hole in it, the ones with a tentacle standing in them too. */
+    public int[] holes(){
+        ArrayList<Integer> at = new ArrayList<>();
+        if (Dungeon.level != this) return new int[0];
+        for (int c = 0; c < WIDTH * 41; c++) if (broken( c )) at.add( c );
+        for (Mob m : mobs.toArray( new Mob[0] )) if (m instanceof CthulhuArm && !(m instanceof CthulhuRoot) && !broken( m.pos )) at.add( m.pos );
+        int[] a = new int[at.size()];
+        for (int i = 0; i < a.length; i++) a[i] = at.get( i );
+        return a;
+    }
+
+    /** The cells something is about to come up through. */
+    public int[] cracking(){
+        Cthulhu b = boss();
+        if (b == null) return new int[0];
+        int[] a = b.aimed();
+        if (b.marked() == Cthulhu.BURST) return a;
+        return b.marked() == Cthulhu.DRAG && a.length > 0 ? new int[]{ a[0] } : new int[0];
+    }
+
+    //nothing is lost down his holes or under one of the eight
+    @Override
+    public Heap drop( Item item, int cell ){
+        if (locked && !head && pro != State.Default && (pit[cell] || inPit( cell ) || isTentacle( cell ))){
+            int best = -1;
+            for (int i = 0; i < length(); i++){
+                if (!passable[i] || solid[i] || pit[i] || avoid[i]) continue;
+                if (best < 0 || trueDistance( i, cell ) < trueDistance( best, cell )) best = i;
+            }
+            if (best >= 0) cell = best;
+        }
+        return super.drop( item, cell );
     }
 
     /** Whether somebody on foot can walk from one cell to another, whoever is in the way. */
@@ -458,29 +511,45 @@ public class FinalLevel extends Level{
     //a cell of the rim, the hero can always get there and so to him
     private static final int RIM = CENTRE + WIDTH * 3;
 
-    /** A slam came down on these cells and they fall into the void. keep is where the tentacle is caught, or -1. It never cuts
-     *  the hero off from him or from the caught tentacle, a cell that would do that stays. */
-    public static void breakFloor( ArrayList<Integer> cells, int keep ){
-        if (!(Dungeon.level instanceof FinalLevel) || Dungeon.hero == null) return;
+    /** These cells fall into the void. It never cuts the hero off from him or from a tentacle that stands, a cell that would do
+     *  that stays. Gives back the ones somebody stands on, they fall once that one is gone. */
+    public static ArrayList<Integer> breakFloor( ArrayList<Integer> cells ){
+        ArrayList<Integer> later = new ArrayList<>();
+        if (!(Dungeon.level instanceof FinalLevel) || Dungeon.hero == null) return later;
         int hero = Dungeon.hero.pos;
-        boolean toRim = reaches( hero, RIM ), toTip = keep >= 0 && reaches( hero, keep );
+        ArrayList<Integer> keep = new ArrayList<>();
+        if (reaches( hero, RIM )) keep.add( RIM );
+        for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
+            if (m instanceof CthulhuArm && !(m instanceof CthulhuRoot) && m.isAlive() && reaches( hero, m.pos )) keep.add( m.pos );
+        }
+        boolean any = false;
         for (int c : cells){
-            if (c == keep || !breakable( c )) continue;
+            if (!breakable( c )) continue;
+            if (Actor.findChar( c ) != null){
+                later.add( c );
+                continue;
+            }
             int was = Dungeon.level.map[c];
             set( c, V );
-            if ((toRim && !reaches( hero, RIM )) || (toTip && !reaches( hero, keep ))){
+            boolean cut = false;
+            for (int k : keep) if (!reaches( hero, k )) cut = true;
+            if (cut){
                 set( c, was );
                 continue;
             }
+            any = true;
             GameScene.updateMap( c );
             if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 3 );
         }
-        Dungeon.observe();
+        if (any) Dungeon.observe();
+        return later;
     }
 
     //a new world comes with a whole floor
     private void mendFloor(){
         if (pro == State.Default || Dungeon.level != this) return;
+        Cthulhu b = boss();
+        if (b != null) b.mended();
         for (int i = 0; i < length(); i++){
             if (fight_map[i] == F && map[i] == V){
                 set( i, F );
@@ -575,7 +644,7 @@ public class FinalLevel extends Level{
     }
 
     private void lightUp(){
-        //his slams need to be seen coming
+        //his attacks need to be seen coming
         viewDistance = 8;
         if (Dungeon.hero != null && Dungeon.level == this) Dungeon.hero.viewDistance = viewDistance;
     }
@@ -602,6 +671,8 @@ public class FinalLevel extends Level{
     public Group addVisuals() {
         super.addVisuals();
         visuals.add( new Image( CthulhuSprite.DIR + "pit.png" ) {{ x = CthulhuArt.PIT_X; y = CthulhuArt.PIT_Y; }} );
+        visuals.add( new CthulhuFx.Voids( this ) );
+        CthulhuArmSprite.sheet(); //painted now, not when the first one comes up
         if (pro == State.End){
             visuals.add( CthulhuSprite.remains() );
         }

@@ -27,7 +27,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuPaint.Arm.Act;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.Game;
@@ -39,8 +38,9 @@ import com.watabou.utils.RectF;
 
 //Cthulhu. His face and body are pictures from the animation page in art-for-design/cthulhu-animations, one sheet each for
 //his face, the third eye tearing open and his death, fixed over the pit whatever cell he is linked to.
-//Everything he does in the fight is drawn live over that (CthulhuPaint, CthulhuFx). His eight floor tentacles rest as
-//pictures (arms.png), and one that has something to do becomes a drawn one until it is done.
+//Everything he does in the fight is drawn live over that (CthulhuPaint, CthulhuFx). The eight tentacles round him rest as
+//pictures (arms.png), and one that has something to do becomes a drawn one until it is done. The ones that come up through
+//the floor are monsters of their own (CthulhuArmSprite).
 public class CthulhuSprite extends CharSprite {
 
 	public static final String DIR = "sprites/cthulhu/";
@@ -51,9 +51,11 @@ public class CthulhuSprite extends CharSprite {
 	private int phase = 1;
 
 	private final Image[] resting = new Image[8];
-	private final CthulhuFx.Arm[] live = new CthulhuFx.Arm[8];
+	private final CthulhuFx.Ring[] live = new CthulhuFx.Ring[8];
 	private CthulhuFx charge;
 	private float tremble = 0;
+	//how long he has been dying, or -1
+	private float sinking = -1;
 	private float baseX;
 
 	public CthulhuSprite() {
@@ -102,7 +104,7 @@ public class CthulhuSprite extends CharSprite {
 			PointF base = worldToCamera( ch != null ? ch.pos : 21 * 41 + 20 );
 			x = baseX = base.x;
 			y = base.y;
-			if (anim == die) for (CthulhuFx.Arm a : live) if (a != null) a.stop();
+			if (anim == die) sinking = 0;
 		}
 		super.play( anim, force );
 	}
@@ -120,6 +122,7 @@ public class CthulhuSprite extends CharSprite {
 	@Override
 	public void link( Char ch ) {
 		super.link( ch );
+		renderShadow = false; //he is down in the pit, it would lie on the floor in front of him
 		if (ch instanceof Cthulhu) phase( ((Cthulhu) ch).phase() );
 	}
 
@@ -135,14 +138,24 @@ public class CthulhuSprite extends CharSprite {
 		//never flipped
 	}
 
+	//they breathe with him
+	private boolean up(){
+		return curAnim == idle && CthulhuArt.IDLE1[curFrame % CthulhuArt.IDLE1.length] >= 2;
+	}
+
+	//when each of the eight goes down as he dies, one after another
+	private static float goes( int k ){
+		return 0.8f + (k * 3 % 8) * 0.25f;
+	}
+
 	@Override
 	public void draw() {
-		//the resting tentacles stand behind his body. The death sheet has its own. A copy that is not him in the
+		//the resting tentacles stand behind his body, and go down their holes when he dies. A copy that is not him in the
 		//dungeon (a button or window picture) never draws them, they would sit round the toolbar
-		if (!portrait && ch != null && curAnim != die){
-			int row = curAnim == idle && CthulhuArt.IDLE1[curFrame % CthulhuArt.IDLE1.length] >= 2 ? 1 : 0;
+		if (!portrait && ch != null){
+			int row = up() ? 1 : 0;
 			for (int k = 0; k < 8; k++){
-				if (live[k] != null) continue;
+				if (live[k] != null || (sinking >= 0 && sinking > goes( k ))) continue;
 				Image im = resting[k];
 				im.frame( k * ARM_W, row * ARM_H, ARM_W, ARM_H );
 				im.x = baseX - CthulhuArt.BOSS_X + CthulhuArt.TENTACLES[k][0] - ARM_W / 2f;
@@ -167,40 +180,35 @@ public class CthulhuSprite extends CharSprite {
 			tremble -= Game.elapsed;
 			x = tremble > 0 ? baseX + ((int)(tremble * 24) % 2 == 0 ? 1 : -1) : baseX;
 		}
+		if (sinking >= 0){
+			for (int k = 0; k < 8; k++){
+				if (sinking <= goes( k ) && sinking + Game.elapsed > goes( k )) ring( k ).sink( 0 );
+				if (live[k] != null && !live[k].alive) live[k] = null;
+			}
+			sinking += Game.elapsed;
+		}
 		if (ch instanceof Cthulhu && parent != null && curAnim != die && ch.isAlive()) sync( (Cthulhu) ch );
 		unstick();
 	}
 
 	//What his tentacles and his eye should be doing comes from him, so a fight that is loaded again looks as it was left
 	private void sync( Cthulhu boss ){
+		int carries = boss.loaded() != null ? boss.loadedArm() : -1;
 		for (int k = 0; k < 8; k++){
-			CthulhuFx.Arm a = live[k];
-			if (a != null && !a.alive) a = live[k] = null;
-			if (a != null && a.whipping()) continue;
-			int rear = boss.rearing( k ), stuck = boss.stuck( k );
-			Act now = a == null ? Act.REST : a.arm.act;
-			if (stuck >= 0){
-				if (now != Act.STUCK){
-					a = arm( k );
-					a.aim( cx( stuck ), cy( stuck ) );
-					a.act( Act.STUCK );
-				}
-			} else if (rear >= 0){
-				if (now != Act.REAR){
-					a = arm( k );
-					a.aim( cx( rear ), cy( rear ) );
-					a.act( Act.REAR );
-				}
-			} else if (now == Act.STUCK || now == Act.REAR || (now == Act.WHIP && a.arm.t > 0.5)){
-				a.act( Act.FREE );
-			}
+			if (live[k] != null && !live[k].alive) live[k] = null;
+			boolean red = boss.beaming( k );
+			if (live[k] == null && !red && k != carries) continue;
+			CthulhuFx.Ring a = ring( k );
+			a.dye = k == carries ? boss.loaded().color : null;
+			a.glow = red ? CthulhuFx.Ring.RED : k == carries && boss.marked() == Cthulhu.STATUS ? CthulhuFx.Ring.WHIRL : CthulhuFx.Ring.NONE;
+			a.up = up();
 		}
 		gaze();
-		if (boss.charging() && (charge == null || !charge.alive)){
+		if (boss.marked() == Cthulhu.BLAST && (charge == null || !charge.alive)){
 			charge = new CthulhuFx( CthulhuArt.EYE_X - 60, CthulhuArt.EYE_Y - 52, CthulhuArt.EYE_X + 60, CthulhuArt.EYE_Y + 52, 1e9 ){
 				@Override
 				protected boolean tick( float dt ){
-					return ch() == null || (ch().isAlive() && ((Cthulhu) ch()).charging());
+					return ch() == null || (ch().isAlive() && ((Cthulhu) ch()).marked() == Cthulhu.BLAST);
 				}
 				private Char ch(){ return CthulhuSprite.this.ch; }
 				@Override
@@ -210,12 +218,9 @@ public class CthulhuSprite extends CharSprite {
 		}
 	}
 
-	private static float cx( int cell ){ return (cell % Dungeon.level.width()) * 16 + 8; }
-	private static float cy( int cell ){ return (cell / Dungeon.level.width()) * 16 + 10; }
-
-	private CthulhuFx.Arm arm( int k ){
+	private CthulhuFx.Ring ring( int k ){
 		if (live[k] == null || !live[k].alive){
-			live[k] = new CthulhuFx.Arm( k );
+			live[k] = new CthulhuFx.Ring( k );
 			GameScene.effect( live[k] );
 		}
 		return live[k];
@@ -272,57 +277,19 @@ public class CthulhuSprite extends CharSprite {
 
 	// ---- what he does
 
-	/** A reared tentacle comes down where it was aimed. onHit runs when it lands. */
-	public void slam( int k, int cell, float delay, Callback onHit ){
-		CthulhuFx.Arm a = arm( k );
-		a.aim( cx( cell ), cy( cell ) );
-		a.whip( delay, onHit );
-	}
-
-	/** A caught tentacle is struck, it thrashes and goes down its hole for a moment. */
-	public void wound( int k ){
-		arm( k ).act( Act.HURT );
+	/** One of his standing tentacles was struck, and he feels it. */
+	public void wound(){
 		tremble = 0.4f;
 	}
 
-	private void all( Act act ){
-		for (int k = 0; k < 8; k++){
-			CthulhuFx.Arm a = live[k];
-			if (a != null && a.alive && (a.whipping() || a.arm.act == Act.STUCK || a.arm.act == Act.REAR || a.arm.act == Act.HURT)) continue;
-			arm( k ).act( act );
-		}
-	}
-
 	public void roar(){
-		all( Act.LASH );
+		for (int k = 0; k < 8; k++) ring( k ).lash();
 		tremble = 1.3f;
 		GameScene.effectOverFog( CthulhuFx.roar() );
 	}
 
-	public void mindBlast(){
-		all( Act.STIFF );
-		tremble = 0.5f;
-		GameScene.effectOverFog( CthulhuFx.mind() );
-	}
-
-	/** One tentacle flings something at a cell. */
-	public void fling( int cell ){
-		int k = cell % Dungeon.level.width() < 20 ? 4 : 5;
-		for (int i = 0; i < 2; i++, k = 9 - k){
-			CthulhuFx.Arm a = live[k];
-			if (a != null && a.alive && a.arm.act != Act.LASH && a.arm.act != Act.STIFF && a.arm.act != Act.FREE) continue;
-			arm( k ).aim( cx( cell ), cy( cell ) );
-			arm( k ).act( Act.THROW );
-			return;
-		}
-	}
-
-	public void fireBeam( int cell ){
-		GameScene.effectOverFog( CthulhuFx.beam( cx( cell ), cy( cell ) ) );
-	}
-
-	//The light stays on the hero for as long as they are invisible, and follows them. It starts over from the eye in his
-	//forehead when that opens
+	//The light stays on the hero for as long as they are invisible, and follows them. It is red, and turns purple
+	//once his third eye is open
 	private CthulhuFx.Gaze gaze;
 
 	private PointF litHero(){
@@ -335,10 +302,10 @@ public class CthulhuSprite extends CharSprite {
 		if (gaze != null && gaze.held()) return;
 		PointF p = litHero();
 		if (p == null) return;
-		final boolean centre = phase >= 3;
-		gaze = new CthulhuFx.Gaze( p.x, p.y, centre ){
+		final boolean purple = phase >= 3;
+		gaze = new CthulhuFx.Gaze( p.x, p.y, purple ){
 			@Override
-			protected PointF target(){ return centre == (phase >= 3) ? litHero() : null; }
+			protected PointF target(){ return purple == (phase >= 3) ? litHero() : null; }
 		};
 		GameScene.effectOverFog( gaze );
 	}

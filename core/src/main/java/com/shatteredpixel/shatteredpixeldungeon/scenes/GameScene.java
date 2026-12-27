@@ -1370,6 +1370,13 @@ public class GameScene extends PixelScene {
 		if (scene != null) scene.overFogEffects.add( g );
 	}
 
+	//Cthulhu's tentacles reach over the buttons and bars, from the right edge of the screen
+	public static void overUi( Visual v ) {
+		if (scene == null) return;
+		v.camera = uiCamera;
+		scene.addToFront( v );
+	}
+
 	//Cthulhu loads another world's tiles and water over the arena, the level's tilesTex and waterTex have changed
 	public static void retexture() {
 		if (scene == null) return;

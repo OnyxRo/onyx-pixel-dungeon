@@ -40,7 +40,6 @@ import com.watabou.noosa.Image;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.Callback;
-import com.watabou.utils.RectF;
 
 public class BossHealthBar extends Component {
 
@@ -240,12 +239,12 @@ public class BossHealthBar extends Component {
 		}
 	}
 
-	//Cthulhu's cleanse. A tentacle drops in from above the screen, winds round this bar and crushes one of the status
-	//effects on it. onBreak runs when it shatters, or straight away when the bar is not on screen
-	private CthulhuFx.Bar tentacle;
+	//Cthulhu's cleanse. A tentacle comes in from the right edge of the screen, winds round one of the status effects on this
+	//bar and squeezes it until it bursts. onBreak runs then, or straight away when the bar is not on screen
+	private CthulhuFx.Grab tentacle;
 	private float restX;
 
-	public static void cleanse( final Buff debuff, final Callback onBreak ){
+	public static void cleanse( final Buff debuff, final int[] dye, final Callback onBreak ){
 		final BossHealthBar bar = instance;
 		if (bar == null || bar.parent == null || !bar.visible || bar.buffs == null || (bar.tentacle != null && bar.tentacle.alive)){
 			onBreak.call();
@@ -256,16 +255,14 @@ public class BossHealthBar extends Component {
 			@Override
 			public void call() {
 				Image icon = instance == bar && bar.buffs != null ? bar.buffs.iconOf( debuff ) : null;
-				if (icon == null){
+				if (icon == null || bar.camera() == null){
 					onBreak.call();
 					return;
 				}
 				bar.buffs.crushed = debuff;
 				bar.restX = bar.x;
-				bar.tentacle = new CthulhuFx.Bar( bar.bar.x, icon.x + icon.width() / 2, icon.y + icon.height() / 2,
-						bar.bar.y, bar.bar.y + bar.bar.height, bar.large ? 5 : 3, pixels( icon ), onBreak );
-				bar.addToBack( bar.tentacle.behind );
-				bar.add( bar.tentacle );
+				bar.tentacle = new CthulhuFx.Grab( bar.camera().width, icon.x + icon.width() / 2, icon.y + icon.height() / 2, bar.large ? 10 : 6, dye, onBreak );
+				GameScene.overUi( bar.tentacle );
 			}
 		} );
 	}
@@ -279,27 +276,6 @@ public class BossHealthBar extends Component {
 			if (x != restX) setPos( restX, y );
 			if (!tentacle.alive) tentacle = null;
 		}
-	}
-
-	//the icon's own pixels, width, height, then rgba, so it breaks into its own pieces
-	private static int[] pixels( Image icon ){
-		RectF f = icon.frame();
-		int w = Math.round( f.width() * icon.texture.width ), h = Math.round( f.height() * icon.texture.height );
-		int[] p = new int[2 + w * h];
-		p[0] = w;
-		p[1] = h;
-		if (icon.texture.bitmap == null) return p;
-		int left = Math.round( f.left * icon.texture.width ), top = Math.round( f.top * icon.texture.height );
-		for (int i = 0; i < w * h; i++){
-			int c = icon.texture.bitmap.getPixel( left + i % w, top + i / w );
-			int r = tinted( c >>> 24, icon.rm, icon.ra ), g = tinted( c >> 16 & 255, icon.gm, icon.ga ), b = tinted( c >> 8 & 255, icon.bm, icon.ba );
-			p[2 + i] = r << 24 | g << 16 | b << 8 | (c & 255);
-		}
-		return p;
-	}
-
-	private static int tinted( int c, float mul, float add ){
-		return Math.max( 0, Math.min( 255, Math.round( c * mul + add * 255 ) ) );
 	}
 
 	//Cthulhu's sprite is the whole pit, the bar shows his head
