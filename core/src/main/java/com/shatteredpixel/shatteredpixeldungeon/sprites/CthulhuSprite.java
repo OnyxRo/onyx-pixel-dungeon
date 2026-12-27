@@ -200,15 +200,15 @@ public class CthulhuSprite extends CharSprite {
 			if (live[k] == null && !red && k != carries) continue;
 			CthulhuFx.Ring a = ring( k );
 			a.dye = k == carries ? boss.loaded().color : null;
-			a.glow = red ? CthulhuFx.Ring.RED : k == carries && boss.marked() == Cthulhu.STATUS ? CthulhuFx.Ring.WHIRL : CthulhuFx.Ring.NONE;
+			a.glow = red ? CthulhuFx.Ring.RED : k == carries && boss.aimed( Cthulhu.STATUS ) != null ? CthulhuFx.Ring.WHIRL : CthulhuFx.Ring.NONE;
 			a.up = up();
 		}
 		gaze();
-		if (boss.marked() == Cthulhu.BLAST && (charge == null || !charge.alive)){
+		if (boss.aimed( Cthulhu.BLAST ) != null && (charge == null || !charge.alive)){
 			charge = new CthulhuFx( CthulhuArt.EYE_X - 60, CthulhuArt.EYE_Y - 52, CthulhuArt.EYE_X + 60, CthulhuArt.EYE_Y + 52, 1e9 ){
 				@Override
 				protected boolean tick( float dt ){
-					return ch() == null || (ch().isAlive() && ((Cthulhu) ch()).marked() == Cthulhu.BLAST);
+					return ch() == null || (ch().isAlive() && ((Cthulhu) ch()).aimed( Cthulhu.BLAST ) != null);
 				}
 				private Char ch(){ return CthulhuSprite.this.ch; }
 				@Override
@@ -282,10 +282,10 @@ public class CthulhuSprite extends CharSprite {
 		tremble = 0.4f;
 	}
 
-	public void roar(){
+	public void roar( boolean pulse ){
 		for (int k = 0; k < 8; k++) ring( k ).lash();
 		tremble = 1.3f;
-		GameScene.effectOverFog( CthulhuFx.roar() );
+		if (pulse) GameScene.effectOverFog( CthulhuFx.roar() );
 	}
 
 	//The light stays on the hero for as long as they are invisible, and follows them. It is red, and turns purple

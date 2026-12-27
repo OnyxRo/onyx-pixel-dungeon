@@ -13,9 +13,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 
-//Cthulhu's horde for the second phase of the final fight. Any monster of the whole game can come out of it,
-//Shattered's own and every mod's monster that spawns on its own (ModRoster with weight above 0).
-//The purple roar turns every monster he can see into one of these.
+//Cthulhu's horde. In the second phase of the final fight they come from the earlier parts of the dungeon (earlier). Once his
+//third eye is open any monster of the whole game can come, Shattered's own and every mod's monster that spawns on its own
+//(ModRoster with weight above 0), and the purple pulse turns every monster he can see into one of these.
 public class CthulhuHorde {
 
 	private static final Class<?>[] SHATTERED = {
@@ -55,12 +55,31 @@ public class CthulhuHorde {
 		return pool;
 	}
 
+	private static ArrayList<Class<? extends Mob>> earlier;
+
+	/** A random monster of the sewers, the prison, the caves or the city, everything above the demon halls. */
+	@SuppressWarnings("unchecked")
+	public static Mob earlier(){
+		if (earlier == null){
+			earlier = new ArrayList<>();
+			for (Class<?> c : SHATTERED){
+				if (c == Succubus.class) break;
+				earlier.add( (Class<? extends Mob>) c );
+			}
+		}
+		return random( earlier );
+	}
+
 	/** A random monster from anywhere in the game, never a boss, never an ally, or null when ten tries all failed. */
 	public static Mob random(){
+		return random( pool() );
+	}
+
+	private static Mob random( ArrayList<Class<? extends Mob>> from ){
 		for (int i = 0; i < 10; i++){
 			Mob m;
 			try {
-				m = Reflection.newInstance( Random.element( pool() ) );
+				m = Reflection.newInstance( Random.element( from ) );
 			} catch (Throwable t){
 				continue;
 			}

@@ -75,23 +75,25 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 
 //Abyssalnite's final boss. Abyssalnite left him as a rat with 999999 health, the fight here is Onyx's.
-//He has one attack at a time, always marked a turn before it lands, and one volley after the other with a rest between. A
-//volley is one attack in phase 1, two in phase 2 and three in phase 3, one landing each turn (Onyx, 2026-12-27).
+//Everything he does is marked a turn before it lands, and there is a rest between volleys (Onyx, 2026-12-27).
 //Phase 1, he dreams in the pit and nothing can hurt him there. Tentacles burst up through the floor under the hero, and one
 //that finds nobody stays up (CthulhuArm). One hit on it reaches him through the dream. Three of those wake him, and with
-//each one more tentacles come up at once. No monsters yet.
-//Phase 2, he wakes with the purple roar. Every monster he can see turns into a random monster from anywhere in the game
-//(CthulhuHorde), he roars again every few turns and keeps calling more. The tentacles round him fire red beams.
-//Phase 3, at half health a third eye tears open in his forehead. It has a purple beam that hurts more than the red ones, and
-//he has everything else as well. Every roar gives the ground another world's look.
+//each one more tentacles come up at once. Nothing else happens yet.
+//Phase 2, he wakes and calls monsters from the earlier parts of the dungeon (CthulhuHorde.earlier), and keeps calling. The
+//tentacles still come up, and the ones round him fire red beams. Three attacks, one after the other.
+//Phase 3, at half health a third eye tears open in his forehead and everything comes at the same time. Up to three different
+//attacks land together, with the purple beam of the eye and stolen status effects among them, and there is always one step
+//that gets away from all of it. Now and then he puts out the purple pulse. Every monster he can see turns into a random one
+//from any mod, never a boss, more come, and the ground turns into another world's.
 //A standing tentacle takes double damage for him all through the fight. The eight round him can't be hurt (CthulhuRoot).
 //Nobody hides from him. His red light shows an invisible hero to him and his tentacles only (Seen), and the purple light of
-//the third eye shows them to everybody (Revealed). Now and then a tentacle crushes one of the status effects on his health
-//bar, and that one is what he fires next (CthulhuStatus).
-//Wherever something comes up through the floor it leaves the void (FinalLevel.breakFloor), and the new ground of a roar is
-//whole again. From phase 2 a tentacle takes things out of the hero's quickslots and uses them on them (CthulhuThief).
-//The blow that should kill him makes him swallow the hero instead. Inside his head the eye talks (CthulhuEye), and the hero
-//lets it live or kills it, which are two endings. Then the way to the Yendor hall opens.
+//the third eye shows them to everybody (Revealed). In phase 3 a tentacle now and then crushes one of the status effects on
+//his health bar, and that one is what he fires next (CthulhuStatus), and another takes things out of the hero's quickslots
+//and uses them on them (CthulhuThief).
+//Wherever something comes up through the floor it leaves the void (FinalLevel.breakFloor), and new ground is whole again.
+//The blow that should kill him makes him swallow the hero instead. Inside his head the eye talks, then it looks at them, and
+//that has to be survived in real time (CthulhuEye, CthulhuDodge). Then the hero lets it live or kills it, which are two
+//endings, and the way to the Yendor hall opens.
 public class Cthulhu extends Mob {
 
 	{
@@ -113,7 +115,7 @@ public class Cthulhu extends Mob {
 		properties.add(Property.LARGE);
 	}
 
-	private static final int MAX_HP = 1200;
+	private static final int MAX_HP = 1600;
 	//hits on standing tentacles that wake him, and what each takes from him while he dreams
 	private static final int WOUNDS = 3, WOUND = 60;
 
@@ -125,13 +127,20 @@ public class Cthulhu extends Mob {
 
 	//what is marked and lands on his next turn
 	public static final int NOTHING = 0, BURST = 1, DRAG = 2, BEAMS = 3, BLAST = 4, STATUS = 5;
-	private int marked = NOTHING;
-	//BURST the cells they come up in, DRAG the cells it goes through in order, BEAMS which of the eight and its cell in
-	//pairs, BLAST the cell, STATUS the cell
-	private int[] aimed = {};
+	/** One marked attack. */
+	public static class Mark {
+		public final int what;
+		//BURST the cells they come up in, DRAG the cells it goes through in order, BEAMS which of the eight and its cell in
+		//pairs, BLAST the cell, STATUS the cell
+		public final int[] at;
+		Mark( int what, int[] at ){ this.what = what; this.at = at; }
+	}
+	private static final Mark[] NONE = {};
+	//all of these land together. Read by the drawing thread, so it is always a whole new list
+	private volatile Mark[] marks = NONE;
 	//the attack before, never the same twice in a row while there is another
 	private int last = NOTHING;
-	//attacks left in this volley, and turns until the next one
+	//turns of attacks left in this volley, and turns until the next one
 	private int volley = 0, restCD = 1;
 	//floor that should be void but somebody stood on it
 	private ArrayList<Integer> cracked = new ArrayList<>();
@@ -140,8 +149,8 @@ public class Cthulhu extends Mob {
 	private CthulhuStatus loaded = null;
 	private int loadedArm = -1, loadedFor = 0;
 
-	private static final int ROAR_EVERY = 12, THIEF_EVERY = 16, CLEANSE_EVERY = 10, STATUS_EVERY = 8;
-	private int cleanseCD = 4, statusCD = 3, spawnCD = 3, roarCD = ROAR_EVERY, thiefCD = 6;
+	private static final int ROAR_EVERY = 10, SHIFT_EVERY = 16, THIEF_EVERY = 16, CLEANSE_EVERY = 10, STATUS_EVERY = 8;
+	private int cleanseCD = 4, statusCD = 3, spawnCD = 3, roarCD = SHIFT_EVERY, thiefCD = 4;
 	private final CthulhuThief thief = new CthulhuThief( this );
 
 	//what the killing blow starts. He takes the hero in, the hero is inside, and then it is over one way or the other
@@ -151,14 +160,21 @@ public class Cthulhu extends Mob {
 	public static boolean noMonsters = false;
 
 	//read by his sprite and the arena, which show what is coming
-	public int marked(){ return marked; }
-	public int[] aimed(){ return aimed; }
+	public Mark[] marks(){ return marks; }
+	/** The first of what is marked. */
+	public int marked(){ Mark[] m = marks; return m.length == 0 ? NOTHING : m[0].what; }
+	public int[] aimed(){ Mark[] m = marks; return m.length == 0 ? new int[0] : m[0].at; }
+	/** Where this attack is aimed, or null when it is not marked. */
+	public int[] aimed( int what ){
+		for (Mark m : marks) if (m.what == what) return m.at;
+		return null;
+	}
 	public CthulhuStatus loaded(){ return loaded; }
 	public int loadedArm(){ return loadedArm; }
 	/** Whether this one of the eight is about to fire a red beam. */
 	public boolean beaming( int k ){
-		int[] a = aimed;
-		if (marked == BEAMS) for (int i = 0; i + 1 < a.length; i += 2) if (a[i] == k) return true;
+		int[] a = aimed( BEAMS );
+		if (a != null) for (int i = 0; i + 1 < a.length; i += 2) if (a[i] == k) return true;
 		return false;
 	}
 
@@ -172,14 +188,15 @@ public class Cthulhu extends Mob {
 
 	//for the screenshot tour's log
 	public String debug(){
-		return "marked " + marked + " busy " + busy + " paralysed " + paralysed + " time " + cooldown() + " now " + Actor.now() + " ready " + (Dungeon.hero != null && Dungeon.hero.ready) + " waiting on " + (Actor.current() == null ? "none" : Actor.current().getClass().getSimpleName());
+		return "marked " + marked() + " of " + marks.length + " busy " + busy + " paralysed " + paralysed + " time " + cooldown() + " now " + Actor.now() + " ready " + (Dungeon.hero != null && Dungeon.hero.ready) + " waiting on " + (Actor.current() == null ? "none" : Actor.current().getClass().getSimpleName());
 	}
 
 	//the screenshot tour and the tests start what he does by hand
 	public void testAct(){ busy = 0; act(); }
 	public void testCleanse(){ cleanse(); }
 	public void testReady(){ busy = 0; }
-	public boolean testAim( int what, int cell ){ volley = 0; return aim( what, cell ); }
+	public boolean testAim( int what, int cell ){ volley = 0; marks = NONE; return add( what, cell, false ) && show(); }
+	public void testAll(){ volley = 1; loadedFor = 0; aimNext(); }
 	public void testLoad( CthulhuStatus s ){ load( s ); loadedFor = 0; }
 
 	public CthulhuThief thief(){
@@ -196,8 +213,7 @@ public class Cthulhu extends Mob {
 	}
 
 	private void calm( int rest ){
-		marked = NOTHING;
-		aimed = new int[0];
+		marks = NONE;
 		volley = 0;
 		restCD = rest;
 	}
@@ -216,19 +232,41 @@ public class Cthulhu extends Mob {
 			fieldOfView = new boolean[Dungeon.level.length()];
 		}
 		Dungeon.level.updateFieldOfView( this, fieldOfView );
-		roar( true );
+		howl();
 	}
 
-	//The purple roar. Every monster he can see turns into a random one from anywhere in the game, and more come.
-	//The first roar, when he wakes, calls a whole crowd
-	public void roar( boolean first ){
+	//he wakes, and a crowd from higher up comes to it
+	private void howl(){
 		if (sprite instanceof CthulhuSprite && onScreen()){
-			((CthulhuSprite) sprite).roar();
+			((CthulhuSprite) sprite).roar( false );
+			Camera.main.shake( 3, 1.5f );
+			Sample.INSTANCE.play( Assets.Sounds.CHALLENGE );
+		}
+		yell( Messages.get( this, "howl" ) );
+		if (Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).nextWorld();
+		roarCD = SHIFT_EVERY;
+		if (Dungeon.hero != null) for (int i = 0; i < 8; i++) callHorde( Dungeon.hero.pos, 3, 8 );
+	}
+
+	//before the third eye opens the ground only turns, so his holes never eat the whole arena
+	private void shift(){
+		if (onScreen()){
+			Camera.main.shake( 2, 0.8f );
+			Sample.INSTANCE.play( Assets.Sounds.ROCKS );
+		}
+		GLog.w( Messages.get( this, "shift" ) );
+		if (Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).nextWorld();
+	}
+
+	//The purple pulse. Every monster he can see turns into a random one from any mod, never a boss, and more come
+	public void roar(){
+		if (sprite instanceof CthulhuSprite && onScreen()){
+			((CthulhuSprite) sprite).roar( true );
 			Camera.main.shake( 3, 1.5f );
 			GameScene.flash( 0x3A0E5A );
 			Sample.INSTANCE.play( Assets.Sounds.CHALLENGE );
 		}
-		yell( Messages.get( this, first ? "roar_first" : "roar" ) );
+		yell( Messages.get( this, "roar" ) );
 		//every roar turns the ground under the fight into another world's
 		if (Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).nextWorld();
 		int changed = 0;
@@ -236,8 +274,7 @@ public class Cthulhu extends Mob {
 			if (CthulhuHorde.transform( m )) changed++;
 		}
 		Char h = Dungeon.hero;
-		int extra = first ? 8 : 3;
-		for (int i = 0; i < extra && h != null; i++) callHorde( h.pos, 3, 8 );
+		for (int i = 0; i < 4 && h != null; i++) callHorde( h.pos, 3, 8 );
 		if (changed > 0) GLog.w( Messages.get( this, "roar_change", changed ) );
 	}
 
@@ -286,8 +323,14 @@ public class Cthulhu extends Mob {
 		if (enemy == null || !awake) enemy = Dungeon.hero;
 		enemySeen = seen( enemy );
 
+		//more of the horde all the time, whatever else he does
+		if (awake && spawnCD <= 0 && Dungeon.hero != null){
+			callHorde( Dungeon.hero.pos, 3, 8 );
+			spawnCD = phase == 2 ? 2 : 4;
+		}
+
 		//what is marked lands where it was marked, and the next of the volley takes aim
-		if (marked != NOTHING){
+		if (marks.length > 0){
 			spend( TICK );
 			return land();
 		}
@@ -297,18 +340,15 @@ public class Cthulhu extends Mob {
 		}
 
 		if (awake){
-			//he roars again now and then, and the horde from the whole game keeps coming between roars
+			//the pulse now and then
 			if (roarCD <= 0){
-				roar( false );
-				roarCD = ROAR_EVERY;
+				if (phase >= 3) roar();
+				else shift();
+				roarCD = phase >= 3 ? ROAR_EVERY : SHIFT_EVERY;
 				spend( TICK );
 				return true;
 			}
-			if (spawnCD <= 0 && Dungeon.hero != null){
-				callHorde( Dungeon.hero.pos, 3, 8 );
-				spawnCD = phase == 2 ? 2 : 5;
-			}
-			if (cleanseCD <= 0 && firstDebuff() != null){
+			if (phase >= 3 && cleanseCD <= 0 && firstDebuff() != null){
 				cleanse();
 				cleanseCD = CLEANSE_EVERY;
 				spend( TICK );
@@ -319,7 +359,7 @@ public class Cthulhu extends Mob {
 					spend( TICK );
 					return thief.act( enemy );
 				}
-				if (thiefCD <= 0 && enemy == Dungeon.hero && thief.start( Dungeon.hero )){
+				if (phase >= 3 && thiefCD <= 0 && enemy == Dungeon.hero && thief.start( Dungeon.hero )){
 					thiefCD = THIEF_EVERY;
 					spend( TICK );
 					return true;
@@ -330,16 +370,21 @@ public class Cthulhu extends Mob {
 		}
 
 		if (enemySeen && restCD <= 0){
-			volley = phase;
+			volley = volleys();
 			aimNext();
 		}
 		spend( TICK );
 		return true;
 	}
 
-	// ---- his attacks, one at a time
+	// ---- his attacks
 
-	private int rest(){ return phase >= 3 ? 2 : 3; }
+	private static final int REST = 2;
+
+	/** How many turns in a row he attacks before he rests. */
+	public int volleys(){ return phase == 2 ? 3 : phase >= 3 || wounds > 0 ? 2 : 1; }
+	/** How many different attacks land on the same turn. */
+	public int together(){ return phase >= 3 ? 3 : 1; }
 
 	private void aimNext(){
 		if (volley <= 0) return;
@@ -350,30 +395,86 @@ public class Cthulhu extends Mob {
 		if (phase >= 2) can.add( BEAMS );
 		if (phase >= 3) can.add( BLAST );
 		if (loaded != null && loadedFor <= 0) can.add( STATUS );
-		can.remove( (Integer) last );
-		if (can.isEmpty()) can.add( BURST );
 		//asleep it is mostly the plain one
-		int what = !awake && Random.Int( 3 ) > 0 ? BURST : Random.element( can );
-		if (!aim( what, enemy.pos ) && !aim( BURST, enemy.pos )) volley = 0;
-		if (volley <= 0 && marked == NOTHING) restCD = rest();
+		if (!awake && Random.Int( 3 ) > 0) can.remove( (Integer) DRAG );
+		marks = NONE;
+		int first = last;
+		for (int n = together(); n > 0 && !can.isEmpty(); n--){
+			ArrayList<Integer> pick = new ArrayList<>( can );
+			if (pick.size() > 1) pick.remove( (Integer) first );
+			int what = Random.element( pick );
+			can.remove( (Integer) what );
+			add( what, enemy.pos, true );
+			first = NOTHING;
+		}
+		if (marks.length == 0) add( BURST, enemy.pos, false );
+		if (!show()){
+			volley = 0;
+			restCD = REST;
+		}
 	}
 
-	private boolean aim( int what, int cell ){
-		int[] at = null;
-		switch (what){
-			case BURST:  at = aimBurst( cell, awake ? phase : 1 + wounds ); break;
-			case DRAG:   at = aimDrag( cell ); break;
-			case BEAMS:  at = aimBeams( cell, phase >= 3 ? 3 : 2 ); break;
-			case STATUS: if (loaded == null) return false; //fall through
-			case BLAST:  at = new int[]{ cell }; break;
+	//One more attack for the next turn. When it has to be fair it is aimed again until one step gets away from everything
+	//that is marked, and left out when there is no such way to aim it
+	private boolean add( int what, int cell, boolean fair ){
+		LinkedHashSet<Integer> before = struck();
+		for (int tries = 0; tries < 8; tries++){
+			int[] at = aim( what, cell );
+			if (at == null || at.length == 0) return false;
+			Mark m = new Mark( what, at );
+			if (fair){
+				LinkedHashSet<Integer> all = new LinkedHashSet<>( before );
+				all.addAll( struck( m ) );
+				if (!escapes( cell, all )) continue;
+			}
+			Mark[] more = java.util.Arrays.copyOf( marks, marks.length + 1 );
+			more[marks.length] = m;
+			marks = more;
+			return true;
 		}
-		if (at == null || at.length == 0) return false;
-		aimed = at;
-		marked = last = what;
-		int color = what == BLAST ? 0xAA44FF : what == STATUS ? loaded.color[1] : -1;
-		for (int c : struck()) target( c, color );
-		GLog.w( Messages.get( this, what == BURST ? (at.length > 1 ? "bursts" : "burst") : what == DRAG ? "drag" : what == BEAMS ? "beams" : what == BLAST ? "charge" : "status" ) );
-		if (onScreen()) Sample.INSTANCE.play( what == BURST || what == DRAG ? Assets.Sounds.MISS : Assets.Sounds.CHARGEUP, 1f, what == BURST || what == DRAG ? 0.5f : 1f );
+		return false;
+	}
+
+	/** Whether one step from a cell, or none, gets away from all of these. */
+	public static boolean escapes( int cell, java.util.Set<Integer> hit ){
+		if (!hit.contains( cell )) return true;
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = cell + n;
+			if (!hit.contains( c ) && floor( c ) && !Dungeon.level.pit[c] && Actor.findChar( c ) == null) return true;
+		}
+		return false;
+	}
+
+	private int[] aim( int what, int cell ){
+		switch (what){
+			case BURST:  return aimBurst( cell, awake ? phase + 1 : 1 + wounds );
+			case DRAG:   return aimDrag( cell );
+			case BEAMS:  return aimBeams( cell, phase >= 3 ? 4 : 3 );
+			case STATUS: return loaded == null ? null : new int[]{ cell };
+			case BLAST:  return new int[]{ cell };
+		}
+		return null;
+	}
+
+	//marks the floor and says what is coming
+	private boolean show(){
+		Mark[] all = marks;
+		if (all.length == 0) return false;
+		last = all[0].what;
+		LinkedHashSet<Integer> shown = new LinkedHashSet<>();
+		boolean ground = false, light = false;
+		for (Mark m : all){
+			int color = m.what == BLAST ? 0xAA44FF : m.what == STATUS ? loaded.color[1] : -1;
+			for (int c : struck( m )) if (shown.add( c )) target( c, color );
+			if (m.what == BURST || m.what == DRAG) ground = true;
+			else light = true;
+		}
+		int what = all[0].what;
+		GLog.w( Messages.get( this, all.length > 1 ? "all" : what == BURST ? (all[0].at.length > 1 ? "bursts" : "burst") : what == DRAG ? "drag" : what == BEAMS ? "beams" : what == BLAST ? "charge" : "status" ) );
+		if (onScreen()){
+			if (ground) Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.5f );
+			if (light) Sample.INSTANCE.play( Assets.Sounds.CHARGEUP );
+		}
 		return true;
 	}
 
@@ -467,65 +568,85 @@ public class Cthulhu extends Mob {
 		}
 	}
 
-	/** Every cell the marked attack hits. */
+	/** Every cell that is hit on his next turn. */
 	public LinkedHashSet<Integer> struck(){
 		LinkedHashSet<Integer> cells = new LinkedHashSet<>();
-		switch (marked){
+		for (Mark m : marks) cells.addAll( struck( m ) );
+		return cells;
+	}
+
+	private LinkedHashSet<Integer> struck( Mark m ){
+		LinkedHashSet<Integer> cells = new LinkedHashSet<>();
+		int[] at = m.at;
+		switch (m.what){
 			case BURST:
-				for (int c : aimed){
+				for (int c : at){
 					cells.add( c );
 					for (int n : PathFinder.NEIGHBOURS4) if (floor( c + n )) cells.add( c + n );
 				}
 				break;
-			case DRAG:   for (int c : aimed) cells.add( c ); break;
-			case BEAMS:  for (int i = 0; i + 1 < aimed.length; i += 2) line( cells, CthulhuFx.tip( aimed[i] ), aimed[i + 1], 9 ); break;
-			case BLAST:  line( cells, CthulhuSprite.eye(), aimed[0], 25 ); break;
-			case STATUS: line( cells, CthulhuFx.tip( loadedArm ), aimed[0], 9 ); break;
+			case DRAG:   for (int c : at) cells.add( c ); break;
+			case BEAMS:  for (int i = 0; i + 1 < at.length; i += 2) line( cells, CthulhuFx.tip( at[i] ), at[i + 1], 9 ); break;
+			//as wide as it looks, a step to the side is enough
+			case BLAST:  line( cells, CthulhuSprite.eye(), at[0], 15 ); break;
+			case STATUS: line( cells, CthulhuFx.tip( loadedArm ), at[0], 9 ); break;
 		}
 		return cells;
 	}
 
-	//Everything is hit at once, the pictures run on by themselves and his turn is over a moment later, like any monster's
-	private boolean land(){
-		final int what = marked;
-		final int[] at = aimed;
-		LinkedHashSet<Integer> cells = struck();
-		CthulhuStatus status = loaded;
-		int arm = loadedArm;
-		marked = NOTHING;
-		aimed = new int[0];
-		boolean shown = onScreen();
+	//Everything is hit at once, the pictures run on by themselves and his turn is over a moment later, like any monster's.
+	//The tentacle that ploughs through the floor goes last, it takes the longest
+	private static final int[] ORDER = { BLAST, BEAMS, STATUS, BURST, DRAG };
 
+	private boolean land(){
+		HashSet<Char> once = new HashSet<>();
+		ArrayList<LinkedHashSet<Integer>> cells = new ArrayList<>();
+		for (int what : ORDER) cells.add( aimed( what ) == null ? null : struck( new Mark( what, aimed( what ) ) ) );
+		int[][] at = new int[ORDER.length][];
+		for (int i = 0; i < ORDER.length; i++) at[i] = aimed( ORDER[i] );
+		marks = NONE;
+		boolean shown = onScreen();
+		int[] row = null;
+		for (int i = 0; i < ORDER.length; i++){
+			if (at[i] == null) continue;
+			if (ORDER[i] == DRAG) row = at[i];
+			else land( ORDER[i], at[i], cells.get( i ), once, shown );
+		}
+		return row != null ? drag( row, once ) : landed( shown );
+	}
+
+	private void land( int what, int[] at, LinkedHashSet<Integer> cells, HashSet<Char> once, boolean shown ){
 		switch (what){
 			case BURST:
-				for (int c : cells) hit( c, 20, 30, at[0] );
+				for (int c : cells) hit( c, 24, 36, at[0], once );
 				comeUp( at );
 				if (shown){
 					Camera.main.shake( 3, 0.3f );
 					Sample.INSTANCE.play( Assets.Sounds.BLAST );
 				}
 				break;
-			case DRAG:
-				return drag( at );
 			case BEAMS:
-				for (int c : cells) hit( c, 18, 26, -1 );
+				for (int c : cells) hit( c, 22, 32, -1, once );
 				if (shown) for (int i = 0; i + 1 < at.length; i += 2) ray( CthulhuFx.tip( at[i] ), at[i + 1], 0.35, 0xFFF0D8, 0xFF5A30, 0xB01818 );
 				break;
 			case BLAST:
-				for (int c : cells) hit( c, 30, 45, -1 );
+				for (int c : cells) hit( c, 36, 54, -1, once );
 				if (shown){
 					ray( CthulhuSprite.eye(), at[0], 1, 0xFFFFFF, 0xC070FF, 0x7A20C8 );
 					Camera.main.shake( 3, 0.4f );
 				}
 				break;
 			case STATUS:
+				CthulhuStatus status = loaded;
+				int arm = loadedArm;
+				if (status == null) break;
 				loaded = null;
 				loadedArm = -1;
 				statusCD = STATUS_EVERY;
 				for (int c : cells){
 					Char ch = Actor.findChar( c );
 					if (ch == null || ch.alignment == alignment) continue;
-					hurt( ch, Random.NormalIntRange( 5, 8 ) );
+					hurt( ch, Random.NormalIntRange( 8, 12 ) );
 					if (ch.isAlive()) status.apply( ch, this );
 				}
 				if (shown){
@@ -535,7 +656,6 @@ public class Cthulhu extends Mob {
 				}
 				break;
 		}
-		return landed( shown );
 	}
 
 	private void ray( PointF from, int to, double wide, int c1, int c2, int c3 ){
@@ -561,19 +681,21 @@ public class Cthulhu extends Mob {
 		if (volley > 0 && isAlive() && swallow == OUT && enemy != null && enemy.isAlive() && seen( enemy )) aimNext();
 		else {
 			volley = 0;
-			restCD = rest();
+			restCD = REST;
 		}
 	}
 
-	//he does not care what of his own he hits. from is where they are thrown away from, or -1
-	private void hit( int c, int min, int max, int from ){
+	//He does not care what of his own he hits. from is where they are thrown away from, or -1. Whoever stands in more than one
+	//of them takes the first in full and half of every other
+	private void hit( int c, int min, int max, int from, HashSet<Char> once ){
 		Char ch = Actor.findChar( c );
 		if (ch == null || ch == this || ch instanceof CthulhuArm) return;
 		if (ch.alignment == alignment){
 			hurt( ch, Random.NormalIntRange( 60, 90 ) );
 			return;
 		}
-		hurt( ch, Random.NormalIntRange( min, max ) );
+		int dmg = Random.NormalIntRange( min, max );
+		hurt( ch, once.add( ch ) ? dmg : dmg / 2 );
 		if (from >= 0) knockBack( ch, from, 2 );
 	}
 
@@ -626,7 +748,7 @@ public class Cthulhu extends Mob {
 		return list;
 	}
 
-	private boolean drag( final int[] row ){
+	private boolean drag( final int[] row, final HashSet<Char> once ){
 		final HashSet<Char> hit = new HashSet<>();
 		final CthulhuFx.Plough.Each each = new CthulhuFx.Plough.Each() {
 			@Override
@@ -635,7 +757,7 @@ public class Cthulhu extends Mob {
 				if (ch != null && hit.add( ch )){
 					//out of its way, to one side
 					int d = row[1] - row[0], w = Dungeon.level.width(), side = Math.abs( d ) == 1 ? w : 1;
-					hit( row[i], 20, 30, row[i] + (Random.Int( 2 ) == 0 ? side : -side) );
+					hit( row[i], 24, 36, row[i] + (Random.Int( 2 ) == 0 ? side : -side), once );
 				}
 				if (i < row.length - 1) breakUp( new ArrayList<>( java.util.Collections.singletonList( row[i] ) ) );
 				if (onScreen()) Camera.main.shake( 2, 0.1f );
@@ -715,7 +837,7 @@ public class Cthulhu extends Mob {
 
 	//one of the eight takes the colour of a status effect, and it can be fired two turns later
 	private void load( CthulhuStatus s ){
-		int[] busyArms = marked == BEAMS ? aimed : new int[0];
+		int[] busyArms = aimed( BEAMS ) != null ? aimed( BEAMS ) : new int[0];
 		loadedArm = -1;
 		for (int k : nearest( Dungeon.hero.pos )){
 			boolean free = true;
@@ -841,16 +963,16 @@ public class Cthulhu extends Mob {
 		hurt( ch, dmg );
 	}
 
-	//calls one monster of the whole game's horde near a cell, or the given monster, up to the horde's limit
+	//calls one of the horde near a cell, from higher up until the third eye opens and from any mod after that, or the given monster, up to the horde's limit
 	public boolean callHorde( int near, int min, int max ){
 		return callHorde( near, min, max, null );
 	}
 
 	public boolean callHorde( int near, int min, int max, Mob m ){
-		if (noMonsters || CthulhuHorde.count( this ) >= (phase >= 3 ? 10 : 18)) return false;
+		if (noMonsters || CthulhuHorde.count( this ) >= (phase >= 3 ? 14 : 18)) return false;
 		int cell = CthulhuHorde.spot( near, min, max );
 		if (cell < 0) return false;
-		if (m == null) m = CthulhuHorde.random();
+		if (m == null) m = phase >= 3 ? CthulhuHorde.random() : CthulhuHorde.earlier();
 		if (m == null) return false;
 		m.pos = cell;
 		m.state = m.HUNTING;
@@ -884,7 +1006,7 @@ public class Cthulhu extends Mob {
 		BossHealthBar.assignBoss( this );
 		GLog.p( Messages.get( this, "wound" + wounds ) );
 		yell( Messages.get( this, "stir" ) );
-		if (marked == NOTHING) restCD = 2;
+		if (marks.length == 0) restCD = 1;
 	}
 
 	/** A standing tentacle went back down by itself. */
@@ -943,6 +1065,8 @@ public class Cthulhu extends Mob {
 			phase = 3;
 			busy = 4;
 			calm( 1 );
+			//the first pulse comes as soon as it is open
+			roarCD = 1;
 			yell( Messages.get( this, "split" ) );
 			if (sprite instanceof CthulhuSprite && onScreen()){
 				((CthulhuSprite) sprite).phase( 3 );
@@ -1036,6 +1160,7 @@ public class Cthulhu extends Mob {
 	private static final String WOUNDED = "wounds";
 	private static final String MARKED = "marked";
 	private static final String AIMED = "aimed";
+	private static final String ALSO = "also";
 	private static final String CRACKED = "cracked";
 	private static final String TIMES = "times";
 	private static final String LOADED = "loaded";
@@ -1047,8 +1172,14 @@ public class Cthulhu extends Mob {
 		bundle.put( PHASE, phase );
 		bundle.put( BUSY, busy );
 		bundle.put( WOUNDED, wounds );
-		bundle.put( MARKED, marked );
-		bundle.put( AIMED, aimed );
+		Mark[] all = marks;
+		bundle.put( MARKED, marked() );
+		bundle.put( AIMED, aimed() );
+		bundle.put( ALSO, Math.max( 0, all.length - 1 ) );
+		for (int i = 1; i < all.length; i++){
+			bundle.put( MARKED + i, all[i].what );
+			bundle.put( AIMED + i, all[i].at );
+		}
 		bundle.put( CRACKED, array( cracked ) );
 		bundle.put( TIMES, new int[]{ last, volley, restCD, cleanseCD, statusCD, spawnCD, roarCD, loadedArm, loadedFor } );
 		if (loaded != null) bundle.put( LOADED, loaded );
@@ -1077,11 +1208,14 @@ public class Cthulhu extends Mob {
 				loaded = bundle.getEnum( LOADED, CthulhuStatus.class );
 				loadedArm = t[7];
 			}
-			int[] a = bundle.getIntArray( AIMED );
-			if (a != null && a.length > 0 && (bundle.getInt( MARKED ) != STATUS || loaded != null)){
-				marked = bundle.getInt( MARKED );
-				aimed = a;
+			ArrayList<Mark> all = new ArrayList<>();
+			int more = bundle.contains( ALSO ) ? bundle.getInt( ALSO ) : 0;
+			for (int i = 0; i <= more; i++){
+				int what = bundle.getInt( i == 0 ? MARKED : MARKED + i );
+				int[] a = bundle.getIntArray( i == 0 ? AIMED : AIMED + i );
+				if (what != NOTHING && a != null && a.length > 0 && (what != STATUS || loaded != null)) all.add( new Mark( what, a ) );
 			}
+			marks = all.toArray( NONE );
 			int[] c = bundle.getIntArray( CRACKED );
 			if (c != null) for (int i : c) cracked.add( i );
 		}

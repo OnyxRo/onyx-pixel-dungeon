@@ -1370,6 +1370,14 @@ public class GameScene extends PixelScene {
 		if (scene != null) scene.overFogEffects.add( g );
 	}
 
+	//the fight in the eye room needs the whole screen, and none of the buttons do anything in it (CthulhuDodgeView)
+	public static void hideButtons( boolean hide ) {
+		if (scene == null || scene.toolbar == null) return;
+		scene.toolbar.visible = scene.toolbar.active = !hide;
+		if (scene.inventory != null) scene.inventory.visible = scene.inventory.active = !hide && invVisible;
+		if (hide) for (com.watabou.noosa.Gizmo g : new com.watabou.noosa.Gizmo[]{ scene.attack, scene.loot, scene.action, scene.resume }) if (g != null) g.visible = false;
+	}
+
 	//Cthulhu's tentacles reach over the buttons and bars, from the right edge of the screen
 	public static void overUi( Visual v ) {
 		if (scene == null) return;

@@ -88,7 +88,9 @@ public class CthulhuFightTest {
 		try {
 			m.die( hero );
 		} catch (Throwable t){
-			if (!(t instanceof NullPointerException)) fail( m.getClass().getSimpleName() + " died badly", t );
+			//or the plain stand-in sprite where it wants its own
+			boolean standIn = t instanceof ClassCastException && String.valueOf( t.getMessage() ).contains( "sprites.CharSprite cannot be cast" );
+			if (!standIn && !(t instanceof NullPointerException)) fail( m.getClass().getSimpleName() + " died badly", t );
 			gone( m );
 			Dungeon.level.mobs.remove( m );
 		}
@@ -131,10 +133,11 @@ public class CthulhuFightTest {
 		return null;
 	}
 
-	//Every attack is marked the turn before, there is never more than one, and a volley is no longer than his phase.
-	//Every kind he used is counted
+	//Every attack is marked the turn before, only the third phase lands more than one at a time and then never the same kind
+	//twice, a volley ends when it should, and one step gets away from everything. Every kind he used is counted
 	static void sequence( int seed, FinalLevel l, Cthulhu b, Hero hero, int turns, TreeMap<Integer, Integer> used ) throws Throwable {
-		int row = 0;
+		int row = 0, waves = 0, trapped = 0;
+		most = 0;
 		//only his own attacks here
 		for (Mob m : new ArrayList<>( l.mobs )) if (m != b && !(m instanceof CthulhuArm) && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
 		Cthulhu.noMonsters = true;
@@ -142,25 +145,41 @@ public class CthulhuFightTest {
 			hero.HP = hero.HT = 100000;
 			hero.invisible = 0;
 			int phase = b.phase();
+			//somewhere else once what was marked is about to land
+			if (b.marked() == Cthulhu.NOTHING || i % 3 == 0) for (int k = 0; k < 17; k++){
+				hero.pos = 41 * 29 + 12 + (i * 5 + k) % 17;
+				if (!l.pit[hero.pos] && Actor.findChar( hero.pos ) == hero) break;
+			}
 			Buff.detach( b, Paralysis.class );
 			act( b );
+			if (b.thief().held() != null) b.thief().giveBack( null );
 			for (Actor a : Actor.all().toArray( new Actor[0] )) if (a instanceof com.shatteredpixel.shatteredpixeldungeon.effects.Pushing) Actor.remove( a );
-			//where the push would have put them does not matter here
-			hero.pos = 41 * 29 + 12 + (i * 5) % 17;
 			if (b.phase() != phase){ row = 0; continue; }
 			if (b.marked() == Cthulhu.NOTHING){ row = 0; continue; }
 			row++;
-			used.put( b.marked(), used.containsKey( b.marked() ) ? used.get( b.marked() ) + 1 : 1 );
+			HashSet<Integer> kinds = new HashSet<>();
+			for (Cthulhu.Mark m : b.marks()){
+				used.put( m.what, used.containsKey( m.what ) ? used.get( m.what ) + 1 : 1 );
+				if (!kinds.add( m.what )) fail( "seed " + seed + " attack " + m.what + " is marked twice", null );
+			}
+			most = Math.max( most, kinds.size() );
+			if (kinds.size() > b.together()) fail( "seed " + seed + " " + kinds.size() + " attacks at once in phase " + phase, null );
+			waves++;
+			if (!Cthulhu.escapes( hero.pos, b.struck() )) trapped++;
 			if (b.struck().isEmpty()) fail( "seed " + seed + " an attack of kind " + b.marked() + " hits nothing", null );
 			for (int c : b.struck()) if (l.solid[c]) fail( "seed " + seed + " an attack of kind " + b.marked() + " is marked on a wall, cell " + c, null );
-			if (row > phase){ fail( "seed " + seed + " " + row + " attacks in a row in phase " + phase, null ); row = 0; }
+			if (row > b.volleys()){ fail( "seed " + seed + " " + row + " attacks in a row in phase " + phase, null ); row = 0; }
 			int up = 0;
 			for (Mob m : l.mobs) if (m instanceof CthulhuArm && !(m instanceof CthulhuRoot) && !((CthulhuArm) m).isHolding()) up++;
 			if (up > phase + 1) fail( "seed " + seed + " " + up + " tentacles stand at once in phase " + phase, null );
 			for (Mob m : new ArrayList<>( l.mobs )) if (m != b && !(m instanceof CthulhuArm) && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
 		}
 		Cthulhu.noMonsters = false;
+		System.out.println( "[seed " + seed + "] " + waves + " turns of attacks, " + most + " at once at most, no way out of " + trapped );
+		//with holes and tentacles all round there can be none
+		if (trapped > waves / 20) fail( "seed " + seed + " no way out of " + trapped + " of " + waves, null );
 	}
+	static int most;
 
 	static int buffsHeld( Hero h ){
 		int n = 0;
@@ -331,11 +350,23 @@ public class CthulhuFightTest {
 		for (int i = 0; i < 40; i++){
 			turn( l, b, hero );
 			for (Mob m : l.mobs) if (m != b && !(m instanceof CthulhuArm) && m.alignment == Char.Alignment.ENEMY) came.add( m );
+			if (b.marks().length > 1) fail( "seed " + seed + " two attacks at once in phase 2", null );
+			if (b.thief().held() != null || b.loaded() != null) fail( "seed " + seed + " he steals or crushes in phase 2", null );
 		}
 		kinds.clear();
 		for (Mob m : l.mobs) if (m != b) kinds.add( m.getClass().getSimpleName() );
 		int horde = CthulhuHorde.count( b );
 		System.out.println( "[seed " + seed + "] phase 2, " + came.size() + " monsters came, horde " + horde + " of " + kinds.size() + " kinds " + kinds );
+		//only from above the demon halls, though some of those call or turn into others
+		int early = 0;
+		for (Mob m : came) if (!m.getClass().getName().contains( ".mobs.Succubus" ) && m.getClass().getEnclosingClass() == null ? m.getClass().getPackage().getName().endsWith( ".actors.mobs" ) : true) early++;
+		if (early < came.size() * 9 / 10) fail( "seed " + seed + " only " + early + " of " + came.size() + " are from earlier floors", null );
+		for (int i = 0; i < 200; i++){
+			Mob m = CthulhuHorde.earlier();
+			if (m == null || m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus || m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Eye || m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Scorpio || m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RipperDemon) fail( "seed " + seed + " not from an earlier floor, " + m, null );
+			m = CthulhuHorde.random();
+			if (m != null && (m.properties().contains( Char.Property.BOSS ) || m.properties().contains( Char.Property.MINIBOSS ))) fail( "seed " + seed + " a boss in the pulse, " + m, null );
+		}
 		if (came.size() < 20) fail( "seed " + seed + " only " + came.size() + " monsters came in phase 2", null );
 
 		// two attacks one after the other now, and red beams
@@ -397,7 +428,7 @@ public class CthulhuFightTest {
 		// a roar changes the ground every time
 		for (int i = 0; i < 4; i++){
 			String tiles = l.tilesTex();
-			b.roar( false );
+			b.roar();
 			if (tiles.equals( l.tilesTex() )) fail( "seed " + seed + " a roar left the ground as it was, " + tiles, null );
 			if (holes( l ) > 0) fail( "seed " + seed + " " + holes( l ) + " holes left after a roar", null );
 		}
@@ -412,7 +443,7 @@ public class CthulhuFightTest {
 		}
 		int broken = holes( l );
 		if (broken < 20) fail( "seed " + seed + " only " + broken + " cells broke", null );
-		b.roar( false );
+		b.roar();
 		if (holes( l ) > 0) fail( "seed " + seed + " the roar did not mend the floor", null );
 		for (Mob m : new ArrayList<>( l.mobs )) if (m != b && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
 
@@ -422,6 +453,15 @@ public class CthulhuFightTest {
 		sequence( seed, l, b, hero, 260, used );
 		System.out.println( "[seed " + seed + "] in phase 3 he used " + used );
 		if (used.size() != 5) fail( "seed " + seed + " phase 3 attacks were " + used, null );
+		if (most != 3) fail( "seed " + seed + " phase 3 never landed more than " + most + " at once", null );
+		b.testLoad( CthulhuStatus.FROST );
+		b.testAll();
+		bb = new Bundle();
+		b.storeInBundle( bb );
+		copy = new Cthulhu();
+		copy.restoreFromBundle( bb );
+		if (copy.marks().length != b.marks().length || !copy.struck().equals( b.struck() )) fail( "seed " + seed + " of " + b.marks().length + " attacks " + copy.marks().length + " survived a reload", null );
+		b.testAct();
 		hero.pos = 41 * 27 + 20;
 		Buff.affect( hero, Invisibility.class, 50f );
 		act( b );
@@ -429,7 +469,7 @@ public class CthulhuFightTest {
 		Buff.detach( hero, Invisibility.class );
 		for (Buff f : hero.buffs().toArray( new Buff[0] )) if (f instanceof CthulhuLight) f.detach();
 		if (b.thief().held() != null) b.thief().giveBack( null );
-		b.roar( false );
+		b.roar();
 		for (Mob m : new ArrayList<>( l.mobs )) if (m != b && m.alignment == Char.Alignment.ENEMY) kill( m, hero );
 
 		// he takes one of every kind of thing, uses it, and the same thing comes back
@@ -511,20 +551,32 @@ public class CthulhuFightTest {
 		CthulhuEye again = new CthulhuEye();
 		again.restoreFromBundle( bb );
 		if (!again.talking()) fail( "seed " + seed + " the talk did not survive a reload", null );
+		//then it looks, which without a screen is over at once (CthulhuDodgeTest plays that), and asks
+		hero.HP = 1;
+		eye.say( 0 );
+		if (!eye.fighting() || hero.HP != hero.HT) fail( "seed " + seed + " the eye does not look, or did not make the hero whole, " + hero.HP, null );
+		eye.damage( 100, hero );
+		if (eye.HP != eye.HT) fail( "seed " + seed + " the eye was hurt while it looked", null );
+		Dungeon.sandbox = false; //nothing hurts there
+		eye.burn( 0.15f );
+		Dungeon.sandbox = true;
+		if (hero.HP >= hero.HT) fail( "seed " + seed + " its light does nothing", null );
+		bb = new Bundle();
+		eye.storeInBundle( bb );
+		again = new CthulhuEye();
+		again.restoreFromBundle( bb );
+		if (!again.fighting()) fail( "seed " + seed + " the look did not survive a reload", null );
+		//one from before 2026-12-27
+		bb.put( "eye_state", new int[]{ 1, 3, 0, 1, 4, 2 } );
+		again = new CthulhuEye();
+		again.restoreFromBundle( bb );
+		if (!again.fighting()) fail( "seed " + seed + " an old fight with the eye did not load", null );
+		act( eye );
+		if (!eye.choosing()) fail( "seed " + seed + " the eye never asks", null );
 		boolean spare = seed % 2 == 1;
 		eye.say( spare ? 0 : 1 );
-		if (spare){
-			act( eye );
-		} else {
-			if (!eye.fighting()) fail( "seed " + seed + " the eye does not fight", null );
-			for (int i = 0; i < 40; i++){
-				hero.HP = hero.HT = 100000;
-				act( eye );
-				if (i % 10 == 9) eye.damage( 110, hero );
-			}
-			if (eye.isAlive()) eye.die( hero );
-			act( b );
-		}
+		act( eye );
+		if (!spare) act( b );
 		boolean gift = hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.quest.EyeOfYendor.class ) != null;
 		if (gift != spare) fail( "seed " + seed + (spare ? " no Eye of Yendor for sparing him" : " an Eye of Yendor for killing it"), null );
 		if (FinalLevel.inHead( hero.pos ) || !FinalLevel.reaches( hero.pos, 41 * 21 + 20 )) fail( "seed " + seed + " the hero can't reach the exit, cell " + hero.pos, null );

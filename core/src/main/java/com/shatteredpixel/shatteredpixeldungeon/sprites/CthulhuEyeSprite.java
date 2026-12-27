@@ -8,6 +8,8 @@ public class CthulhuEyeSprite extends YogSprite {
 	@Override
 	public void update() {
 		super.update();
-		if (ch instanceof CthulhuEye) ((CthulhuEye) ch).showTalk();
+		if (!(ch instanceof CthulhuEye)) return;
+		((CthulhuEye) ch).showTalk();
+		((CthulhuEye) ch).showFight();
 	}
 }

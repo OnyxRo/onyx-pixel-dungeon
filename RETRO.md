@@ -726,4 +726,6 @@ Most bosses only appear once the hero walks into the arena, and pylons are tagge
 
 ## 2026-12-27 Cthulhu, one attack at a time
 - Without a game screen `GameScene.add` puts a monster on the floor but not among the actors, so `Actor.findChar` misses it and a check like "is one there already" adds another every turn. Look in `level.mobs` for that, and have tests add the actors themselves.
+- A fight in real time is testable without a screen when its rules are a class of their own that knows nothing about drawing. A small planner that plays it says whether every wave can be dodged, which no picture can. Its first run said no wave could, and the planner was the one at fault (it stepped onto the light the moment it lit).
+- Two test windows at once share one save folder and one of them quits. Run them one after the other.
 - Hitting everything the moment an attack lands, and letting the picture finish by itself, keeps his turns as short as any monster's and is much easier to test than damage that waits for an animation.

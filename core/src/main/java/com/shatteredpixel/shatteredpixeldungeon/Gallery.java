@@ -229,14 +229,14 @@ public class Gallery {
 				com.shatteredpixel.shatteredpixeldungeon.levels.SpecialFloors.travel(
 						com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel::new );
 			}
-			//Onyx plays it visible, with 200 strength, 2000 health and a +30 spirit bow. The fight starts at phase 2,
-			//with no monsters at all (Cthulhu.noMonsters), so the boss alone can be watched
+			//Onyx plays it visible, with 200 strength, 2000 health and a +30 spirit bow, and every monster he calls.
+			//-Donyx.gallery.alone=true leaves the monsters out, so the boss alone can be watched
 			if (stayDone && Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel
 					&& Dungeon.hero != null && Dungeon.hero.isAlive()) {
 				com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel l = (com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel) Dungeon.level;
 				if (!finalBuffed && Dungeon.hero.ready) {
 					finalBuffed = true;
-					com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu.noMonsters = !Boolean.getBoolean( "onyx.gallery.soak" );
+					com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu.noMonsters = Boolean.getBoolean( "onyx.gallery.alone" );
 					Dungeon.hero.STR = 200;
 					Dungeon.hero.HT = Dungeon.hero.HP = 2000;
 					com.shatteredpixel.shatteredpixeldungeon.items.Item bow =
@@ -256,13 +256,27 @@ public class Gallery {
 					}
 					Dungeon.observe();
 				}
+				//Played by hand it hurts, or there would be nothing to dodge. A level up would work the health out again
+				if (finalBuffed) {
+					Dungeon.sandboxGod = Boolean.getBoolean( "onyx.gallery.soak" ) && !Boolean.getBoolean( "onyx.gallery.mortal" );
+					if (Dungeon.hero.HT < 2000) {
+						Dungeon.hero.HP = Math.min( 2000, Dungeon.hero.HP + 2000 - Dungeon.hero.HT );
+						Dungeon.hero.HT = 2000;
+					}
+				}
+				//-Donyx.gallery.phase=4 goes straight into the eye room
+				if (finalBuffed && !finalSwallowed && Integer.getInteger( "onyx.gallery.phase", 2 ) == 4 && cthuBoss() != null && Dungeon.hero.ready) {
+					finalSwallowed = true;
+					cthuBoss().die( Dungeon.hero );
+					Dungeon.hero.rest( false );
+				}
 				//-Donyx.gallery.soak=true plays it by itself with its monsters, turn after turn, until he is dead
 				if (finalBuffed && Boolean.getBoolean( "onyx.gallery.soak" )) {
 					cthuSoak( l );
 					return;
 				}
-				//nothing but Cthulhu, anything else that turns up is removed
-				if (finalBuffed) for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : new ArrayList<>( l.mobs )) {
+				//alone, anything else that turns up is removed
+				if (finalBuffed && Boolean.getBoolean( "onyx.gallery.alone" )) for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : new ArrayList<>( l.mobs )) {
 					if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu || m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm || m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye || m.alignment != com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ENEMY) continue;
 					m.destroy();
 					if (m.sprite != null) m.sprite.killAndErase();
@@ -756,6 +770,7 @@ public class Gallery {
 				+ " inScene " + diamondInScene( b.sprite )) ) );
 	}
 
+	private static boolean finalSwallowed = false;
 	private static int cthuStep = 0;
 	private static float cthuFileAt = 0;
 	private static com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob cthuWnd;
@@ -780,7 +795,7 @@ public class Gallery {
 			{ "burst3", .5f }, { "land", .15f, .5f, 1.1f }, { "gaze", .3f, .7f }, { "follow", .1f, .5f, 2.5f }, { "unhide", .15f, .6f }, { "wake", .3f, .6f, .9f },
 			{ "beams", .3f, .8f }, { "land", .1f, .25f, .5f }, { "steal", .1f, .25f, .4f, .55f, .7f, 1f }, { "use", .4f }, { "used", .1f, .3f }, { "strike", .3f },
 			{ "sick", .3f }, { "cleanse", .15f, .3f, .5f, .7f, .9f, 1.1f, 1.4f }, { "status", .4f, .8f }, { "land", .1f, .3f, .6f }, { "split", 2f, 4.5f },
-			{ "blast", .3f, .9f }, { "land", .1f, .3f, .6f }, { "gaze", .3f, .7f }, { "follow", .5f }, { "unhide", .6f }, { "colours", .3f, .6f }, { "world", .6f }, { "info", .5f }, { "die", 1f, 1.8f, 2.6f, 6f } };
+			{ "blast", .3f, .9f }, { "land", .1f, .3f, .6f }, { "all", .4f, .9f }, { "land", .1f, .3f, .6f }, { "all", .4f }, { "land", .15f, .5f }, { "gaze", .3f, .7f }, { "follow", .5f }, { "unhide", .6f }, { "colours", .3f, .6f }, { "world", .6f }, { "info", .5f }, { "die", 1f, 1.8f, 2.6f, 6f } };
 	//-Donyx.gallery.looks=true pictures the arena in every ground his roar can give it
 	private static Object[][] looks(){
 		Object[][] all = new Object[com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.GROUNDS.length][];
@@ -848,7 +863,8 @@ public class Gallery {
 				break;
 			case "cleanse": b.testCleanse(); break;
 			case "split": b.testReady(); b.damage( b.HP - b.HT / 2 + 1, Dungeon.hero ); break;
-			case "world": b.roar( false ); break;
+			case "world": b.roar(); break;
+			case "all": b.testAll(); break;
 			case "info":
 				cthuWnd = new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob( b );
 				com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show( cthuWnd );
@@ -863,7 +879,8 @@ public class Gallery {
 	//steps about near the pit, strikes every standing tentacle, hides now and then, and wears him down a little each turn
 	private static void cthuSoak( com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel l ){
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu b = cthuBoss();
-		Dungeon.hero.HP = Dungeon.hero.HT;
+		//-Donyx.gallery.mortal=true stands still in the eye room and dies there
+		if (!Boolean.getBoolean( "onyx.gallery.mortal" ) || !com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel.inHead( Dungeon.hero.pos )) Dungeon.hero.HP = Dungeon.hero.HT;
 		//inside his head, -Donyx.gallery.spare=true lets the eye live
 		for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : l.mobs.toArray( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob[0] )) {
 			if (!(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye)) continue;
@@ -874,13 +891,21 @@ public class Gallery {
 				capture( "talk_" + soakPage );
 				System.out.println( "[SOAK] the eye talks, page " + soakPage );
 				soakTalk = time + 1f;
-				eye.say( soakPage++ < com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye.PAGES ? soakPage % 2 : Boolean.getBoolean( "onyx.gallery.spare" ) ? 0 : 1 );
+				eye.say( !eye.choosing() ? soakPage++ % 2 : Boolean.getBoolean( "onyx.gallery.spare" ) ? 0 : 1 );
 				return;
 			}
-			if (eye.fighting() && Dungeon.hero.ready) {
-				if (soakEye++ % 3 == 1) capture( "eye_" + soakEye );
-				eye.damage( 30, Dungeon.hero );
-				if (!eye.isAlive()) System.out.println( "[SOAK] the eye is dead" );
+			if (eye.fighting()) {
+				//runs about, and never dies of it
+				if (time > soakDodge) {
+					soakDodge = time + 0.4f;
+					com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuDodgeView.steer = new float[]{ com.watabou.utils.Random.Int( 3 ) - 1, com.watabou.utils.Random.Int( 3 ) - 1 };
+					if (Boolean.getBoolean( "onyx.gallery.mortal" )) {
+						com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuDodgeView.steer = new float[]{ 0, 0 };
+						System.out.println( "[SOAK] stands still with " + Dungeon.hero.HP + " health" );
+					}
+					if (++soakEye % 5 == 1) capture( String.format( "eye_%03d", soakEye ) );
+				}
+				return;
 			}
 		}
 		if (time > soakLog) {
@@ -923,6 +948,7 @@ public class Gallery {
 	}
 	private static float soakEnd = 0, soakGone = 0;
 	private static float soakWait = 0, soakTalk = 0;
+	private static float soakDodge = 0;
 	private static int soakPage = 0, soakEye = 0;
 
 	private static void cthuPlace( int cell ){

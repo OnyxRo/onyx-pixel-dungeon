@@ -198,6 +198,8 @@ public class DesktopLauncher {
 
 		config.setMaximized(SPDSettings.windowMaximized());
 
+		//every test window is silent (Onyx, 2026-12-27), -Donyx.gallery.sound=true is for the one Onyx plays
+		if (System.getProperty("onyx.gallery") != null && !Boolean.getBoolean("onyx.gallery.sound")) config.disableAudio(true);
 		//-Donyx.gallery.size=1366x745 runs the screenshot tour at that window size
 		String gallerySize = System.getProperty("onyx.gallery") == null ? null : System.getProperty("onyx.gallery.size");
 		if (gallerySize != null) {

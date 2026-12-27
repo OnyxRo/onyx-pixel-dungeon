@@ -469,9 +469,12 @@ public class FinalLevel extends Level{
     public int[] cracking(){
         Cthulhu b = boss();
         if (b == null) return new int[0];
-        int[] a = b.aimed();
-        if (b.marked() == Cthulhu.BURST) return a;
-        return b.marked() == Cthulhu.DRAG && a.length > 0 ? new int[]{ a[0] } : new int[0];
+        int[] up = b.aimed( Cthulhu.BURST ), row = b.aimed( Cthulhu.DRAG );
+        if (up == null) up = new int[0];
+        if (row == null || row.length == 0) return up;
+        int[] a = java.util.Arrays.copyOf( up, up.length + 1 );
+        a[up.length] = row[0];
+        return a;
     }
 
     //nothing is lost down his holes or under one of the eight
@@ -572,6 +575,15 @@ public class FinalLevel extends Level{
 
     public static boolean inHead( int cell ){
         return fromHead( cell ) <= 5.4f;
+    }
+
+    /** The middle of that room, in the world and as cells counted from it. */
+    public static com.watabou.utils.PointF headMiddle(){
+        return new com.watabou.utils.PointF( HEAD % WIDTH * 16 + 8, HEAD / WIDTH * 16 + 8 );
+    }
+
+    public static int headCell( int dx, int dy ){
+        return HEAD + dx + dy * WIDTH;
     }
 
     /** The hero is swallowed. His monsters are gone, allies wait in the arena. */
