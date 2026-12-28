@@ -119,6 +119,8 @@ public class Gallery {
 	/** Called when the title screen opens. Starts the tour's sandbox run. */
 	public static void onTitle(){
 		if (!active() || started) return;
+		//-Donyx.gallery.only=title stays on the title screen, for Onyx to click around in
+		if ("title".equals(System.getProperty("onyx.gallery.only"))) return;
 		started = true;
 
 		SPDSettings.intro(false);
