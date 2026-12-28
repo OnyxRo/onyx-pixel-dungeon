@@ -17,6 +17,7 @@ The cloud routine does the first unchecked task and checks it off. Ports of Summ
 - [ ] Knock on the glass, the last of the four attacks Onyx picked, is not built
 - [x] Cthulhu with the new tentacles, one attack at a time, the drag, void holes, red and purple light, and status effects he crushes and throws back (2026-12-27)
 - [x] Cthulhu calls monsters again, phase 3 throws everything at once with a purple pulse, and the eye room is a fight where you only dodge (2026-12-27)
+- [x] The hero runs faster in the eye room, and a Laser fight button on the title screen goes straight there (2026-12-27)
 - [ ] Onyx plays the reworked Cthulhu fight (sandbox, Floors, Special floors, the final arena) and says what to change
 - [x] Balance still to check, hero skills, hero health per level, Tengu second halves, Code.E and Yog-Dzewa (2026-12-21, see BALANCE.md)
 - [x] Fix the boss and hero skill balance findings, approved by Onyx (2026-12-21). Aris and Hoshino can't kill a boss outright, New Tengu's arena spawns are capped, Old and Cursed Tengu, Code.E, Mika, Friar Pious and the Blood Knight brought in line (BALANCE.md, Bosses and hero skills)

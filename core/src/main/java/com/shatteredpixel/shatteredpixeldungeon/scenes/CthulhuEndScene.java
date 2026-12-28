@@ -67,12 +67,7 @@ public class CthulhuEndScene extends PixelScene {
 		btnEnd = new RedButton( Messages.get( this, key + "end" ) ){
 			@Override
 			protected void onClick() {
-				btnEnd.enable( false );
-				btnStay.enable( false );
-				Dungeon.win( spared ? EyeOfYendor.class : CthulhuEye.class );
-				Dungeon.deleteGame( GamesInProgress.curSlot, true );
-				Badges.saveGlobal();
-				Game.switchScene( RankingsScene.class );
+				end();
 			}
 		};
 		btnEnd.setSize( WIDTH - 10, BTN_HEIGHT );
@@ -100,6 +95,22 @@ public class CthulhuEndScene extends PixelScene {
 
 		new Flare( 8, 40 ).color( spared ? 0xFFDD88 : 0x7A20C8, true ).show( eye, 0 ).angularSpeed = 30;
 		fadeIn();
+	}
+
+	/** The run ends here. */
+	public void end(){
+		btnEnd.enable( false );
+		btnStay.enable( false );
+		//the title screen's laser fight goes back there, it is never ranked
+		if (com.shatteredpixel.shatteredpixeldungeon.LaserPractice.on()){
+			Dungeon.deleteGame( GamesInProgress.curSlot, true );
+			Game.switchScene( TitleScene.class );
+			return;
+		}
+		Dungeon.win( spared ? EyeOfYendor.class : CthulhuEye.class );
+		Dungeon.deleteGame( GamesInProgress.curSlot, true );
+		Badges.saveGlobal();
+		Game.switchScene( RankingsScene.class );
 	}
 
 	/** Back to the game, the run goes on. */

@@ -10,7 +10,7 @@ import java.util.Random;
 public class CthulhuDodge {
 
 	/** The room the hero can stand in, and how fast they run, in pixels a second. */
-	public static final float REACH = 84, SPEED = 82;
+	public static final float REACH = 84, SPEED = 115;
 	/** The big eye. */
 	public static final float EYE_X = 0, EYE_Y = -48;
 	//how much of the hero counts, as small as the heart that shows it

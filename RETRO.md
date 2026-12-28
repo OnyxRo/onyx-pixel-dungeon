@@ -729,3 +729,7 @@ Most bosses only appear once the hero walks into the arena, and pylons are tagge
 - A fight in real time is testable without a screen when its rules are a class of their own that knows nothing about drawing. A small planner that plays it says whether every wave can be dodged, which no picture can. Its first run said no wave could, and the planner was the one at fault (it stepped onto the light the moment it lit).
 - Two test windows at once share one save folder and one of them quits. Run them one after the other.
 - Hitting everything the moment an attack lands, and letting the picture finish by itself, keeps his turns as short as any monster's and is much easier to test than damage that waits for an animation.
+
+## 2026-12-27 Laser fight button
+- `Hero.interrupt` needs a game screen that has been open once, so setting up a fight before the first floor is shown crashed. `GameScene.resetKeyHold` checks for that now.
+- A faster hero made the dodge test fail because its player held each direction for a tenth of a second and ran past the gaps. Tie a planner's thinking time to the speed, not the clock.

@@ -10,8 +10,9 @@ import java.util.Arrays;
  */
 public class CthulhuDodgeTest {
 
-	static final float DT = 1 / 60f, THINK = 0.1f;
-	static final int GRID = 4, SIDE = 45, STEPS = 11;
+	//a decision for every 8 pixels run. A faster hero who holds a key for a tenth of a second jumps past the gaps in the bars
+	static final float DT = 1 / 60f, THINK = 8.2f / CthulhuDodge.SPEED;
+	static final int GRID = 4, SIDE = 45, STEPS = Math.round( 1.1f / THINK );
 	static final float[][] DIRS = { { 0, 0 }, { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { .7071f, .7071f }, { -.7071f, .7071f }, { .7071f, -.7071f }, { -.7071f, -.7071f } };
 
 	static int cell( float x, float y ){

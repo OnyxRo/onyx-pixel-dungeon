@@ -705,8 +705,10 @@ public class InterlevelScene extends PixelScene {
 				Dungeon.branch = trueBranch;
 			}
 
+			com.shatteredpixel.shatteredpixeldungeon.LaserPractice.beforeFloor();
 			Level level = Dungeon.newLevel();
 			Dungeon.switchLevel( level, -1 );
+			com.shatteredpixel.shatteredpixeldungeon.LaserPractice.afterFloor();
 		} else {
 			if (curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20) {
 				//FIXME avoids holding allies when entering city quest area, this is very sloppy though

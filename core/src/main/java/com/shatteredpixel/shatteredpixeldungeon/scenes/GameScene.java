@@ -1761,9 +1761,14 @@ public class GameScene extends PixelScene {
 		gameOver.show( 0x000000, 2f );
 		scene.showBanner( gameOver );
 
-		StyledButton restart = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(StartScene.class, "new"), 9){
+		StyledButton restart = new StyledButton(Chrome.Type.GREY_BUTTON_TR, com.shatteredpixel.shatteredpixeldungeon.LaserPractice.on()
+				? Messages.get(TitleScene.class, "laser_again") : Messages.get(StartScene.class, "new"), 9){
 			@Override
 			protected void onClick() {
+				if (com.shatteredpixel.shatteredpixeldungeon.LaserPractice.on()) {
+					com.shatteredpixel.shatteredpixeldungeon.LaserPractice.start();
+					return;
+				}
 				GamesInProgress.selectedClass = Dungeon.hero.heroClass;
 				GamesInProgress.curSlot = GamesInProgress.firstEmpty();
 				ShatteredPixelDungeon.switchScene(HeroSelectScene.class);
@@ -2031,7 +2036,7 @@ public class GameScene extends PixelScene {
 	}
 	
 	public static void resetKeyHold(){
-		cellSelector.resetKeyHold();
+		if (cellSelector != null) cellSelector.resetKeyHold(); //none before the first floor is on screen
 	}
 
 	public static void examineCell( Integer cell ) {

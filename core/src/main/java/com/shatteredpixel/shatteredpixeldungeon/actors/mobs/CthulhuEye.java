@@ -103,12 +103,15 @@ public class CthulhuEye extends Mob {
 			page++;
 			return;
 		}
+		look();
+	}
+
+	/** The talk is over and it looks at the hero. */
+	public void look(){
 		stage = FIGHT;
 		//they came here half dead, and one touch would end it
 		if (Dungeon.hero != null) Dungeon.hero.HP = Math.max( Dungeon.hero.HP, Dungeon.hero.HT );
 		BossHealthBar.assignBoss( this );
-		yell( Messages.get( this, "fight" ) );
-		GLog.w( Messages.get( this, "hint" ) );
 	}
 
 	// ---- the fight
@@ -139,7 +142,12 @@ public class CthulhuEye extends Mob {
 	public void showFight(){
 		if (stage != FIGHT || !isAlive() || Actor.current() != this || Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
 		if (view != null && view.alive && view.parent != null) return;
-		if (game == null) game = new CthulhuDodge( Random.Long(), 0 );
+		if (game == null){
+			game = new CthulhuDodge( Random.Long(), 0 );
+			//said here, where there is a screen to read it on
+			yell( Messages.get( this, "fight" ) );
+			GLog.w( Messages.get( this, "hint" ) );
+		}
 		PointF mid = FinalLevel.headMiddle();
 		view = new CthulhuDodgeView( this, game, mid.x, mid.y );
 		GameScene.effectOverFog( view );

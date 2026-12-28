@@ -367,6 +367,7 @@ public class TitleScene extends PixelScene {
 			add(new com.shatteredpixel.shatteredpixeldungeon.windows.WndModsLocked(false));
 		}
 
+		float smallLeft = insets.left + 2;
 		//Onyx's copy only, switches between his game and what a friend's copy from GitHub looks like
 		if (com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.devBuild()) {
 			StyledButton btnFriend = new StyledButton(GREY_TR, Messages.get(this,
@@ -378,6 +379,20 @@ public class TitleScene extends PixelScene {
 			};
 			btnFriend.setRect(insets.left + 2, insets.top + 2, btnFriend.reqWidth() + 6, 14);
 			add(btnFriend);
+			smallLeft = btnFriend.right() + 2;
+		}
+
+		//straight to the last part of Cthulhu's fight, for playtesting like the sandbox, see LaserPractice
+		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.publicMode()) {
+			StyledButton btnLaser = new StyledButton(GREY_TR, Messages.get(this, "laser_fight"), 6){
+				@Override
+				protected void onClick() {
+					com.shatteredpixel.shatteredpixeldungeon.LaserPractice.start();
+				}
+			};
+			btnLaser.textColor(Window.TITLE_COLOR);
+			btnLaser.setRect(smallLeft, insets.top + 2, btnLaser.reqWidth() + 6, 14);
+			add(btnLaser);
 		}
 
 		fadeIn();
