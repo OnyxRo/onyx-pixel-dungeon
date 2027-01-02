@@ -27,7 +27,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.PurpleParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfDisintegration;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -137,10 +136,6 @@ public class MagicEye extends Mob {
 							Random.IntRange(1, 2));
 				}
 
-				//if (!ch.isAlive() && ch == Dungeon.hero) {
-				//	Dungeon.fail(Messages.format(ResultDescriptions.LOSE));
-					//GLog.n(Messages.get(this, "kill"));
-				//}
 			} else {
 				ch.sprite.showStatus(CharSprite.NEUTRAL, ch.defenseVerb());
 			}

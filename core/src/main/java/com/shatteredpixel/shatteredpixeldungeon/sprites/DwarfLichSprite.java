@@ -26,7 +26,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
@@ -86,9 +85,6 @@ public class DwarfLichSprite extends MobSprite {
 					}
 											
 
-					//if (ch == Dungeon.hero && !ch.isAlive()){
-					//	Dungeon.fail(Messages.format(ResultDescriptions.LOSE));
-					//}
 				}
 			}
 		}

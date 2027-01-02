@@ -23,12 +23,8 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FrostIce;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.StoneIce;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.StoneOre;
-import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfFrost;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.BombBugSprite;
 import com.watabou.noosa.audio.Sample;
@@ -89,15 +85,6 @@ public class BombBug extends IceBug {
 	}
 
 	@Override
-	public int attackProc(Char enemy, int damage) {
-		if (Random.Int(5) == 0) {
-			Buff.affect(enemy, FrostIce.class).level(5);
-		}
-
-		return damage;
-	}
-
-	@Override
 	public void damage( int dmg, Object src ) {
 		if (dmg> HT/6) {
 			dmg =(int)Math.max(HT/6,1);
@@ -136,16 +123,6 @@ public class BombBug extends IceBug {
 
 	}
 
-
-	@Override
-	public int attackSkill( Char target) {
-		return 16+adj(0);
-	}
-
-	@Override
-	public int drRoll() {
-	    return Random.NormalIntRange(2, 5);
-	}
 
 	public static void spawnAround(int pos) {
 		for (int n : PathFinder.NEIGHBOURS4) {

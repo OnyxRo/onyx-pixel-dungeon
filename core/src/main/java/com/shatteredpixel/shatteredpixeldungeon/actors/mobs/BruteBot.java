@@ -1,7 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas;
@@ -281,10 +280,6 @@ public class BruteBot extends Mob implements Callback,Hero.Doom {
             return Messages.get(this, "name");
         }
 
-        @Override
-        public String desc() {
-            return Messages.get(this, "desc");
-        }
     }
 
     private static final String NUM_CONTS = "numConts";

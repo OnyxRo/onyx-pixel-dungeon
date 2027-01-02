@@ -30,7 +30,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Grim;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MinotaurSprite;
 import com.watabou.utils.Random;
 
-import java.util.HashSet;
 
 //port-oldstats
 public class Minotaur extends Mob {

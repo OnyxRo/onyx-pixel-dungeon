@@ -4,8 +4,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import java.util.function.Predicate;
 
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 
 public class AlchemyPredicate extends Item {
 	private final Item display;

@@ -35,7 +35,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MaggotSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.RotHeartSprite;
 
 public class FalseKnightMaggot3 extends Mob {
 

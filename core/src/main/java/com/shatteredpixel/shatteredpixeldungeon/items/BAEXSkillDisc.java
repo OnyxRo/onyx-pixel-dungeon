@@ -76,15 +76,7 @@ public class BAEXSkillDisc extends TengusMask {
 		return super.doPickUp( hero, pos );
 	}
 	
-	@Override
-	public boolean isUpgradable() {
-		return false;
-	}
 	
-	@Override
-	public boolean isIdentified() {
-		return true;
-	}
 
 	@Override
 	public void choose( HeroSubClass way ) {

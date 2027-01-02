@@ -31,7 +31,6 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
-import java.util.HashSet;
 
 public class OuterColonyShockTrooper extends Mob {
 

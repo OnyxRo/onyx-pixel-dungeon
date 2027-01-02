@@ -1,6 +1,5 @@
 package com.shatteredpixel.shatteredpixeldungeon.custom.utils.plot;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.FireMagicDiedNPC;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -46,24 +45,6 @@ public class FireMagicGirlPlot extends Plot {
                 case 4:
                     process_to_4();
                     break;
-//                case 5:
-//                    process_to_5();
-//                    break;
-//                case 6:
-//                    process_to_6();
-//                    break;
-//                case 7:
-//                    process_to_7();
-//                    break;
-//                case 8:
-//                    process_to_8();
-//                    break;
-//                case 9:
-//                    process_to_9();
-//                    break;
-//                case 10:
-//                    process_to_10();
-//                    break;
             }
             diagulewindow.update();
             process++;

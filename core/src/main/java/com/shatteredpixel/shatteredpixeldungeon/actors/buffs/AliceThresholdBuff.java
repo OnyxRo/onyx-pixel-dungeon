@@ -27,7 +27,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
 
@@ -105,16 +104,6 @@ public class AliceThresholdBuff extends Buff implements Hero.Doom {
 			Dungeon.gold = 0;
 			target.damage(target.HT + 1, this);
 		}
-	}
-
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
-	}
-
-	@Override
-	public String name() {
-		return Messages.get(this, "name");
 	}
 
 	@Override

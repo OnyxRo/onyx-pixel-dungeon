@@ -25,7 +25,6 @@ public class ElfWineCup extends Mob {
         properties.add(Property.BOSS);
 	}
 	@Override protected boolean act() { spend(TICK); return true; }
-	@Override public int attackSkill(Char target) { return 0; }
 	@Override public int damageRoll() { return 0; }
 	@Override public int drRoll() { return 0; }
 	@Override public void damage( int damage, Object source ) {

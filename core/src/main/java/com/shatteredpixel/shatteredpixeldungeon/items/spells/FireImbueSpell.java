@@ -101,16 +101,8 @@ public class FireImbueSpell extends Spell {
 			return Messages.get(this, "name");
 		}
 
-		@Override
-		public String desc() {
-			return Messages.get(this, "desc", dispTurns());
-		}
 	}
 	
-	@Override
-	public int value() {
-		return 0;
-	}
 	
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
 		

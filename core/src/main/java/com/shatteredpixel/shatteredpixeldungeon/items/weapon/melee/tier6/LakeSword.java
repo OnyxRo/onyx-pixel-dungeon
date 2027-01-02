@@ -10,7 +10,6 @@ package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.tier6;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.QuickSlot;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WeaponSpecialAction;
@@ -330,16 +329,6 @@ public class LakeSword extends MeleeWeapon implements WeaponSpecialAction {
 	}
 
 	@Override
-	protected int baseChargeUse(Hero hero, Char target) {
-		return 1;
-	}
-
-	@Override
-	public String statsInfo() {
-		return Messages.get(this, "stats_desc");
-	}
-
-	@Override
 	public String abilityInfo() {
 		return Messages.get(this, levelKnown ? "ability_desc" : "typical_ability_desc",
 				windProtectionDurationForLevel(levelKnown ? buffedLvl() : 0));
@@ -421,10 +410,6 @@ public class LakeSword extends MeleeWeapon implements WeaponSpecialAction {
 			return false;
 		}
 
-		@Override
-		public int value() {
-			return 0;
-		}
 	}
 
 	@Override

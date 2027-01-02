@@ -81,11 +81,6 @@ public class SoulParalysis extends FlavourBuff {
         return Messages.get(this, "name");
     }
 
-    @Override
-    public String desc() {
-        return Messages.get(this, "desc", dispTurns());
-    }
-
     public static float duration( Char ch ) {
         return DURATION;
     }

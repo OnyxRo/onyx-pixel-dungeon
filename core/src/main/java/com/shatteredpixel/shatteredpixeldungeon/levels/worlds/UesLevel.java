@@ -20,7 +20,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.worlds;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.TowerPainter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.RegularPainter;
 import com.watabou.utils.Random;
@@ -70,13 +69,4 @@ public class UesLevel extends WorldLevel {
 		return 2 + Random.chances(new float[]{1, 1});
 	}
 
-	@Override
-	protected MusicSet musicSet() {
-		return MusicSet.CITY;
-	}
-
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

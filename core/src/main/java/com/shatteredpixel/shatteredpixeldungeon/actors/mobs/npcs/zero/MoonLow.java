@@ -1,6 +1,5 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.zero;
 
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.custom.utils.plot.fiveyears.MoonLowJuicePlot;
 import com.shatteredpixel.shatteredpixeldungeon.custom.utils.plot.fiveyears.MoonLowOldRoomPlot;

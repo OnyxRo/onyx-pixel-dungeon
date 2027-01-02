@@ -6,7 +6,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndMysticalCardQuestion;
 
-import java.util.List;
 
 public class MysticalCard extends Item {
   private static final String AC_READ = "READ";

@@ -2,7 +2,6 @@ package com.shatteredpixel.shatteredpixeldungeon.ui.towerlist;
 
 import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Albino;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ChiefRat;
@@ -86,8 +85,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.towerspawners.SpawnerTntlo
 import com.shatteredpixel.shatteredpixeldungeon.items.towerspawners.SpawnerWall;
 import com.shatteredpixel.shatteredpixeldungeon.items.towerspawners.SpawnerWand;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.BossTrollSprite;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.DeviceCompat;

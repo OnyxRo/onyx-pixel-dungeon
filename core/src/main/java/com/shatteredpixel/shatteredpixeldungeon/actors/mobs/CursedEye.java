@@ -55,11 +55,6 @@ public class CursedEye extends Eye {
 	}
 
 	@Override
-	public int attackSkill( Char target ) {
-		return 30;
-	}
-
-	@Override
 	public int drRoll() {
 		return Random.NormalIntRange(0, 10);
 	}

@@ -27,8 +27,4 @@ public class SentryAgentSprite extends MobSprite{
         play( idle );
     }
 
-    //@Override
-    //public int blood() {
-    //    return 0x88000000;
-    //}
 }

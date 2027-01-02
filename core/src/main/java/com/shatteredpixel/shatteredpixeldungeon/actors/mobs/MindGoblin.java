@@ -28,7 +28,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GoblinMode;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Gotted;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Nuts;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.GoblinSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MindGoblinSprite;
 import com.watabou.utils.Random;
 

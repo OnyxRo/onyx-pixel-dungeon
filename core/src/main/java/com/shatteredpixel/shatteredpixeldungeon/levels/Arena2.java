@@ -32,7 +32,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerDisinteg
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerLightning1;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerWall1;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerWand1;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Ripple;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -57,7 +56,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTerror;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfRatLegion;
 import com.shatteredpixel.shatteredpixeldungeon.items.towerspawners.SpawnerCamp;
-import com.shatteredpixel.shatteredpixeldungeon.items.towerspawners.SpawnerWand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
@@ -71,14 +69,10 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndDialogueWithPic;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndModes;
 import com.watabou.noosa.Camera;
-import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.noosa.particles.Emitter;
-import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.Callback;
-import com.watabou.utils.ColorMath;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
@@ -673,16 +667,6 @@ public class Arena2 extends ArenaSewers{
             crossbow.pos = cell;
             GameScene.add(crossbow);
         }
-    }
-
-    @Override
-    public String tilesTex() {
-        return Assets.Environment.TILES_SEWERS;
-    }
-
-    @Override
-    public String waterTex() {
-        return Assets.Environment.WATER_SEWERS;
     }
 
     @Override

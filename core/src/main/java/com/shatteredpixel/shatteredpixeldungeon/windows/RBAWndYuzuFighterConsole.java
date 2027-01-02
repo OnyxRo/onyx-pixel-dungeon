@@ -11,12 +11,8 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.RightClickMenu;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
-import com.watabou.input.PointerEvent;
-import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
-import com.watabou.utils.PointF;
 
 import java.util.ArrayList;
 
@@ -50,9 +46,6 @@ public class RBAWndYuzuFighterConsole extends Window {
 			if (btnIndex == 2) { //기 모으기
 				btn.setRect(0, BTN_SIZE+SPACING, BTN_SIZE, BTN_SIZE);
 			}
-//			if (btnIndex == 3) { //
-//				btn.setRect(BTN_SIZE+SPACING, BTN_SIZE+SPACING, BTN_SIZE, BTN_SIZE);
-//			}
 			if (btnIndex == 3) { //왼쪽
 				btn.setRect(ARROWS_LEFT, (int)((BTN_SIZE+SPACING)/2), BTN_SIZE, BTN_SIZE);
 			}

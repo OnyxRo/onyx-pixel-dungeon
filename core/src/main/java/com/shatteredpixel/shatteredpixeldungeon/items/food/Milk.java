@@ -35,8 +35,4 @@ public class Milk extends Food {
 		salt = 0.2f;
 	}
 
-	@Override
-	public int value() {
-		return 10 * quantity;
-	}
 }

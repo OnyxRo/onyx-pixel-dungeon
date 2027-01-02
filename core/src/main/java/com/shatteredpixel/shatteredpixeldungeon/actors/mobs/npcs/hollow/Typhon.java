@@ -170,11 +170,6 @@ public class Typhon extends NTNPC {
         return INFINITE_EVASION;
     }
 
-    @Override
-    public boolean reset() {
-        return true;
-    }
-
 
     public void DiedStorm(Char ch){
         Ballistica aim;

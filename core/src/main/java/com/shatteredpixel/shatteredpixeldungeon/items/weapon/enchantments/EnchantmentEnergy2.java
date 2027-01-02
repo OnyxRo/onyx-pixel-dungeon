@@ -51,9 +51,6 @@ public class EnchantmentEnergy2 extends Weapon.Enchantment {
 			//Buff.prolong(attacker, DefenceUp.class,5f).level(Math.min(30,lvl+1));
 			attacker.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
 			return damage;
-		//} else {
-			//return false;
-		//}
 	}
 
 	@Override

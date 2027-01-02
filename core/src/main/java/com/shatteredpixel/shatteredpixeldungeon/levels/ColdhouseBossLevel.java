@@ -163,9 +163,6 @@ public class ColdhouseBossLevel extends Level {
 		customVisuals.setRect(0, 12, width(), 27);
 		customTiles.add(customVisuals);
 
-		//remove blocking walls in front of gate
-		//Rect belowgate = new Rect(14, 15, 19, 16);
-		//Painter.fill(this, belowgate, Terrain.EMPTY);
 
 		//we want traps to be clustered so dodging is more possible
 		boolean[] trapclusters = Patch.generate( width, height-14, 0.25f, 1, true );

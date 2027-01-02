@@ -100,11 +100,6 @@ public class ElementalDirk extends AssassinsBlade implements AlchemyWeapon {
     }
 
     @Override
-    protected int baseChargeUse(Hero hero, Char target) {
-        return 1;
-    }
-
-    @Override
     public String abilityInfo() {
         if (levelKnown){
             return Messages.get(this, "ability_desc", augment.damageFactor(min())*3/4, augment.damageFactor(max())*3/4);

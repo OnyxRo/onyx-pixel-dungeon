@@ -56,11 +56,6 @@ public class ChainShadowThief extends Thief {
 	}
 
 	@Override
-	protected boolean canStealOnAttack() {
-		return true;
-	}
-
-	@Override
 	protected Class<?> theftMessageClass() {
 		return ChainShadowThief.class;
 	}

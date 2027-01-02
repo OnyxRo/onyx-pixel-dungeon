@@ -48,7 +48,6 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 import java.util.LinkedHashMap;
-import java.util.Map;
 
 public class WoodenSpoon extends Trinket {
 

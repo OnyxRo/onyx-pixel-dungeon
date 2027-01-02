@@ -28,7 +28,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.GobUndeadSprite;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 
-import java.util.HashSet;
 
 //port-oldstats
 public class Undead extends Mob {

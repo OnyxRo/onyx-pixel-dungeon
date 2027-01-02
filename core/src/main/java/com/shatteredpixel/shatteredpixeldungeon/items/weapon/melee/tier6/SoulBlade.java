@@ -236,11 +236,6 @@ public class SoulBlade extends MeleeWeapon {
 	}
 
 	@Override
-	public String abilityInfo() {
-		return Messages.get(this, "ability_desc");
-	}
-
-	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(SHIELD_READY_AT, shieldReadyAt);

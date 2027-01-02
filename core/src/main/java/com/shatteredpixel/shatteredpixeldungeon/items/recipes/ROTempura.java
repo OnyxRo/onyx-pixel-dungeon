@@ -1,7 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.recipes;
 
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.items.food.Juice;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Tempura;
 
 import java.util.ArrayList;

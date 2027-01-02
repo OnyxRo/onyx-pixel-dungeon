@@ -34,7 +34,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.RedWraithSprite;
 import com.watabou.noosa.tweeners.AlphaTweener;
@@ -125,15 +124,6 @@ public class RedWraith extends Mob {
 	
 	}
 	
-	//public void damage( int dmg, Object src ) {
-	//	if (enemySeen
-	//			&& (src instanceof Wand || src instanceof LightningTrap.Electricity || src instanceof Char)) {
-	//		GLog.n("The attack passes through the wraith.");
-	//		sprite.showStatus(CharSprite.NEUTRAL, "missed");
-	//	} else {
-	//		super.damage( dmg, src );
-	//	}
-	//}
 
 	@Override
 	public boolean reset() {

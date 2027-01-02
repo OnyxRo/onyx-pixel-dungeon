@@ -27,7 +27,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.PortableTerminal;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 
 // 超频：2 倍命中、3 倍攻速，持续到终端过热为止。
@@ -45,11 +44,6 @@ public class Overclock extends Buff {
     @Override
     public int icon() {
         return BuffIndicator.HASTE; //ringed, the mod drew its own icon
-    }
-
-    @Override
-    public String desc() {
-        return Messages.get(this, "desc");
     }
 
     // 每回合检查：终端过热或丢失时结束超频

@@ -188,10 +188,6 @@ public class BATeleport extends Buff implements ActionIndicator.Action {
             }
         }
 
-        @Override
-        public String desc() {
-            return Messages.get(this, "desc");
-        }
     }
 
     public static class NinjaLog extends NPC {

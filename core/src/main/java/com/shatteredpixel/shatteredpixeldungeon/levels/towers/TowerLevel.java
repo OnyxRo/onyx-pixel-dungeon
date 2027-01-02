@@ -21,14 +21,12 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.towers;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLevitation;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
@@ -302,11 +300,6 @@ public class TowerLevel extends RegularLevel {
 	@Override
 	protected int standardRooms(boolean forceMax) {
 		return forceMax ? 9 : 7 + Random.chances(new float[]{1, 2, 1});
-	}
-
-	@Override
-	protected int specialRooms(boolean forceMax) {
-		return 0;
 	}
 
 	@Override

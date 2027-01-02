@@ -2,7 +2,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.spical;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
@@ -195,10 +194,6 @@ public class SlimeKingMob extends Mob {
         }
         int damage2 = super.attackProc(enemy, this.combo + damage);
         this.combo++;
-//        int effect = Random.Int(3);
-////        if (enemy.buff(Poison.class) == null && Random.Float() <= 0.25f) {
-////            Buff.affect( enemy, Poison.class).set((effect-2) );
-////        }
         if (this.combo > 3) {
             this.combo = 1;
         }

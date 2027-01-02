@@ -20,7 +20,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.BrownWolfSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.GrayWolfSprite;
 
 public class GrayWolf extends UMob {
 

@@ -5,9 +5,7 @@ import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.gold;
 import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 import static com.shatteredpixel.shatteredpixeldungeon.items.Item.updateQuickslot;
 
-import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Animated;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.SentientTower;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.Tower;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerPylon;

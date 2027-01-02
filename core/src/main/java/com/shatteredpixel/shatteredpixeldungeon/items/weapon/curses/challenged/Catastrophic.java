@@ -7,13 +7,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
-import com.shatteredpixel.shatteredpixeldungeon.utils.BArray;
+import com.watabou.utils.BArray;
 import com.watabou.utils.PathFinder;
-import com.watabou.utils.PointF;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -23,11 +19,6 @@ public class Catastrophic extends ChallengedCurse {
 
 	private static final int DISTANCE = 2;
 	private static final float FACTOR = 0.5f;
-
-	@Override
-	public boolean curse() {
-		return true;
-	}
 
 	private boolean processing = false;
 

@@ -4,7 +4,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.console.RBAYuzuConsoleContent;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.console.fantasy.RBAFantasyConsoleContent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.console.sandbox.RBASandboxConsoleContent;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;

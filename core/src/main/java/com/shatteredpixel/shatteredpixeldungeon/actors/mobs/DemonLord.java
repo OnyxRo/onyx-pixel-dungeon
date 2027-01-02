@@ -33,7 +33,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.DemonLordSprite;
 import com.watabou.utils.Random;
 
-import java.util.HashSet;
 
 //port-oldstats
 public class DemonLord extends Mob {

@@ -22,17 +22,8 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.blobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.EternalFlameParticle;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
-import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 
 public class EternalFire extends Fire {
 
@@ -54,23 +45,9 @@ public class EternalFire extends Fire {
 					off[cell] = cur[cell];
 					volume += off[cell];
 
-//					if (freeze != null && freeze.volume > 0 && freeze.cur[cell] > 0){
-//						freeze.clear(cell);
-//						off[cell] = cur[cell] = 0;
-//						continue;
-//					}
 
 					burn( cell );
 
-//					fire = cur[cell] - 1;
-//					if (fire <= 0 && flamable[cell]) {
-//
-//						Dungeon.level.destroy( cell );
-//
-//						observe = true;
-//						GameScene.updateMap( cell );
-//
-//					}
 
 				}
 				else if (freeze == null || freeze.volume <= 0 || freeze.cur[cell] <= 0) {
@@ -96,31 +73,9 @@ public class EternalFire extends Fire {
 		}
 	}
 	
-//	public static void burn( int pos ) {
-//		Char ch = Actor.findChar( pos );
-//		if (ch != null && !ch.isImmune(EternalFire.class)) {
-//			Buff.affect( ch, Burning.class ).reignite( ch );
-//		}
-//
-//		Heap heap = Dungeon.level.heaps.get( pos );
-//		if (heap != null) {
-//			heap.burn();
-//		}
-//
-//		Plant plant = Dungeon.level.plants.get( pos );
-//		if (plant != null){
-//			plant.wither();
-//		}
-//	}
-//
 	@Override
 	public void use( BlobEmitter emitter ) {
 		super.use( emitter );
 		emitter.pour( EternalFlameParticle.FACTORY, 0.03f );
 	}
-//
-//	@Override
-//	public String tileDesc() {
-//		return Messages.get(this, "desc");
-//	}
 }

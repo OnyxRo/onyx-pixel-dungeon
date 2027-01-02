@@ -1,7 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 //magicling, the mod's tumulus wisp sprite, our WispSprite is Devoted's
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.watabou.noosa.TextureFilm;
 
 public class TumulusWispSprite extends MobSprite {

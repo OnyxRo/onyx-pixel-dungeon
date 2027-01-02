@@ -35,24 +35,6 @@ public class EquipmentPage extends Bag {
 	
 	@Override
 	public boolean canHold( Item item ) {
-//		if (super.items.size() >= super.capacity() && super.items.size() < (super.capacity() + capacity())){
-//			return true;
-//		} else if (item.stackable) {
-//			for (Item i : items) {
-//				if (item.isSimilar( i )) {
-//					return true;
-//				}
-//			}
-//		}
-//		if (items.contains(item) || item instanceof Bag || items.size() < capacity()){
-//			return true;
-//		} else if (item.stackable) {
-//			for (Item i : items) {
-//				if (item.isSimilar( i )) {
-//					return true;
-//				}
-//			}
-//		}
 		return false;
 	}
 

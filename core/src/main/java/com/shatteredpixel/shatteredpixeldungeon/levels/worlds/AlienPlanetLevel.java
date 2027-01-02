@@ -74,8 +74,4 @@ public class AlienPlanetLevel extends WorldLevel {
 		return MusicSet.PRISON;
 	}
 
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

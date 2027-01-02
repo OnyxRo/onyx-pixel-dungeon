@@ -3,7 +3,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.BAHero;
 import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.elementals.BAAPBullet;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.elementals.BAElectricBullet;
@@ -12,13 +11,11 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.elementals.BAIceBul
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.elementals.BAIncendiaryBullet;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
-import com.shatteredpixel.shatteredpixeldungeon.items.active.BABicycle;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.windows.BAWndElementalBullet;
-import com.shatteredpixel.shatteredpixeldungeon.windows.BAWndProfessionalRide;
 import com.watabou.utils.Bundle;
 public class BAElementalBullet extends Buff implements ActionIndicator.Action {
 

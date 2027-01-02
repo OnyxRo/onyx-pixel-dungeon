@@ -66,15 +66,7 @@ public class TripleShotEspresso extends TastyFood {
 		}
 	}
 
-	@Override
-	public boolean isUpgradable() {
-		return false;
-	}
 	
-	@Override
-	public boolean isIdentified() {
-		return true;
-	}
 	
 	@Override
 	public int value() {

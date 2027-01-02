@@ -23,7 +23,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.deep.*;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Amok;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRage;
@@ -62,11 +61,6 @@ public class VoodooIdol extends Mob {
      @Override
     public int damageRoll() {
         return Random.NormalIntRange(0, 0);
-    }
-
-    @Override
-    public int attackSkill(Char target) {
-        return 0;
     }
 
     @Override

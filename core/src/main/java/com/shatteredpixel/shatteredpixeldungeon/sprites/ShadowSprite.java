@@ -3,7 +3,6 @@ package com.shatteredpixel.shatteredpixeldungeon.sprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
 import com.watabou.noosa.TextureFilm;
-import com.watabou.utils.Random;
 
 /**
  * Created by tmori0185 on 2/15/2018.

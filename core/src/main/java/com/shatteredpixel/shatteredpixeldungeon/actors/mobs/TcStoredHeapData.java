@@ -28,7 +28,6 @@ import com.watabou.utils.Reflection;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 
 //Too Cruel's mimic family. A pile of items, maybe held by a monster, that can be stored and put back.

@@ -53,12 +53,6 @@ public class Linkage extends FlavourBuff implements Hero.Doom
 	}
 
 	@Override
-	public String desc()
-	{
-		return Messages.get(this, "desc", dispTurns());
-	}
-
-	@Override
 	public void onDeath()
 	{
 		Dungeon.fail(getClass());

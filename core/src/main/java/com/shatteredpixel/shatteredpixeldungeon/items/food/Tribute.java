@@ -71,9 +71,4 @@ public class Tribute extends Food {
 		Buff.affect(hero, Paralysis.class, 0);
 	}
 
-	@Override
-	public int value() {
-		return 10 * quantity;
-	}
-
 }

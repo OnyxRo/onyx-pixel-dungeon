@@ -5,7 +5,6 @@ import static com.shatteredpixel.shatteredpixeldungeon.levels.spical.GalaxyKeyBo
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Boss;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -621,11 +620,6 @@ public class SothothEyeDied extends Boss {
 
         Dungeon.level.drop(new Gold().quantity(1000), pos).sprite.drop();
 
-//        com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.unlockItem("avatars_warrior_3");
-//        com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.unlockItem("avatars_mage_3");
-//        com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.unlockItem("avatars_rogue_3");
-//        com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.unlockItem("avatars_huntress_3");
-//        com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.unlockItem("avatars_duelist_3");
 
         ;
         cause = new EndYog();

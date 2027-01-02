@@ -25,8 +25,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BeOld;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.StoneIce;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ExVagrantSprite;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;

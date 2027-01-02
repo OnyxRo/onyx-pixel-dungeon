@@ -28,7 +28,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CloakOfShadows;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 
-import java.util.HashSet;
 
 public class BetterWayward extends BuffEnchantment {
 
@@ -40,11 +39,6 @@ public class BetterWayward extends BuffEnchantment {
 	@Override
 	public int proc( Weapon weapon, Char attacker, Char defender, int damage ) {
 		return damage * 3;
-	}
-
-	@Override
-	public boolean curse() {
-		return true;
 	}
 
 	@Override

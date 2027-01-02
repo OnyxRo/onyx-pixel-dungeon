@@ -4,7 +4,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.TouchOfTheSanguinarchSprite;
 import com.watabou.utils.Random;
 
-import java.util.ArrayList;
 
 public class TouchOfTheSanguinarch extends Mob {
 

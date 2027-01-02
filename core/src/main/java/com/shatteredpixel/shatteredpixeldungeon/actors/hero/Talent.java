@@ -3340,10 +3340,6 @@ public enum Talent {
 			return Messages.get(this, "name");
 		}
 
-		@Override
-		public String desc() {
-			return Messages.get(this, "desc", dispTurns());
-		}
 	}
 	public static class RiposteTracker extends Buff {
 		{

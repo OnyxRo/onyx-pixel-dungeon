@@ -553,9 +553,6 @@ public class HardDKLevel extends Level {
 
                 //DK arena tiles
             } else {
-//                if (Dungeon.level.map[cell] == Terrain.EMPTY_DECO){
-//                    return Messages.get(CityBossLevel.class, "throne_name");
-//                } else
                     if (Dungeon.level.map[cell] == Terrain.PEDESTAL){
                     return Messages.get(CityBossLevel.class, "summoning_name");
                 }
@@ -580,9 +577,6 @@ public class HardDKLevel extends Level {
 
                 //DK arena tiles
             } else {
-//                if (Dungeon.level.map[cell] == Terrain.EMPTY_DECO){
-//                    return Messages.get(CityBossLevel.class, "throne_desc");
-//                } else
                     if (Dungeon.level.map[cell] == Terrain.PEDESTAL){
                     return Messages.get(CityBossLevel.class, "summoning_desc");
                 }

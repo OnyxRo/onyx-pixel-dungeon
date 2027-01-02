@@ -30,8 +30,4 @@ public class SynthesizedFood extends Food {
         energy = Hunger.STARVING - Hunger.HUNGRY;
     }
 
-    @Override
-    public int value() {
-        return 10 * quantity;
-    }
 }

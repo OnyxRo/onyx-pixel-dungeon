@@ -21,20 +21,13 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Freezing;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicalSleep;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.AirElemental;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ChaosMage;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Eye;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Warlock;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Electricity;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -191,33 +184,6 @@ public class PhaseKlik extends PET implements Callback{
 	}
 		
 	
-
-	@Override
-	public void interact() {
-
-		if (this.buff(MagicalSleep.class) != null) {
-			Buff.detach(this, MagicalSleep.class);
-		}
-		
-		if (state == SLEEPING) {
-			state = HUNTING;
-		}
-		if (buff(Paralysis.class) != null) {
-			Buff.detach(this, Paralysis.class);
-			GLog.i("You shake your %s out of paralysis.", name());
-		}
-		
-		int curPos = pos;
-
-		moveSprite(pos, Dungeon.hero.pos);
-		move(Dungeon.hero.pos);
-
-		Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
-		Dungeon.hero.move(curPos);
-
-		Dungeon.hero.spend(1 / Dungeon.hero.speed());
-		Dungeon.hero.busy();
-	}
 
 	public void telefrag() {
         // 20% chance to telefragg on attack if more than one enemy is in sight.

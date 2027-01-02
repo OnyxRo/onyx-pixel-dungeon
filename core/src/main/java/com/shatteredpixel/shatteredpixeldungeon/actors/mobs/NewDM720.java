@@ -189,10 +189,6 @@ public class NewDM720 extends MolotovHuntsman implements Mob.NoMobSpawn {
         GameScene.add(Blob.seed(pos, 0, FallingRocks.class));
         GameScene.add(Blob.seed(pos, 0, ToxicGas.class));
 
-//        if (Dungeon.level.water[pos] && HP < HT) {
-//            sprite.emitter().burst( Speck.factory( Speck.HEALING ), 1 );
-//            HP++;
-//        }
 
         //ability logic only triggers if DM is not supercharged
         if (!supercharged){
@@ -556,9 +552,6 @@ public class NewDM720 extends MolotovHuntsman implements Mob.NoMobSpawn {
 
     @Override
     public void die( Object cause ) {
-//      if(Statistics.happyMode){
-//            GetBossLoot(pos);
-//        }
 
         super.die(cause);
 

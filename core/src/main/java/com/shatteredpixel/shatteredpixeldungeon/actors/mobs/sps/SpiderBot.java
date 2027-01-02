@@ -29,7 +29,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BugSlow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.sps.SpiderBotSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -132,14 +131,4 @@ public class SpiderBot extends Mob {
 	}
 
 
-	//private class Fleeing extends Mob.Fleeing {
-	//	@Override
-	//	protected void nowhereToRun() {
-	//		if (buff(Terror.class) == null) {
-	//			state = HUNTING;
-	//		} else {
-	//			super.nowhereToRun();
-	//		}
-	//	}
-//	}
 }

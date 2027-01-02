@@ -26,7 +26,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FrostIce;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.audio.Sample;
@@ -59,12 +58,6 @@ public class WandOfFreeze extends DamageWand {
 			if (ch.buff(Frost.class) != null){
 				return; //do nothing, can't affect a frozen target
 			}
-			//if (ch.buff(Chill.class) != null){
-			//	float chill = ch.buff(Chill.class).cooldown();
-			//	damage = (int)(Math.round(damage * Math.pow(0.9f, chill)) * 1);
-		//	} else {
-			//	ch.sprite.burst( 0xFF99CCFF, level() / 2 + 2 );
-			//}
 
 			wandProc(ch, chargesPerCast());
 			ch.damage(damage, this,2);

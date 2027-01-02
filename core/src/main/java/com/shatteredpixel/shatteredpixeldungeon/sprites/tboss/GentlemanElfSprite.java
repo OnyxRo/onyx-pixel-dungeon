@@ -1,7 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites.tboss;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite;
 import com.watabou.utils.Callback;
 import com.watabou.noosa.TextureFilm;

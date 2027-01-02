@@ -25,7 +25,6 @@ import com.watabou.utils.BArray;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
 
-import java.util.HashSet;
 
 public class DashAbility extends ArmorAbility {
 

@@ -48,16 +48,6 @@ public class SpringFestivalLevel extends WorldLevel {
 	}
 
 	@Override
-	protected int waterSmoothing() {
-		return 5;
-	}
-
-	@Override
-	protected int grassSmoothing() {
-		return 4;
-	}
-
-	@Override
 	protected int standardRooms(boolean forceMax) {
 		if (forceMax) return 6;
 		return 4 + Random.chances(new float[]{1, 3, 1});
@@ -74,8 +64,4 @@ public class SpringFestivalLevel extends WorldLevel {
 		return MusicSet.SEWERS;
 	}
 
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

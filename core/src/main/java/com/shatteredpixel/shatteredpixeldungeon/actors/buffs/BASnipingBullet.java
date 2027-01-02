@@ -1,5 +1,4 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 public class BASnipingBullet extends Buff {
 
@@ -9,10 +8,5 @@ public class BASnipingBullet extends Buff {
 
     @Override
     public int icon() { return BuffIndicator.BA_SNIPING; }
-
-    @Override
-    public String desc() {
-        return Messages.get(this, "desc");
-    }
 
 }

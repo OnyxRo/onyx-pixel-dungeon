@@ -197,9 +197,6 @@ public class Magic_mark extends Buff implements ActionIndicator.Action {
                 return 2;
             }
 
-//            public int energyCost(){
-//                return 2;
-//            }
 
             @Override
             public boolean usable(Magic_mark buff){
@@ -224,10 +221,6 @@ public class Magic_mark extends Buff implements ActionIndicator.Action {
             public void doAbility(Hero hero, Item wand ){
                 if (wand==null) return;
 
-//                if (Dungeon.energy < energyCost()) {
-//                    GLog.w(Messages.get(this, "no_energy"));
-//                    return
-//                }
                 hero.sprite.operate(hero.pos);
 //                    Dungeon.energy -= energyCost();
                 if (wand instanceof Wand) {

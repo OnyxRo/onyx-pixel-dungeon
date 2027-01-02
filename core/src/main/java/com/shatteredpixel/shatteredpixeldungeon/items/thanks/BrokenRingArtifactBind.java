@@ -77,8 +77,6 @@ public class BrokenRingArtifactBind extends Artifact {
 
     // 不与卷轴交互
     @Override
-    public boolean isUpgradable() { return false; }
-    @Override
     public boolean isIdentified() { return true; }
 
     @Override

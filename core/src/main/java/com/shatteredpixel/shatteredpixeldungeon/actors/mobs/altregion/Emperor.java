@@ -31,8 +31,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
 import com.shatteredpixel.shatteredpixeldungeon.items.keys.WornKey;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.StaffSplinter;
@@ -171,9 +169,6 @@ public class Emperor extends Mob {
 			mid.add(Tile);
 			CellEmitters.add(CellEmitter.get(Tile));
 
-			//if (smokeEmitters.isEmpty()){
-			//	fx(true);
-			//}
 			if (explodeturn == 0) {
 				ActivateParticleArea(mid, 1);
 				InitializeParticles(true);

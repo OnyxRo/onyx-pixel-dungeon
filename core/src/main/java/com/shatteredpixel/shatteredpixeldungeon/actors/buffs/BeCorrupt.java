@@ -2,7 +2,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 public class BeCorrupt extends Buff {
@@ -38,25 +37,11 @@ public class BeCorrupt extends Buff {
 			return true;
 		}
 
-		//public int absorb(int damage) {
-			//if (level <= damage) {
-				//detach();
-				//return damage - level;
-			//} else {
-				//level -= damage;
-				//return 0;
-			//}
-		//}
 
 		public void level(int value) {
 			if (lvl < value) {
 				lvl = value;
 			}
-		}
-
-		@Override
-		public int icon() {
-			return BuffIndicator.NONE;
 		}
 
 		@Override

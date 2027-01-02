@@ -18,9 +18,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 public class BerryRegeneration extends Buff {
@@ -49,11 +47,6 @@ public class BerryRegeneration extends Buff {
 		if (regenleft < value) {
 			regenleft = value;
 		}
-	}
-
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
 	}
 
 	@Override

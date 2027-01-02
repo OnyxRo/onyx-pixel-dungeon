@@ -18,7 +18,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 
 public class Silent extends FlavourBuff {
 
@@ -29,18 +28,8 @@ public class Silent extends FlavourBuff {
 	private static final float DURATION = 5f;
 
 	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
-	}
-
-	@Override
 	public String toString() {
 		return Messages.get(this, "name");
-	}
-
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc", dispTurns());
 	}
 
 }

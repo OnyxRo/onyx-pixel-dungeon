@@ -2,7 +2,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.locks;
 
-import com.shatteredpixel.shatteredpixeldungeon.items.guns.attachments.Attachment;
 
 public class WheelLock extends Lock {
 

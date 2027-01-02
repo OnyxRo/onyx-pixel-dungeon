@@ -13,7 +13,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfForce;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -351,17 +350,6 @@ public class ShivaBangle extends Artifact {
             return false;
         }
 
-//        //获取攻击距离加成
-//        public int getAttackRangeBonus() {
-//            if (target instanceof Hero) {
-//                Hero hero = (Hero) target;
-//                Berserker berserker = hero.buff(Berserker.class);
-//                if (berserker != null) {
-//                    return berserker.getAttackRangeBonus();
-//                }
-//            }
-//            return 0;
-//        }
 
         @Override
         public boolean attachTo(Char target) {

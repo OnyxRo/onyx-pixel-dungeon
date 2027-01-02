@@ -187,8 +187,4 @@ public class Scissors extends Item {
 		return Messages.get(this, "desc");
 	}
 	
-	@Override
-	public int value() {
-		return 0;
-	}
 }

@@ -58,11 +58,6 @@ public class ColdhouseLevel extends WorldLevel {
 	}
 
 	@Override
-	protected float grassFill() {
-		return feeling == Feeling.GRASS ? 0.80f : 0.20f;
-	}
-
-	@Override
 	protected int grassSmoothing() {
 		return 3;
 	}
@@ -89,8 +84,4 @@ public class ColdhouseLevel extends WorldLevel {
 		return MusicSet.PRISON;
 	}
 
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

@@ -26,7 +26,6 @@ package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.watabou.noosa.TextureFilm;
-import com.watabou.noosa.particles.Emitter;
 
 public class AlmostEmptySprite extends MobSprite {
 

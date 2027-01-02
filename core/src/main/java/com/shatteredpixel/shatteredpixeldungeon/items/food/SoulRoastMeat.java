@@ -24,8 +24,6 @@ public class SoulRoastMeat extends Food {
         GLog.i(Messages.get(this, "ethereal"));
     }
 
-    @Override public int value() { return 10 * quantity; }
-
     public static SoulRoastMeat cook(Item rawMeat, int count) {
         SoulRoastMeat result = new SoulRoastMeat();
         result.quantity(count);

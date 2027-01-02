@@ -69,13 +69,4 @@ public class HolodeckLevel extends WorldLevel {
 		return 2 + Random.chances(new float[]{1, 1});
 	}
 
-	@Override
-	protected MusicSet musicSet() {
-		return MusicSet.CITY;
-	}
-
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

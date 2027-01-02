@@ -57,8 +57,4 @@ public class Overload extends FlavourBuff {
 		return Messages.get(this, "name");
 	}
 
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc", dispTurns());
-	}
 }

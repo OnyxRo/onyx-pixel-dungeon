@@ -9,20 +9,6 @@ public class GudaziSprite extends MobSprite {
     public GudaziSprite() {
         super();
         texture( Assets.Sprites.GUDAZI );
-//        if(false) {
-//            texture( Assets.Sprites.GQ_GUDAZI );
-//        } else if(false) {
-//            if(Statistics.gudaZiRandomSkin == 2){
-//                texture( Assets.Sprites.XS_GUDAZI );
-//            } else {
-//                texture( Assets.Sprites.HF_GUDAZI );
-//            }
-//
-//        } else if(false){
-//            texture( Assets.Sprites.XMS_GUDAZI );
-//        } else {
-//            texture( Assets.Sprites.GUDAZI );
-//        }
 
 
         TextureFilm frames = new TextureFilm( texture, 16, 16 );

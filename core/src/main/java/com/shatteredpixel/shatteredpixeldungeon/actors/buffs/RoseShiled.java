@@ -26,7 +26,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.noosa.Image;
 
 public class RoseShiled extends FlavourBuff {
@@ -77,8 +76,4 @@ public class RoseShiled extends FlavourBuff {
         return Messages.get(this, "heromsg");
     }
 
-    @Override
-    public String desc() {
-        return Messages.get(this, "desc", dispTurns());
-    }
 }

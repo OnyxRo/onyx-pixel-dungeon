@@ -20,9 +20,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 public class StoneIce extends Buff {
@@ -87,10 +85,6 @@ public class StoneIce extends Buff {
 	}	
 
 
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
-	}
 	
 	@Override
 	public String toString() {

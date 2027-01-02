@@ -1,14 +1,12 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroAction;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -328,11 +326,6 @@ public class Zealot extends ChallengedCurse {
 				item instanceof com.shatteredpixel.shatteredpixeldungeon.items.Gold ||
 				ListUtils.any( bags, b -> b.canHold( item ) ) ||
 				(item instanceof Food && hero.belongings.backpack.canHold( item ));
-	}
-
-	@Override
-	public boolean curse() {
-		return true;
 	}
 
 	@Override

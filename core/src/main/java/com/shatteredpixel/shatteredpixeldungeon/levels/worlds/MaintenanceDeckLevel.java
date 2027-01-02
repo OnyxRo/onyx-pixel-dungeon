@@ -48,16 +48,6 @@ public class MaintenanceDeckLevel extends WorldLevel {
 	}
 
 	@Override
-	protected int waterSmoothing() {
-		return 5;
-	}
-
-	@Override
-	protected int grassSmoothing() {
-		return 4;
-	}
-
-	@Override
 	protected int standardRooms(boolean forceMax) {
 		if (forceMax) return 6;
 		return 4 + Random.chances(new float[]{1, 3, 1});

@@ -48,11 +48,6 @@ public class LostTombLevel extends WorldLevel {
 	}
 
 	@Override
-	protected float waterFill() {
-		return feeling == Feeling.WATER ? 0.85f : 0.30f;
-	}
-
-	@Override
 	protected int waterSmoothing() {
 		return 6;
 	}
@@ -84,8 +79,4 @@ public class LostTombLevel extends WorldLevel {
 		return MusicSet.CAVES;
 	}
 
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

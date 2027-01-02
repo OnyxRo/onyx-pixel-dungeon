@@ -118,10 +118,6 @@ public class UnstableBrew extends Brew {
 		p.shatter(cell);
 	}
 	
-	@Override
-	public boolean isKnown() {
-		return true;
-	}
 
 	//lower values, as it's cheaper to make
 	@Override

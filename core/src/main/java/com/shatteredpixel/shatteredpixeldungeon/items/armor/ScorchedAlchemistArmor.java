@@ -21,21 +21,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
-import com.watabou.noosa.Image;
-import com.watabou.noosa.audio.Sample;
 
 public class ScorchedAlchemistArmor extends ClassArmor {
 
@@ -44,29 +31,6 @@ public class ScorchedAlchemistArmor extends ClassArmor {
 		image = ItemSpriteSheet.SC_ARMOR_ALCHEMIST;
 	}
 
-	//// Legacy
-	//public void doSpecial() {
-	//
-	//	charge -= 35;
-	//	updateQuickslot();
-	//
-	//	for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
-	//		if (Dungeon.level.heroFOV[mob.pos]
-	//				&& mob.alignment != Char.Alignment.ALLY) {
-	//			Buff.prolong( mob, MountNLoad.class, MountNLoad.DURATION );
-	//		}
-	//	}
-	//
-	//	curUser.spendAndNext( 0f );
-	//	curUser.sprite.operate( curUser.pos );
-	//	curUser.sprite.showStatus( CharSprite.POSITIVE, Messages.get(ScorchedAlchemistArmor.class, "ac_special") );
-	//
-	//	Invisibility.dispel();
-	//	curUser.busy();
-	//
-	//	curUser.sprite.emitter().start(MagicMissile.MagicParticle.ATTRACTING, 0.025f, 20 );
-	//	Sample.INSTANCE.play( Assets.Sounds.CHARGEUP );
-	//}
 
 
 }

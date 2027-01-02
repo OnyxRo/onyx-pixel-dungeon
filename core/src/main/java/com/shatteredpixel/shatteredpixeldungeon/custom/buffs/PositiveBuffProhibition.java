@@ -49,11 +49,6 @@ public class PositiveBuffProhibition extends FlavourBuff {
 	}
 
 	@Override
-	public String desc() {
-		return Messages.get(this, "desc", dispTurns());
-	}
-
-	@Override
 	public boolean attachTo(Char target) {
 		for (Buff b : target.buffs()){
 			if (b.type == buffType.POSITIVE && !b.revivePersists){

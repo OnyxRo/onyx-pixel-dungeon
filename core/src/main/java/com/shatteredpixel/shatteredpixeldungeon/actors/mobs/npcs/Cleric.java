@@ -26,9 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ClericSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.FortuneTellerSprite;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndCleric;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndFortuneTeller;
 import com.watabou.utils.Bundle;
 
 public class Cleric extends NPC {

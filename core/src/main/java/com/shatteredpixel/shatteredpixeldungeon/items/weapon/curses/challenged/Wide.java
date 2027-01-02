@@ -10,11 +10,6 @@ import java.util.Set;
 public class Wide extends ChallengedCurse {
 	private static final ItemSprite.Glowing BLACK = new ItemSprite.Glowing( 0x000000 );
 
-	@Override
-	public boolean curse() {
-		return true;
-	}
-
 	private boolean processing = false;
 	private static final float DAMAGE_FACTOR = 0.5f;
 	private static final int TARGETS = 2;

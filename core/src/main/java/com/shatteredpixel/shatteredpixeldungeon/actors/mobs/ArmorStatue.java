@@ -108,10 +108,6 @@ public class ArmorStatue extends Mob {
 		return Random.NormalIntRange(armor.DRMin(), armor.DRMax());
 	}
 
-	//@Override
-	//protected boolean canAttack(Char enemy) {
-	//	return Dungeon.level.distance( pos, enemy.pos ) <= weapon.RCH;
-	//}
 	
 	@Override
 	public void damage( int dmg, Object src ) {

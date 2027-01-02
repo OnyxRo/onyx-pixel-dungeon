@@ -26,7 +26,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.SatoriFlandre;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
 //satori, Satori PD's Dissolve. Flandre is a vampire and loses 1 health each turn she stands in water
@@ -55,11 +54,6 @@ public class Dissolve extends Buff implements Hero.Doom {
 		}
 		spend( TICK );
 		return true;
-	}
-
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
 	}
 
 	@Override

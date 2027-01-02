@@ -22,7 +22,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Grim;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ZombieSprite;
 
-import java.util.HashSet;
 
 //port-oldstats
 public class Zombie extends Mob {

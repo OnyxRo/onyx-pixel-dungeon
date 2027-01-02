@@ -76,11 +76,6 @@ public class MagesQuarterLevel extends WorldLevel {
 	}
 
 	@Override
-	protected MusicSet musicSet() {
-		return MusicSet.CITY;
-	}
-
-	@Override
 	protected Ambience ambience() {
 		return Ambience.CITY;
 	}

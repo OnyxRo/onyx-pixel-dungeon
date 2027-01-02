@@ -89,13 +89,4 @@ public class MimicScroll extends ChallengeItem {
         }
     }
 
-    @Override
-    public boolean isUpgradable() {
-        return false;
-    }
-
-    @Override
-    public boolean isIdentified() {
-        return true;
-    }
 }

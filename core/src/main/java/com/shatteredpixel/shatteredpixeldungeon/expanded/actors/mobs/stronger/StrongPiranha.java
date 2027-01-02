@@ -29,13 +29,11 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BlobImmunity;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Piranha;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.expanded.sprites.StrongPiranhaSprite;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.watabou.utils.BArray;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
@@ -70,17 +68,6 @@ public class StrongPiranha extends Piranha {
         }
 	}
 
-//    private class Wandering extends Mob.Wandering{
-//        @Override
-//        public boolean act(boolean enemyInFOV, boolean justAlerted) {
-//            if (enemyInFOV) {
-//                PathFinder.buildDistanceMap(enemy.pos, Dungeon.level.water, viewDistance);
-//                enemyInFOV = PathFinder.distance[pos] != Integer.MAX_VALUE;
-//            }
-//
-//            return super.act(enemyInFOV, justAlerted);
-//        }
-//    }
 
     private int randomCell(){
         ArrayList<Integer> candidates = new ArrayList<>();

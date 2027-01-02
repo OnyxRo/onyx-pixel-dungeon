@@ -27,10 +27,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Disabled;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicalSleep;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC;
-import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
@@ -40,7 +36,6 @@ import com.watabou.utils.Random;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.text.TabableView;
 
 public class BetterDisplacing extends ChallengedCurse {
 
@@ -97,11 +92,6 @@ public class BetterDisplacing extends ChallengedCurse {
 			if ( target.isAlive() ) Buff.affect( target, MagicalSleep.class );
 			return super.act();
 		}
-	}
-
-	@Override
-	public boolean curse() {
-		return true;
 	}
 
 	@Override

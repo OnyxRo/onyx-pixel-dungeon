@@ -20,7 +20,6 @@ package com.shatteredpixel.shatteredpixeldungeon.sprites;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.pets.Fairy;
 import com.watabou.noosa.TextureFilm;
 
 public class FairySprite extends MobSprite {

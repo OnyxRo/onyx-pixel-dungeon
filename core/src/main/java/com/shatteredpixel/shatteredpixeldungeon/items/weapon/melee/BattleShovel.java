@@ -40,9 +40,4 @@ public class BattleShovel extends Shovel {
         bones = false;
     }
 
-    @Override
-    public int max(int lvl) {
-        return  5*(tier+1) +
-                lvl*(tier+1);
-    }
 }

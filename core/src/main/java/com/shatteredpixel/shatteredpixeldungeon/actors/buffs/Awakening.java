@@ -93,10 +93,6 @@ public class Awakening extends Buff implements ActionIndicator.Action {
         }
     }
 
-//    @Override
-//    public void tintIcon(Image icon) {
-//        super.tintIcon(icon);
-//    }
 
     @Override
     public String toString() {
@@ -211,10 +207,6 @@ public class Awakening extends Buff implements ActionIndicator.Action {
             return Messages.get(this, "name");
         }
 
-        @Override
-        public String desc() {
-            return Messages.get(this, "desc", dispTurns());
-        }
     }
 }
 

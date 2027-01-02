@@ -4,7 +4,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
@@ -94,10 +93,6 @@ public class Machete extends MeleeWeapon {
             return;
         }
 
-//        if (Dungeon.level.map[pos] != Terrain.FURROWED_GRASS && Dungeon.level.map[pos] != Terrain.HIGH_GRASS) {
-//            GLog.w(Messages.get(this, "no_grass"));
-//            return;
-//        }
 
         curUser.spendAndNext(Actor.TICK);
         Sample.INSTANCE.play(Assets.Sounds.HIT_SLASH, 2, Random.Float(0.9f, 1.3f));

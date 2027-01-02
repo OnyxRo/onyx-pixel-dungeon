@@ -20,7 +20,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 public class CountDown extends Buff {
@@ -46,10 +45,6 @@ public class CountDown extends Buff {
 	}
 	
 	
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
-	}
 
 	@Override
 	public String toString() {
@@ -72,10 +67,6 @@ public class CountDown extends Buff {
 			}
 		}
 		
-		//if (!target.isAlive() && target == Dungeon.hero) {
-		//		Dungeon.fail(Messages.format(ResultDescriptions.LOSE));
-				//GLog.n(TXT_HERO_KILLED, toString());
-		//}
 			
 		spend(TICK);	
 		

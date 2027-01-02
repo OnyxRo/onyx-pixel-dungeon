@@ -31,7 +31,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.EarthParticle;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Earthroot;
-import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.Camera;
 
@@ -39,11 +38,6 @@ public class EarthrootHerb extends Herb {
 
     {
         image = ItemSpriteSheet.EARTHROOT_HERB;
-    }
-
-    public Herb setSeed(Plant.Seed seed){
-        this.seed = seed;
-        return this;
     }
 
     @Override

@@ -58,15 +58,7 @@ public class RoyalGrub extends Grub {
 
 	}
 	
-	@Override
-	public int damageRoll() {
-		return Random.NormalIntRange( 1, 4 );
-	}
 	
-	@Override
-	public int attackSkill( Char target ) {
-		return 10;
-	}
 
 	private boolean addpartner = true;
 	@Override

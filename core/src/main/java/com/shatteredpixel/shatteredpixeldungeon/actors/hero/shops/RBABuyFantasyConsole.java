@@ -5,7 +5,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.items.active.console.RBAConsole;
 import com.shatteredpixel.shatteredpixeldungeon.items.active.console.RBAFantasyConsole;
-import com.shatteredpixel.shatteredpixeldungeon.items.active.console.RBAFighterConsole;
 import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 
 public class RBABuyFantasyConsole extends RBAYuzuShopContent {

@@ -2,8 +2,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.watabou.noosa.Image;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Random;
 
 /** Hidden marker for one-HP Myriad Black Shadow echoes. */
@@ -43,16 +41,6 @@ public class MyriadEcho extends Buff {
 		}
 		spend(TICK);
 		return true;
-	}
-
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
-	}
-
-	@Override
-	public void tintIcon(Image icon) {
-		// Hidden marker; no icon tint is shown.
 	}
 
 	public static boolean isMarked(Mob mob) {

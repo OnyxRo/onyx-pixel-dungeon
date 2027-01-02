@@ -21,8 +21,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ThiefSprite;
 import com.watabou.utils.Random;
 
@@ -38,16 +36,6 @@ public class Thief_2 extends Thief {
 		maxLvl = 12;
 
 		lootChance = 0.2f; //initially, see lootChance()
-	}
-
-	@Override
-	public int damageRoll() {
-		return Random.NormalIntRange( 1, 10 );
-	}
-
-	@Override
-	public int attackSkill( Char target ) {
-		return 12;
 	}
 
 	@Override

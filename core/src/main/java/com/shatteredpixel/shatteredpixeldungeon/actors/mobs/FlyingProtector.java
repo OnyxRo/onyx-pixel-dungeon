@@ -21,7 +21,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Silent;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.LightningTrap;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -106,10 +105,6 @@ public class FlyingProtector extends Mob implements Callback {
 
 					Camera.main.shake(2, 0.3f);
 
-					//if (!enemy.isAlive()) {
-					//	Dungeon.fail(Messages.format(ResultDescriptions.LOSE));
-						//GLog.n(Messages.get(this, "kill"));
-					//}
 				}
 			} else {
 				enemy.sprite

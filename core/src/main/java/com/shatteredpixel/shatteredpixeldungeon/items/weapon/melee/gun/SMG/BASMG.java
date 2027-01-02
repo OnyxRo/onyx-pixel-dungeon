@@ -6,7 +6,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfSharpshooting;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.gun.BAGun;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.gun.SG.BASG;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class BASMG extends BAGun {
 
@@ -24,13 +23,6 @@ public class BASMG extends BAGun {
             damage *= 1f + 0.1f*hero.pointsInTalent(Talent.BA_CQC);
         }
         return damage;
-    }
-
-    @Override
-    public int bulletMin(int lvl) {
-        return tier +
-                lvl +
-                RingOfSharpshooting.levelDamageBonus(hero);
     }
 
     @Override

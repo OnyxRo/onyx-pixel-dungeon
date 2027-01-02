@@ -24,7 +24,6 @@ import com.watabou.utils.Bundle;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.List;
 
 /** Persistent state and deterministic purifier placement for the Pestilence arena. */
 public class PestilenceArenaController implements Bundlable {

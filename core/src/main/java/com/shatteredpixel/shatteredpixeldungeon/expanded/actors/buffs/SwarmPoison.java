@@ -12,7 +12,6 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
-import java.awt.datatransfer.FlavorEvent;
 
 public class SwarmPoison extends Buff implements Hero.Doom{
 

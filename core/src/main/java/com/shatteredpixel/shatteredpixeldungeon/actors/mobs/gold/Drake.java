@@ -93,13 +93,6 @@ public class Drake extends GoldMob {
         }
         if(Dungeon.hero != null){
             if (alignment == Alignment.NEUTRAL && Dungeon.level.distance(pos,Dungeon.hero.pos)<=2){
-//                if(!isNotice){
-//                    GLog.n('\n'+ Messages.get(this, "get_close"));
-//                    Camera.main.shake(5, 1f);
-//                    isNotice = true;
-//                }
-//                Dungeon.hero.interrupt();
-//                Buff.append(this, DM300.FallingRockBuff.class, 0f).setRockPositions(new ArrayList<>(Dungeon.hero.pos));
                 if(Dungeon.level.adjacent(pos,Dungeon.hero.pos)){
 //                    stopHiding();
                     GLog.n('\n'+ Messages.get(this, "revealing"));
@@ -139,27 +132,6 @@ public class Drake extends GoldMob {
         }
         super.damage( dmg, src );
     }
-//    @Override
-//    public boolean interact(Char c) {
-//        if (alignment != Alignment.NEUTRAL || c != Dungeon.hero){
-//            return super.interact(c);
-//        }
-//        stopHiding();
-//
-////        Dungeon.hero.busy();
-//        if (Dungeon.hero.invisible <= 0
-//                && Dungeon.hero.buff(Swiftthistle.TimeBubble.class) == null
-//                && Dungeon.hero.buff(TimekeepersHourglass.timeFreeze.class) == null){
-////            return doAttack(Dungeon.hero);
-//            sprite.idle();
-//            alignment = Alignment.ENEMY;
-//            return true;
-//        } else {
-//            sprite.idle();
-//            alignment = Alignment.ENEMY;
-//            return true;
-//        }
-//    }
 
     @Override
     public boolean add(Buff buff) {
@@ -175,9 +147,6 @@ public class Drake extends GoldMob {
         state = HUNTING;
         if (sprite != null) sprite.idle();
         if (Actor.chars().contains(this) && Dungeon.level.heroFOV[pos]) {
-//            enemy = Dungeon.hero;
-//            target = pos;
-//            enemySeen = true;
             GLog.w("\n"+Messages.get(this, "reveal") );
 //            CellEmitter.get(pos).burst(Speck.factory(Speck.ROCK), 10);
             Mob drake = this;

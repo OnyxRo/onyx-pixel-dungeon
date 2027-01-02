@@ -3,11 +3,9 @@ package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.utils.Bundle;
 
-import java.util.ArrayList;
 
 public class SlimeGirlArmor extends ClassArmor {
 
@@ -67,10 +65,6 @@ public class SlimeGirlArmor extends ClassArmor {
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
         tier = bundle.getInt(TIER);
-    }
-    @Override
-    public int value() {
-        return 0;
     }
 
 }

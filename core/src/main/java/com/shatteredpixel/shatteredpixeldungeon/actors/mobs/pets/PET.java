@@ -23,16 +23,13 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.pets;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corruption;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ElmoParticle;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
-import com.watabou.utils.Random;
 
 /**
  * A Goblins PD pet. It is an ordinary ally here (Shattered's own ally AI follows the hero and
@@ -182,6 +179,4 @@ public abstract class PET extends Mob {
 	}
 
 	//the mod pets had a no argument hook for a click on the pet, the swap is Shattered's own now
-	public void interact() {
-	}
 }

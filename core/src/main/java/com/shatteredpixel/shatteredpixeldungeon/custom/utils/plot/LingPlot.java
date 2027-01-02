@@ -13,7 +13,6 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndDialog;
 import com.watabou.noosa.Image;
 import com.watabou.utils.Random;
 
-import java.util.List;
 
 public class LingPlot extends Plot {
 

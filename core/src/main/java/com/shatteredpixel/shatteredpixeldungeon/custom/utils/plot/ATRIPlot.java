@@ -37,33 +37,6 @@ public class ATRIPlot extends Plot {
                 case 1:
                     process_to_1();
                     break;
-//                case 2:
-//                    process_to_2();
-//                    break;
-//                case 3:
-//                    process_to_3();
-//                    break;
-//                case 4:
-//                    process_to_4();
-//                    break;
-//                case 5:
-//                    process_to_5();
-//                    break;
-//                case 6:
-//                    process_to_6();
-//                    break;
-//                case 7:
-//                    process_to_7();
-//                    break;
-//                case 8:
-//                    process_to_8();
-//                    break;
-//                case 9:
-//                    process_to_9();
-//                    break;
-//                case 10:
-//                    process_to_10();
-//                    break;
             }
             diagulewindow.update();
             process++;

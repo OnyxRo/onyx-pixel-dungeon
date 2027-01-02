@@ -34,7 +34,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
-import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 
@@ -92,10 +91,6 @@ public class ReinforcedArmor extends ArmorAbility {
             return Messages.get(this, "name");
         }
 
-        @Override
-        public String desc() {
-            return Messages.get(this, "desc", dispTurns());
-        }
     }
 }
 

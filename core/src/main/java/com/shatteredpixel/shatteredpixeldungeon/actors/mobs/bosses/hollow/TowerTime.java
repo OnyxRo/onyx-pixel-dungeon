@@ -42,7 +42,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.BlueWraithSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.TowerTimeSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.GameMath;

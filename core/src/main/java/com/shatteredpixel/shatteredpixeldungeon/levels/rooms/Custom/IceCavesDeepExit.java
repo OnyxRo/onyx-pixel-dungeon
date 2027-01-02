@@ -25,26 +25,15 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Custom;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ElderGnoll;
-import com.shatteredpixel.shatteredpixeldungeon.items.keys.WornKey;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLiquidFlame;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
-import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.CaveRoom;
-import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
-import com.watabou.noosa.Tilemap;
-import com.watabou.utils.Bundle;
 import com.watabou.utils.Point;
-import com.watabou.utils.Random;
 
-import java.util.ArrayList;
 
 public class IceCavesDeepExit extends SpecialRoom {
 
@@ -56,8 +45,6 @@ public class IceCavesDeepExit extends SpecialRoom {
     // when using this room, make sure it's not the only exit since it's still a puzzle room you can softlock yourself out of
 
     // also: note that this room will NOT guarantee the floor with a liquid flame potion
-    @Override
-    public boolean isExit() { return false; }
 
     @Override
     public int minWidth() {

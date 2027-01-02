@@ -21,7 +21,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BlastParticle;
 import com.watabou.noosa.TextureFilm;
@@ -56,14 +55,6 @@ public class BoomboxSprite extends MobSprite {
 		play( idle );
 	}
 
-//	@Override
-//	public void link(Char ch) {
-//		super.link(ch);
-//		if (ch instanceof Pylon && ch.alignment == Char.Alignment.ENEMY){
-//			activate();
-//		}
-//		renderShadow = false;
-//	}
 
 	@Override
 	public void place(int cell) {

@@ -21,12 +21,9 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.spells;
 
-import com.watabou.utils.Random;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Trapskill;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
@@ -107,9 +104,6 @@ public class ReclaimTrap2 extends TargetedSpell {
 				//DemonBeacon beacons = Dungeon.hero.belongings.getItem( DemonBeacon.class );
 				boolean consume = true;
 				if (com.shatteredpixel.shatteredpixeldungeon.TrapDungeon.getCurrentTrapSkill2() != 0 ){
-					//if(Random.Int(1+beacons.quantity())!=0){
-					//	GLog.p( "Crystal's energy conserves the spell!" );
-					//	CellEmitter.get(Dungeon.hero.pos).start(Speck.factory(Speck.STAR), 0.02f, 14);
 					com.shatteredpixel.shatteredpixeldungeon.TrapDungeon.setCurrentTrapSkill2(com.shatteredpixel.shatteredpixeldungeon.TrapDungeon.getCurrentTrapSkill2()-1);
 					//Buff.prolong( hero, Trapskill.class, 99999f );
 					if (com.shatteredpixel.shatteredpixeldungeon.TrapDungeon.getCurrentTrapSkill2()==0){

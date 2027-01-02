@@ -2,7 +2,6 @@ package com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.challenged;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 
@@ -20,11 +19,6 @@ public class Legendary extends BuffEnchantment {
 		if ( hero.belongings.ring() != null ) equipped++;
 		penalty -= (equipped * (equipped + 1)) / 2;
 		return penalty;
-	}
-
-	@Override
-	public boolean curse() {
-		return true;
 	}
 
 	@Override

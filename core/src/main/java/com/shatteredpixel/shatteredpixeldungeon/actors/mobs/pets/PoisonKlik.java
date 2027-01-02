@@ -20,22 +20,15 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.pets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicalSleep;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ooze;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Sleep;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Venom;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Acidic;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.AirElemental;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RottingFist;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SlimeRed;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Statue;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Wraith;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
-import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Electricity;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.PoisonKlikSprite;
@@ -43,7 +36,6 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 
-import java.util.HashSet;
 
 //port-oldstats
 public class PoisonKlik extends PET implements Callback{
@@ -186,32 +178,5 @@ public class PoisonKlik extends PET implements Callback{
 	
 	
 	
-
-	@Override
-	public void interact() {
-
-		if (this.buff(MagicalSleep.class) != null) {
-			Buff.detach(this, MagicalSleep.class);
-		}
-		
-		if (state == SLEEPING) {
-			state = HUNTING;
-		}
-		if (buff(Paralysis.class) != null) {
-			Buff.detach(this, Paralysis.class);
-			GLog.i("You shake your %s out of paralysis.", name());
-		}
-		
-		int curPos = pos;
-
-		moveSprite(pos, Dungeon.hero.pos);
-		move(Dungeon.hero.pos);
-
-		Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
-		Dungeon.hero.move(curPos);
-
-		Dungeon.hero.spend(1 / Dungeon.hero.speed());
-		Dungeon.hero.busy();
-	}
 
 }

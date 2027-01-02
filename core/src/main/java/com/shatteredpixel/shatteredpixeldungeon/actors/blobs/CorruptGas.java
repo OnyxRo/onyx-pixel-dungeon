@@ -43,9 +43,6 @@ public class CorruptGas extends Blob implements Hero.Doom {
 		for (int i = 0; i < Dungeon.level.length(); i++) {
 			if (cur[i] > 0 && (ch = Actor.findChar(i)) != null) {
 				
-				//if (!ch.isImmune(ConfusionGas.class)){
-				//	Buff.prolong(ch, Vertigo.class, 2);
-			    //  }
 				
 			    if (!ch.isImmune(this.getClass())){
 				  Buff.affect(ch, Bleeding.class).set(bleedDamage);

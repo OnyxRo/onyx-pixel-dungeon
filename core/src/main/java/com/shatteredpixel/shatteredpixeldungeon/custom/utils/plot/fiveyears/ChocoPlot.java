@@ -5,7 +5,6 @@ import static com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.zeroItemLe
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.zero.normal.Choco;
 import com.shatteredpixel.shatteredpixeldungeon.custom.utils.plot.Plot;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
@@ -35,18 +34,10 @@ public class ChocoPlot extends Plot {
     }
 
     @Override
-    public void process() {
-        if (diagulewindow != null) {
-            switch (process) {
-                case 1:
-                    process_to_1();
-                    break;
-                case 2:
-                    process_to_2();
-                    break;
-            }
-            diagulewindow.update();
-            process++;
+    protected void step(int step) {
+        switch (step) {
+            case 1: process_to_1(); break;
+            case 2: process_to_2(); break;
         }
     }
 

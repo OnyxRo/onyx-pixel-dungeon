@@ -7,7 +7,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.ChargrilledMeat;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
 
@@ -40,11 +39,6 @@ public class Sear extends Buff {
 		}
 		spend(TICK);
 		return true;
-	}
-
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
 	}
 
 	@Override

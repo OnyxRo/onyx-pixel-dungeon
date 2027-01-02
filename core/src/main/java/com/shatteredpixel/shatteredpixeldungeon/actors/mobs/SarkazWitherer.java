@@ -9,13 +9,9 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.SarkazWithererSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.SkeletonSprite;
-import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 public class SarkazWitherer extends Mob {
@@ -56,10 +52,6 @@ public class SarkazWitherer extends Mob {
             //Sample.INSTANCE.play(Assets.Sounds.BONES);
         }
 
-        //if (heroKilled) {
-        //    Dungeon.fail(getClass());
-        //    GLog.n(Messages.get(this, "explo_kill"));
-        //}
     }
 
     @Override

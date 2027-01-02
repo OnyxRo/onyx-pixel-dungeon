@@ -4,18 +4,11 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerCWall;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerCrossbow1;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerDisintegration1;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerGrave1;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerGraveCrypt;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Fireball;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.PurpleParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfSkulls;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfDemonicSkull;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -25,7 +18,6 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.function.Predicate;
 
 public class AbTrAngerTheDead extends HeroSpell{
 

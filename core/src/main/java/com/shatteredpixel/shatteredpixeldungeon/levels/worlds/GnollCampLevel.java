@@ -64,8 +64,4 @@ public class GnollCampLevel extends WorldLevel {
 		return MusicSet.PRISON;
 	}
 
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

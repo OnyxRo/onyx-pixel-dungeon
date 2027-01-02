@@ -198,11 +198,6 @@ public class HDKBuff {
 		}
 
 		@Override
-		public String desc() {
-			return Messages.get(this, "desc");
-		}
-
-		@Override
 		public String toString() {
 			return Messages.get(this, "name");
 		}

@@ -20,7 +20,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndModes;
 import com.watabou.utils.PathFinder;
-import com.watabou.utils.Reflection;
 
 public abstract class TowerSpawner extends Item {
     @Override

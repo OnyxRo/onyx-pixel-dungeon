@@ -39,11 +39,6 @@ public class BubbleShield extends ActivatedPower {
         }
 
         @Override
-        public String desc() {
-            return Messages.get(this, "desc");
-        }
-
-        @Override
         public void fx(boolean on) {
             if (on) target.sprite.add(CharSprite.State.SHIELDED);
             else target.sprite.remove(CharSprite.State.SHIELDED);

@@ -5,7 +5,6 @@ import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.zero.normal.SliceDream;
 import com.shatteredpixel.shatteredpixeldungeon.custom.utils.Script;
 import com.shatteredpixel.shatteredpixeldungeon.custom.utils.plot.Plot;
@@ -170,15 +169,9 @@ public class SliceGirlPlot extends Plot {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
             }
         }
 
@@ -230,15 +223,9 @@ public class SliceGirlPlot extends Plot {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
             }
         }
 
@@ -292,15 +279,9 @@ public class SliceGirlPlot extends Plot {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
             }
         }
 

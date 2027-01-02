@@ -39,8 +39,4 @@ public class RegionDecoBridgeRoom extends StandardBridgeRoom {
 		return Terrain.REGION_DECO_ALT;
 	}
 
-	@Override
-	protected int bridgeTile() {
-		return Terrain.EMPTY_SP;
-	}
 }

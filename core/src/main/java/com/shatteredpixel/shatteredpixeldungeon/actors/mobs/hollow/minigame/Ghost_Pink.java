@@ -18,7 +18,6 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
-import java.util.List;
 
 public class Ghost_Pink extends GhostTemplate {
 

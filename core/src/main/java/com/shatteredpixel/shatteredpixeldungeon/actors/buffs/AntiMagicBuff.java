@@ -38,7 +38,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogDzewa;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFist;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.Silencing;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.noosa.Image;
 
 //Clover PD's anti-magic, from its wand of anti-magic. It extends Community PD's silencing,
@@ -79,11 +78,6 @@ public class AntiMagicBuff extends Silencing.Effect {
 	}
 
 	@Override
-	public int icon() {
-		return BuffIndicator.TIME;
-	}
-
-	@Override
 	public void tintIcon(Image icon) {
 		icon.hardlight(0.9f, 0.1f, 0.1f);
 	}
@@ -103,8 +97,4 @@ public class AntiMagicBuff extends Silencing.Effect {
 		return Messages.get(this, "heromsg");
 	}
 
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc", dispTurns());
-	}
 }

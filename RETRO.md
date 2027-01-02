@@ -739,3 +739,8 @@ Most bosses only appear once the hero walks into the arena, and pylons are tagge
 - The text checker passed while it skipped every class inside another class. The nameless books in the catalog test gave it away. After writing a checker, feed it one known miss of each kind.
 - One scroll label of 16 (PERTHRO) had no text, so one unknown scroll in every game had no name. Anything dealt from a shuffled list needs a check of the whole list.
 - `git grep` in a loop over this repo takes minutes. One Python pass that reads every file once takes 15 seconds.
+
+## 2027-01-02, cleanup
+- The full check ran for over an hour because its tests wait for each other. `scripts/check-parallel.py` runs them side by side and reads the list from `check.sh`.
+- Porting adds text at the end of a message file, and the last copy of a key in a file wins. Look for an existing key before adding one.
+- Overrides that repeat their parent are safe to remove only when no class in between declares a name the code uses. 21 were left alone for that reason.

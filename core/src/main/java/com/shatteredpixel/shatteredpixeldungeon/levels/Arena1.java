@@ -21,8 +21,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerCWall;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerCrossbow1;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerGuard1;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerWall1;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerWall2;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerWall3;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Honeypot;
@@ -32,7 +30,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLevitation;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLiquidFlame;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfToxicGas;
-import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.PotionOfCleansing;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfAnimation;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfGolems;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfFlock;
@@ -40,7 +37,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.towerspawners.SpawnerCross
 import com.shatteredpixel.shatteredpixeldungeon.items.towerspawners.SpawnerWall;
 import com.shatteredpixel.shatteredpixeldungeon.items.towerspawners.SpawnerWand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.Dart;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -48,7 +44,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.RatKingSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Toolbar;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndDialogueWithPic;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndModes;
@@ -60,7 +55,6 @@ import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class Arena1 extends ArenaSewers {
 

@@ -29,7 +29,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corrosion;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.utils.Bundle;
 
 public class EvilGas extends CorrosiveGas {
@@ -90,8 +89,4 @@ public class EvilGas extends CorrosiveGas {
         emitter.pour( Speck.factory(Speck.TOXIC), 0.4f );
     }
 
-    @Override
-    public String tileDesc() {
-        return Messages.get(this, "desc");
-    }
 }

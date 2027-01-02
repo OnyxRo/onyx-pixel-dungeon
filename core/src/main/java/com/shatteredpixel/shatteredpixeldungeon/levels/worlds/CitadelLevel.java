@@ -58,11 +58,6 @@ public class CitadelLevel extends WorldLevel {
 	}
 
 	@Override
-	protected float grassFill() {
-		return feeling == Feeling.GRASS ? 0.80f : 0.20f;
-	}
-
-	@Override
 	protected int grassSmoothing() {
 		return 3;
 	}
@@ -84,13 +79,4 @@ public class CitadelLevel extends WorldLevel {
 		return "music/worlds/devoted_citadel.ogg";
 	}
 
-	@Override
-	protected MusicSet musicSet() {
-		return MusicSet.CITY;
-	}
-
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

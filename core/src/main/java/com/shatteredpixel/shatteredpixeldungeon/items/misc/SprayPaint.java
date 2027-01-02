@@ -62,13 +62,6 @@ public class SprayPaint extends Item {
 
 		super.execute(hero, action);
 
-//													Game.runOnRenderThread(new Callback() {
-//														@Override
-//														public void call() {
-//															GameScene.show( new WndBlacksmith( new Blacksmith(), Dungeon.hero ) );
-//														}
-//													});
-//													if (Dungeon.hero != null) return;
 
 		if (action.equals(AC_USE)) {
 

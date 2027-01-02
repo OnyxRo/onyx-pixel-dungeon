@@ -2,7 +2,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 public class ShieldArmor extends Buff {
@@ -40,11 +39,6 @@ public class ShieldArmor extends Buff {
 			if (level < value) {
 				level = value;
 			}
-		}
-
-		@Override
-		public int icon() {
-			return BuffIndicator.NONE;
 		}
 
 

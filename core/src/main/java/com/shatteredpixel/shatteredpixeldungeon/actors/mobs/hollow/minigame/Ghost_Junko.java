@@ -16,7 +16,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.MiniGhostSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.utils.Bundle;
 
-import java.util.List;
 
 public class Ghost_Junko extends GhostTemplate {  // 蓝鬼
     {

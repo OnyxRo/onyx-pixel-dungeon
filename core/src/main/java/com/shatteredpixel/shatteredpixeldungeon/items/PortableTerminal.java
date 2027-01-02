@@ -580,11 +580,6 @@ public class PortableTerminal extends Item {
     }
 
     @Override
-    public int value() {
-        return 0;
-    }
-
-    @Override
     public String info() {
         return Messages.get(this, "desc")
                 + "\n\n" + Messages.get(this, "stats", Math.round(overheatTemp()));

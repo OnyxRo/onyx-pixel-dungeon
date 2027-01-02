@@ -22,8 +22,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.bags;
 
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -39,11 +37,6 @@ public class WeaponRack extends Bag {
 			return super.canHold(item);
 		}
 		return false;
-	}
-
-	@Override
-	public int capacity(){
-		return 20;
 	}
 
 	@Override

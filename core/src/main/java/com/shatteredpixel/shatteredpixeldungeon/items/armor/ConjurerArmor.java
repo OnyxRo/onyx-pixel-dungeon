@@ -24,7 +24,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -72,25 +71,6 @@ public class ConjurerArmor extends Armor {
         return actions;
     }
 
-//    @Override
-//	public void doSpecial() {
-//
-//		for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
-//			if (Dungeon.level.heroFOV[mob.pos]
-//				&& mob.alignment != Char.Alignment.ALLY) {
-//				Buff.prolong( mob, SoulParalysis.class, 7 );
-//			}
-//		}
-//
-//		charge -= 75;
-//
-//		curUser.spend( Actor.TICK );
-//		curUser.sprite.operate( curUser.pos );
-//		curUser.busy();
-//
-//		curUser.sprite.centerEmitter().start( ElmoParticle.FACTORY, 0.15f, 4 );
-//		Sample.INSTANCE.play( Assets.Sounds.LULLABY );
-//	}
 
     @Override
     public int STRReq(int lvl) {

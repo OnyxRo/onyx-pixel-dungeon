@@ -26,7 +26,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.watabou.noosa.Scene;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
@@ -66,9 +65,6 @@ public class SpsSewerBossLevel extends Level {
 		return Assets.Sprites.WATER_SEWERS;
 	}
 
-	//private static final String ARENA = "arena";
-	//private static final String STAIRS	= "stairs";
-	//private static final String DOOR = "door";
 	private static final String ENTERED = "entered";
 
 	@Override

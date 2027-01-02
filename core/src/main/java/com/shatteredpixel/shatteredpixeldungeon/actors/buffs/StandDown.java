@@ -70,11 +70,6 @@ public class StandDown extends FlavourBuff {
 		return Messages.get(this, "name");
 	}
 
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc", dispTurns());
-	}
-
 	{
 		immunities.add( SpeedSlow.class );
 		immunities.add( SlowGas.class );

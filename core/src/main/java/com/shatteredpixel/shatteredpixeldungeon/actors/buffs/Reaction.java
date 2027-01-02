@@ -60,9 +60,6 @@ public class Reaction extends Buff {
 		else return Messages.get(this, "name");
 	}
 
-	@Override
-	public String desc() { return Messages.get(this, "desc"); }
-
 	private static final String TAP = "tap";
 
 	@Override

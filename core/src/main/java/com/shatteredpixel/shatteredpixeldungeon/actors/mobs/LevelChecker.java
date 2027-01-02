@@ -44,10 +44,6 @@ public class LevelChecker extends Mob {
 	}
 
 
-	//@Override
-	//protected boolean getCloser(int target) {
-		//return super.getCloser(Dungeon.hero.pos);
-//	}
 
 	@Override
 	public int damageRoll() {

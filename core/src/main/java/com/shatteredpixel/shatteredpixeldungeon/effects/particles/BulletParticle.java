@@ -62,9 +62,6 @@ public class BulletParticle extends PixelParticle.Shrinking {
         float speedX = (randomDestination.x - this.x)*speedMulti*1.1f; //초기 속도 1.1배 보정
         float speedY = (randomDestination.y - this.y)*speedMulti*1.1f; //초기 속도 1.1배 보정
 
-        // 예시: 초기 속도와 최종 속도가 똑같은 공식
-        // acc.set( 0, 0 );
-        // speed.set( speedX, speedY );
 
         //도착 지점에서 속도가 0이 되는 공식
         float accX = -2*(randomDestination.x - this.x)*speedMulti*speedMulti;

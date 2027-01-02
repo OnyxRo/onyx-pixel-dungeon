@@ -27,7 +27,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.WarMachineSprite;
 import com.watabou.utils.Random;
 
-import java.util.HashSet;
 
 public class WarMachine extends Mob {
 

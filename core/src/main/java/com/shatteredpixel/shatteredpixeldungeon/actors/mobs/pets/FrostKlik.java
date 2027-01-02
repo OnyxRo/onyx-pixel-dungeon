@@ -21,20 +21,12 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Freezing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicalSleep;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.BurningFist;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.IceDemon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LostSoul;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Yeti;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SnowParticle;
-import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFireblast;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.FrostKlikSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -43,7 +35,6 @@ import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 
 import java.util.Calendar;
-import java.util.HashSet;
 
 //port-oldstats
 public class FrostKlik extends PET implements Callback{
@@ -188,30 +179,4 @@ public class FrostKlik extends PET implements Callback{
 	
 	
 	
-	@Override
-	public void interact() {
-
-		if (this.buff(MagicalSleep.class) != null) {
-			Buff.detach(this, MagicalSleep.class);
-		}
-		
-		if (state == SLEEPING) {
-			state = HUNTING;
-		}
-		if (buff(Paralysis.class) != null) {
-			Buff.detach(this, Paralysis.class);
-			GLog.i("You shake your %s out of paralysis.", name());
-		}
-		
-		int curPos = pos;
-
-		moveSprite(pos, Dungeon.hero.pos);
-		move(Dungeon.hero.pos);
-
-		Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
-		Dungeon.hero.move(curPos);
-
-		Dungeon.hero.spend(1 / Dungeon.hero.speed());
-		Dungeon.hero.busy();
-	}
 }

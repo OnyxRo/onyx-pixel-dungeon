@@ -2,7 +2,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.FlamingSkullSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.SmallDrakeSprite;
 import com.watabou.utils.Random;
 
 /**

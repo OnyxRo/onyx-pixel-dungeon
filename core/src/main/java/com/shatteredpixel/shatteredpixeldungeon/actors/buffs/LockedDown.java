@@ -61,8 +61,4 @@ public class LockedDown extends FlavourBuff {
         return Messages.get(this, "heromsg");
     }
 
-    @Override
-    public String desc() {
-        return Messages.get(this, "desc", dispTurns());
-    }
 }

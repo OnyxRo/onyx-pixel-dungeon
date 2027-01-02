@@ -18,7 +18,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 public class AttackDown extends FlavourBuff {
@@ -62,10 +61,6 @@ public class AttackDown extends FlavourBuff {
 				detach();
 			return true;
 
-	}
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
 	}
 
 	public int level() {

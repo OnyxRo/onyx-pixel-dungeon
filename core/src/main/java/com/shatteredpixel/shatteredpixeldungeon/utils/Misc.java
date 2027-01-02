@@ -1,7 +1,6 @@
 //from the original Too Cruel PD (toocruelold), its weapon curses use it
 package com.shatteredpixel.shatteredpixeldungeon.utils;
 
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;

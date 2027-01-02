@@ -17,7 +17,6 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.items.bombs;
 
-import com.watabou.utils.PathFinder;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;

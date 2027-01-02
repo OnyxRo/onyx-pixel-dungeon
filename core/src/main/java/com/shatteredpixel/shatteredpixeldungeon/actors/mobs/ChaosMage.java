@@ -38,7 +38,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ChaosMageSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Random;
 
-import java.util.HashSet;
 
 //port-oldstats
 public class ChaosMage extends Mob {

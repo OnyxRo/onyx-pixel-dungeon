@@ -7,7 +7,6 @@ import com.watabou.utils.Random;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 public class RingOfLuck extends Ring {
     public String statsInfo() {

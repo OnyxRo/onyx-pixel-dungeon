@@ -4,7 +4,6 @@ import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 import static com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.zeroItemLevel;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.zero.DeepSea;
 import com.shatteredpixel.shatteredpixeldungeon.custom.utils.plot.Plot;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
@@ -32,15 +31,9 @@ public class DeepSeaPlot extends Plot {
     }
 
     @Override
-    public void process() {
-        if (diagulewindow != null) {
-            switch (process) {
-                case 1:
-                    process_to_1();
-                    break;
-            }
-            diagulewindow.update();
-            process++;
+    protected void step(int step) {
+        switch (step) {
+            case 1: process_to_1(); break;
         }
     }
 

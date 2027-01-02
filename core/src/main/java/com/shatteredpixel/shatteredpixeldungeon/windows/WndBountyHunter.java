@@ -22,7 +22,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -179,10 +178,6 @@ public class WndBountyHunter extends Window {
 						Messages.titleCase(Messages.get(TalentsPane.class, "tier", 3)),
 						Messages.titleCase(Messages.get(TalentsPane.class, "tier", 4))
 				){
-					@Override
-					protected boolean enabled(int index) {
-						return true;
-					}
 
 					@Override
 					protected void onSelect(int index) {

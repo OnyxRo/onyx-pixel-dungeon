@@ -53,16 +53,6 @@ public class LightFood extends Food {
     }
 
     @Override
-    public boolean isUpgradable() {
-        return false;
-    }
-
-    @Override
-    public boolean isIdentified() {
-        return true;
-    }
-
-    @Override
     public int value() {
         return 40 * quantity;
     }

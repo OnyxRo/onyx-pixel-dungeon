@@ -7,17 +7,14 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
-import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfTransfusion;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.ConeAOE;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
-import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
@@ -29,20 +26,6 @@ public class BookOfTransfusion extends SpellBook {
 
     {
         image = ItemSpriteSheet.BOOK_OF_TRANSFUSION;
-    }
-
-    @Override
-    public void execute(Hero hero, String action) {
-        super.execute(hero, action);
-
-        if (action.equals(AC_READ)) {
-            if (hero.buff(SpellBookCoolDown.class) != null) {
-                GLog.w(Messages.get(this, "cooldown"));
-            } else {
-                Buff.affect(hero, SpellBookCoolDown.class).set(100);
-                readEffect();
-            }
-        }
     }
 
     @Override

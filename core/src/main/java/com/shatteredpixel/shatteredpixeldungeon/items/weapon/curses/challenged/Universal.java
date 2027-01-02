@@ -72,11 +72,6 @@ public class Universal extends ChallengedCurse {
 		return banned;
 	}
 
-	@Override
-	public boolean curse() {
-		return true;
-	}
-
 	public boolean hasEnchant( Class<? extends Weapon.Enchantment> type, Char owner ) {
 		for (Weapon.Enchantment enchantment : additional) {
 			if ( enchantment.getClass() == type ) return owner.buff( MagicImmune.class ) == null;

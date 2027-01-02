@@ -15,7 +15,6 @@ package com.shatteredpixel.shatteredpixeldungeon.items.helmets;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.watabou.utils.Random;
 
 public class HelmetCrusader extends Helmet {

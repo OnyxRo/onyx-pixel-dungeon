@@ -31,7 +31,6 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 
-import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 
 public class WandOfAcid extends DamageWand {
 

@@ -47,9 +47,4 @@ public class ConjurerBook extends Bag {
 		return 13;
 	}
 
-	@Override
-	public int value() {
-		return 0;
-	}
-
 }

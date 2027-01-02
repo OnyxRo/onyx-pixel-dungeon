@@ -2,7 +2,6 @@ package com.shatteredpixel.shatteredpixeldungeon.items.wands.tripple;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
@@ -44,10 +43,6 @@ public abstract class TrippleEffectWand extends Wand {
 	public WandEffect curEffect;
 
 
-	// @Override
-	// protected int initialCharges() {
-		// return 500;
-	// }
 
 
 	@Override

@@ -25,7 +25,6 @@ package com.shatteredpixel.shatteredpixeldungeon.plants.herbs;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Sungrass;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -33,11 +32,6 @@ public class SungrassHerb extends Herb {
 
     {
         image = ItemSpriteSheet.SUNGRASS_HERB;
-    }
-
-    public Herb setSeed(Plant.Seed seed){
-        this.seed = seed;
-        return this;
     }
 
     @Override

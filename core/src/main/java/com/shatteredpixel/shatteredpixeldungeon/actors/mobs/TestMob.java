@@ -51,11 +51,6 @@ public class TestMob extends Mob {
 
 	@Override
     public boolean act() {
-        //if( HP < HT && skill == false ) {
-			//Buff.affect(this,AttackUp.class,5f).level(20);
-			//Buff.affect(this,DefenceUp.class,5f).level(80);
-           // skill = true;
-       // }
         return super.act();
     }
 
@@ -82,11 +77,6 @@ public class TestMob extends Mob {
 		return 6;
 	}
 
-	//@Override
-	//public int defenseProc(Char enemy, int damage) {
-	//	Buff.affect(enemy,Terror.class,6f).object = this.id();
-	//	return super.defenseProc(enemy, damage);
-//	}
 	
 	@Override
 	public void beckon(int cell) {
@@ -111,11 +101,6 @@ public class TestMob extends Mob {
 	}
 
 	{
-		//WEAKNESS.add(Burning.class);
-		//WEAKNESS.add(WandOfFirebolt.class);
-		//WEAKNESS.add(TestWeapon.class);
-		//resistances.add(Hero.class);
-		//resistances.add(Wand.class);
 		immunities.add(Terror.class);
 		immunities.add(Amok.class);
 		immunities.add(Charm.class);

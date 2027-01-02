@@ -48,12 +48,6 @@ public class AirSupportParticle extends PixelParticle {
 
         left = lifespan = 1/ SPEED_MULTI;
 
-        //종시에 초기 속도의 3배가 되는 공식
-//        float speedX = (delta.x)/2f*SPEED_MULTI;
-//        float speedY = (delta.y)/2f*SPEED_MULTI;
-//
-//        float accX = (delta.x)*SPEED_MULTI*SPEED_MULTI;
-//        float accY = (delta.y)*SPEED_MULTI*SPEED_MULTI;
 
         //등속도 운동 공식
         float speedX = (delta.x)*SPEED_MULTI;

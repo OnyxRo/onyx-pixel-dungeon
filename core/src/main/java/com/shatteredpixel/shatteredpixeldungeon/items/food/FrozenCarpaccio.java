@@ -48,9 +48,6 @@ public class FrozenCarpaccio extends Food {
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.HackerHero.onFrozenFood(hero); //ringed, cools the Hacker's terminal
 	}
 	
-	public int value() {
-		return 10 * quantity;
-	}
 
 	public static void effect(Hero hero){
 		//xun, with a food pouch frozen meat always gives one of its benefits

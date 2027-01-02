@@ -1,12 +1,9 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers;
 
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.IceWallSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.walls.TowerWall1Sprite;
 import com.watabou.utils.Bundle;
 
 public class IceWall extends TowerCWall {

@@ -35,7 +35,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.TabletSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage;
 import com.watabou.noosa.Game;
-import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
 
 public class TabletFocus extends NPC {

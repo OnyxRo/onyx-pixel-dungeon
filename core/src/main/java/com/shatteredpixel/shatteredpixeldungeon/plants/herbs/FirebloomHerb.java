@@ -28,18 +28,12 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FireImbue;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Firebloom;
-import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 public class FirebloomHerb extends Herb {
 
     {
         image = ItemSpriteSheet.FIREBLOOM_HERB;
-    }
-
-    public Herb setSeed(Plant.Seed seed){
-        this.seed = seed;
-        return this;
     }
 
     @Override

@@ -74,8 +74,4 @@ public class SnowTownLevel extends WorldLevel {
 		return MusicSet.CAVES;
 	}
 
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

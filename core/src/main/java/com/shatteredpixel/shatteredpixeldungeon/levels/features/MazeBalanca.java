@@ -75,9 +75,6 @@ public class MazeBalanca {
     private final int[] FindR_my = {0, 0, -1, 1};
 
     private boolean FindR_sr(int x, int y, int dis) {
-        //printf("%d %d %d\n", x, y, dis);
-        //putchar('\n');
-        //paint::pai();
         sta[x][y] = true;
         if (x == n && y == m) {
             if (di <= dis && dis <= dm) {

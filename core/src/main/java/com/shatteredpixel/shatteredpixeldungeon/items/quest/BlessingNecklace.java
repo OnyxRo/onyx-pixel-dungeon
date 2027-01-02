@@ -24,9 +24,5 @@ public class BlessingNecklace extends Ankh {
         return Messages.get(BlessingNecklace.class, "desc");
     }
 
-    @Override
-    public boolean isUpgradable(){
-        return false;
-    }
 }
 

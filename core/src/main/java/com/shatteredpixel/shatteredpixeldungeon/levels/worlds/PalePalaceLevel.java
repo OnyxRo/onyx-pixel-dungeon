@@ -58,11 +58,6 @@ public class PalePalaceLevel extends WorldLevel {
 	}
 
 	@Override
-	protected float grassFill() {
-		return feeling == Feeling.GRASS ? 0.80f : 0.20f;
-	}
-
-	@Override
 	protected int grassSmoothing() {
 		return 3;
 	}
@@ -77,11 +72,6 @@ public class PalePalaceLevel extends WorldLevel {
 	protected int specialRooms(boolean forceMax) {
 		if (forceMax) return 4;
 		return 3 + Random.chances(new float[]{2, 1});
-	}
-
-	@Override
-	protected MusicSet musicSet() {
-		return MusicSet.CITY;
 	}
 
 	@Override

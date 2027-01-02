@@ -1,6 +1,5 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.thanks;
 
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindofMisc;
 import com.shatteredpixel.shatteredpixeldungeon.items.props.BrokenRing;
@@ -71,9 +70,6 @@ public class BrokenRingMiscBind extends KindofMisc {
     }
 
     // 伴生物不产生任何效果：读档时基类会调用 activate，置空避免 passiveBuff/buff 为 null 导致 NPE
-    @Override
-    public void activate(Char ch) {
-    }
 
     // 不与卷轴交互
     @Override

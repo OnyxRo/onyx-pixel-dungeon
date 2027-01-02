@@ -58,11 +58,6 @@ public class RBAIdolConcert extends ArmorAbility {
         float beat = 0.3f;
 
         Sample.INSTANCE.play(Assets.Sounds.LULLABY, 1f, 1.1f);
-        //background beat
-//        Sample.INSTANCE.play(Assets.Sounds.BLAST, 0.6f, 0.6f);
-//        Sample.INSTANCE.playDelayed(Assets.Sounds.BLAST, beat, 0.5f, 0.8f);
-//        Sample.INSTANCE.playDelayed(Assets.Sounds.BLAST, beat*2.5f, 0.5f, 0.6f);
-//        Sample.INSTANCE.playDelayed(Assets.Sounds.BLAST, beat*3f, 0.5f, 0.8f);
     }
 
     public static class ConcertTimeStasis extends FlavourBuff {

@@ -17,11 +17,6 @@ public class Timebending extends ChallengedCurse {
 	private static final ItemSprite.Glowing BLACK = new ItemSprite.Glowing( 0x000000 );
 
 	@Override
-	public boolean curse() {
-		return true;
-	}
-
-	@Override
 	public int proc( Weapon weapon, Char attacker, Char defender, int damage ) {
 		Buff.affect( defender, BentTime.class ).add( 1 );
 		return damage;

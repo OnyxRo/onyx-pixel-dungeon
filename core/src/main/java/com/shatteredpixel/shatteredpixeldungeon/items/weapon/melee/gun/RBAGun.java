@@ -435,11 +435,6 @@ public class RBAGun extends MeleeWeapon {
         return 2;
     }
 
-    @Override
-    protected void duelistAbility(Hero hero, Integer target) {
-
-    }
-
     public void reload() {
         if (hero.heroClass == HeroClass.RBA_MARI) {
             RBACrossNecklace necklace = hero.belongings.getItem(RBACrossNecklace.class);
@@ -710,9 +705,6 @@ public class RBAGun extends MeleeWeapon {
 
     public int bulletDamage() {
         int damage = Hero.heroDamageIntRange(augment.damageFactor(bulletMin()), augment.damageFactor(bulletMax()));
-//        GLog.i("탄환 피해량: "+augment.damageFactor(bulletMin())+"~"+augment.damageFactor(bulletMax()));
-//        GLog.i("\n피해량 결과: "+damage);
-//        GLog.i("\n");
 
         if (hero.hasTalent(Talent.RBA_NONOMI_T1_3)) {
             if (hero.pointsInTalent(Talent.RBA_NONOMI_T1_3) == 2) {

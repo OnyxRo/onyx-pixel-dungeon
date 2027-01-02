@@ -24,17 +24,13 @@ package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.alchemy;
 import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.items.LiquidMetal;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.Evolution;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Bible;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -133,13 +129,6 @@ public class HolySword extends MeleeWeapon implements AlchemyWeapon {
         }
     }
 
-//    public String swordName() {
-//        if (Dungeon.hero.STR() >= this.STRReq()) {
-//            return Messages.get(this, "true_name");
-//        } else {
-//            return Messages.get(this, "name");
-//        }
-//    }
 
     public String abilityName() {
         if (Dungeon.hero.STR() >= this.STRReq()) {
@@ -156,11 +145,6 @@ public class HolySword extends MeleeWeapon implements AlchemyWeapon {
             req -= 2;
         }
         return req;
-    }
-
-    @Override
-    protected int baseChargeUse(Hero hero, Char target){
-        return 1;
     }
 
     @Override

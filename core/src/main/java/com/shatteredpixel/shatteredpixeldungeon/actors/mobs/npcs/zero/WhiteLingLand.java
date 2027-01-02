@@ -96,11 +96,6 @@ public class WhiteLingLand extends GodNPC {
     }
 
     @Override
-    public boolean reset() {
-        return true;
-    }
-
-    @Override
     protected boolean act() {
 
         throwItem();

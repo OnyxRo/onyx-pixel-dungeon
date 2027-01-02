@@ -7,13 +7,8 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Command;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FirstAidBuff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HorseRiding;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SpellSprite;
-import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.MedicKit;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfExperience;
@@ -22,9 +17,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.ExoticPotio
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.GooBlob;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.MetalShard;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.Pickaxe;
-import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
-import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAccuracy;
-import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfHaste;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.UpgradeDust;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.TrinketCatalyst;
@@ -385,23 +377,10 @@ public class Teleporter extends Item {
                 GLog.i("현재 비밀방 개수: " + secretRooms[Dungeon.depth]);
              }
              */
-//            if (hero.buff(HorseRiding.RidingCooldown.class) != null) {
-//                hero.buff(HorseRiding.RidingCooldown.class).kill();
-//            }
 
 //            Buff.affect(hero, Command.class).kill(true);
 
-//            Buff b = hero.buff(MedicKit.MedicKitBuff.class);
-//            if (b != null) {
-//                GLog.i(b.toString());
-//            }
 
-            //사원으로 이동
-//            InterlevelScene.mode = InterlevelScene.Mode.RETURN;
-//            InterlevelScene.returnDepth = 14;
-//            InterlevelScene.returnBranch = 2;
-//            InterlevelScene.returnPos = -2;
-//            Game.switchScene( InterlevelScene.class );
 
 //            GameScene.selectCell(listener);
 

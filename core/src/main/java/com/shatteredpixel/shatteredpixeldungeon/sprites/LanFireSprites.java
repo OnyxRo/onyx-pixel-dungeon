@@ -8,11 +8,6 @@ public class LanFireSprites extends MobSprite {
 
     public LanFireSprites() {
         super();
-//        if(false) {
-//
-//        } else{
-//            texture( Assets.Sprites.LanFire );
-//        }
         texture( Assets.Sprites.LanFire );
 
 

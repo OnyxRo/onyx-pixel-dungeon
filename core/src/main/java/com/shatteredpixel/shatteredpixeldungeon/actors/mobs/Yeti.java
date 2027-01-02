@@ -6,7 +6,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Freezing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.YetiSprite;
 
-import java.util.HashSet;
 
 //port-oldstats
 public class Yeti extends Mob {

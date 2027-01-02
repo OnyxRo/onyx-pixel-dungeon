@@ -79,16 +79,6 @@ public class PrimeRib extends MeatRack {
 	}
 
 	@Override
-	public int attackSkill( Char target ) {
-		return 14;
-	}
-
-	@Override
-	public int drRoll() {
-		return Random.NormalIntRange(0, 3);
-	}
-
-	@Override
 	public int attackProc( Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
 		

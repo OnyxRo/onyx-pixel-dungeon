@@ -11,7 +11,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.tmobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.DamageTag;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.GooBlob;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -20,7 +19,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.tmobs.MarshSlimeSprite;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
-import java.util.EnumSet;
 
 public class MarshSlime extends Mob {
 

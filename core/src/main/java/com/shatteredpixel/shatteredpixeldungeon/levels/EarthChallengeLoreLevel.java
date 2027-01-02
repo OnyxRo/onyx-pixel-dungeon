@@ -19,11 +19,6 @@ public class EarthChallengeLoreLevel extends Level {
 	}
 
 	@Override
-	public int mobLimit() {
-		return 0;
-	}
-
-	@Override
 	protected boolean build() {
 
 		setSize(48, 48);

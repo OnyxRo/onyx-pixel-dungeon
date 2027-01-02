@@ -278,13 +278,6 @@ public class BloodBat extends Mob implements Callback {
         }
 
         @Override
-        public boolean act() {
-
-            detach();
-            return true;
-        }
-
-        @Override
         public int icon() {
             return BuffIndicator.TIME;
         }
@@ -302,11 +295,6 @@ public class BloodBat extends Mob implements Callback {
         @Override
         public String toString() {
             return Messages.get(this, "name");
-        }
-
-        @Override
-        public String desc() {
-            return Messages.get(this, "desc", dispTurns());
         }
 
     }

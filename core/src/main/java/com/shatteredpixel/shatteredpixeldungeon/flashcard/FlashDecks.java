@@ -1,16 +1,11 @@
 package com.shatteredpixel.shatteredpixeldungeon.flashcard;
 
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
-import com.watabou.utils.Bundle;
-import com.watabou.utils.FileUtils;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
 
 public class FlashDecks {
 	public static final int MAX_DECKS = 8;

@@ -48,26 +48,6 @@ public class DragonCaveLevel extends WorldLevel {
 	}
 
 	@Override
-	protected float waterFill() {
-		return feeling == Feeling.WATER ? 0.85f : 0.30f;
-	}
-
-	@Override
-	protected int waterSmoothing() {
-		return 5;
-	}
-
-	@Override
-	protected float grassFill() {
-		return feeling == Feeling.GRASS ? 0.80f : 0.20f;
-	}
-
-	@Override
-	protected int grassSmoothing() {
-		return 4;
-	}
-
-	@Override
 	protected int standardRooms(boolean forceMax) {
 		if (forceMax) return 6;
 		return 4 + Random.chances(new float[]{1, 3, 1});

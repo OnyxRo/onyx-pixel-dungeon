@@ -21,9 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 import static com.shatteredpixel.shatteredpixeldungeon.actors.damagetype.DamageType.LIGHT_DAMAGE;
@@ -86,10 +84,6 @@ public class LightShootAttack extends Buff {
 		return true;
 	}	
 
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
-	}
 	
 	@Override
 	public String toString() {

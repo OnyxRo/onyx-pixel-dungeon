@@ -22,12 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blocking;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
-import com.watabou.noosa.Image;
-import com.watabou.utils.Bundle;
 
 public class EldritchBarrier extends Barrier {
 	
@@ -56,33 +51,13 @@ public class EldritchBarrier extends Barrier {
         if (target != null) target.needsShieldUpdate = true;
     }
 	
-	@Override
-	public void fx(boolean on) {
-		if (on) {
-			target.sprite.add(CharSprite.State.SHIELDED);
-		} else if (target.buff(Blocking.BlockBuff.class) == null) {
-			target.sprite.remove(CharSprite.State.SHIELDED);
-		}
-	}
 	
 	@Override
 	public int icon() {
 		return BuffIndicator.HEX;
 	}
 	
-	@Override
-	public void tintIcon(Image icon) {
-		icon.hardlight(0.5f, 1f, 2f);
-	}
 
-	@Override
-	public String iconTextDisplay() {
-		return Integer.toString(shielding());
-	}
 	
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc", shielding());
-	}
 
 }

@@ -63,10 +63,6 @@ public class DiedClearElementalSprites extends MobSprite {
     }
 
     public static class Red extends DiedClearElementalSprites{
-        @Override
-        protected int texOffset() {
-            return 0;
-        }
 
         @Override
         public void attack( int cell ) {

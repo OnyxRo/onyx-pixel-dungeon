@@ -90,7 +90,4 @@ public class EarthEffectDamage extends Blob {
 		return Messages.get(this, "desc");
 	}
 
-	//public void onDeath() {
-	//	Dungeon.fail(Messages.format(ResultDescriptions.LOSE));
-	//}	
 }

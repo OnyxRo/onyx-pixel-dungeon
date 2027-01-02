@@ -20,7 +20,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.worlds;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.PrisonPainter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.RegularPainter;
 import com.watabou.utils.Random;

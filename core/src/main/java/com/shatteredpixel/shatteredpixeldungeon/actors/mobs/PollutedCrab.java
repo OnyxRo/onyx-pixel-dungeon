@@ -22,20 +22,10 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.sprites.PollutedCrabSprite;
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.StenchGas;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Crab;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat;
-import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.GreatCrabSprite;
-import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.Random;
 
 public class PollutedCrab extends Crab {
 
@@ -58,40 +48,8 @@ public class PollutedCrab extends Crab {
 
 //	private int moving = 0;
 
-//	@Override
-//	protected boolean getCloser( int target ) {
-//		//this is used so that the crab remains slower, but still detects the player at the expected rate.
-//		moving++;
-//		if (moving < 3) {
-//			return super.getCloser( target );
-//		} else {
-//			moving = 0;
-//			return true;
-//		}
-//
-//	}
 
-//	@Override
-//	public void damage( int dmg, Object src ){
-//		//crab blocks all attacks originating from its current enemy if it sees them.
-//		//All direct damage is negated, no exceptions. environmental effects go through as normal.
-//		if ((enemySeen && state != SLEEPING && paralysed == 0)
-//				&& ((src instanceof Wand && enemy == Dungeon.hero)
-//				|| (src instanceof Char && enemy == src))){
-//			GLog.n( Messages.get(this, "noticed") );
-//			sprite.showStatus( CharSprite.NEUTRAL, Messages.get(this, "blocked") );
-//			Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1, Random.Float(0.96f, 1.05f));
-//		} else {
-//			super.damage( dmg, src );
-//		}
-//	}
 
-//	@Override
-//	public void die( Object cause ) {
-//		super.die( cause );
-//
-//		Ghost.Quest.process();
-//	}
 	{
 		immunities.add( StenchGas.class );
 	}

@@ -3,7 +3,6 @@ package com.shatteredpixel.shatteredpixeldungeon.items.quest.hollow;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
 public class StarCrystal extends Item {
 

@@ -27,7 +27,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TimekeepersHourglass;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 public class Pride extends Buff {
@@ -81,11 +80,6 @@ public class Pride extends Buff {
         // +200% max means 3x damage total
         float multiplier = 1f + Math.min(turnsSinceLastHit / 250f, 2f);
         return multiplier;
-    }
-
-    @Override
-    public int icon() {
-        return BuffIndicator.NONE;
     }
 
     @Override

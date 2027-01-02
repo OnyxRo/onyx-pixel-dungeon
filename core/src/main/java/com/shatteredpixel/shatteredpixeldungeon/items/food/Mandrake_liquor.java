@@ -28,11 +28,6 @@ public class Mandrake_liquor extends Food{
         effect(hero);
     }
 
-    @Override
-    public int value() {
-        return 10 * quantity;
-    }
-
     public void effect(Hero hero) {
         GLog.i( Messages.get(Mandrake_liquor.class, "effect") );
         Buff.affect( hero, Bless.class, 20f );

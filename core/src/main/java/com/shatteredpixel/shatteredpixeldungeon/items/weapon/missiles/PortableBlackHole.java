@@ -48,11 +48,6 @@ public class PortableBlackHole extends MissileWeapon {
 		return 25 + 6 * Math.max(0, lvl);
 	}
 
-	@Override
-	public int defaultQuantity() {
-		return 3;
-	}
-
 	/** Portable black holes are deliberately limited to a three-item stack. */
 	@Override
 	public Item quantity(int value) {

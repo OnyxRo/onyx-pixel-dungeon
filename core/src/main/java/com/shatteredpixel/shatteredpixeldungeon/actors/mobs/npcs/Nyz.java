@@ -3,7 +3,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs;
 import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.custom.utils.plot.NyzPlot;
@@ -21,7 +20,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.books.bookslist.IceCityBoo
 import com.shatteredpixel.shatteredpixeldungeon.items.books.bookslist.MagicGirlBooks;
 import com.shatteredpixel.shatteredpixeldungeon.items.books.bookslist.NoKingMobBooks;
 import com.shatteredpixel.shatteredpixeldungeon.items.books.bookslist.YellowSunBooks;
-import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.NyzSprites;
@@ -113,9 +111,6 @@ public class Nyz extends NTNPC {
     public static Bomb bomb4;
     public static Bomb bomb5;
     public static Bomb bomb6;
-    public int defenseSkill(Char enemy) {
-        return 1000;
-    }
 
     private void tell(String text) {
         Game.runOnRenderThread(new Callback() {
@@ -127,9 +122,6 @@ public class Nyz extends NTNPC {
         );
     }
 
-    public boolean reset() {
-        return true;
-    }
     private boolean first=true;
     private boolean secnod=true;
     private boolean rd=true;

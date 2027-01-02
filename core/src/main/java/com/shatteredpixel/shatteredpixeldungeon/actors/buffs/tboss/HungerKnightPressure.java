@@ -15,7 +15,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.tboss.HungerKnight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.tboss.TowerBoss;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
@@ -103,8 +102,6 @@ public class HungerKnightPressure extends Buff {
             default: Buff.prolong(target, Amok.class, 10f); break;
         }
     }
-
-    @Override public int icon() { return BuffIndicator.NONE; }
 
     @Override
     public void storeInBundle(Bundle bundle) {

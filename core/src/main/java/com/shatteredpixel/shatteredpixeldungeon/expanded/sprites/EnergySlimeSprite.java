@@ -21,7 +21,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.expanded.sprites;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite;
 import com.watabou.noosa.TextureFilm;
 

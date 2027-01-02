@@ -65,8 +65,4 @@ public class TimedShrink extends FlavourBuff {
         else target.sprite.remove(CharSprite.State.SHRUNK);
     }
 
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc", dispTurns());
-	}
 }

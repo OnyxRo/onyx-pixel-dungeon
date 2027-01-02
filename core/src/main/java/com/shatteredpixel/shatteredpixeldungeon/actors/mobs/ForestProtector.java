@@ -18,11 +18,8 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Silent;
-import com.shatteredpixel.shatteredpixeldungeon.actors.damagetype.DamageType;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ForestProtectorSprite;
@@ -109,10 +106,6 @@ public class ForestProtector extends Mob implements Callback {
 		if (hit(this, enemy, true)) {
 			int dmg = Random.Int(5+Math.round(com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled/10), 10+Math.round(com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled/5));
 			enemy.damage(dmg, EARTH_DAMAGE,2);
-			//if (!enemy.isAlive() && enemy == Dungeon.hero) {
-			//	Dungeon.fail(Messages.format(ResultDescriptions.LOSE));
-				//GLog.n(Messages.get(this, "kill"));
-			//}
 		} else {
 			enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
 		}

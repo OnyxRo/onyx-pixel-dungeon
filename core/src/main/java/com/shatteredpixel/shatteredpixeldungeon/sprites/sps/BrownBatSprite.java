@@ -19,7 +19,6 @@ package com.shatteredpixel.shatteredpixeldungeon.sprites.sps;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.*;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.*;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.watabou.noosa.TextureFilm;
 
 public class BrownBatSprite extends MobSprite {

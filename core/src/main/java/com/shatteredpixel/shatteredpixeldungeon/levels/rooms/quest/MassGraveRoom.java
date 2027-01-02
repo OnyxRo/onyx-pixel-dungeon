@@ -50,7 +50,6 @@ public class MassGraveRoom extends SpecialRoom {
 	public int minWidth() { return 11; }
 	public int maxWidth() { return 11; }
 	public int minHeight() { return 10; }
-	public int maxHeight() { return 10; }
 
 	public void paint(Level level){
 

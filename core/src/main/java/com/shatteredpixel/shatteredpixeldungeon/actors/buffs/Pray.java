@@ -118,10 +118,6 @@ public class Pray extends Buff implements ActionIndicator.Action {
 
     public static class Praying extends FlavourBuff {
 
-//        {
-//            //acts after mobs, this should be detached after mob attack
-//            actPriority = MOB_PRIO - 1;
-//        }
 
         public void defenseProc(Char enemy, int damage) {
             if (hero.hasTalent(Talent.GODS_JUDGEMENT)) {
@@ -161,11 +157,6 @@ public class Pray extends Buff implements ActionIndicator.Action {
             return 1f;
         }
 
-//        @Override
-//        public boolean act() {
-//
-//            return true;
-//        }
     }
 
     public static class Punishment extends CounterBuff {

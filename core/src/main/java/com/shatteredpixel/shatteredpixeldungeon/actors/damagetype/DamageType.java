@@ -65,7 +65,4 @@ public class DamageType {
 
 	//public void onDeath() {
 
-	//	Dungeon.fail(Messages.format(ResultDescriptions.LOSE));
-		//GLog.n(TXT_DEATH);
-	//}
 }

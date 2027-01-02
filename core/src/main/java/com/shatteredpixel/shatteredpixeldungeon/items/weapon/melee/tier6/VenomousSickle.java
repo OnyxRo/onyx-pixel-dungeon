@@ -20,7 +20,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.EXItemSpriteSheet;
 import com.watabou.utils.Random;
 
@@ -276,11 +275,6 @@ public class VenomousSickle extends MeleeWeapon {
 	}
 
 	@Override
-	public String targetingPrompt() {
-		return null;
-	}
-
-	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
 		if (!canUseWeaponAbilityAction(hero)) return;
 		beforeAbilityUsed(hero, null);
@@ -288,11 +282,6 @@ public class VenomousSickle extends MeleeWeapon {
 		forcedAmbushArmed = true;
 		afterAbilityUsed(hero);
 		updateQuickslot();
-	}
-
-	@Override
-	public String abilityInfo() {
-		return Messages.get(this, "ability_desc");
 	}
 
 	@Override

@@ -26,7 +26,6 @@ package com.shatteredpixel.shatteredpixeldungeon.levels;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Eye;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
@@ -421,11 +420,6 @@ public class Arena17 extends Arena {
     @Override
     public String tilesTex() {
         return "environment/worlds/tiles_towersouldesert.png";
-    }
-
-    @Override
-    public String waterTex() {
-        return Assets.Environment.WATER_HALLS;
     }
 
 

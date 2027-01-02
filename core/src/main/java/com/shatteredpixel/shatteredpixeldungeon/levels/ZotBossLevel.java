@@ -28,7 +28,6 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Camera;
-import com.watabou.noosa.Scene;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
@@ -170,23 +169,12 @@ public class ZotBossLevel extends Level {
 
 	}
 
-	//@Override
-	//protected void createMobs() {
-	//}
 
-	//@Override
-	//public Actor respawner() {
-	//	return null;
-	//}
 
 	@Override
 	protected void createItems() {
 	}
 
-	//@Override
-	//public int randomRespawnCell( Char ch ) {
-	//	return -1;
-	//}
 
 	@Override
 	public void occupyCell( Char hero ) {
@@ -263,10 +251,6 @@ public class ZotBossLevel extends Level {
 		super.addVisuals();
 		CavesLevel.addCavesVisuals(this, visuals);
 		return visuals;
-	}
-	@Override
-	public int mobLimit() {
-		return 0;
 	}
 	
 	@Override

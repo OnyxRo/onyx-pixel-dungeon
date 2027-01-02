@@ -104,11 +104,6 @@ public class WandOfAnmy extends DamageWand {
         }
 
         @Override
-        public String desc() {
-            return Messages.get(this, "desc");
-        }
-
-        @Override
         public void fx(boolean on) {
             if(true){
                 if (on) {target.sprite.add(CharSprite.State.HEARTS);

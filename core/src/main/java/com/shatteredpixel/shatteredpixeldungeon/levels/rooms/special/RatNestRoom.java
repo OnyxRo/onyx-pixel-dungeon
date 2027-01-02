@@ -23,7 +23,6 @@ package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.EternalFire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Albino;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
@@ -35,7 +34,6 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.entrance.EntranceRoom;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
-import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Tilemap;
 import com.watabou.utils.Point;
 import com.watabou.utils.Random;
@@ -79,13 +77,6 @@ public class RatNestRoom extends SpecialRoom {
 		nestAlphaMob.pos = centerPos;
 		level.mobs.add( nestAlphaMob );
 
-//		EternalFire light = (EternalFire)level.blobs.get( EternalFire.class );
-//		if (light == null) {
-//			light = new EternalFire();
-//		}
-//
-//		light.seed(level, centerPos, 1);
-//		level.blobs.put( EternalFire.class, light );
 
 		for (int i=0; i < numMob; i++) {
 			nestMob = new Rat();

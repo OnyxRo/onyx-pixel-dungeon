@@ -74,8 +74,4 @@ public class SpsBeachLevel extends WorldLevel {
 		return MusicSet.CAVES;
 	}
 
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

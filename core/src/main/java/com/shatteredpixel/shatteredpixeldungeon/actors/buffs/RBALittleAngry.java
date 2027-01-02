@@ -97,10 +97,6 @@ public class RBALittleAngry extends Buff implements ActionIndicator.Action {
             });
             hero.busy();
 
-//            Char centerCh = Actor.findChar(cell);
-//            if (centerCh != null) {
-//                Buff.affect(centerCh, Paralysis.class, 1);
-//            }
 
             //throws other chars around the center.
             for (int i  : PathFinder.NEIGHBOURS8){

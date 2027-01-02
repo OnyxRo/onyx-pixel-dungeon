@@ -38,18 +38,6 @@ public class ExpGenerator extends Item {
         stackable = false;
     }
 
-//    @Override
-//    public boolean doPickUp(Hero hero) {
-//        ExpGenerator generator = hero.belongings.getItem(ExpGenerator.class);
-//        if (generator == null) return super.doPickUp(hero, pos)hero);
-//        else {
-//            GameScene.pickUp( this, hero.pos );
-//            Sample.INSTANCE.play( Assets.Sounds.ITEM );
-//            hero.spendAndNext( TIME_TO_PICK_UP );
-//            generator.upgrade();
-//            return true;
-//        }
-//    }
 
     @Override
     protected void onThrow(int cell) {

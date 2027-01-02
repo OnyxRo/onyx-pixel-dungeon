@@ -57,7 +57,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRemoveCurs
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTerror;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ElvenDagger;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HandAxe;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.StoneSword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.Tomahawk;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -226,12 +225,6 @@ public class RemixedHeroes {
 		}
 
 		public int graves, strength;
-
-		@Override
-		public boolean act(){
-			diactivate();
-			return true;
-		}
 
 		@Override
 		public void storeInBundle( Bundle bundle ){

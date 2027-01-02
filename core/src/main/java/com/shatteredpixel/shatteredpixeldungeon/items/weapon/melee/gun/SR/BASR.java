@@ -18,13 +18,6 @@ public class BASR extends BAGun {
     }
 
     @Override
-    public int bulletMin(int lvl) {
-        return tier +
-                lvl +
-                RingOfSharpshooting.levelDamageBonus(hero);
-    }
-
-    @Override
     public int bulletMax(int lvl) {
         return 6 * (tier+1) +
                 lvl * (tier+1) +

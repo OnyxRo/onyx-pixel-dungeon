@@ -30,11 +30,6 @@ import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
-import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ConfusionGas;
-import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.CorrosiveGas;
-import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ParalyticGas;
-import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -114,9 +109,6 @@ public class LabsBossLevel extends Level {
 		buildLevel();
 		//arena room
 
-		//customArenaVisuals = new LabArenaVisuals();
-		//customArenaVisuals.setRect(0, 12, width(), 27);
-		//customTiles.add(customArenaVisuals);
 
 		return true;
 	}
@@ -178,10 +170,6 @@ public class LabsBossLevel extends Level {
 			pos++; 												//만들고 나서 다음 칸으로 이동하기 위해 필요한 것. ex)벽 -> 벽일 경우 첫번째 벽이 pos고, 두번째 벽이 pos+1.
 		}
 
-//		Blob.seed(3+(36)*33, 12, ConfusionGasSeed.class, this);
-//		Blob.seed(10+(36)*33, 12, ToxicGasSeed.class, this);
-//		Blob.seed(17+(36)*33, 12, ParalyticGasSeed.class, this);
-//		Blob.seed(24+(36)*33, 12, CorrosiveGasSeed.class, this);
 	}
 
 	@Override
@@ -387,107 +375,4 @@ public class LabsBossLevel extends Level {
 		}
 	}
 
-//	public static class ToxicGasSeed extends Blob {
-//
-//		@Override
-//		protected void evolve() {
-//			int cell;
-//			ToxicGas gas = (ToxicGas) Dungeon.level.blobs.get(ToxicGas.class);
-//			for (int i=area.top-1; i <= area.bottom; i++) {
-//				for (int j = area.left-1; j <= area.right; j++) {
-//					cell = j + i* Dungeon.level.width();
-//					if (Dungeon.level.insideMap(cell)) {
-//
-//						off[cell] = cur[cell];
-//						volume += off[cell];
-//
-//						if (gas == null || gas.volume == 0){
-//							GameScene.add(Blob.seed(cell, 300, ToxicGas.class));
-//						} else if (gas.cur[cell] <= 9*off[cell]){
-//							GameScene.add(Blob.seed(cell, 300, ToxicGas.class));
-//						}
-//					}
-//				}
-//			}
-//		}
-//
-//	}
-//
-//	public static class ParalyticGasSeed extends Blob {
-//
-//		@Override
-//		protected void evolve() {
-//			int cell;
-//			ParalyticGas gas = (ParalyticGas) Dungeon.level.blobs.get(ParalyticGas.class);
-//			for (int i=area.top-1; i <= area.bottom; i++) {
-//				for (int j = area.left-1; j <= area.right; j++) {
-//					cell = j + i* Dungeon.level.width();
-//					if (Dungeon.level.insideMap(cell)) {
-//
-//						off[cell] = cur[cell];
-//						volume += off[cell];
-//
-//						if (gas == null || gas.volume == 0){
-//							GameScene.add(Blob.seed(cell, 300, ParalyticGas.class));
-//						} else if (gas.cur[cell] <= 9*off[cell]){
-//							GameScene.add(Blob.seed(cell, 300, ParalyticGas.class));
-//						}
-//					}
-//				}
-//			}
-//		}
-//
-//	}
-//
-//	public static class CorrosiveGasSeed extends Blob {
-//
-//		@Override
-//		protected void evolve() {
-//			int cell;
-//			CorrosiveGas gas = (CorrosiveGas) Dungeon.level.blobs.get(CorrosiveGas.class);
-//			for (int i=area.top-1; i <= area.bottom; i++) {
-//				for (int j = area.left-1; j <= area.right; j++) {
-//					cell = j + i* Dungeon.level.width();
-//					if (Dungeon.level.insideMap(cell)) {
-//
-//						off[cell] = cur[cell];
-//						volume += off[cell];
-//
-//						if (gas == null || gas.volume == 0){
-//							GameScene.add(Blob.seed(cell, 300, CorrosiveGas.class));
-//						} else if (gas.cur[cell] <= 9*off[cell]){
-//							GameScene.add(Blob.seed(cell, 300, CorrosiveGas.class));
-//						}
-//					}
-//				}
-//			}
-//		}
-//
-//	}
-//
-//	public static class ConfusionGasSeed extends Blob {
-//
-//		@Override
-//		protected void evolve() {
-//			int cell;
-//			ConfusionGas gas = (ConfusionGas) Dungeon.level.blobs.get(ConfusionGas.class);
-//			for (int i=area.top-1; i <= area.bottom; i++) {
-//				for (int j = area.left-1; j <= area.right; j++) {
-//					cell = j + i* Dungeon.level.width();
-//					if (Dungeon.level.insideMap(cell)) {
-//
-//						off[cell] = cur[cell];
-//						volume += off[cell];
-//
-//						if (gas == null || gas.volume == 0){
-//							GameScene.add(Blob.seed(cell, 300, ConfusionGas.class));
-//						} else if (gas.cur[cell] <= 9*off[cell]){
-//							GameScene.add(Blob.seed(cell, 300, ConfusionGas.class));
-//						}
-//					}
-//				}
-//			}
-//		}
-//
-//	}
 }

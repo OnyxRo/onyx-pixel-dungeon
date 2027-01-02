@@ -28,11 +28,9 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
-import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom;
 import com.watabou.utils.Point;
 import com.watabou.utils.Random;
 
-import java.util.ArrayList;
 
 public class FriendlyThiefRoom extends SpecialRoom {
 
@@ -40,11 +38,6 @@ public class FriendlyThiefRoom extends SpecialRoom {
     @Override public int minHeight() { return Math.max(super.minHeight(), 5); }
     @Override public int maxWidth()  { return 6; }
     @Override public int maxHeight() { return 6; }
-
-    @Override
-    public int maxConnections(int direction) {
-        return 1;
-    }
 
     @Override
     public void paint(Level level) {

@@ -13,7 +13,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 import com.badlogic.gdx.Gdx;
 import com.shatteredpixel.shatteredpixeldungeon.actors.DamageTag;
 
-import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
@@ -45,7 +44,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.ScrollOfSublimation;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfAggression;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LloydsBeacon;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Brimstone;
-import com.shatteredpixel.shatteredpixeldungeon.items.quest.MetalShard;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.BowFragment;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -2114,11 +2112,6 @@ public class HuntressBoss extends Mob implements PhysicalRangedAttack {
 		}
 	}
 
-	@Override
-	public boolean reset() {
-		return false;
-	}
-
 	public static class DistractingHawk extends Mob {
 
 		static final float DISTRACTION_DURATION = 2f;
@@ -2283,11 +2276,6 @@ public class HuntressBoss extends Mob implements PhysicalRangedAttack {
 				HP = Math.min(20, Math.max(0, Math.round(HP * 20f / 8)));
 				HT = 20;
 			}
-		}
-
-		@Override
-		public int damageRoll() {
-			return 1;
 		}
 
 		@Override

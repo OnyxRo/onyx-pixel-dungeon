@@ -23,7 +23,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Sleep;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ClayGolemSprite;
 
-import java.util.HashSet;
 
 //port-oldstats
 public class ClayGolem extends Mob {

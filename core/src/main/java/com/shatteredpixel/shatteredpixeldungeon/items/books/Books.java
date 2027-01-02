@@ -3,7 +3,6 @@ package com.shatteredpixel.shatteredpixeldungeon.items.books;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.MainBooks;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.watabou.noosa.particles.Emitter;
 
 import java.util.ArrayList;
@@ -35,9 +34,6 @@ public class Books extends MainBooks {
     private static final String Read	= "Read";
     public Emitter emitter() { return null; }
 
-    public ItemSprite.Glowing glowing() {
-        return null;
-    }
     @Override
     public int value() {
         return quantity * 50;

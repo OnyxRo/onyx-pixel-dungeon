@@ -12,11 +12,6 @@ import com.watabou.utils.Random;
 public class Erratic extends ChallengedCurse {
 	private static final ItemSprite.Glowing BLACK = new ItemSprite.Glowing( 0x000000 );
 
-	@Override
-	public boolean curse() {
-		return true;
-	}
-
 	private static float delay( int targets, boolean missile ) {
 		if ( targets == 0 ) return 1f;
 		if ( targets == 1 ) return 1.25f;

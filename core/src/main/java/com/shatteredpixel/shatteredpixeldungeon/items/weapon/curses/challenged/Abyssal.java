@@ -16,11 +16,6 @@ public class Abyssal extends ChallengedCurse {
 	private static final float CHANCE = 0.2f;
 
 	@Override
-	public boolean curse() {
-		return true;
-	}
-
-	@Override
 	public int proc( Weapon weapon, Char attacker, Char defender, int damage ) {
 		if ( defender.HP <= damage ) return damage;
 		if ( Random.Float() < CHANCE * procChanceMultiplier( attacker ) ) {

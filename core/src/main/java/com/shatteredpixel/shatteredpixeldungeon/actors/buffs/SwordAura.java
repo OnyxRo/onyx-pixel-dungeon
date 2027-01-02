@@ -8,7 +8,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.items.Sheath;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.DisposableMissileWeapon;
@@ -108,11 +107,6 @@ public class SwordAura extends Buff implements ActionIndicator.Action {
     @Override
     public String iconTextDisplay(){
         return Integer.toString(damage);
-    }
-
-    @Override
-    public String name() {
-        return Messages.get(this, "name");
     }
 
     @Override

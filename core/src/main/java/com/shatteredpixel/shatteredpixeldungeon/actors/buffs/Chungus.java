@@ -78,8 +78,4 @@ public class Chungus extends FlavourBuff {
         else target.sprite.remove(CharSprite.State.ENLARGENED);
     }
 
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc", dispTurns());
-	}
 }

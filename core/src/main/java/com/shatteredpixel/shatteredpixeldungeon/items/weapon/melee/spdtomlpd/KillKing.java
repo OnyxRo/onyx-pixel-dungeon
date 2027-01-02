@@ -126,10 +126,6 @@ public class KillKing extends MeleeWeapon {
     }
 
     // ==================== 决斗者武技：硝烟处刑 ====================
-    @Override
-    public String targetingPrompt() {
-        return null; //不需要选目标，以自身为中心释放
-    }
 
     @Override
     protected void duelistAbility(Hero hero, Integer target) {

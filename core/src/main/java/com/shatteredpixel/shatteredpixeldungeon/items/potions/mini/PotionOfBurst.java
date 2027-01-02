@@ -1,6 +1,5 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.potions.mini;
 
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 import static com.shatteredpixel.shatteredpixeldungeon.items.potions.mini.PotionOfBurst.BurstMini.DURATION;
 

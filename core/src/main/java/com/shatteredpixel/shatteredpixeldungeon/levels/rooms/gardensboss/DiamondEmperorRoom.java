@@ -68,9 +68,6 @@ public class DiamondEmperorRoom extends StandardRoom {
 		boss.pos = level.pointToCell(center());
 		level.mobs.add( boss );
 
-		//CustomTilemap vis = new DiamondEmperorRoom.EmperorThrone();
-		//vis.pos(center().x, center().y);
-		//level.customTiles.add(vis);
 
 
 	}

@@ -54,11 +54,6 @@ public class HollowDirtmouthLevel extends WorldLevel {
 	}
 
 	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
-
-	@Override
 	public String tileName( int tile ) {
 		if (tile == Terrain.WATER) return Messages.get( HollowDirtmouthLevel.class, "water_name" );
 		return super.tileName( tile );

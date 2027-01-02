@@ -17,7 +17,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.PathFinder;
 
@@ -65,11 +64,6 @@ public class Purity extends ArmorAbility {
 		hero.sprite.operate(hero.pos);
 		Invisibility.dispel();
 		hero.spendAndNext(Actor.TICK);
-	}
-
-	@Override
-	public int icon() {
-		return HeroIcon.NONE;
 	}
 
 	@Override

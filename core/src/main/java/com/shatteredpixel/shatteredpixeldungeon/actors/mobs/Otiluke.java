@@ -31,8 +31,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Silent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Sleep;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.OtilukeSprite;
@@ -153,10 +151,6 @@ public class Otiluke extends Mob implements Callback {
 			int dmg = Random.Int(100, 160+adj(0));
 			enemy.damage(dmg, this, 2);
 
-			//if (!enemy.isAlive() && enemy == Dungeon.hero) {
-			//	Dungeon.fail(Messages.format(ResultDescriptions.LOSE));
-				//GLog.n(Messages.get(this, "kill"));
-			//}
 		} else {
 			enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
 		}

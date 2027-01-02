@@ -270,11 +270,6 @@ public abstract class YogRealFist extends Mob {
         }
 
         @Override
-        protected void incrementRangedCooldown() {
-            rangedCooldown += Random.NormalFloat(6, 10);
-        }
-
-        @Override
         public boolean act() {
 
             boolean result = super.act();

@@ -607,7 +607,6 @@ public class XunTalents {
 		public int count = 0;
 		public int lvl = 0;
 		public int levelsLeft( Hero hero ){ return Math.max(0, lvl + 2 - hero.lvl); }
-		@Override public boolean act(){ diactivate(); return true; }
 		@Override public int icon(){ return target instanceof Hero && levelsLeft((Hero) target) > 0 ? BuffIndicator.TIME : BuffIndicator.NONE; }
 		@Override public void tintIcon(Image icon) { icon.hardlight(0.15f, 0.2f, 0.8f); }
 		@Override public String iconTextDisplay(){ return target instanceof Hero ? Integer.toString(levelsLeft((Hero) target)) : ""; }

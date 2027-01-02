@@ -25,13 +25,9 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
-import com.watabou.noosa.Image;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.tweeners.AlphaTweener;
-import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
-import com.watabou.utils.RectF;
 
 public class HalfRipperSprite extends MobSprite {
 

@@ -2067,3 +2067,15 @@ Six crashes, about 15 things a save forgot and about 500 missing texts, found by
 - `TextTest` reads the name and description of every item, monster, plant, trap, talent and ability. `text-baseline.txt` holds the base classes and thrown pictures the player never reads.
 - `scripts/missing-text.py` finds every `Messages.get` whose text is in no file, for nested and unnamed classes too. Inside an unnamed class write `Messages.get(Outer.class, key)`, `this` does not find the outer class's text. For text that only some classes have, use `Messages.getOrEmpty`.
 - Write a bare percent sign as `%%` in the message files. A single one makes the whole line print without its numbers.
+
+## Cleanup (2027-01-02)
+
+About 17,500 lines of Java went away and nothing in the game changed on purpose.
+
+- 106 classes that nothing in the game could reach, with their text, and three helpers that existed twice. Use `effects.BeamCustom`, `effects.particles.SpreadWave` and `com.watabou.utils.BArray`.
+- About 4,800 unused imports, 160 blocks of commented out code, and about 440 overrides that repeated their parent word for word.
+- A dialogue (`Plot`) lists its lines in `step()`. The counting and the redraw live in `Plot.process()`.
+- The cooldown of the spell books lives in `SpellBook.execute`, a book only has `readEffect()`.
+- Eleven one-time scripts of finished ports (Blue Archive, Re Blue Archive, DERanged, Unleashed, Shittened). They are in git before this commit.
+- 300 message keys stood in the files twice. 21 monsters and items showed filler text because the filler came last, they have their own text now. 39 more got a description written for them.
+- `python -I scripts/check-parallel.py` runs the whole of `check.sh` three tests at a time, after `check.sh` has compiled.

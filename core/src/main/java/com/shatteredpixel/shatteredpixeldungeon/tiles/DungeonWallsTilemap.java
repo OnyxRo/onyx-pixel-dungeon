@@ -119,14 +119,5 @@ public class DungeonWallsTilemap extends DungeonTilemap {
 		return -1;
 	}
 
-	@Override
-	public boolean overlapsPoint( float x, float y ) {
-		return true;
-	}
-
-	@Override
-	public boolean overlapsScreenPoint( int x, int y ) {
-		return true;
-	}
 	
 }

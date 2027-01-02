@@ -1,7 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.armor.curses;
 
 import com.watabou.utils.Random;
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;

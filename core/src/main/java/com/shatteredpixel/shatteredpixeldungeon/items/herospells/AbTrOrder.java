@@ -1,20 +1,12 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.herospells;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.Tower;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerGuard1;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.towers.TowerLightning1;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Lightning;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
-import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.PointF;
 
 public class AbTrOrder extends HeroSpellTargeted {
 

@@ -37,11 +37,6 @@ public class Oil extends Food {
 		salt = 0f;
 	}
 
-	@Override
-	public int value() {
-		return 10 * quantity;
-	}
-
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
 
 		{

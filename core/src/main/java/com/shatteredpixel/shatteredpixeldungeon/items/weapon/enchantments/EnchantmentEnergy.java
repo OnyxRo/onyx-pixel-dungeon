@@ -53,9 +53,6 @@ public class EnchantmentEnergy extends Weapon.Enchantment {
 
 		attacker.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
 		return damage;
-		//} else {
-			//return false;
-		//}
 	}
 
 	@Override

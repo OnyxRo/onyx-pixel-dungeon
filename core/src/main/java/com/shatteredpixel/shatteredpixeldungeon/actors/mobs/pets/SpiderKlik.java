@@ -22,24 +22,16 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Web;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicalSleep;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.BurningFist;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LostSoul;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SpiderBot;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Spinner;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Swarm;
-import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFireblast;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.SpiderKlikSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Random;
 
-import java.util.HashSet;
 
 //port-oldstats
 public class SpiderKlik extends PET {
@@ -111,33 +103,6 @@ public class SpiderKlik extends PET {
 	}
 
 
-
-@Override
-public void interact() {
-
-	if (this.buff(MagicalSleep.class) != null) {
-		Buff.detach(this, MagicalSleep.class);
-	}
-	
-	if (state == SLEEPING) {
-		state = HUNTING;
-	}
-	if (buff(Paralysis.class) != null) {
-		Buff.detach(this, Paralysis.class);
-		GLog.i("You shake your %s out of paralysis.", name());
-	}
-	
-	int curPos = pos;
-
-	moveSprite(pos, Dungeon.hero.pos);
-	move(Dungeon.hero.pos);
-
-	Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
-	Dungeon.hero.move(curPos);
-
-	Dungeon.hero.spend(1 / Dungeon.hero.speed());
-	Dungeon.hero.busy();
-}
 
 
 }

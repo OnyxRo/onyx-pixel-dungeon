@@ -131,8 +131,4 @@ public class SpellHand extends TargetedSpell {
 		hero.spendAndNext(timeToCast());
 	}
 
-	@Override
-	public int value() {
-		return 0;
-	}
 }

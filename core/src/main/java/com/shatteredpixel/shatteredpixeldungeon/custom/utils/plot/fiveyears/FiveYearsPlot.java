@@ -4,7 +4,6 @@ import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.zero.DreamLezi;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.zero.Gudazi;
@@ -74,18 +73,10 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
             }
         }
 
@@ -155,21 +146,11 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
             }
         }
 
@@ -243,24 +224,12 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                    case 4:
-                        process_to_4();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
+                case 4: process_to_4(); break;
             }
         }
 
@@ -336,21 +305,11 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
             }
         }
 
@@ -423,24 +382,12 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                    case 4:
-                        process_to_4();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
+                case 4: process_to_4(); break;
             }
         }
 
@@ -512,24 +459,12 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                    case 4:
-                        process_to_4();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
+                case 4: process_to_4(); break;
             }
         }
 
@@ -606,21 +541,11 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
             }
         }
 
@@ -689,30 +614,14 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                    case 4:
-                        process_to_4();
-                        break;
-                    case 5:
-                        process_to_5();
-                        break;
-                    case 6:
-                        process_to_6();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
+                case 4: process_to_4(); break;
+                case 5: process_to_5(); break;
+                case 6: process_to_6(); break;
             }
         }
 
@@ -793,33 +702,15 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                    case 4:
-                        process_to_4();
-                        break;
-                    case 5:
-                        process_to_5();
-                        break;
-                    case 6:
-                        process_to_6();
-                        break;
-                    case 7:
-                        process_to_7();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
+                case 4: process_to_4(); break;
+                case 5: process_to_5(); break;
+                case 6: process_to_6(); break;
+                case 7: process_to_7(); break;
             }
         }
 
@@ -903,21 +794,11 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
             }
         }
 
@@ -990,21 +871,11 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
             }
         }
 
@@ -1107,24 +978,12 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                    case 4:
-                        process_to_4();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
+                case 4: process_to_4(); break;
             }
         }
 
@@ -1204,24 +1063,12 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                    case 4:
-                        process_to_4();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
+                case 4: process_to_4(); break;
             }
         }
 
@@ -1299,21 +1146,11 @@ public class FiveYearsPlot  {
         }
 
         @Override
-        public void process() {
-            if (diagulewindow != null) {
-                switch (process) {
-                    case 1:
-                        process_to_1();
-                        break;
-                    case 2:
-                        process_to_2();
-                        break;
-                    case 3:
-                        process_to_3();
-                        break;
-                }
-                diagulewindow.update();
-                process++;
+        protected void step(int step) {
+            switch (step) {
+                case 1: process_to_1(); break;
+                case 2: process_to_2(); break;
+                case 3: process_to_3(); break;
             }
         }
 

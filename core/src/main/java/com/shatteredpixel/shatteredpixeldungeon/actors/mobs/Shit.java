@@ -26,7 +26,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Locked;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfToxicGas;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.throwing.ShitBall;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ShitSprite;
 
 public class Shit extends Mob {
@@ -47,11 +46,6 @@ public class Shit extends Mob {
 		lootChance = 1f;
 	
 		properties.add(Property.ELF);
-	}
-
-	@Override
-	public int damageRoll() {
-		return 1;
 	}
 
 	@Override

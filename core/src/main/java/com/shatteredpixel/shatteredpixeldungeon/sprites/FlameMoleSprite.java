@@ -22,9 +22,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.EarthParticle;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.altregion.Mole;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
 import com.watabou.noosa.TextureFilm;
 

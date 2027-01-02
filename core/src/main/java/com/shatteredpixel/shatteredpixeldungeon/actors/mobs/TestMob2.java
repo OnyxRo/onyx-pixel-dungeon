@@ -23,9 +23,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.effectblobs.Electri
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HiddenShadow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Locked;
-import com.shatteredpixel.shatteredpixeldungeon.actors.damagetype.DamageType;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLightning;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ScarecrowSprite;
 import com.watabou.utils.Bundle;
@@ -49,11 +47,6 @@ public class TestMob2 extends Mob {
 
 	@Override
     public boolean act() {
-        //if( HP < HT && skill == false ) {
-			//Buff.affect(this,AttackUp.class,5f).level(20);
-			//Buff.affect(this,DefenceUp.class,5f).level(80);
-           // skill = true;
-       // }
         return super.act();
     }
 
@@ -70,14 +63,6 @@ public class TestMob2 extends Mob {
 
 	@Override
 	public int attackProc(Char enemy, int damage) {
-		//if(enemy instanceof Hero){
-		//	BugMeat bugfood = new BugMeat();
-		//	if (!bugfood.collect()) {
-		//		Dungeon.level.drop( bugfood, Dungeon.hero.pos ).sprite.drop();
-		//	} else if (enemy.buff(BugMeat.BugSlow.class) == null)
-		//		Buff.affect(enemy,BugMeat.BugSlow.class);
-		//}
-		//Buff.affect(this,Terror.class,6f).object = enemy.id();
 		Buff.prolong(this,HiddenShadow.class,2f);
 		return damage;
 	}

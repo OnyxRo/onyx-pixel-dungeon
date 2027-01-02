@@ -1,8 +1,6 @@
 //from the original Too Cruel PD (toocruelold), its weapon curses use it
 package com.shatteredpixel.shatteredpixeldungeon.utils;
 
-import java.util.Arrays;
-import java.util.Iterator;
 
 public class Pair<T, U> {
 	public final T first;

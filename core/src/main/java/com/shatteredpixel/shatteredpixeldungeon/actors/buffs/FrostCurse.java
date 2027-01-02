@@ -21,19 +21,12 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
-import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Freezing;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.PoisonParticle;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
-import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.noosa.Image;
 import com.watabou.utils.Bundle;
 
 public class FrostCurse extends Buff {
@@ -73,20 +66,12 @@ public class FrostCurse extends Buff {
 		return BuffIndicator.CORRUPT;
 	}
 
-	//@Override
-	//public void tintIcon(Image icon) {
-	//	icon.hardlight(0.6f, 0.2f, 0.6f);
-	//}
 
 	@Override
 	public String toString() {
 		return Messages.get(this, "name");
 	}
 
-	//@Override
-	//public String heroMessage() {
-	//	return Messages.get(this, "heromsg");
-	//}
 
 	@Override
 	public String desc() {

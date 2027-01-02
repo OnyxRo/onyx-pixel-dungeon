@@ -10,7 +10,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 
 //after a kill worth its while, horror stops growing for a few turns
@@ -31,8 +30,4 @@ public class FellEnemy extends FlavourBuff {
 		return Math.max(0, 1f - visualcooldown() / 40f);
 	}
 
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc", dispTurns());
-	}
 }

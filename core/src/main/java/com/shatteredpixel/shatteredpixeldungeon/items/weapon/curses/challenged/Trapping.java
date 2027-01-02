@@ -20,11 +20,6 @@ public class Trapping extends ChallengedCurse {
 
 	private static final float CHANCE = 0.25f;
 
-	@Override
-	public boolean curse() {
-		return true;
-	}
-
 	//empty floor with no trap, the mod's Level.canPlaceTrap and hasActiveTrap
 	private static boolean canPlaceTrap( int pos ) {
 		int t = Dungeon.level.map[pos];

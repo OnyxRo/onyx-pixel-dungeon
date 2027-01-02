@@ -48,18 +48,8 @@ public class SkyAlchemyGreenhouseLevel extends WorldLevel {
 	}
 
 	@Override
-	protected float waterFill() {
-		return feeling == Feeling.WATER ? 0.85f : 0.30f;
-	}
-
-	@Override
 	protected int waterSmoothing() {
 		return 4;
-	}
-
-	@Override
-	protected float grassFill() {
-		return feeling == Feeling.GRASS ? 0.80f : 0.20f;
 	}
 
 	@Override
@@ -79,13 +69,4 @@ public class SkyAlchemyGreenhouseLevel extends WorldLevel {
 		return 1 + Random.chances(new float[]{1, 4});
 	}
 
-	@Override
-	protected MusicSet musicSet() {
-		return MusicSet.CITY;
-	}
-
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

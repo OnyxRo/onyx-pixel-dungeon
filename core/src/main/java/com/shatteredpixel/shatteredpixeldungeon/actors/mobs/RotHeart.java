@@ -124,11 +124,6 @@ public class RotHeart extends Mob {
 	}
 
 	@Override
-	public int attackSkill( Char target ) {
-		return 0;
-	}
-
-	@Override
 	public int drRoll() {
 		return super.drRoll() + Random.NormalIntRange(0, 5);
 	}

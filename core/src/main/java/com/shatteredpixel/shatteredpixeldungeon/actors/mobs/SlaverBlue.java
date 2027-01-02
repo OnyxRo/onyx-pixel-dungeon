@@ -24,10 +24,8 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weak;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.SlaverBlueSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.SlaverRedSprite;
 import com.watabou.utils.Random;
 
 public class SlaverBlue extends Mob {

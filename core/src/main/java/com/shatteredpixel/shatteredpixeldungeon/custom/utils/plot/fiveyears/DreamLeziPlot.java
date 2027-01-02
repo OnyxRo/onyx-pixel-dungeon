@@ -1,6 +1,5 @@
 package com.shatteredpixel.shatteredpixeldungeon.custom.utils.plot.fiveyears;
 
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.zero.DreamLezi;
@@ -28,24 +27,12 @@ public class DreamLeziPlot extends Plot {
     }
 
     @Override
-    public void process() {
-        if (diagulewindow != null) {
-            switch (process) {
-                case 1:
-                    process_to_1();
-                    break;
-                case 2:
-                    process_to_2();
-                    break;
-                case 3:
-                    process_to_3();
-                    break;
-                case 4:
-                    process_to_4();
-                    break;
-            }
-            diagulewindow.update();
-            process++;
+    protected void step(int step) {
+        switch (step) {
+            case 1: process_to_1(); break;
+            case 2: process_to_2(); break;
+            case 3: process_to_3(); break;
+            case 4: process_to_4(); break;
         }
     }
 

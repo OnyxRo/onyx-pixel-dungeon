@@ -58,11 +58,6 @@ public class Sawing extends ChallengedCurse {
 	}
 
 	@Override
-	public boolean curse() {
-		return true;
-	}
-
-	@Override
 	public ItemSprite.Glowing glowing() {
 		return BLACK;
 	}

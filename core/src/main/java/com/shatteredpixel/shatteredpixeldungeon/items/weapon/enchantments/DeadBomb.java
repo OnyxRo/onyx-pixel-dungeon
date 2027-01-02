@@ -96,11 +96,6 @@ public class DeadBomb extends Weapon.Enchantment {
             icon.hardlight(0xDC143C);
         }
 
-        @Override
-        public String desc() {
-            return Messages.get(this, "desc");
-        }
-
     }
 
 }

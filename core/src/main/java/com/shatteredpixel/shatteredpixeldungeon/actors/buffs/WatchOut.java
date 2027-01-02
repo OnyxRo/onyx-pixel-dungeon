@@ -19,18 +19,12 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 
 	public class WatchOut extends FlavourBuff {
 
 		public static final float DURATION = 30f;
 	{
 		type = buffType.NEGATIVE;
-	}
-
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
 	}
 
 	@Override
@@ -50,23 +44,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 
 		//private static final String CHAR_ID = "char_id";
 
-		//@Override
-		//public void detach() {
-		//	super.detach();
-		//	Dungeon.observe();
-		//	GameScene.updateFog();
-		//}
 
-		//@Override
-		//public void restoreFromBundle(Bundle bundle) {
-		//	super.restoreFromBundle(bundle);
-		//	charID = bundle.getInt(CHAR_ID);
-		//}
 
-		//@Override
-		//public void storeInBundle(Bundle bundle) {
-		//	super.storeInBundle(bundle);
-		//	bundle.put(CHAR_ID, charID);
-		//}
 
 	//}

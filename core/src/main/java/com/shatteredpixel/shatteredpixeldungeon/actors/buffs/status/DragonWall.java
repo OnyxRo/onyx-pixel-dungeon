@@ -136,11 +136,6 @@ public class DragonWall extends Buff {
     }
 
     @Override
-    public int icon() {
-        return BuffIndicator.NONE;
-    }
-
-    @Override
     public void tintIcon(Image icon) {
         icon.hardlight(Window.WATA_COLOR);
     }

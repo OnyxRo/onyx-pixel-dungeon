@@ -53,11 +53,6 @@ public class SoulCollector extends Mob implements Char.DeathListener {
 	}
 
 	@Override
-	public int attackSkill(Char target) {
-		return 0;
-	}
-
-	@Override
 	public int drRoll() {
 		return Random.NormalIntRange(0, 20);
 	}

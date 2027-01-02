@@ -778,10 +778,6 @@ abstract public class MissileWeapon extends Weapon {
 		}
 	}
 	
-	@Override
-	public boolean isIdentified() {
-		return levelKnown && cursedKnown;
-	}
 	
 	@Override
 	public String info() {

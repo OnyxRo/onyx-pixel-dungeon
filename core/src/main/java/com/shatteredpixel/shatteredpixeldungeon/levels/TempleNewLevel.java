@@ -78,14 +78,6 @@ public class TempleNewLevel extends Level {
         return this.cellToPoint(amuletCell());
     }
 
-    //더 이상 입구 위에 열쇠를 두지 않음
-//    private int keyCell() {
-//        return entranceCell()-WIDTH*2;
-//    }
-//
-//    private Point keyPoint() {
-//        return this.cellToPoint(keyCell());
-//    }
 
     private int centerCell() {
         return (int)(WIDTH/2f)+WIDTH*(int)(WIDTH/2f);
@@ -208,23 +200,6 @@ public class TempleNewLevel extends Level {
                 //reward placing logic
                 int remains = this.pointToCell(center);
 
-//                Item mainLoot = null;
-//                do {
-//                    switch (Random.Int(3)){
-//                        case 0:
-//                            mainLoot = Generator.randomUsingDefaults(Generator.Category.RING);
-//                            break;
-//                        case 1:
-//                            mainLoot = Generator.randomUsingDefaults(Generator.Category.ARTIFACT);
-//                            break;
-//                        case 2:
-//                            mainLoot = Generator.randomUsingDefaults(Random.oneOf(
-//                                    Generator.Category.WEAPON,
-//                                    Generator.Category.ARMOR));
-//                            break;
-//                    }
-//                } while ( mainLoot == null || Challenges.isItemBlocked(mainLoot));
-//                this.drop(mainLoot, remains).setHauntedIfCursed().type = Heap.Type.SKELETON;
 
                 int n = Random.IntRange( 1, 2 );
                 for (int i=0; i < n; i++) {

@@ -29,7 +29,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 import static com.shatteredpixel.shatteredpixeldungeon.actors.damagetype.DamageType.SHOCK_DAMAGE;
@@ -61,11 +60,6 @@ public class Shocked extends Buff implements Hero.Doom {
 		super.restoreFromBundle(bundle);
 		pos = bundle.getInt(POS);
 		left = bundle.getFloat(LEFT);
-	}
-
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
 	}
 
 	@Override

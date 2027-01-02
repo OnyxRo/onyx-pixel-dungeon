@@ -13,7 +13,6 @@ import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.watabou.noosa.Camera;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
-import com.shatteredpixel.shatteredpixeldungeon.utils.Storeable;
 
 import java.util.*;
 

@@ -56,11 +56,6 @@ public class Adventurer extends NPC {
 
 //	boolean questgiver;
 
-//	Adventurer() {
-//		if (Random.Float() < 0.2f) {
-//			questgiver = true;
-//		}
-//	}
 
 	@Override
 	protected boolean act() {
@@ -181,19 +176,6 @@ public class Adventurer extends NPC {
 
 		sprite.idle();
 
-//		Game.runOnRenderThread(new Callback() {
-//			@Override
-//			public void call() {
-//				GameScene.show( new WndQuest( Adventurer.this,
-//						"TAUU") {
-//
-//					@Override
-//					public void onBackPressed() {
-//						super.onBackPressed();
-//					}
-//				} );
-//			}
-//		});
 
 		if (c != Dungeon.hero) {
 			return true;

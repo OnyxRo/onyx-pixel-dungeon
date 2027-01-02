@@ -32,14 +32,12 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
-import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.items.ArcaneResin;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
@@ -61,17 +59,6 @@ public class WandOfFireball extends WandOfExplosion {
         for (int cell : cellsInBlast(bolt.collisionPos, radius)) {
             GameScene.add(Blob.seed(cell, 4, Fire.class));
         }
-    }
-
-    @Override
-    public void fx(Ballistica bolt, Callback callback) {
-        MagicMissile.boltFromChar(
-                curUser.sprite.parent,
-                MagicMissile.FIRE,     // already fire, but now the trail fits too
-                curUser.sprite,
-                bolt.collisionPos,
-                callback);
-        Sample.INSTANCE.play(Assets.Sounds.ZAP);
     }
 
     @Override

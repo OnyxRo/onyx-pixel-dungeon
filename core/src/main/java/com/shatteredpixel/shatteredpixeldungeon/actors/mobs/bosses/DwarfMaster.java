@@ -1532,17 +1532,6 @@ public class DwarfMaster extends Boss {
             }
         }
 
-//        if (candidates.size() > 0) {
-//            RedMurderer mini = new RedMurderer();
-//            Buff.affect(mini, Timer.class, berserk()? 5f:7f);
-//            mini.pos = Random.element( candidates );
-//            mini.state = mini.HUNTING;
-//
-//            Dungeon.level.occupyCell(mini);
-//
-//            GameScene.add( mini , 0f );
-//            Actor.addDelayed( new Pushing( mini, pos, mini.pos ), -1 );
-//        }
     }
 
     @Override

@@ -6,12 +6,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Doges_meat;
-import com.shatteredpixel.shatteredpixeldungeon.items.food.ZakoSoup;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.DogeSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ZakoSprite;
 import com.watabou.utils.Point;
 
 public class Doge extends StfNPC{

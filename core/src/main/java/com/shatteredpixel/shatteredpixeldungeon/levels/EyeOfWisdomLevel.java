@@ -23,19 +23,13 @@ package com.shatteredpixel.shatteredpixeldungeon.levels;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.EternalFire;
-import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Foliage;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.EyeOfWisdom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
-import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet;
-import com.watabou.noosa.Camera;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Tilemap;
 import com.watabou.utils.Bundle;
@@ -155,12 +149,6 @@ public class EyeOfWisdomLevel extends Level {
 		Painter.fill(this, MID-2, topCircleYPos+1+3 + 1, 2, 2, Terrain.WALL);
 		Painter.fill(this, MID+1, topCircleYPos+1+3 + 1, 2, 2, Terrain.WALL);
 
-		//Outer Walls
-//		Painter.fill(this, MID-2-6, 0, 2, 2, Terrain.WALL);
-//		Painter.fill(this, MID+1+6, 0, 2, 2, Terrain.WALL);
-//
-//		Painter.fill(this, MID-2-6, 10, 2, 2, Terrain.WALL);
-//		Painter.fill(this, MID+1+6, 10, 2, 2, Terrain.WALL);
 
 		feeling = Feeling.NONE;
 		viewDistance = 30;
@@ -215,18 +203,6 @@ public class EyeOfWisdomLevel extends Level {
 		vis.pos( 0, height-2);
 		customTiles.add(vis);
 
-//		int centerPos = width/2 + (((height/2)-3) * width);
-//		Foliage light = (Foliage)this.blobs.get( Foliage.class );
-//		if (light == null) {
-//			light = new Foliage();
-//		}
-//
-//		for (int i=0 ; i < 5; i++) {
-//			for (int j=0; j < 5; j++) {
-//				light.seed( this, (centerPos-2) + j + i*width, 1 );
-//			}
-//		}
-//		this.blobs.put( Foliage.class, light );
 
 
 		return true;

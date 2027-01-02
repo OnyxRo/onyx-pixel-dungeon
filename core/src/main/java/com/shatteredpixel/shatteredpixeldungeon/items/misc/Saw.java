@@ -64,16 +64,4 @@ public class Saw extends Item {
 		super.doDrop(hero);
 	}
 
-//	@Override
-//	protected void onThrow(int cell) {
-//		if (cell == 201 && Dungeon.depth == 0) {
-////			GLog.p("IT WAS CUT!");
-//			Sample.INSTANCE.play(Assets.Sounds.HIT_STAB, 0.6f);
-//			Level.set(111, Terrain.UNLOCKED_EXIT);
-//			SurfaceLevel level = (SurfaceLevel) Dungeon.level;
-//			level.fenceBroken  = true;
-//			GameScene.updateMap( 111 );
-//		}
-//		super.onThrow(cell);
-//	}
 }

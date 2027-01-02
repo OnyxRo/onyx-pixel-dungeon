@@ -31,7 +31,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.keys.ChestKeys.CursedKey;
 import com.shatteredpixel.shatteredpixeldungeon.items.keys.ChestKeys.ElvenKey;
 import com.shatteredpixel.shatteredpixeldungeon.items.keys.ChestKeys.RoughKey;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Grim;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;

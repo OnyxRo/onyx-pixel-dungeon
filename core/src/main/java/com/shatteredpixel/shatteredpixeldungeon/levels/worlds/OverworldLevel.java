@@ -20,7 +20,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.worlds;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.SewerPainter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.RegularPainter;
 import com.watabou.utils.Random;
@@ -46,16 +45,6 @@ public class OverworldLevel extends WorldLevel {
 	@Override
 	protected RegularPainter basePainter() {
 		return new SewerPainter();
-	}
-
-	@Override
-	protected int waterSmoothing() {
-		return 5;
-	}
-
-	@Override
-	protected int grassSmoothing() {
-		return 4;
 	}
 
 	@Override

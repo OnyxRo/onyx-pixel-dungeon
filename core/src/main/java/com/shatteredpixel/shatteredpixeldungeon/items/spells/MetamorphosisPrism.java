@@ -99,11 +99,6 @@ public class MetamorphosisPrism extends Spell {
 		return 40 * quantity;
 	}
 
-	@Override
-	public int energyVal() {
-		return 0;
-	}
-
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
 		{
 			inputs = new Class[]{ScrollOfMetamorphosis.class};

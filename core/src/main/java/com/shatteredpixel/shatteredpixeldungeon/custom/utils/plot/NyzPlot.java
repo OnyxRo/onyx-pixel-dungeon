@@ -6,7 +6,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Nyz;
-import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndDialog;
 import com.watabou.noosa.Image;
@@ -47,27 +46,6 @@ public class NyzPlot extends Plot {
                 case 3:
                     process_to_3();
                     break;
-//                case 4:
-//                    process_to_4();
-//                    break;
-//                case 5:
-//                    process_to_5();
-//                    break;
-//                case 6:
-//                    process_to_6();
-//                    break;
-//                case 7:
-//                    process_to_7();
-//                    break;
-//                case 8:
-//                    process_to_8();
-//                    break;
-//                case 9:
-//                    process_to_9();
-//                    break;
-//                case 10:
-//                    process_to_10();
-//                    break;
             }
             diagulewindow.update();
             process++;
@@ -154,33 +132,6 @@ public class NyzPlot extends Plot {
                     case 1:
                         process_to_1();
                         break;
-//                    case 2:
-//                        process_to_2();
-//                        break;
-//                    case 3:
-//                        process_to_3();
-//                        break;
-//                case 4:
-//                    process_to_4();
-//                    break;
-//                case 5:
-//                    process_to_5();
-//                    break;
-//                case 6:
-//                    process_to_6();
-//                    break;
-//                case 7:
-//                    process_to_7();
-//                    break;
-//                case 8:
-//                    process_to_8();
-//                    break;
-//                case 9:
-//                    process_to_9();
-//                    break;
-//                case 10:
-//                    process_to_10();
-//                    break;
                 }
                 diagulewindow.update();
                 process++;

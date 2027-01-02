@@ -42,10 +42,6 @@ public class SelfDestroy extends Buff {
 	public boolean act() {
 		if (target.isAlive()) {
 				target.damage(2, this,3);
-				//if (target == Dungeon.hero && !target.isAlive()) {
-				//	Dungeon.fail(Messages.format(ResultDescriptions.LOSE));
-					//GLog.n("You bled to death...");
-				//}
 				spend(TICK);
 		} else {
 			detach();
@@ -54,8 +50,4 @@ public class SelfDestroy extends Buff {
 		return true;
 	}
 	
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc");
-	}	
 }

@@ -34,7 +34,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -57,9 +56,7 @@ import com.watabou.utils.PathFinder;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
-import java.util.HashSet;
 
-import static com.shatteredpixel.shatteredpixeldungeon.levels.DragonBossLevel.CENTER;
 
 public class Dragon extends Mob {
 	
@@ -331,9 +328,6 @@ public class Dragon extends Mob {
 }
 
     public void fireRings(int height, int length){
-//		for (int i=0; i < PathFinder.NEIGHBOURS8.length; i++) {
-//			GameScene.add( Blob.seed( pos + PathFinder.NEIGHBOURS8[i], fireAmount, Fire.class ) );
-//		}
 
 
 		for (int i = 0; i < height; i++) {
@@ -371,9 +365,6 @@ public class Dragon extends Mob {
 				}
 			}
 		}
-//		if(height<15 || length <15){
-//			fireRings(height+4,length+4);
-//		}
 
     }
 

@@ -1,6 +1,5 @@
 package com.shatteredpixel.shatteredpixeldungeon.custom.utils;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.custom.utils.plot.Plot;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -103,9 +102,6 @@ public class Script {
             case EXUSIAI:
                 row = 3;
                 break;
-            //case FROSTNOVA:
-            //    row = 4;
-            //    break;
         }
         Image image = new Image("splashes/magicling/portraits.png", 0, 48* row,48, 48);
 

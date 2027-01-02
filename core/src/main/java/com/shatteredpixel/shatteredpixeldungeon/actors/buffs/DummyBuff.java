@@ -60,11 +60,6 @@ public abstract class DummyBuff extends FlavourBuff {
     }
 
     @Override
-    public String desc() {
-        return Messages.get(this, "desc", dispTurns());
-    }
-
-    @Override
     protected void spend(float time) {
         super.spend(time);
         duration = (int) cooldown();

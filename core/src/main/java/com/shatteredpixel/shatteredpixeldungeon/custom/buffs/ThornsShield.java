@@ -61,11 +61,6 @@ public class ThornsShield extends FlavourBuff {
 	}
 
 	@Override
-	public String desc() {
-		return Messages.get(this, "desc", dispTurns());
-	}
-
-	@Override
 	public String toString() {
 		return Messages.get(this, "name");
 	}

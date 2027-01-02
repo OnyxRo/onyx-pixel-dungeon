@@ -38,7 +38,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.tboss.HungerKnightSprite
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
-import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 

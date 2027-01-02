@@ -28,10 +28,8 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Timer;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Flashbang;
-import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Noisemaker;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.RatBomb;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.ExplosiveTrap;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -83,13 +81,7 @@ public class ExplodingTNT extends Mob {
             return super.doAttack(enemy);
         } else {
             final ExplodingTNT mouse = this;
-            //            Callback call = new Callback() {
-//                @Override
-//                public void call() {
                     new RatBomb().throwBy(mouse, enemy.pos);
-//                }
-//            };
-//            ((MissileSprite)sprite.parent.recycle(MissileSprite.class)).reset(pos, enemy.pos, new RatBomb(), call);
             attack = false;
 
             Buff.affect(mouse, Timer.class, 10f);

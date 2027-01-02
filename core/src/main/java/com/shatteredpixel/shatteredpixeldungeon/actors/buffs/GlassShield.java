@@ -18,7 +18,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 public class GlassShield extends Buff {
@@ -28,11 +27,6 @@ public class GlassShield extends Buff {
 	}
 
 	private int turns = 0;
-
-	@Override
-	public int icon() {
-		return BuffIndicator.NONE;
-	}
 
 	@Override
 	public void detach() {

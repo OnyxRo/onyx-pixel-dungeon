@@ -10,7 +10,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TimekeepersHourg
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Swiftthistle;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 
 public class TrueInvisibiity extends FlavourBuff {
 
@@ -42,11 +41,6 @@ public class TrueInvisibiity extends FlavourBuff {
         if (target.invisible > 0)
             target.invisible--;
         super.detach();
-    }
-
-    @Override
-    public int icon() {
-        return BuffIndicator.NONE;
     }
 
     @Override
@@ -96,11 +90,6 @@ public class TrueInvisibiity extends FlavourBuff {
     @Override
     public String toString() {
         return Messages.get(this, "name");
-    }
-
-    @Override
-    public String desc() {
-        return Messages.get(this, "desc", dispTurns());
     }
 
 }

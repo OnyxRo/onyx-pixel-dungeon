@@ -11,11 +11,6 @@ public class Sapping extends ChallengedCurse {
 	private static final float FACTOR = 1.5f;
 
 	@Override
-	public boolean curse() {
-		return true;
-	}
-
-	@Override
 	public int proc( Weapon weapon, Char attacker, Char defender, int damage ) {
 		damage *= FACTOR;
 		Buff.affect( defender, Viscosity.DeferedDamage.class ).extend( damage );

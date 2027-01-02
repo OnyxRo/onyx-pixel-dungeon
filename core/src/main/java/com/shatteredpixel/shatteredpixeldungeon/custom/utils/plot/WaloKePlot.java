@@ -59,9 +59,6 @@ public class WaloKePlot extends Plot {
                 case 9:
                     process_to_9();
                     break;
-//                case 10:
-//                    process_to_10();
-//                    break;
             }
             diagulewindow.update();
             process++;

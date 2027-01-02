@@ -19,11 +19,6 @@ public class Temporal extends ChallengedCurse {
 	public static final int DAMAGE_COLOR = 0x79e3d2;
 
 	@Override
-	public boolean curse() {
-		return true;
-	}
-
-	@Override
 	public int proc( Weapon weapon, Char attacker, Char defender, int damage ) {
 		int dmg = attacker.damageRoll();
 		dmg = AttackAmplificationBuff.damageFactor( dmg, attacker.buffs() );

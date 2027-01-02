@@ -258,16 +258,6 @@ public class Build extends Buff implements ActionIndicator.Action {
                                     return;
                                 }
 
-                                //캐릭터를 떨어뜨림, 하지만 애초에 캐릭터가 있는 곳에는 건설이 불가능(isBuildable() 참고)하기 때문에 비활성화
-//                                        Char ch = Actor.findChar(target);
-//
-//                                        if (ch != null && !ch.flying) {
-//                                            if (ch == Dungeon.hero) {
-//                                                Chasm.heroFall(target);
-//                                            } else {
-//                                                Chasm.mobFall((Mob) ch);
-//                                            }
-//                                        }
 
                                 Sample.INSTANCE.play(Assets.Sounds.ROCKS);
                                 if (Dungeon.level.heroFOV[ target ]){

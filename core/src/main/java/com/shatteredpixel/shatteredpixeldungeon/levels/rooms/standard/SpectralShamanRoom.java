@@ -54,11 +54,6 @@ public class SpectralShamanRoom extends StandardRoom {
 	}
 
 	@Override
-	public float[] sizeCatProbs() {
-		return new float[]{1, 0, 0};
-	}
-
-	@Override
 	public boolean canMerge(Level l, com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room other, Point p, int mergeTerrain) {
 		return false;
 	}

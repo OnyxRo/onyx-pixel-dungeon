@@ -30,7 +30,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.BlackwaterOriginiumSlugSprite;
 import com.watabou.utils.Random;
 
-import java.util.ArrayList;
 
 public class BlackwaterOriginiumSlug extends OriginiumSlug {
 

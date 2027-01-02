@@ -12,7 +12,6 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndDialog;
 import com.watabou.noosa.Image;
 import com.watabou.utils.DeviceCompat;
 
-import java.util.List;
 
 public class MoRuosPlot extends Plot {
     

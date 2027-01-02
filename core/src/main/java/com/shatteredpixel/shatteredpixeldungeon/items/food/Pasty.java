@@ -235,9 +235,5 @@ public class Pasty extends Food {
 			energy = Hunger.HUNGRY/2;
 		}
 
-		@Override
-		public int value() {
-			return 10 * quantity;
-		}
 	}
 }

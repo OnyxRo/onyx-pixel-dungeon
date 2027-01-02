@@ -79,13 +79,4 @@ public class AncientCityLevel extends WorldLevel {
 		return 1 + Random.chances(new float[]{1, 4});
 	}
 
-	@Override
-	protected MusicSet musicSet() {
-		return MusicSet.CITY;
-	}
-
-	@Override
-	protected Ambience ambience() {
-		return Ambience.NONE;
-	}
 }

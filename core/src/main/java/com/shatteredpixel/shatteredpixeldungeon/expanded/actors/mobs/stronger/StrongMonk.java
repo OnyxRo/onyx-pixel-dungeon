@@ -34,7 +34,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.expanded.sprites.StrongMonkSprite;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -46,7 +45,6 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
-import com.watabou.utils.Reflection;
 
 public class StrongMonk extends Mob {
 
@@ -316,29 +314,4 @@ public class StrongMonk extends Mob {
 		energy = bundle.getFloat( ENERGY );
 	}
 	
-//	public static class Focus extends Buff {
-//
-//		{
-//			type = buffType.POSITIVE;
-//			announced = true;
-//		}
-//
-//        public String name() {
-//            return Messages.get(Monk.Focus.class, "name");
-//        }
-//
-//        public String desc(){
-//            return Messages.get(Monk.Focus.class, "desc");
-//        }
-//
-//		@Override
-//		public int icon() {
-//			return BuffIndicator.MIND_VISION;
-//		}
-//
-//		@Override
-//		public void tintIcon(Image icon) {
-//			icon.hardlight(0.25f, 1.5f, 1f);
-//		}
-//	}
 }

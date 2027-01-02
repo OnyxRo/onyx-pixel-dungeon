@@ -1,14 +1,8 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 
 public class MinionBoss extends Minion{
-
-    @Override
-    public int icon() {
-        return BuffIndicator.CORRUPT;
-    }
 
     @Override
     public void fx(boolean on) {

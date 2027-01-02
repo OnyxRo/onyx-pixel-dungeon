@@ -27,7 +27,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.EXItemSpriteSheet;
@@ -69,11 +68,6 @@ public class Gungnir extends MissileWeapon {
 
 	public static boolean qualifiesForBleedingKillHealing(boolean wasBleeding, boolean killed) {
 		return wasBleeding && killed;
-	}
-
-	@Override
-	public int defaultQuantity() {
-		return 3;
 	}
 
 	protected boolean canPerformTriggeredThrow(Hero user, Char target, boolean notify) {

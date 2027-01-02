@@ -57,9 +57,5 @@ public class KetchupImbue extends FlavourBuff {
 		enemy.sprite.emitter().burst(Speck.factory(Speck.TOMATO), 3 );
 	}
 	
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc", dispTurns());
-	}
 	
 }

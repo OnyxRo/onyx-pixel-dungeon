@@ -151,22 +151,6 @@ public class SkeletonDemon extends Mob {
         return super.defenseProc(enemy, damage);
     }
 
-//    private Mob createRandomSummon() {
-//        Mob mob;
-//        int roll = Random.Int(3);
-//        switch (roll) {
-//            case 1:
-//                mob = new Wisp();
-//            break;
-//            case 2:
-//                mob = new Worm();
-//                break;
-//            default:
-//                mob = new GraveRat();
-//                break;
-//        };
-//        return mob;
-//    }
 
     private void syncBuffToSummon(Mob targetMob) {
         if (buff(Poison.class) != null) {

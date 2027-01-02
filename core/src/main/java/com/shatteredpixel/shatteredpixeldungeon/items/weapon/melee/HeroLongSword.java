@@ -1,6 +1,5 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Enchanting;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -26,25 +25,6 @@ public class HeroLongSword extends MeleeWeapon {
         ACC = 1.0f;
     }
 
-//    @Override//提升武器价值
-//    public int value() {
-//        int gold;
-//        switch (Dungeon.depth) {
-//            default:
-//            case 6:
-//                gold = 50 + ((lvl / 100) * lvl < 100 ? 0 : 100);
-//                return gold;
-//            case 11:
-//                gold = 110 + ((lvl / 100) * lvl < 100 ? 0 : 100);
-//                return gold;
-//            case 16:
-//                gold = 142 + ((lvl / 100) * lvl < 100 ? 0 : 100);
-//                return gold;
-//            case 20:
-//                gold = 234 + ((lvl / 100) * lvl < 100 ? 0 : 100);
-//                return gold;
-//        }
-//    }
 
     public void updateAugment() {
         augments++;

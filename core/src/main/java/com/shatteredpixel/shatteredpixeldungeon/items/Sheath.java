@@ -194,11 +194,6 @@ public class Sheath extends Item {
             return Messages.get(this, "name");
         }
 
-        @Override
-        public String desc() {
-            return Messages.get(this, "desc");
-        }
-
         public int blinkDistance(){
             return 500;
         }

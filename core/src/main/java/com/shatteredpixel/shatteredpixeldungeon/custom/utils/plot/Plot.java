@@ -94,7 +94,17 @@ public abstract class Plot{
 
     public abstract void reachProcess(WndDialog wndDialog);
 
-    public abstract void process();
+    /** moves the dialog on by one line. A plot lists its lines in step(), or replaces this to do something else */
+    public void process() {
+        if (diagulewindow != null) {
+            step(process);
+            diagulewindow.update();
+            process++;
+        }
+    }
+
+    /** shows line number step of the dialog, the first one is 1 */
+    protected void step(int step) {}
 
     public abstract void initial(WndDialog wndDialog);
 

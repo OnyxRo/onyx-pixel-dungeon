@@ -52,10 +52,6 @@ public class DenorScythe extends MeleeWeapon {
     }
 
     // 每次使用武技消耗的充能点数（由决斗者的 Charger buff 提供）
-    @Override
-    protected int baseChargeUse(Hero hero, Char target){
-        return 1;
-    }
 
     @Override
     protected void duelistAbility(Hero hero, Integer target) {

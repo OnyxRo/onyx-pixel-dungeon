@@ -26,7 +26,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.PoisonParticle;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
 public class BeOld extends Buff implements Hero.Doom {
@@ -50,11 +49,6 @@ public class BeOld extends Buff implements Hero.Doom {
 
 	public void set(float duration) {
 		this.left = duration;
-	}
-
-    @Override
-	public int icon() {
-		return BuffIndicator.NONE;
 	}
 
 	@Override

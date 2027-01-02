@@ -29,7 +29,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Vampir
 import com.shatteredpixel.shatteredpixeldungeon.sprites.SiphonDroneSprite;
 import com.watabou.utils.Random;
 
-import java.util.HashSet;
 
 public class SiphonDrone extends Mob {
 

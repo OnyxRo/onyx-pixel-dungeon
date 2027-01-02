@@ -21,32 +21,18 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Insight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.effects.CheckedCell;
-import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
-import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
-import com.shatteredpixel.shatteredpixeldungeon.mechanics.ConeAOE;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 
-import java.util.ArrayList;
 
 public class EyeOfWisdom extends Artifact {
 
@@ -65,40 +51,17 @@ public class EyeOfWisdom extends Artifact {
 
 //	public static final String AC_SCRY = "SCRY";
 
-//	@Override
-//	public ArrayList<String> actions( Hero hero ) {
-////		ArrayList<String> actions = super.actions( hero );
-////		if (isEquipped( hero ) && !cursed) actions.add(AC_SCRY);
-//		return actions;
-//	}
 
 	@Override
 	public void execute( Hero hero, String action ) {
 		super.execute(hero, action);
 
-//		if (action.equals(AC_SCRY)){
-//			if (!isEquipped(hero))  GLog.i( Messages.get(Artifact.class, "need_to_equip") );
-//			else if (charge < 5)    GLog.i( Messages.get(this, "low_charge") );
-//			else                    GameScene.selectCell(scry);
-//		}
 	}
 
 	@Override
 	protected ArtifactBuff passiveBuff() {
 		return new Insight();
 	}
-//
-//	@Override
-//	public void charge(Hero target) {
-//		if (charge < chargeCap){
-//			charge += 2f;
-//			if (charge >= chargeCap) {
-//				charge = chargeCap;
-//				partialCharge = 0;
-//				GLog.p( Messages.get(Foresight.class, "full_charge") );
-//			}
-//		}
-//	}
 
 	@Override
 	public String desc() {
@@ -116,115 +79,7 @@ public class EyeOfWisdom extends Artifact {
 		return desc;
 	}
 
-//	private float maxDist(){
-//		return Math.min(5 + 2*level(), (charge-3)/1.08f);
-//	}
 
-//	private CellSelector.Listener scry = new CellSelector.Listener(){
-//
-//		@Override
-//		public void onSelect(Integer target) {
-//			if (target != null && target != curUser.pos){
-//
-//				//enforces at least 2 tiles of distance
-//				if (Dungeon.level.adjacent(target, curUser.pos)){
-//					target += (target - curUser.pos);
-//				}
-//
-//				float dist = Dungeon.level.trueDistance(curUser.pos, target);
-//
-//				if (dist >= 3 && dist > maxDist()){
-//					Ballistica trajectory = new Ballistica(curUser.pos, target, Ballistica.STOP_TARGET);
-//					int i = 0;
-//					while (i < trajectory.path.size()
-//							&& Dungeon.level.trueDistance(curUser.pos, trajectory.path.get(i)) <= maxDist()){
-//						target = trajectory.path.get(i);
-//						i++;
-//					}
-//					dist = Dungeon.level.trueDistance(curUser.pos, target);
-//				}
-//
-//				//starts at 200 degrees, loses 8% per tile of distance
-//				float angle = Math.round(200*(float)Math.pow(0.92, dist));
-//				ConeAOE cone = new ConeAOE(new Ballistica(curUser.pos, target, Ballistica.STOP_TARGET), angle);
-//
-//				int earnedExp = 0;
-//				boolean noticed = false;
-//				for (int cell : cone.cells){
-//					GameScene.effectOverFog(new CheckedCell( cell, curUser.pos ));
-//					if (Dungeon.level.discoverable[cell] && !(Dungeon.level.mapped[cell] || Dungeon.level.visited[cell])){
-//						Dungeon.level.mapped[cell] = true;
-//						earnedExp++;
-//					}
-//
-//					if (Dungeon.level.secret[cell]) {
-//						int oldValue = Dungeon.level.map[cell];
-//						GameScene.discoverTile(cell, oldValue);
-//						Dungeon.level.discover( cell );
-//						ScrollOfMagicMapping.discover(cell);
-//						noticed = true;
-//
-//						if (oldValue == Terrain.SECRET_TRAP){
-//							earnedExp += 10;
-//						} else if (oldValue == Terrain.SECRET_DOOR){
-//							earnedExp += 100;
-//						}
-//					}
-//
-//					Char ch = Actor.findChar(cell);
-//					if (ch != null && ch.alignment != Char.Alignment.NEUTRAL && ch.alignment != curUser.alignment){
-//						Buff.append(curUser, CharAwareness.class, 5 + 2*level()).charID = ch.id();
-//
-//						if (!curUser.fieldOfView[ch.pos]){
-//							earnedExp += 10;
-//						}
-//					}
-//
-//					Heap h = Dungeon.level.heaps.get(cell);
-//					if (h != null){
-//						Buff.append(curUser, HeapAwareness.class, 5 + 2*level()).pos = h.pos;
-//
-//						if (!h.seen){
-//							earnedExp += 10;
-//						}
-//					}
-//
-//				}
-//
-//				exp += earnedExp;
-//				if (exp >= 100 + 50*level() && level() < levelCap) {
-//					exp -= 100 + 50*level();
-//					upgrade();
-//					GLog.p( Messages.get(EyeOfWisdom.class, "levelup") );
-//				}
-//				updateQuickslot();
-//
-//				//5 charge at 2 tiles, up to 30 charge at 25 tiles
-//				charge -= 3 + dist*1.08f;
-//				partialCharge -= (dist*1.08f)%1f;
-//				if (partialCharge < 0 && charge > 0){
-//					partialCharge ++;
-//					charge --;
-//				}
-//				updateQuickslot();
-//				Dungeon.observe();
-//				Dungeon.hero.checkVisibleMobs();
-//				GameScene.updateFog();
-//
-//				curUser.sprite.zap(target);
-//				curUser.spendAndNext(Actor.TICK);
-//				Sample.INSTANCE.play(Assets.Sounds.SCAN);
-//				if (noticed) Sample.INSTANCE.play(Assets.Sounds.SECRET);
-//
-//			}
-//
-//		}
-//
-//		@Override
-//		public String prompt() {
-//			return Messages.get(EyeOfWisdom.class, "prompt");
-//		}
-//	};
 
 	private static final String WARN = "warn";
 	
@@ -315,19 +170,10 @@ public class EyeOfWisdom extends Artifact {
 
 			return true;
 		}
-//
-//		public void charge(int boost){
-//			charge = Math.min((charge+boost), chargeCap);
-//		}
 
 		@Override
 		public String toString() {
 			return  Messages.get(this, "name");
-		}
-
-		@Override
-		public String desc() {
-			return Messages.get(this, "desc");
 		}
 
 		@Override
@@ -339,62 +185,5 @@ public class EyeOfWisdom extends Artifact {
 		}
 	}
 
-//	public static class CharAwareness extends FlavourBuff {
-//
-//		public int charID;
-//		public int depth = Dungeon.depth;
-//
-//		private static final String ID = "id";
-//
-//		@Override
-//		public void detach() {
-//			super.detach();
-//			Dungeon.observe();
-//			GameScene.updateFog();
-//		}
-//
-//		@Override
-//		public void restoreFromBundle(Bundle bundle) {
-//			super.restoreFromBundle(bundle);
-//			charID = bundle.getInt(ID);
-//		}
-//
-//		@Override
-//		public void storeInBundle(Bundle bundle) {
-//			super.storeInBundle(bundle);
-//			bundle.put(ID, charID);
-//		}
-//
-//	}
-//
-//	public static class HeapAwareness extends FlavourBuff {
-//
-//		public int pos;
-//		public int depth = Dungeon.depth;
-//
-//		private static final String POS = "pos";
-//		private static final String DEPTH = "depth";
-//
-//		@Override
-//		public void detach() {
-//			super.detach();
-//			Dungeon.observe();
-//			GameScene.updateFog();
-//		}
-//
-//		@Override
-//		public void restoreFromBundle(Bundle bundle) {
-//			super.restoreFromBundle(bundle);
-//			pos = bundle.getInt(POS);
-//			depth = bundle.getInt(DEPTH);
-//		}
-//
-//		@Override
-//		public void storeInBundle(Bundle bundle) {
-//			super.storeInBundle(bundle);
-//			bundle.put(POS, pos);
-//			bundle.put(DEPTH, depth);
-//		}
-//	}
 
 }

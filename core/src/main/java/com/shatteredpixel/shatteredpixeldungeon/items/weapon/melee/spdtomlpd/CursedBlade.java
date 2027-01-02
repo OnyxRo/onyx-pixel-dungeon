@@ -63,11 +63,6 @@ public class CursedBlade extends MeleeWeapon {
 
 
     @Override
-    public String targetingPrompt() {
-        return null;
-    }
-
-    @Override
     protected void duelistAbility(Hero hero, Integer target) {
         if(hero.buff(CursedSword.class)!=null){
             Buff.detach(hero,CursedSword.class);

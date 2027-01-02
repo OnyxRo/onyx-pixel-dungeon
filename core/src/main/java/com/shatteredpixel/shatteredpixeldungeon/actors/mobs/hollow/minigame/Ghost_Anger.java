@@ -13,7 +13,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportat
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MiniGhostSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
-import java.util.List;
 
 public class Ghost_Anger extends GhostTemplate {
 

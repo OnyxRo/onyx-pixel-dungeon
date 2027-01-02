@@ -9,7 +9,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.DublinnHeavyDefenderSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
-import java.util.ArrayList;
 
 public class DublinnHeavyDefender extends DublinnSnifferHound {
     //raw GreatCrab,well that extend sounds stupid

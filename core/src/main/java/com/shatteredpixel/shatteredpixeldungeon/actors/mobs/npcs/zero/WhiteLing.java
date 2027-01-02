@@ -106,11 +106,6 @@ public class WhiteLing extends GodNPC {
     }
 
     @Override
-    public boolean reset() {
-        return true;
-    }
-
-    @Override
     public boolean interact(Char c) {
         LingPlot plot = new LingPlot();
         LingPlot.LingPlotGood B_plot = new LingPlot.LingPlotGood();

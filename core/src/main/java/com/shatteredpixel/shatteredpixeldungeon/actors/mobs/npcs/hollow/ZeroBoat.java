@@ -74,11 +74,6 @@ public class ZeroBoat extends NTNPC {
     }
 
     @Override
-    public boolean reset() {
-        return true;
-    }
-
-    @Override
     public boolean interact(Char c) {
 
         sprite.turnTo(pos, hero.pos);

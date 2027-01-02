@@ -5,7 +5,6 @@ import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -150,11 +149,6 @@ public class MiniChestMazeLevel extends RegularLevel {
     @Override
     protected Class<?>[] trapClasses() {
         return new Class<?>[]{ FrostTrap.class };
-    }
-
-    @Override
-    protected float[] trapChances() {
-        return new float[]{1};
     }
 
     @Override
