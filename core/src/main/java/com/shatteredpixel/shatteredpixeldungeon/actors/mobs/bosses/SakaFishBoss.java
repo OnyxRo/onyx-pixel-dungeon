@@ -101,7 +101,6 @@ public class SakaFishBoss extends Boss {
     private int healInc = 1;
 
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if (!Dungeon.level.mobs.contains(this)){
             return;
         }

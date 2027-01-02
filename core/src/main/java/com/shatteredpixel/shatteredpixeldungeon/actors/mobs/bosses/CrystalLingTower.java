@@ -42,7 +42,6 @@ public class CrystalLingTower extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if (dmg >= 15){
             dmg = 15 + (int)(Math.sqrt(8*(dmg - 4) + 1) - 1)/2;
         }

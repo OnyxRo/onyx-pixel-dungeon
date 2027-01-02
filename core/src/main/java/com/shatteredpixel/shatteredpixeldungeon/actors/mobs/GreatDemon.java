@@ -83,7 +83,6 @@ public class GreatDemon extends Mob implements PhysicalRangedAttack {
         return super.drRoll() + Random.NormalIntRange(5, 15);
     }
     public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
         damage = super.attackProc( enemy, damage );
         if(buffs(ThrowCooldown.class).isEmpty()){
             damage +=13;

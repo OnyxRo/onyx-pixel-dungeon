@@ -73,8 +73,6 @@ public class ArmorStatue extends Mob {
 
 	@Override
 	protected boolean act() {
-		if (Dungeon.level.heroFOV[pos]) {
-		}
 		return super.act();
 	}
 

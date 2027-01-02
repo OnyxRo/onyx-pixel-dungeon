@@ -195,7 +195,6 @@ public class BossOoze extends Mob {
         }
     }
 
-    private final int callForHelpTime=8;
     private int callForHelpTimer=0;
 
     private final int jumpTime=7;

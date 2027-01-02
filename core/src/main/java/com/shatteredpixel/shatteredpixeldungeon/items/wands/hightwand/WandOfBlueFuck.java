@@ -458,7 +458,6 @@ public class WandOfBlueFuck extends DamageWand {
 
         @Override
         public boolean attack( Char enemy, float dmgMulti, float dmgBonus, float accMulti ) {
-		DamageType type = DamageType.PHYSICAL;
             die(enemy);
             return super.attack( enemy, dmgMulti, dmgBonus, accMulti );
         }

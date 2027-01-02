@@ -586,7 +586,6 @@ public class MagicalCombo extends Buff implements ActionIndicator.Action {
 
 		AttackIndicator.target(enemy);
 
-		boolean wasAlly = enemy.alignment == target.alignment;
 		Hero hero = (Hero) target;
 
 		float dmgMulti = 1f;
@@ -641,7 +640,6 @@ public class MagicalCombo extends Buff implements ActionIndicator.Action {
 		//Post-attack behaviour
 		switch(moveBeingUsed){
 			case EMMIT:
-				MagesStaff staff = Dungeon.hero.belongings.getItem(MagesStaff.class);
 				detach();
 				ActionIndicator.clearAction(MagicalCombo.this);
 				break;

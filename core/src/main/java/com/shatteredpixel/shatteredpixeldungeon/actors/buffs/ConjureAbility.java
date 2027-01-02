@@ -42,8 +42,6 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndConjurerSummoning;
 import com.watabou.utils.Bundle;
 
 public class ConjureAbility extends FlavourBuff implements ActionIndicator.Action {
-	private static final String OBJECT = "object";
-	private static final String BONUS = "bonus";
 
 	public static final float DURATION = 4f;
 

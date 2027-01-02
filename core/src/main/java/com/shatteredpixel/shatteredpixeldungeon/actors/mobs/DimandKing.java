@@ -89,7 +89,6 @@ public class DimandKing extends Boss {
     private static final String ABILITY_CD = "ability_cd";
     private static final String LAST_ABILITY = "last_ability";
 
-    private static final String TARGETED_CELLS = "targeted_cells";
 
     @Override
     public void storeInBundle(Bundle bundle) {
@@ -403,7 +402,6 @@ public class DimandKing extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if (isInvulnerable(src.getClass())){
             super.damage( dmg, src );
             return;

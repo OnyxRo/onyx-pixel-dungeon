@@ -72,7 +72,6 @@ public class Blade_Star extends TargetedClericSpell {
         PathFinder.buildDistanceMap(target, BArray.not(Dungeon.level.solid, null), hero.pointsInTalent(Talent.BLADE_STAR));
         for (int i = 0; i < Dungeon.level.length(); i++){
             if (PathFinder.distance[i] != Integer.MAX_VALUE){
-                int c = Dungeon.level.map[i];
                 GameScene.add(Blob.seed(i, 10,Blade_Stair.class));
                 CellEmitter.get(i).burst(StairParticle.FACTORY, 2);
 
@@ -132,7 +131,6 @@ public class Blade_Star extends TargetedClericSpell {
                     if (cur[cell] > 0) {
 
 
-                        int c = Dungeon.level.map[cell];
 
                         Char ch = Actor.findChar(cell);
                         if (ch != null && !(ch instanceof Hero)){

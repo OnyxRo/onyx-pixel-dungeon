@@ -188,7 +188,6 @@ public class BloodBat extends Mob implements Callback {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         super.damage( dmg, src );
         if(Random.Int(100)>=50 && hero.lvl>=10){
             Buff.affect(Dungeon.hero, ArtifactRecharge.class).set(dmg/2f);

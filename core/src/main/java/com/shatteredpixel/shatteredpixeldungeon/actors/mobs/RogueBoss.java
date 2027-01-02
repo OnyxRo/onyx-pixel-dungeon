@@ -318,7 +318,6 @@ public class RogueBoss extends Mob implements PhysicalRangedAttack {
 
     @Override
     public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
         damage = super.attackProc( enemy, damage );
         if (this.buff(MomentumTime.class)!=null && this.buff(MomentumTime.class).left<=0){
             damage = (int) (damage*1.33f);
@@ -328,7 +327,6 @@ public class RogueBoss extends Mob implements PhysicalRangedAttack {
 
     @Override
     public int defenseProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
 
         return super.defenseProc( enemy, damage );
     }
@@ -345,7 +343,6 @@ public class RogueBoss extends Mob implements PhysicalRangedAttack {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
         /*
         if (!BossHealthBar.isAssigned()){
             BossHealthBar.assignBoss( this );
@@ -383,24 +380,6 @@ public class RogueBoss extends Mob implements PhysicalRangedAttack {
             //转阶段锁血
             HP = 100;
             phase = 1;
-            if(false){
-                int spawnCell = findShadowSpawnCell();
-                if (spawnCell >= 0) {
-                    Mob s = new ShadowRogue();
-                    s.pos = spawnCell;
-                    s.alignment = alignment;
-                    s.updateSpriteState();
-                    GameScene.add(s);
-                    int levelLength = Dungeon.level.length();
-                    int targetCell = summonTargetCell(
-                            enemy == null ? -1 : enemy.pos,
-                            enemy != null && enemy != this && enemy.isAlive(),
-                            Dungeon.hero == null ? -1 : Dungeon.hero.pos,
-                            Dungeon.hero != null && Dungeon.hero.isAlive(),
-                            levelLength);
-                    if (targetCell >= 0) s.beckon(targetCell);
-                }
-            }
         }
         if ((HP <= HT/2) && !bleeding){
             BossHealthBar.bleed(true);
@@ -416,8 +395,7 @@ public class RogueBoss extends Mob implements PhysicalRangedAttack {
         }
         LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);
         if (lock != null && !isImmune(src.getClass()) && !isInvulnerable(src.getClass())){
-            if (false)   lock.addTime(dmg*0.67f);
-            else                                                    lock.addTime(dmg);
+            lock.addTime(dmg);
         }
 
         //phase 2 of the fight is over
@@ -557,16 +535,10 @@ public class RogueBoss extends Mob implements PhysicalRangedAttack {
         //传送至玩家身边
         ShadowRogue.appear(this, target);
         int damage = (int) (enemy.HT*0.9);
-        if(false){
-            Buff.affect(enemy, Grim.GrimTracker.class).maxChance=1;
-        }
         enemy.damage(damage, RogueBoss.this, DamageTag.PHYSICAL);
         yell( Messages.get(this, "execute") );
         if (enemy == hero && !enemy.isAlive()) {
             Dungeon.fail( this );
-            if (false){
-                GLog.n( Messages.capitalize(Messages.get(RogueBoss.class, "executeninja")) );
-            }
             GLog.n( Messages.get(RogueBoss.this, "spkill") );
         }
         if(enemy == hero){

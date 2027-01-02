@@ -48,8 +48,6 @@ public class Earth extends Armor.Glyph {
                 if (Dungeon.hero.HP < (Dungeon.hero.HT / 2)) {
                     Buff.affect(Dungeon.hero, Barkskin.class).set(2 + Dungeon.hero.lvl / 3, 4);
                 }
-                if (counter == 0) {
-                }
             }
         } else {
             if (Dungeon.hero.HP < (Dungeon.hero.HT / 2)) {

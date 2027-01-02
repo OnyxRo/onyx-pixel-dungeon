@@ -140,7 +140,6 @@ public class PylonCS extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         //immune to damage when inactive
         if (alignment == Alignment.NEUTRAL){
             return;

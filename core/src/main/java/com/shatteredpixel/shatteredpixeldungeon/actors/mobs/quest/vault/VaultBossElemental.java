@@ -1044,7 +1044,6 @@ public class VaultBossElemental extends Mob {
 		public boolean act() {
 			if (distance == -1000){
 				int furthestDist = 0;
-				boolean valid = true;
 				int dist = getFurthestValid(targetCell, -1, -1);
 				if (dist > furthestDist) furthestDist = dist;
 				dist = getFurthestValid(targetCell, -1, 1);

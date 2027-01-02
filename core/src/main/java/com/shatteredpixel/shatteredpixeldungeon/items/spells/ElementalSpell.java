@@ -100,7 +100,6 @@ public class ElementalSpell extends TargetedSpell {
 
 	@Override
 	protected void affectTarget(Ballistica bolt, Hero hero) {
-		int cell = bolt.collisionPos;
 	}
 
 	//scorched, the mod's TargetedSpell kept elemental spells after a cast and spent the turn itself.
@@ -999,7 +998,6 @@ public class ElementalSpell extends TargetedSpell {
 		@Override
 		public int buffedLvl() {
 			Hero hero = Dungeon.hero;
-			Item item = hero.belongings.getItem(ElementalSpellChaos.class);
 			ChaosFocus focus = hero.buff(ChaosFocus.class);
 			if (hero.pointsInTalent(Talent.ELEMENT_OF_CHAOS) == 2 && focus != null) {
 				switch (focus.state) {

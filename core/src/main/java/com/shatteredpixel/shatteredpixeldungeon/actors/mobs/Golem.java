@@ -187,10 +187,7 @@ public class Golem extends Mob {
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AntiMagicBuff.drained(this)) return false; //Clover PD, drained golems cannot teleport
 		PathFinder.buildDistanceMap(target, BArray.not(Dungeon.level.solid, null), Dungeon.level.distance(pos, target)+1);
 		//zaps can go around blocking terrain, but not through it
-		if (PathFinder.distance[pos] == Integer.MAX_VALUE){
-			return false;
-		}
-		return true;
+		return PathFinder.distance[pos] != Integer.MAX_VALUE;
 	}
 
 

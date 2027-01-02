@@ -53,8 +53,6 @@ public class Earth extends Weapon.Enchantment {
                     if (Dungeon.hero.HP > Dungeon.hero.HT) Dungeon.hero.HP = Dungeon.hero.HT;
                 }
 
-                if (counter == 0) {
-                }
 
             }
         } else {

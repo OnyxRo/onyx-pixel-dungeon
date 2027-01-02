@@ -79,8 +79,6 @@ public class SiphonDrone extends Mob {
 
     @Override
     public void die(Object cause) {
-        if (false) {
-        }
 
         //sets drop chance
         lootChance = 1f / ((6 + Dungeon.LimitedDrops.SB_SIPHON_HP.count));

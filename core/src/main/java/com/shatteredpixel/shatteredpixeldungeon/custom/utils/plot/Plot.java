@@ -25,10 +25,6 @@ public abstract class Plot{
     private static final String PLOT_PROCESS  = "plot_process";
 
     private static final String PLOT_SEWER = "plot_sewer";
-    private static final String PLOT_PRISON = "plot_prison";
-    private static final String PLOT_CAVE= "plot_cave";
-    private static final String PLOT_CITY = "plot_city";
-    private static final String PLOT_HALL = "plot_hall";
 
     private static final String PLOT_FROSTNOVA_QUEST = "plot_frostnovaquest";
 

@@ -298,7 +298,6 @@ public class SageCorpse extends NPC {
         private static final String ITEM1		= "wand1";
 		private static final String ITEM2		= "wand2";
 
-		private static final String RITUALPOS	= "ritualpos";
 		
 		public static void storeInBundle( Bundle bundle ) {
 			
@@ -313,10 +312,8 @@ public class SageCorpse extends NPC {
 				
 				node.put( GIVEN, given );
 
-				if (true) {
-					node.put(ITEM1, item1);
-					node.put(ITEM2, item2);
-				}
+				node.put(ITEM1, item1);
+				node.put(ITEM2, item2);
 
 
 			}
@@ -335,10 +332,8 @@ public class SageCorpse extends NPC {
 				given = node.getBoolean( GIVEN );
                 givenitems = node.getBoolean( GIVENITEMS);
 
-				if (true) {
-					item1 = (Item) node.get(ITEM1);
-					item2 = (Item) node.get(ITEM2);
-				}
+				item1 = (Item) node.get(ITEM1);
+				item2 = (Item) node.get(ITEM2);
 
 
 			} else {
@@ -346,7 +341,6 @@ public class SageCorpse extends NPC {
 			}
 		}
 		
-		private static boolean spawnonthisroom;
 		
 		public static void spawnSageCorpse(Level level, Room room ) {
 
@@ -427,12 +421,8 @@ public class SageCorpse extends NPC {
 		//quest is active if:
 		public static boolean active(){
 			//it is not completed
-			if (item1 == null || item2 == null
-					|| !(Dungeon.level instanceof RegularLevel) || Dungeon.hero == null){
-				return false;
-			}
-
-			return true;
+			return !(item1 == null || item2 == null
+					|| !(Dungeon.level instanceof RegularLevel) || Dungeon.hero == null);
 		}
 		
 		public static void complete() {

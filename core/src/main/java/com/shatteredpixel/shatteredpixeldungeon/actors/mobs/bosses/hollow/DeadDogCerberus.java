@@ -168,7 +168,6 @@ public class DeadDogCerberus extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         //Boss阶段推进
         if (phase == 0 && HP < 700) {

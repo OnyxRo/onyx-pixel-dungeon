@@ -45,8 +45,6 @@ public class Air extends Armor.Glyph {
             } else {
                 Buff.affect(attacker, Blindness.class);
 
-                if (counter == 0) {
-                }
             }
         }
 

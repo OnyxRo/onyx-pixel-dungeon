@@ -217,7 +217,6 @@ public class CrivusFruitsLasher extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);
         if (lock != null) lock.addTime(dmg*2+4);
         int damage = Random.Int(1,3);

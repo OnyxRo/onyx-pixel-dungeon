@@ -1221,8 +1221,7 @@ public class TooCruel {
 		if (on( CERTAINTY_OF_STEEL ) && item instanceof SaltCube) return true;
 		if (on( GOLDEN_COLOSSUS ) && item instanceof MasterThievesArmband) return true;
 		if (on( EXOTIC_GOODS ) && item instanceof ExoticCrystals) return true;
-		if (on( COMPLETE_KNOWLEDGE ) && item instanceof ShardOfOblivion) return true;
-		return false;
+		return on( COMPLETE_KNOWLEDGE ) && item instanceof ShardOfOblivion;
 	}
 
 	public static void onDrink( Potion potion, Hero hero ) {

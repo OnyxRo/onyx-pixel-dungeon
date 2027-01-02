@@ -105,10 +105,7 @@ public class PuzzleGenerator{
     }
 
     private static boolean isPositionInvalidForVerticalSheep(int pos, Level level, ArrayList<Sheep> sheep){
-        if(!isPositionPassable(pos+level.width(), level, sheep) || !isPositionPassable(pos-level.width(), level, sheep)){
-            return true;
-        }
-        return false;
+        return !isPositionPassable(pos+level.width(), level, sheep) || !isPositionPassable(pos-level.width(), level, sheep);
     }
 
     private static boolean isPositionInvalidForAnyPushSheep(int pos, Level level, ArrayList<Sheep> sheep){
@@ -121,10 +118,7 @@ public class PuzzleGenerator{
     }
 
     private static boolean isPositionInvalidForHorizontalSheep(int pos, Level level, ArrayList<Sheep> sheep){
-        if(!isPositionPassable(pos+1, level, sheep) || !isPositionPassable(pos-1, level, sheep)){
-            return true;
-        }
-        return false;
+        return !isPositionPassable(pos+1, level, sheep) || !isPositionPassable(pos-1, level, sheep);
     }
 
     private static boolean isPadAtPosition(ArrayList<PressurePad> pads, int pos){
@@ -144,21 +138,7 @@ public class PuzzleGenerator{
         return toRet;
     }
 
-    private static int padsAtXAxis(ArrayList<PressurePad> pads, int pos, int levelwidth){
-        int toRet = 0;
-        for(PressurePad pad : pads){
-            if((pad.pos%levelwidth) == (pos%levelwidth)) toRet++;
-        }
-        return toRet;
-    }
 
-    private static int padsAtYAxis(ArrayList<PressurePad> pads, int pos, int levelwidth){
-        int toRet = 0;
-        for(PressurePad pad : pads){
-            if((pad.pos/levelwidth) == (pos/levelwidth)) toRet++;
-        }
-        return toRet;
-    }
 
     private static boolean isSheepAtPosition(ArrayList<Sheep> sheep, int pos){
         boolean toRet = false;

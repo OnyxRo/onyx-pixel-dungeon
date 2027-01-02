@@ -315,19 +315,11 @@ public class ClearElemtGuardNPC extends NTNPC {
         super.die( cause );
 
 
-        if(false){
-            Mob mob = new FayiNa();
-            mob.pos = pos;
-            GameScene.add(mob);
-        }
 
     }
 
     @Override
     protected boolean act() {
-        if (false) {
-           die(true);
-        }
         return super.act();
     }
 

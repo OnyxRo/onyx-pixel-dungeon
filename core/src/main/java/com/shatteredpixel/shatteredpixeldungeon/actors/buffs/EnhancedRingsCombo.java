@@ -66,10 +66,7 @@ public class EnhancedRingsCombo extends FlavourBuff{
 
 	@Override
 	public boolean attachTo(Char target) {
-		if (super.attachTo(target)){
-			return true;
-		}
-		return false;
+		return super.attachTo(target);
 	}
 
 	@Override

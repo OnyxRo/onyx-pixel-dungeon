@@ -97,9 +97,6 @@ public class MoonCatPlot extends Plot {
             item.level(0);
             item.identify();
             Dungeon.level.drop( item , hero.pos );
-            if (false) {
-                Dungeon.level.drop( new CurseInfusion(), hero.pos );
-            }
         }
         zeroItemLevel++;
     }

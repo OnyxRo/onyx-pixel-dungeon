@@ -238,11 +238,7 @@ public class SoulOfYendor extends Artifact implements AlchemyScene.ToolkitLike {
                     Sample.INSTANCE.play(Assets.Sounds.EAT);
                     GLog.i( Messages.get(HornOfPlenty.class, "eat") );
 
-                    if (false){
-                        hero.spend(Food.TIME_TO_EAT - 2);
-                    } else {
-                        hero.spend(Food.TIME_TO_EAT);
-                    }
+                    hero.spend(Food.TIME_TO_EAT);
 
                     Badges.validateFoodEaten();
 

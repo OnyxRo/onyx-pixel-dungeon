@@ -73,7 +73,10 @@ import java.util.Map;
 
 public class Roger extends Boss {
 
-    public static int damageREF = 5 + com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.spawnersTombTownAlive;
+    //read fresh each time, a stored copy kept the number from whichever run loaded this class first
+    public static int damageREF(){
+        return 5 + com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.spawnersTombTownAlive;
+    }
 
     {
         initProperty();
@@ -134,8 +137,6 @@ public class Roger extends Boss {
     }
 
     public void castRasetsu() {
-        if(enemy != null){
-        }
     }
 
     /**
@@ -301,20 +302,12 @@ public class Roger extends Boss {
      */
     private void applyScaledPotionEffect(Char target, Potion origin, float scale){
         if (origin instanceof PotionOfHaste){
-            if(false) {
-                Buff.affect(target, Cripple.class, 8f * scale);
-            } else {
-                Buff.prolong(target, Haste.class, Haste.DURATION * scale);
-                SpellSprite.show(target, SpellSprite.HASTE, 1, 1, 0);
-            }
+            Buff.prolong(target, Haste.class, Haste.DURATION * scale);
+            SpellSprite.show(target, SpellSprite.HASTE, 1, 1, 0);
         }else if (origin instanceof PotionOfPurity){
             Buff.prolong(target, BlobImmunity.class, BlobImmunity.DURATION  * scale);
         }else if (origin instanceof PotionOfMindVision){
-            if(false) {
-                Buff.affect(target, Blindness.class, 5f * scale);
-            } else {
-                Buff.affect(target, MindVision.class, MindVision.DURATION * scale );
-            }
+            Buff.affect(target, MindVision.class, MindVision.DURATION * scale );
         }else if (origin instanceof PotionOfInvisibility){
             Buff.affect(target, Invisibility.class, Invisibility.DURATION * scale );
         }else if (origin instanceof PotionOfLevitation){
@@ -358,7 +351,7 @@ public class Roger extends Boss {
 
         @Override
         public String desc() {
-            return Messages.get(this,"desc",damageREF,(int)visualcooldown());
+            return Messages.get(this,"desc",damageREF(),(int)visualcooldown());
         }
     }
 
@@ -400,7 +393,7 @@ public class Roger extends Boss {
     public void damage( int dmg, Object src ) {
 		DamageType type = DamageType.PHYSICAL;
         if(buff(DamageREF.class) != null){
-            dmg -= damageREF;
+            dmg -= damageREF();
         }
         if(type != DamageType.MAGIC){
             getAG(4);
@@ -732,7 +725,6 @@ public class Roger extends Boss {
 
         // 可选角度池
         private static final float[] BASE_ANGLES = {0f, 45f, 90f, 135f, 180f, 225f, 270f, 315f};
-        private static final int WARNING_COLOR = 0xFF2222;
         private static final float BEAM_RANGE = 15f;
 
         public LuoShaSlash setTarget(int heroCell) {
@@ -853,7 +845,6 @@ public class Roger extends Boss {
          */
         protected void renderWarningBeams() {
             int w = Dungeon.level.width();
-            int h = Dungeon.level.height();
             int hx = lockedHeroCell % w;
             int hy = lockedHeroCell / w;
 

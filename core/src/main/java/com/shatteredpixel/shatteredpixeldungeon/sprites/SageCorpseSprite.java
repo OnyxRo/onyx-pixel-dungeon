@@ -30,7 +30,6 @@ import com.watabou.noosa.audio.Sample;
 
 public class SageCorpseSprite extends MobSprite {
 
-	private ShieldHalo shield;
 
 	public SageCorpseSprite() {
 		super();

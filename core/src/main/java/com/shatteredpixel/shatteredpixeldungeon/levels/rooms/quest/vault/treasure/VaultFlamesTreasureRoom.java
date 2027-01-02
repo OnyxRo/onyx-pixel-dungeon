@@ -52,7 +52,6 @@ public class VaultFlamesTreasureRoom extends VaultTreasureRoom {
 		};
 
 		int treasureIdx;
-		int consumablePos;
 		if (entrance().x == left){
 			treasureIdx = 1;
 		} else if (entrance().y == top){

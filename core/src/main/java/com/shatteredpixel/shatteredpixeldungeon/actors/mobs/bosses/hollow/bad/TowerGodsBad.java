@@ -100,11 +100,6 @@ public class TowerGodsBad extends Mob {
         if(repiaer && buff(MyCoreHeart.RepaierDown.class)==null && slowCoolDown <= 0){
             ((TowerBadGodSprite) sprite).ReActivate();
             for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
-                if(mob.distance(this) <= 50 && mob != this ){
-                    if(false){
-                        Buff.prolong(mob, Cripple.class, 8f);
-                    }
-                }
             }
             slowCoolDown = 30;
         }
@@ -126,7 +121,6 @@ public class TowerGodsBad extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if(src == hero){
             interact(hero);
         }

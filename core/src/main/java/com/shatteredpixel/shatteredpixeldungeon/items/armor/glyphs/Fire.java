@@ -48,8 +48,6 @@ public class Fire extends Armor.Glyph {
             } else {
                 attacker.damage(damage / 3, this);
 
-                if (counter == 0) {
-                }
             }
         } else {
             attacker.damage(damage / 5, this);

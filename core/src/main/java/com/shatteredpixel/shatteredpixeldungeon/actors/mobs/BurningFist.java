@@ -75,7 +75,6 @@ public class BurningFist extends Mob {
     }
 
 
-    private String TXT_DESC = "This Burning Fist was once the left hand of the Sacred.";
 
     @Override
     protected boolean canAttack( Char enemy ) {

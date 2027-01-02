@@ -127,7 +127,4 @@ public class WallOcclusionTilemap extends DungeonTilemap {
 		return DungeonTileSheet.wallStitcheable(map[cell]);
 	}
 
-	private boolean door(int cell) {
-		return DungeonTileSheet.doorTile(map[cell]);
-	}
 }

@@ -110,7 +110,6 @@ public class CrivusStarFruits extends Boss implements Hero.Doom {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         LockedFloor lock = hero.buff(LockedFloor.class);
         if (lock != null){
@@ -181,13 +180,7 @@ public class CrivusStarFruits extends Boss implements Hero.Doom {
         Dungeon.level.drop(new ElixirOfHoneyedHealing(),pos);
         Dungeon.level.drop(new WildEnergy(),pos);
 
-        if(false){
-            if(Random.Float() < 0.18f){
-                Dungeon.level.drop(new JunglePoison(), pos).sprite.drop();
-            }
-        } else {
-            Dungeon.level.drop(new JunglePoison(), pos).sprite.drop();
-        }
+        Dungeon.level.drop(new JunglePoison(), pos).sprite.drop();
 
         int blobs = Random.chances(new float[]{0, 0, 6, 3, 1});
         for (int i = 0; i < blobs; i++){

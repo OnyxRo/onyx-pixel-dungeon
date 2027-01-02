@@ -10,7 +10,6 @@ import com.watabou.utils.Callback;
 
 public class GreatShoperSprite extends MobSprite {
 
-    private int cellToAttack;
     public GreatShoperSprite() {
         super();
 

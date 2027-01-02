@@ -24,7 +24,6 @@ import com.watabou.noosa.TextureFilm;
 
 public class FlyingProtectorSprite extends MobSprite {
 	
-	private int[] points = new int[2];
 
 	public FlyingProtectorSprite() {
 		super();

@@ -180,7 +180,6 @@ public class TDTreasureBag extends InventoryStone {
 	public class WndGuess extends Window {
 		
 		private static final int WIDTH = 120;
-		private static final int BTN_SIZE = 20;
 		
 		public WndGuess(){
 

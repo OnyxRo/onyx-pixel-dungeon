@@ -50,5 +50,4 @@ public class Larva extends Mob {
         return Random.NormalIntRange( 0, 8 );
     }
 
-    private String TXT_DESC = "Larvae of some kind of fly, that feasted on the festering bodyparts of the sacred. They became imbued with demonic power themselves.";
 }

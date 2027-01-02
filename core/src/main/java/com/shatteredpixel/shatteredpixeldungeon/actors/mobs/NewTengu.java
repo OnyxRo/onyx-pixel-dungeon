@@ -402,7 +402,6 @@ public class NewTengu extends Mob {
 	}
 	
 	//don't bother bundling this, as its purely cosmetic
-	private boolean yelledCoward = false;
 	
 	//tengu is always hunting
 	private class Hunting extends Mob.Hunting{
@@ -486,11 +485,7 @@ public class NewTengu extends Mob {
 				if (abilityCooldown == -1) abilityCooldown = Random.IntRange(1, 4);
 			}
 			
-			if (abilityCooldown == 0){
-				return true;
-			} else {
-				return false;
-			}
+			return abilityCooldown == 0;
 		}
 	}
 	

@@ -60,7 +60,6 @@ public class Corpse extends Mob {
 
 	@Override
 	public void damage( int damage, Object source ) {
-		DamageTag[] damageTags = new DamageTag[0];
 		// Ordinary damage cannot harm a corpse.
 	}
 

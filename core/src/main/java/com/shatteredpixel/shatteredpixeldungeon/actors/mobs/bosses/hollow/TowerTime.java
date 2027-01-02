@@ -238,7 +238,6 @@ public class TowerTime extends Boss {
        }
 
         public static class DarkBolt{}
-        private static final float TIME_TO_ZAP	= 1f;
 
        @Override
        public void die( Object cause ) {
@@ -431,7 +430,6 @@ public class TowerTime extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if(src == TowerMachine.class){
             return;
         }

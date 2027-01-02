@@ -28,7 +28,6 @@ public class MetalKlikSprite extends MobSprite {
 	
 	//Frames 1-4 are idle, 5-8 are moving, 9-12 are attack and the last are for death RBVG
 	
-	private int[] points = new int[2];
 
 	public MetalKlikSprite() {
 		super();

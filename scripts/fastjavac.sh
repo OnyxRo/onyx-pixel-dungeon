@@ -20,7 +20,7 @@ mkdir -p build/fast
 printf '%s\n' '-cp' "\"$(printf '%s' "$JARS" | sed 's/\\/\\\\/g')\"" > build/fast-cp.args
 find SPD-classes/src/main/java core/src/main/java services/src/main/java services/updates/debugUpdates/src/main/java services/news/debugNews/src/main/java -name '*.java' > build/fast-src.txt
 #print a last line either way, an empty log used to look like a failed run (2026-11-14)
-if javac -nowarn -encoding UTF-8 -Xmaxerrs 5000 -proc:none @"$(W "$ROOT/build/fast-cp.args")" -d "$(W "$ROOT/build/fast")" @build/fast-src.txt > build/fast-javac.out 2>&1; then
+if javac -nowarn -encoding UTF-8 -Xmaxerrs 5000 --should-stop=ifError=FLOW -proc:none @"$(W "$ROOT/build/fast-cp.args")" -d "$(W "$ROOT/build/fast")" @build/fast-src.txt > build/fast-javac.out 2>&1; then
   echo "fastjavac OK, no errors"
 else
   grep -v "^Note:" build/fast-javac.out

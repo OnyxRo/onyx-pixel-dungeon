@@ -268,18 +268,6 @@ public class CrystalSpire extends Mob {
 		}
 	}
 
-	private ArrayList<Integer> spreadAOE(ArrayList<Integer> currentCells){
-		ArrayList<Integer> spreadCells = new ArrayList<>();
-		for (int i : currentCells){
-			for (int j : PathFinder.NEIGHBOURS8){
-				if ((!Dungeon.level.solid[i+j] || Dungeon.level.map[i+j] == Terrain.MINE_CRYSTAL)
-						&& !spreadCells.contains(i+j) && !currentCells.contains(i+j)){
-					spreadCells.add(i+j);
-				}
-			}
-		}
-		return spreadCells;
-	}
 
 	@Override
 	public void beckon(int cell) {

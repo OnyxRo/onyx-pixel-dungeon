@@ -90,8 +90,11 @@ public class InfernalBastionBossLevel extends Level {
 
 	public static int bossSpawnPoint;
 
-	public static GreatFireDemon boss;
-	public static boolean canSpawn = true;
+	private boolean bossSpawned = false;
+	private static final String BOSS_SPAWNED = "boss_spawned";
+	private static final String DOOR = "door";
+	private static final String TOP_DOOR = "top_door";
+	private static final String SPAWN_POINT = "spawn_point";
 
 
 	@Override
@@ -107,11 +110,19 @@ public class InfernalBastionBossLevel extends Level {
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
+		bundle.put( BOSS_SPAWNED, bossSpawned );
+		bundle.put( DOOR, door );
+		bundle.put( TOP_DOOR, topDoor );
+		bundle.put( SPAWN_POINT, bossSpawnPoint );
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
+		bossSpawned = bundle.getBoolean( BOSS_SPAWNED );
+		door = bundle.getInt( DOOR );
+		topDoor = bundle.getInt( TOP_DOOR );
+		bossSpawnPoint = bundle.getInt( SPAWN_POINT );
 	}
 
 	@Override
@@ -174,10 +185,11 @@ public class InfernalBastionBossLevel extends Level {
 
 		Painter.fill(this, wall, Terrain.WALL);
 
-		exit = c.x + (arena.top-2)*width();
+		//the stairs themselves. The mod named the pedestal below them, so the stairs did nothing
+		exit = c.x + (arena.top-8)*width();
 		bossSpawnPoint = c.x + (arena.top + 13) * width();
+		topDoor = c.x + arena.top * width();
 
-		topDoor = c.x + (arena.top) * width();
 		bottomDoor = entrance;
 
 		new HallsPainter().paint(this, null);
@@ -192,16 +204,16 @@ public class InfernalBastionBossLevel extends Level {
 
 	@Override
 	protected void createItems() {
-		drop(new PotionOfHealing(), exit);
-		drop(new FireFragment(), exit);
+		int pedestal = exit + 6*width();
+		drop(new PotionOfHealing(), pedestal);
+		drop(new FireFragment(), pedestal);
 	}
 
 	@Override
 	public void occupyCell(Char ch) {
 		super.occupyCell(ch);
 
-		Point c = arena.center();
-		if (map[entrance] == Terrain.ENTRANCE && map[exit] != Terrain.EXIT
+		if (!bossSpawned && ch == Dungeon.hero && map[entrance] == Terrain.ENTRANCE
 				&& Dungeon.level.distance(Dungeon.hero.pos, entrance) >= 30) {
 
 			seal();
@@ -211,6 +223,22 @@ public class InfernalBastionBossLevel extends Level {
 	@Override
 	public void seal() {
 		super.seal();
+		if (bossSpawned) return;
+		bossSpawned = true;
+
+		//the mod did this in Level.seal, which the port left behind, so the floor had no boss (2027-01-02)
+		GreatFireDemon boss = new GreatFireDemon();
+		boss.state = boss.HUNTING;
+		boss.pos = bossSpawnPoint;
+		for (int i = 0; i < 8 && Actor.findChar( boss.pos ) != null; i++) boss.pos = bossSpawnPoint + PathFinder.NEIGHBOURS8[i];
+		GameScene.add( boss );
+		boss.notice();
+
+		set( door, Terrain.LOCKED_DOOR );
+		GameScene.updateMap( door );
+		set( topDoor, Terrain.LOCKED_DOOR );
+		GameScene.updateMap( topDoor );
+		Dungeon.observe();
 	}
 
 	@Override

@@ -74,9 +74,6 @@ public class DiedCrossBow extends LegendWeapon {
 
     
     public int iceCoinValue() {
-        if (false){
-            return (int) ((255 + tier*8) * 0.9f);
-        }
         return 255 + tier*8;
     }
 

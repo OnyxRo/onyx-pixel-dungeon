@@ -27,9 +27,6 @@ import com.watabou.utils.Random;
 
 public class ColdCorpseSprite extends MobSprite {
 
-	private Animation stab;
-	private Animation prep;
-	private Animation leap;
 
 	private boolean alt = Random.Int(2) == 0;
 

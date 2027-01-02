@@ -61,7 +61,7 @@ public class MultiTrap extends Trap {
             int curr = y * Dungeon.level.width() + sX;
             for (int x = sX; x <= eX; x++) {
 
-                if (true) {
+                {
 
                     Trap t = Dungeon.level.traps.get(curr);
                     if (t != null && t.active) {

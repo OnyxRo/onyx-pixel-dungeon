@@ -261,8 +261,7 @@ public class Shopkeeper extends NPC {
 		if (item.unique && !item.stackable)                                 return false;
 		if (item instanceof Armor && ((Armor) item).checkSeal() != null)    return false;
 		if (com.shatteredpixel.shatteredpixeldungeon.RBAHooks.unsellable(item)) return false; //rebluearchive, a gun with Noa's kit
-		if (item.isEquipped(Dungeon.hero) && item.cursed)                   return false;
-		return true;
+		return !(item.isEquipped(Dungeon.hero) && item.cursed);
 	}
 
 	private static WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {

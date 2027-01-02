@@ -39,7 +39,6 @@ public class HealLight extends Blob implements Hero.Doom{
 			if (cur[pos] > 0) {
 				light(pos);
 				light = cur[pos] - 1;
-				if (light <= 0){ }
 			} else {
 				light = 0;
 			}

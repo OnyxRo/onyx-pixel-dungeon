@@ -38,7 +38,6 @@ import static com.shatteredpixel.shatteredpixeldungeon.actors.damagetype.DamageT
 
 public class MagicEye extends Mob {
 
-	private static final String TXT_DEATHGAZE_KILLED = "%s's deathgaze killed you...";
 	protected static final float SPAWN_DELAY = 2f;
 
 	{

@@ -137,7 +137,6 @@ public class PacmanHollowActorLevel extends Level {
     private Item HighGoodItem(){
         Item item;
         int randomValue = Random.Int(100);
-        int i = 218;
         if (randomValue < 25) {
             item = new PacManQuest.Chocolate();
         } else if (randomValue < 40) {
@@ -152,7 +151,6 @@ public class PacmanHollowActorLevel extends Level {
         return item;
     }
 
-    private boolean foundQuestItem = false;
 
     @Override
     public void occupyCell(Char ch) {

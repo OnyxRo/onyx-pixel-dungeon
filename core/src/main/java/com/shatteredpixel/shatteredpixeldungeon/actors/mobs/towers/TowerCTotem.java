@@ -50,7 +50,6 @@ public abstract class TowerCTotem extends TowerNotliving{
         return true;
     }
     private static final String ABTIME = "abtime";
-    private static final String ABTIMEMAX = "abtimemax";
 
     @Override
     public void storeInBundle(Bundle bundle) {

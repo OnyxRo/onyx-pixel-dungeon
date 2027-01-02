@@ -265,17 +265,6 @@ public class IceShrineRoom extends CaveRoom {
         level.transitions.add(exitTrans);
     }
 
-    private void placeChunk(Level level, int x, int y, int w, int h) {
-
-        for (int ix = 0; ix < w; ix++) {
-            for (int iy = 0; iy < h; iy++) {
-
-                if (Random.Float() < 0.72f) {
-                    Painter.set(level, x + ix, y + iy, Terrain.WALL);
-                }
-            }
-        }
-    }
 
     private int distance(int x1, int y1, int x2, int y2) {
         int dx = x1 - x2;

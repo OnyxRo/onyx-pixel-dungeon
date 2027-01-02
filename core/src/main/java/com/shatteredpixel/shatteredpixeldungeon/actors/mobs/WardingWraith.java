@@ -115,9 +115,6 @@ public class WardingWraith extends Mob implements Callback {
 			if (alignment == Alignment.ALLY) dmg = Random.Int(15, 20);
             if (buff(Shrink.class) != null || enemy.buff(TimedShrink.class) != null) dmg *= 0.6f;
 			enemy.damage( dmg, new DarkBolt(this, dmg) );
-			if (false){
-			    Buff.affect(enemy, Chill.class, 5f);
-            }
 			
 			if (!enemy.isAlive() && enemy == Dungeon.hero) {
                 Badges.validateDeathFromEnemyMagic();

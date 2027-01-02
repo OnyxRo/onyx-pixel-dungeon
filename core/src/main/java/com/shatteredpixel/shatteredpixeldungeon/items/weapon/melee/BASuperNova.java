@@ -289,11 +289,7 @@ public class BASuperNova extends MeleeWeapon {
 
     @Override
     public boolean isUpgradable() {
-        if (hero.pointsInTalent(Talent.BA_HOLYSWORD) >= 2) {
-            return true;
-        } else {
-            return false;
-        }
+        return hero.pointsInTalent(Talent.BA_HOLYSWORD) >= 2;
     }
 
     @Override

@@ -42,7 +42,6 @@ public class ClearElemental extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         if (state == PASSIVE) {
             state = HUNTING;

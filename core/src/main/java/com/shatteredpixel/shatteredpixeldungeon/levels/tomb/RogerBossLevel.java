@@ -54,7 +54,6 @@ public class RogerBossLevel extends Level {
     private static final int H = GRASS;
     private static final int P = STATUE;
     private static final int K = STATUE_SP;
-    private static final int G = EMPTY_WELL;
     private static final int[] code_map = {
             S,S,S,S,S,S,S,S,E,E,E,S,S,S,S,S,S,S,S,
             S,S,S,S,S,S,S,W,E,B,E,W,S,S,S,S,S,S,S,

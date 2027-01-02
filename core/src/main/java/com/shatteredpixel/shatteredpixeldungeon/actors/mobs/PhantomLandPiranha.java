@@ -29,14 +29,11 @@ public class PhantomLandPiranha extends LandPiranha{
     @Override
     public float speed() {
         float speed=super.speed();
-        if(true ){
-            speed*=0.5f;
-        }
+        speed*=0.5f;
         return speed * AscensionChallenge.enemySpeedModifier(this);
     }
     @Override
     public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
         Char dmgSource = null;
         if (src instanceof Char) dmgSource = (Char)src;
         if (src instanceof Wand) dmgSource = Dungeon.hero;
@@ -44,13 +41,7 @@ public class PhantomLandPiranha extends LandPiranha{
         if (dmgSource == null || !Dungeon.level.adjacent(pos, dmgSource.pos)){
             dmg = Math.round(dmg/2f); //halve damage taken if we are going to teleport
         }
-        if(false){
-            dmg*=1.3;
-        }
         super.damage( dmg, src );
-        if (false){
-            return;
-        }
         if (isAlive() && !(src instanceof Corruption)) {
             if (dmgSource != null) {
                 if (!Dungeon.level.adjacent(pos, dmgSource.pos)) {
@@ -62,9 +53,6 @@ public class PhantomLandPiranha extends LandPiranha{
 
                     }
                     if (!candidates.isEmpty()) {
-                        if (false){
-                            return;
-                        }
                         ScrollOfTeleportation.appear(this, Random.element(candidates));
                         aggro(dmgSource);
                     } else {

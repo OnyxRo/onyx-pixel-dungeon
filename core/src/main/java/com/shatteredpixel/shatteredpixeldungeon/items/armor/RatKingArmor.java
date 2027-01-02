@@ -30,6 +30,5 @@ public class RatKingArmor extends ClassArmor{
     {
         image = ItemSpriteSheet.ARMOR_RAT_KING;
     }
-    private static final float JUMP_DELAY=2f;
 
 }

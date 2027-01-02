@@ -82,9 +82,6 @@ public class ScorchedElementalist {
 		new PotionOfLevitation().identify();
 	}
 
-	private static boolean isElementalist( Hero hero ){
-		return hero != null && hero.heroClass == HeroClass.SC_ELEMENTALIST;
-	}
 
 	//the mod's Invisibility.dispel_bendTime, everything but the time bubble from Bend Time
 	public static void dispelBendTime(){

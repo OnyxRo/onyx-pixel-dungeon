@@ -211,7 +211,6 @@ public class DeepShadowLevel extends Level {
     }
 
     private static final String STATE	        = "state";
-    private static final String RIVAL	        = "rival";
     private static final String STORED_ITEMS    = "storeditems";
 
     @Override

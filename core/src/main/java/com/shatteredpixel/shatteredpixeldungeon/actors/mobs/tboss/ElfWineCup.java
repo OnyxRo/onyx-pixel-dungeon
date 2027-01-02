@@ -28,7 +28,6 @@ public class ElfWineCup extends Mob {
 	@Override public int damageRoll() { return 0; }
 	@Override public int drRoll() { return 0; }
 	@Override public void damage( int damage, Object source ) {
-		DamageTag[] tags = new DamageTag[0];
 		if (damage > 0 && source instanceof Char) {
 			lastHit = (Char) source;
 			lastHitId = lastHit.id();

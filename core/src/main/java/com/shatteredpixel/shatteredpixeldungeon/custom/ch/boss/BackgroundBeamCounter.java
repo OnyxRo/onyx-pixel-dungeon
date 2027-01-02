@@ -94,7 +94,6 @@ public class BackgroundBeamCounter extends Buff {
     protected void beamY(){
         if(dy<=0) return;
         int w = Dungeon.level.width();
-        int x = Dungeon.level.width() - 2 ;
         int y = Dungeon.level.height() - 2;
         for(int i=0; i<y; ++i) {
             if ((int) (left * vy) % dy == i % dy) {

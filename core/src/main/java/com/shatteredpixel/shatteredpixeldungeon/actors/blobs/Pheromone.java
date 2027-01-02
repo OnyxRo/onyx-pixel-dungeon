@@ -80,7 +80,6 @@ public class Pheromone extends Blob {
     public String tileDesc() {
         return Messages.get(this, "desc");
     }
-    private static final String SOURCE	= "source";
 
 
 

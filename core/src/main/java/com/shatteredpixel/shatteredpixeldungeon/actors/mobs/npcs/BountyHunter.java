@@ -247,7 +247,6 @@ public class BountyHunter extends NPC {
 		private static final String NODE	= "bountyhunter";
 
 		private static final String TYPE    	= "type";
-		private static final String ALTERNATIVE	= "alternative";
 
 		private static final String SPAWNED		= "spawned";
 		private static final String GIVEN		= "given";

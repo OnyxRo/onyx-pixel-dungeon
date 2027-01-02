@@ -77,9 +77,6 @@ public class Cheese extends Food {
 
 	@Override
 	public boolean doPickUp(Hero hero, int pos) {
-		if (super.doPickUp(hero, pos)){
-			return true;
-		}
-		return false;
+		return super.doPickUp(hero, pos);
 	}
 }

@@ -39,7 +39,6 @@ public class GnollShaman extends Mob implements Callback {
 
 	private static final float TIME_TO_ZAP = 2f;
 
-	private static final String TXT_LIGHTNING_KILLED = "%s's lightning bolt killed you...";
 
 	{
 		spriteClass = ShamanSprite.class;

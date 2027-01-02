@@ -112,7 +112,6 @@ public class WarriorBoss extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
         if (dmg > 0 ){
             Berserk berserk = Buff.affect(this, Berserk.class);
             berserk.damage(dmg);
@@ -125,8 +124,7 @@ public class WarriorBoss extends Mob {
         }
         LockedFloor lock = hero.buff(LockedFloor.class);
         if (lock != null && !isImmune(src.getClass()) && !isInvulnerable(src.getClass())){
-            if (false)   lock.addTime(dmg);
-            else                                                    lock.addTime(dmg*1.8f);
+            lock.addTime(dmg*1.8f);
         }
         super.damage( dmg, src );
         if (!BossHealthBar.isAssigned() && this.isAlive()){
@@ -140,7 +138,6 @@ public class WarriorBoss extends Mob {
 
     @Override
     public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
         damage = super.attackProc( enemy, damage );
         Combo combo = Buff.affect(this, Combo.class);
         combo.hit(enemy);
@@ -194,12 +191,6 @@ public class WarriorBoss extends Mob {
         Combo b = buff(Combo.class);
         int combo = 3;
         int shield = HT/8;
-        if(false){
-            combo -= 1;
-            if(false){
-                shield += 5;
-            }
-        }
         if(b != null && b.count>combo){
             b.detach();
             Buff.affect(this, ParryTracker.class,3);
@@ -610,13 +601,6 @@ public class WarriorBoss extends Mob {
         @Override
         public boolean act() {
             float powerLast = Math.max(0.02f,power/10);
-            if(false){
-                if(false){
-                    powerLast /= 2f;
-                }else{
-                    powerLast *= 0.75f;
-                }
-            }
             power -= powerLast;
             if (power <= 0) {
                 detach();

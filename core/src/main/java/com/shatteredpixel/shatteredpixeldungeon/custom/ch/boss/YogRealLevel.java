@@ -231,14 +231,11 @@ public class YogRealLevel extends Level {
     @Override
     public int randomRespawnCell(Char ch) {
         //hero should not fall outside of arena.
-        if(/*ch instanceof Hero*/true){
-            int cell = -1;
-            do {
-                cell = entrance() + PathFinder.NEIGHBOURS8[Random.Int(8)];
-            } while (!passable[cell]);
-            return cell;
-        }
-        return super.randomRespawnCell(ch);
+        int cell;
+        do {
+            cell = entrance() + PathFinder.NEIGHBOURS8[Random.Int(8)];
+        } while (!passable[cell]);
+        return cell;
     }
 
 

@@ -68,7 +68,6 @@ public class FreeBee extends Mob {
     //-1 for no owner
     private int potHolder;
 
-    private static final String LEVEL	    = "level";
     private static final String GUARDPOS = "potpos";
     private static final String ALIGMNENT   = "alignment";
 

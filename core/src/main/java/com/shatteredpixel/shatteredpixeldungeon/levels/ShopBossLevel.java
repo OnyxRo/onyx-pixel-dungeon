@@ -189,7 +189,6 @@ public class ShopBossLevel extends Level {
         throneling =  WIDTH*17 + 17;
     }
 
-    private static final HashMap<Integer, Integer> MAIN_PORTAL = new HashMap<>(4);
     {
 
     }

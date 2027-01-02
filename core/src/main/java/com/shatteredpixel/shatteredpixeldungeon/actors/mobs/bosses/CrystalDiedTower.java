@@ -40,7 +40,6 @@ public class CrystalDiedTower extends Mob implements Mob.NoMobSpawn {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
     }
 
     @Override

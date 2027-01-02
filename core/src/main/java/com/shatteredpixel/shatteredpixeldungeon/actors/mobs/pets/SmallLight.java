@@ -52,7 +52,6 @@ public class SmallLight extends Mob implements Callback {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
     }
 
     @Override

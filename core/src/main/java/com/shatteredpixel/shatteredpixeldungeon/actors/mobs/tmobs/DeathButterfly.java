@@ -72,7 +72,6 @@ public class DeathButterfly extends Mob {
 
 	@Override
 	public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
 		damage = super.attackProc( enemy, damage );
 		processCurseOnHit(enemy);
 		return damage;

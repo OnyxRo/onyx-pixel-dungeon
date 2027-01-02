@@ -22,7 +22,6 @@ import com.watabou.noosa.TextureFilm;
 
 public class ZotPhaseSprite extends MobSprite {
 
-	private int[] points = new int[2];
 
 	public ZotPhaseSprite() {
 		super();

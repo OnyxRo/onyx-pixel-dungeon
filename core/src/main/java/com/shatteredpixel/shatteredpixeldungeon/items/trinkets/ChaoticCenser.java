@@ -89,7 +89,6 @@ public class ChaoticCenser extends Trinket {
 	public static class CenserGasTracker extends Buff {
 
 		private int left = Integer.MAX_VALUE;
-		private int safeAreaDelay = 100;
 
 		@Override
 		public boolean act() {

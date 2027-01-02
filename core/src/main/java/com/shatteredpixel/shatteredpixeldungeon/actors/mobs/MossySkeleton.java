@@ -30,7 +30,6 @@ import com.watabou.utils.Random;
 
 public class MossySkeleton extends Mob {
 
-	private static final String TXT_KILLCOUNT = "Mossy Skeleton Kill Count: %s";
 
 	{
 		spriteClass = MossySkeletonSprite.class;
@@ -80,18 +79,9 @@ public class MossySkeleton extends Mob {
 		} else {
 		}
 		
-		if(com.shatteredpixel.shatteredpixeldungeon.SpsStats.skeletonsKilled == 25) {
-		}
 		
-	if(com.shatteredpixel.shatteredpixeldungeon.SpsStats.skeletonsKilled == 50) {
-	}	
 	
-	if(com.shatteredpixel.shatteredpixeldungeon.SpsStats.skeletonsKilled == 100) {
-	}		
 	
-	if (com.shatteredpixel.shatteredpixeldungeon.SpsStats.goldThievesKilled>99 && com.shatteredpixel.shatteredpixeldungeon.SpsStats.skeletonsKilled == 100 
-			&& com.shatteredpixel.shatteredpixeldungeon.SpsStats.albinoPiranhasKilled>99 && com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled>99){
-	}	
 	
 		if (Dungeon.level.heroFOV[pos]) {
 			Sample.INSTANCE.play(Assets.Sounds.BONES);

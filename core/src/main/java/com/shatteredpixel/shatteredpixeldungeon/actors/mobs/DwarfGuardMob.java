@@ -141,9 +141,6 @@ public class DwarfGuardMob extends Mob {
                 GameScene.add( mob );
                 mob.state = mob.WANDERING;
 				Buff.affect(mob, RoseWraith.Timer.class, 20f);
-				if (false){
-					Buff.affect(mob, RoseWraith.Timer.class, 250f);
-				}
                 ScrollOfTeleportation.appear( mob, spawnPoints.get( index ) );
 
                 spawnPoints.remove( index );

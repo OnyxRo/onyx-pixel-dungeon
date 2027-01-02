@@ -1651,11 +1651,7 @@ public class GameScene extends PixelScene {
 
 		if (showingWindow()) return true;
 
-		if (scene.inventory != null && scene.inventory.isSelecting()){
-			return true;
-		}
-
-		return false;
+		return scene.inventory != null && scene.inventory.isSelecting();
 	}
 
 	public static void toggleInvPane(){

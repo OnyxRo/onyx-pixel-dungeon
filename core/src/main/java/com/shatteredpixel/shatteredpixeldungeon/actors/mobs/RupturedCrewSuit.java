@@ -35,7 +35,6 @@ import com.watabou.utils.Random;
 
 public class RupturedCrewSuit extends Mob {
 
-    private static final String TXT_HERO_KILLED = "You were killed by the explosion of bones...";
 
     {
         spriteClass = RupturedCrewSuitSprite.class;

@@ -477,7 +477,6 @@ public class CitadelBossLevel extends Level {
 	 * semi-randomized setup for entrance and corners
 	 */
 
-	private static final short h = -1; //used when a tile shouldn't be changed
 	private static final short W = Terrain.WALL;
 
 	private static final short A = Terrain.STATUE;

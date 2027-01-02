@@ -49,7 +49,6 @@ public class GalaxyKeyBossLevel extends Level {
     private static final int R = WATER;
     private static final int T = STATUE;
     private static final int B = ENTRANCE;
-    private static final int G = DOOR;
 
     private static final int[] eye_map = {
             S,S,S,S,S,S,S,S,S,S,S,W,W,W,W,W,S,S,S,S,S,S,S,S,S,S,

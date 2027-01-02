@@ -81,7 +81,6 @@ public class Slime_Qs extends GoldMob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         float scaleFactor = AscensionChallenge.statModifier(this);
         int scaledDmg = Math.round(dmg/scaleFactor);
         if (scaledDmg >= 5){
@@ -102,7 +101,6 @@ public class Slime_Qs extends GoldMob {
     @Override
     public Item createLoot() {
         Dungeon.LimitedDrops.SLIME_WEP.count++;
-        Generator.Category c = Generator.Category.WEP_T2;
         MeleeWeapon w = (MeleeWeapon)Generator.randomUsingDefaults(Generator.Category.WEP_T2);
         w.level(0);
         return w;

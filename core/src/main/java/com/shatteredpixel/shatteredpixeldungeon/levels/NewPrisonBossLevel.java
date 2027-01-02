@@ -298,15 +298,6 @@ public class NewPrisonBossLevel extends Level {
 
 	private static final Rect ruozhi = new Rect(1, 1, 30, 30);
 
-	private void setMapArena(){
-		exit = entrance = 0;
-
-		Painter.fill(this, 0, 0, 32, 32, Terrain.WALL);
-
-		Painter.fill(this, arena, Terrain.WALL);
-		Painter.fillEllipse(this, arena, 1, Terrain.EMPTY);
-
-	}
 
 
 
@@ -318,7 +309,6 @@ public class NewPrisonBossLevel extends Level {
 	private static int C = Terrain.CHASM;
 	private static final int M = Terrain.WALL_DECO;
 	private static int B = Terrain.PEDESTAL;
-	private static int O = Terrain.EMPTY_DECO;
 	private static int R = SP_RUNE;
 	private static int N = WELL;
 

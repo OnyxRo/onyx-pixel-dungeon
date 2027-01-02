@@ -299,10 +299,7 @@ public class SpellWeave extends Buff implements ActionIndicator.Action {
 		if (bubble == null)
 			return false;
 
-		if (((Hero)target).pointsInTalent(Talent.SC_TRAVELER) == 3 && target.buff(BendTime.class) != null){
-			return true;
-		} else
-			return false;
+		return ((Hero)target).pointsInTalent(Talent.SC_TRAVELER) == 3 && target.buff(BendTime.class) != null;
 	}
 
 	public boolean checkClairvoyance() {

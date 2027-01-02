@@ -42,7 +42,6 @@ public class LaveCavesBossLevel extends Level{
     private static final short M = Terrain.WELL;
     private static final short L= Terrain.PEDESTAL;
 
-    private static final short B= Terrain.BARRICADE;
 
     private static final short S= Terrain.CRYSTAL_DOOR;
 

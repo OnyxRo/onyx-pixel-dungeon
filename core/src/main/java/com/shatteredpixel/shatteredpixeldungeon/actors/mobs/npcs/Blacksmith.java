@@ -252,7 +252,6 @@ public class Blacksmith extends NPC {
 		private static final String NODE	= "blacksmith";
 
 		private static final String TYPE    	= "type";
-		private static final String ALTERNATIVE	= "alternative";
 
 		private static final String SPAWNED		= "spawned";
 		private static final String GIVEN		= "given";

@@ -75,7 +75,6 @@ public class RottingFist extends Mob {
     }
 
 
-    private String TXT_DESC = "This Rotting Fist was once the right hand of the Sacred.";
 
     @Override
     public int attackProc( Char enemy, int damage ) {

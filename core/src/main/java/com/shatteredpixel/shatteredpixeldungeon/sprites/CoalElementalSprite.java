@@ -41,7 +41,6 @@ public class CoalElementalSprite extends MobSprite {
 	private Animation pump;
 	private Animation pumpAttack;
 
-	private Emitter spray;
 	private ArrayList<Emitter> pumpUpEmitters = new ArrayList<>();
 
 	public CoalElementalSprite() {

@@ -82,7 +82,6 @@ public class EyeOfWisdomLevel extends Level {
 		}
 	}
 
-	private static final int ROOM_TOP = 10;
 
 	@Override
 	protected boolean build() {
@@ -343,7 +342,6 @@ public class EyeOfWisdomLevel extends Level {
 		public Tilemap create() {
 			Tilemap v = super.create();
 			int cell = tileX + tileY * Dungeon.level.width();
-			int[] map = Dungeon.level.map;
 			int[] data = new int[tileW*tileH];
 			for (int i = 0; i < data.length; i++){
 				if (i % tileW == 0){
@@ -577,7 +575,6 @@ public class EyeOfWisdomLevel extends Level {
 		public Tilemap create() {
 			Tilemap v = super.create();
 			int cell = tileX + tileY * Dungeon.level.width();
-			int[] map = Dungeon.level.map;
 			int[] data = new int[tileW*tileH];
 			for (int i = 0; i < data.length; i++){
 				if (i % tileW == 0){

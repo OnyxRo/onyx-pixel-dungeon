@@ -70,7 +70,6 @@ public class TowerMachine extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if (src == this) {
             return;
         }

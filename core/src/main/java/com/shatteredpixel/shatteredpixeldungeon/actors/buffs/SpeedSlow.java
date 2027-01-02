@@ -36,11 +36,7 @@ public class SpeedSlow extends FlavourBuff {
 		//can't chill what's frozen!
 		if (target.buff(StandDown.class) != null) return false;
 
-		if (super.attachTo(target)){
-			return true;
-		} else {
-			return false;
-		}
+		return super.attachTo(target);
 	}
 
 	//reduces speed by 10% for every turn remaining, capping at 50%

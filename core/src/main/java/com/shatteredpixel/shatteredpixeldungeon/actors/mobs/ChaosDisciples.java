@@ -97,7 +97,6 @@ public abstract class ChaosDisciples extends Mob{
     }
     @Override
     public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
         dmg=Math.min(100,dmg);
         LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);
         if (lock != null && !isImmune(src.getClass()) && !isInvulnerable(src.getClass())){
@@ -131,7 +130,6 @@ public abstract class ChaosDisciples extends Mob{
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
             if (Random.Int( 3 ) == 0) {
                 PathFinder.buildDistanceMap(Dungeon.level.exit(), Dungeon.level.passable);
                 boolean[] occupied = new boolean[Dungeon.level.length()];
@@ -361,7 +359,6 @@ public abstract class ChaosDisciples extends Mob{
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
             Buff.affect(this, Adrenaline.class,5);
             super.damage( dmg, src );
         }
@@ -378,7 +375,6 @@ public abstract class ChaosDisciples extends Mob{
 
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             damage = super.attackProc( enemy, damage );
             combo++;
             combotime+=5;
@@ -460,7 +456,6 @@ public abstract class ChaosDisciples extends Mob{
         }
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             damage = super.attackProc( enemy, damage );
             if (Random.Int( 2 ) == 0) {
                 Buff.prolong( enemy, Cripple.class, Cripple.DURATION );

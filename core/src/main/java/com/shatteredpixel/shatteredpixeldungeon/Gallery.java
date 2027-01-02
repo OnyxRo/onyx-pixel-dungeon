@@ -717,6 +717,8 @@ public class Gallery {
 			time = 0;
 		}
 		if (Dungeon.hero.ready && time < 5f) Dungeon.hero.rest( false );
+		//-Donyx.gallery.seal=true starts a fight that waits for the hero to walk into the arena
+		if (time > 1f && time < 5f && Boolean.getBoolean( "onyx.gallery.seal" ) && !Dungeon.level.locked) Dungeon.level.seal();
 		//a picture of the floor itself, before the kills and the exit
 		if (time > 2.5f && !earlyShot) {
 			earlyShot = true;

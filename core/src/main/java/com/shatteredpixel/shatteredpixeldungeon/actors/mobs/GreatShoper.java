@@ -151,7 +151,6 @@ public class GreatShoper extends Mob implements MagicalRangedAttack {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
         /*
         if(phase == 2 || phase ==3){
             yell(Messages.get(this, "no_damage"));

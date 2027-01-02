@@ -49,9 +49,6 @@ public class SpectralShaman extends Mob {
 		HP = HT = 125;
 		EXP = 12;
 		defenseSkill = 16;
-		if (false){
-			defenseSkill = 22;
-		}
 		baseSpeed = 2f;
 
 		loot = Generator.Category.WAND;
@@ -83,25 +80,16 @@ public class SpectralShaman extends Mob {
 	
 	@Override
 	public int damageRoll() {
-		if (false){
-			return Random.NormalIntRange( 7, 20 );
-		}
 		return Random.NormalIntRange( 4, 11 );
 	}
 	
 	@Override
 	public int attackSkill( Char target ) {
-		if (false){
-			return 40;
-		}
 		return 20;
 	}
 
 	@Override
 	public int defenseValue() {
-		if (false){
-			return 13;
-		}
 		return 8;
 	}
 

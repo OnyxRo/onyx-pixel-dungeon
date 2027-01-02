@@ -50,7 +50,6 @@ public class ExplosiveTracker extends Buff {
 
 	private boolean[] fieldOfView;
 
-	private static final int DIST = 8;
 
 	@Override
 	public boolean act() {

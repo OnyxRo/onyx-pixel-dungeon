@@ -32,9 +32,7 @@ import com.watabou.utils.Random;
 
 public class FishProtector extends Mob {
 
-	private static final float TIME_TO_ZAP = 2f;
 
-	private static final String TXT_LIGHTNING_KILLED = "%s's lightning bolt killed you...";
 
 	{
 		spriteClass = FishProtectorSprite.class;

@@ -13,7 +13,6 @@ import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
 
 public class NyzSprites extends MobSprite {
-    private ShieldHalo shield;
 
     public NyzSprites() {
         super();

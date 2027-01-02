@@ -13,7 +13,6 @@ public class DublinnSniper extends Mob {
 
     boolean reloaded = false;
 
-    private final float TIME_TO_RELOAD = 1f; // 1 turn to reload and 1 turn to shoot,make it attack every 2 turns
 
     {
         spriteClass = DublinnSniperSprite.class;

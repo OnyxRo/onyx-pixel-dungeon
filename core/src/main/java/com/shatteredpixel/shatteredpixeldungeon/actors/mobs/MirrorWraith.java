@@ -75,13 +75,6 @@ public class MirrorWraith extends Mob {
             }
 
             w.adjustStats(level);
-            if (false) {
-                w.HP = w.HT = (int) ((1 + level) * 2 * w.forceMult);
-            }
-            if (false) {
-                w.HP += overkill;
-                w.HT += overkill;
-            }
 
             w.pos = pos;
             w.state = w.HUNTING;
@@ -108,7 +101,6 @@ public class MirrorWraith extends Mob {
 
     @Override
     public void damage(int dmg, Object src) {
-        if (false) dmg *= forceMult;
         if (Dungeon.hero.isAlive()) {
             Dungeon.hero.damage(dmg, Dungeon.hero);
             if (!Dungeon.hero.isAlive()) {
@@ -135,13 +127,6 @@ public class MirrorWraith extends Mob {
 
     private float lifetimeMultiplier() {
         float mult = 1;
-        if (false) {
-            float p = (float) HP / HT;
-            if (p >= 0.5f) {
-                // https://www.desmos.com/calculator/d3y5ojeiu8
-                mult = (float) (1 / (Math.pow(10 * (p - 0.5f), 2) + 1));
-            }
-        }
         mult = GameMath.gate(0, mult, 1);
         return mult;
     }

@@ -35,9 +35,6 @@ public class RedBloodMoon extends MeleeWeapon {
     }
     
     public int iceCoinValue() {
-        if (false){
-            return (int) ((235 + tier*25) * 0.9f);
-        }
         return 235 + tier * 25;
     }
 

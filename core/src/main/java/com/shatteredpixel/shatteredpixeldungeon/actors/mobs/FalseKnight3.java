@@ -390,7 +390,6 @@ public class FalseKnight3 extends Mob {
             @Override
             protected void evolve() {
 
-                boolean observe = false;
                 boolean burned = false;
 
                 int cell;

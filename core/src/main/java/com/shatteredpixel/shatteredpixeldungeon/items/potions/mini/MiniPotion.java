@@ -129,12 +129,8 @@ public class MiniPotion extends Potion {
         public boolean testIngredients(ArrayList<Item> ingredients) {
             //the mod put this behind its own Mini Potions challenge, which was not ported. Here it is
             //the only way to get a mini potion, so it is always on (Recipe locks it in a plain run).
-            if (ingredients.size() == 1 &&
-                    regToMini.containsKey(ingredients.get(0).getClass())){
-                return true;
-            }
-
-            return false;
+            return ingredients.size() == 1 &&
+                    regToMini.containsKey(ingredients.get(0).getClass());
         }
 
         @Override

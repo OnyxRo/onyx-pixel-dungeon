@@ -31,7 +31,6 @@ import com.watabou.utils.Random;
 
 public class ThiefKingSprite extends MobSprite {
 
-	private static final float DURATION = 2f;
 	private Animation cast;
 	
 

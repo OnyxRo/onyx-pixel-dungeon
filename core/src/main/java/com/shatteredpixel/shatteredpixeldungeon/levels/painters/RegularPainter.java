@@ -279,6 +279,13 @@ public abstract class RegularPainter extends Painter {
 					}
 				}
 
+				//ReARranged, Suspicious Key
+				float keyHides = com.shatteredpixel.shatteredpixeldungeon.items.trinkets.SuspiciousKey.doorHideChance();
+				if (keyHides > 0 && (d.type == Room.Door.Type.UNLOCKED || d.type == Room.Door.Type.BARRICADE)
+						&& Random.Float() < keyHides) {
+					d.type = Room.Door.Type.HIDDEN;
+				}
+
 				switch (d.type) {
 					case EMPTY:
 						l.map[door] = Terrain.EMPTY;

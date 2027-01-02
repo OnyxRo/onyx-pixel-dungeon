@@ -341,20 +341,6 @@ public class GentlemanElf extends TowerBoss implements ElfWineCup.Listener {
 		if (cupDevourCooldown > 0) cupDevourCooldown--;
 	}
 
-	private boolean telegraphToast() {
-		Char target = toastTarget();
-		if (target == null || Dungeon.level == null) return performNormalAction(false);
-		pendingSkill = Skill.TOAST;
-		pendingEntityId = target.id();
-		pendingTargetCell = target.pos;
-		pendingCells = GentlemanElfTelegraph.square(currentGrid(), pendingTargetCell, 1);
-		pendingWineState = nextWineState;
-		advanceWineSequence();
-		announce("toast"); showPendingTelegraph();
-		if (sprite instanceof GentlemanElfSprite) ((GentlemanElfSprite) sprite).toast();
-		spend(TICK);
-		return true;
-	}
 	private void stageWineWarning(Char target) {
 		if (target == null || Dungeon.level == null || phase == Phase.FINAL_DUEL) return;
 		stageWineWarningForTest(target.pos,
@@ -746,20 +732,6 @@ public class GentlemanElf extends TowerBoss implements ElfWineCup.Listener {
 	private boolean isDestructibleCover(int cell) {
 		return Dungeon.level instanceof TowerBossLevel
 				&& ((TowerBossLevel) Dungeon.level).isDestructibleBossCover(cell);
-	}
-	private int nearestFreeNeighbor(int center) {
-		if (Dungeon.level == null) return -1;
-		int best = -1, bestDistance = Integer.MAX_VALUE;
-		for (int offset : PathFinder.NEIGHBOURS8) {
-			int cell = center + offset;
-			if (cell < 0 || cell >= Dungeon.level.length() || !Dungeon.level.adjacent(center, cell)
-					|| !Dungeon.level.passable[cell] || Dungeon.level.solid[cell] || Actor.findChar(cell) != null) continue;
-			int distance = Dungeon.level.distance(pos, cell);
-			if (distance < bestDistance || distance == bestDistance && (best < 0 || cell < best)) {
-				best = cell; bestDistance = distance;
-			}
-		}
-		return best;
 	}
 	private void moveBossTo(int cell, boolean jump) {
 		if (Dungeon.level == null || cell < 0 || cell >= Dungeon.level.length() || cell == pos) return;

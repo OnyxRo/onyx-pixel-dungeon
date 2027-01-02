@@ -86,7 +86,6 @@ public class SlimeKing extends Boss {
 
 
     private static final String partcold   = "partcold";
-    private static final String chainsused = "chainsused";
 
     @Override
     public void storeInBundle(Bundle bundle) {

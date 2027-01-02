@@ -273,13 +273,7 @@ public class FlameDemon extends Mob {
             visualCells.add(cell);
     }
 
-    private int left(int direction) {
-        return direction == 0 ? 4 : direction - 1;
-    }
 
-    private int right(int direction) {
-        return direction == 4 ? 0 : direction + 1;
-    }
 
     protected void onZap(Ballistica bolt) {
 

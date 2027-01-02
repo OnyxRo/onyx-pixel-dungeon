@@ -120,7 +120,6 @@ public class SurfaceTownLevel extends Level {
 	private static final int SHOP_DOOR_X = 38;
 	private static final int SHOPKEEPER_X = 38;
 	private static final int SHOPKEEPER_Y = 7;
-	private static final int SHOP_SALE_DEPTH = 20;
 
 	{
 		color1 = 0x2f6d36;

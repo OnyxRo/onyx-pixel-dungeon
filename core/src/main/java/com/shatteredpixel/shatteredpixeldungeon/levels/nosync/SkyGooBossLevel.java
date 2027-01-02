@@ -38,7 +38,6 @@ import com.watabou.utils.Random;
 import java.util.ArrayList;
 
 public class SkyGooBossLevel extends Level {
-    private static final int SIZE = 5;
     private static final int Y = CHASM;
     private static final int W = WALL;
     private static final int G = EMPTY;
@@ -95,6 +94,18 @@ public class SkyGooBossLevel extends Level {
             W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,
     };
     private int stairs = 0;
+
+    @Override
+    public void storeInBundle( com.watabou.utils.Bundle bundle ) {
+        super.storeInBundle( bundle );
+        bundle.put( "stairs", stairs );
+    }
+
+    @Override
+    public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
+        super.restoreFromBundle( bundle );
+        stairs = bundle.getInt( "stairs" );
+    }
 
 
     public void seal() {

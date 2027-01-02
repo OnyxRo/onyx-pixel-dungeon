@@ -92,7 +92,6 @@ public class PrisonNewBossLevel extends Level{
     }
     private static final String STATE	        = "state";
     private static final String ROGUE	        = "rogue";
-    private static final String TENGU	        = "tengu";
     private static final String STORED_ITEMS    = "storeditems";
     @Override
     public void storeInBundle( Bundle bundle ) {
@@ -142,7 +141,6 @@ public class PrisonNewBossLevel extends Level{
             new Rect(5, 15, 10, 22), new Rect(11, 15, 16, 22)};
     private static final Rect tenguCell = new Rect(6, 23, 15, 32);
     private static final Point tenguCellCenter = new Point(10, 27);
-    private static final Point tenguCellDoor = new Point(10, 23);
     private static final Point[] startTorches = new Point[]{ new Point(10, 2),
             new Point(7, 9), new Point(13, 9),
             new Point(7, 15), new Point(13, 15),
@@ -542,7 +540,6 @@ public class PrisonNewBossLevel extends Level{
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
             //do nothing
         }
 

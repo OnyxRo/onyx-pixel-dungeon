@@ -162,7 +162,6 @@ public class Typhon extends NTNPC {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
     }
 
     @Override

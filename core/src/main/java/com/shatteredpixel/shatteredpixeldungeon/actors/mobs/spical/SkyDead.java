@@ -178,7 +178,6 @@ public class SkyDead extends Mob {
     private static int dodges = 0;
     @Override
     public void damage( int damage, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         LockedFloor lock = hero.buff(LockedFloor.class);
         if (lock != null) lock.addTime(damage*2);
         int dmg = Math.min(damage, 15);

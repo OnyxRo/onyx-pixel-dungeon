@@ -218,7 +218,6 @@ public class MagicGirlDead extends Boss {
         //need to perform flame spread logic here so we can determine what cells to put flames in.
         affectedCells = new HashSet<>();
         //the cells to trace fire shots to, for visual effects.
-        HashSet<Integer> visualCells = new HashSet<>();
 
         int maxDist = 4 + 4*4;
         int dist = Math.min(bolt.dist, maxDist);
@@ -343,7 +342,6 @@ public class MagicGirlDead extends Boss {
 
     @Override
     public void damage( int damage, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         if (!BossHealthBar.isAssigned()) {
             BossHealthBar.assignBoss(this);

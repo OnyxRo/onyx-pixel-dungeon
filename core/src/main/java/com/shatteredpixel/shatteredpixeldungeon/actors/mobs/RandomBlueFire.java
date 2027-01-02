@@ -24,7 +24,6 @@ import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 public class RandomBlueFire extends Mob {
-    private static final String COMBO = "combo";
     private int combo;
     public float lifespan;
     public RandomBlueFire() {

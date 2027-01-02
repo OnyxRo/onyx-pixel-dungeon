@@ -31,9 +31,6 @@ public class Voltage extends RelicEnchantment {
                 if (Dungeon.level.distance(attacker.pos, mob.pos) < distance && mob.isAlive() && mob.isEnemy()) {
                     // int dmg = 20;
                     attacker.sprite.parent.addToFront(new Lightning(attacker.pos, mob.pos, null));
-                    if (false) {
-                        mob.sprite.centerEmitter().burst(SparkParticle.FACTORY, 10 + 5 * level);
-                    }
                     mob.sprite.flash();
 
                     if (mob.isAlive() & mob != defender) {

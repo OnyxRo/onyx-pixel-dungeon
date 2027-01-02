@@ -79,8 +79,6 @@ public class OldWarBot extends Mob {
 
     @Override
     protected boolean act() {
-        if (Dungeon.level.heroFOV[pos]) {
-        }
         return super.act();
     }
 
@@ -151,7 +149,6 @@ public class OldWarBot extends Mob {
         return Messages.get(this, "desc", weapon.name());
     }
 
-    private static final HashSet<Class<?>> RESISTANCES = new HashSet<>();
     {
         resistances.add(ToxicGas.class);
         resistances.add(Poison.class);

@@ -724,11 +724,7 @@ public abstract class Mob extends Char {
 		if (Char.hasProp(this, Char.Property.LARGE) && !Dungeon.level.openSpace[cell]){
 			return false;
 		}
-		if (Actor.findChar(cell) != null){
-			return false;
-		}
-
-		return true;
+		return Actor.findChar(cell) == null;
 	}
 
 	protected boolean getCloser( int target ) {

@@ -158,7 +158,6 @@ public abstract class TowerBoss extends Mob {
 
     @Override
     public void damage( int damage, Object source ) {
-		DamageTag[] damageTags = new DamageTag[0];
         boolean periodic = isPeriodicDamageSource(source);
         float time = Statistics.duration + Actor.now();
         if (towerRulesActive() && damage > 0 && !resolvingMechanismDamage

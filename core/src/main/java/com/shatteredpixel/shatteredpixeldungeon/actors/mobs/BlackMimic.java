@@ -151,7 +151,6 @@ public class BlackMimic extends Mob {
 	private static final int ROCKS = 2;
 	private static final int BOMB = 3;
     private static final int SUMMON = 4;
-    private static final int MIRROR = 5;
 
 	private static final String PYLONS_ACTIVATED = "pylons_activated";
 	private static final String SUPERCHARGED = "supercharged";

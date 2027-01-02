@@ -37,7 +37,6 @@ public class DarkMechanicalFist extends MechanicalFist {
 
 	@Override
 	public int attackProc( Char target, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
 		damage = super.attackProc( target, damage );
 		if (target != null) {
 			Buff.prolong(target, Blindness.class, 3f);

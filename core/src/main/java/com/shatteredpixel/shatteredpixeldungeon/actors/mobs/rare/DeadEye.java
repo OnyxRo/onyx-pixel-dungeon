@@ -109,7 +109,6 @@ public class DeadEye extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if (beamCharged) {
             dmg /= 4;  // 蓄力期间免伤3/4
         }

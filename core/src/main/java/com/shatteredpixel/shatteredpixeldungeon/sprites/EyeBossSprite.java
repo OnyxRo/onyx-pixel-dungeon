@@ -11,7 +11,6 @@ import com.watabou.utils.Callback;
 
 public class EyeBossSprite extends MobSprite {
 
-    private int zapPos;
 
     private Animation charging;
     private Emitter chargeParticles;

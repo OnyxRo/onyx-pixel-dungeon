@@ -17,7 +17,6 @@ public class SentryChamber extends Chamber {
 
     @Override
     public int[] roomStructure() {
-        int n = -1;
         int F = Terrain.EMPTY;
         int W = Terrain.WALL;
         int E = Terrain.EMPTY_SP;

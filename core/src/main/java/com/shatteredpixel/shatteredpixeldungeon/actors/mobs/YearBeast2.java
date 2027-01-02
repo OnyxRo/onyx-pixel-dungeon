@@ -161,9 +161,6 @@ public class YearBeast2 extends Mob {
 			dmg = dmg/3;
 		}
 
-        if ( false) {
-            times=0;
-        }
 
 	    if (times > 50)
 		times-=3;

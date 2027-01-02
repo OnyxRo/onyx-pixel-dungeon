@@ -168,9 +168,6 @@ public class YearBeast extends Mob {
 
 	@Override
 	public void damage( int dmg, Object src ) {
-		if ( false) {
-			times=0;
-		}
 
 		super.damage( dmg, src );
 	}

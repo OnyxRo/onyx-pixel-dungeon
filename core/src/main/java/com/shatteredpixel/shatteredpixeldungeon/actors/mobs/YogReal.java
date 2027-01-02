@@ -489,13 +489,6 @@ public class YogReal extends Boss {
             GameScene.add(haloFist);
 
 
-            if(false){
-                if(com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.bossRushMode){
-                    for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])){
-                        Buff.affect(mob,ChampionEnemy.Blazing.class);
-                    }
-                }
-            }
 
         }
 
@@ -505,7 +498,6 @@ public class YogReal extends Boss {
 
     @Override
     public void damage( int damage, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if(phase >= 5){
             if(damage > 25) {
                 damage = 25;
@@ -661,22 +653,10 @@ public class YogReal extends Boss {
             }
         });
 
-        if(false){
-            ;
-        }
 
 
-        if(false){
-            ;
-        }
 
-        if(false){
-            ;
-        }
 
-        if(false){
-            ;
-        }
 
         yell( Messages.get(this, "defeated") );
     }
@@ -763,7 +743,6 @@ public class YogReal extends Boss {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             if(Dungeon.level.distance(pos, YogGodHardBossLevel.CENTER)<=4){
                 dmg = Math.max(dmg/6, 2);
             }
@@ -776,7 +755,6 @@ public class YogReal extends Boss {
     public static class YogRealRipper extends RipperDemon {
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             if(Dungeon.level.distance(pos, YogGodHardBossLevel.CENTER)<=4){
                 dmg = Math.max(dmg/6, 2);
             }
@@ -791,7 +769,6 @@ public class YogReal extends Boss {
         }
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             if(Dungeon.level.distance(pos, YogGodHardBossLevel.CENTER)<=4){
                 dmg = Math.max(dmg/6, 2);
             }
@@ -806,7 +783,6 @@ public class YogReal extends Boss {
         }
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             if(Dungeon.level.distance(pos, YogGodHardBossLevel.CENTER)<=4){
                 dmg = Math.max(dmg/6, 2);
             }

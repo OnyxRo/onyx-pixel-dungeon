@@ -65,9 +65,6 @@ public class Dog extends Mob {
 
 	@Override
 	public float attackDelay() {
-		if (false){
-			return 0.7f*super.attackDelay();
-		}
 		return super.attackDelay();
 	}
 

@@ -43,7 +43,6 @@ public class Otiluke extends Mob implements Callback {
 
 	private static final float TIME_TO_ZAP = 1f;
 
-	private static final String TXT_SHADOWBOLT_KILLED = "%s's shadow bolt killed you...";
 
 	{
 		spriteClass = OtilukeSprite.class;

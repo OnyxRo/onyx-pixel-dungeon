@@ -257,7 +257,6 @@ public class DiamondKnight extends Boss implements Hero.Doom {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if (!BossHealthBar.isAssigned()){
             BossHealthBar.assignBoss( this );
             Dungeon.level.seal();
@@ -367,13 +366,7 @@ public class DiamondKnight extends Boss implements Hero.Doom {
             }
         }
 
-        if(false){
-            if(Random.Float() < 0.18f){
-                Dungeon.level.drop(new SDBSword(), pos).sprite.drop();
-            }
-        } else {
-            Dungeon.level.drop(new SDBSword(), pos).sprite.drop();
-        }
+        Dungeon.level.drop(new SDBSword(), pos).sprite.drop();
         
         Dungeon.level.unseal();
         Statistics.bossScores[1] += 2500;
@@ -403,9 +396,6 @@ public class DiamondKnight extends Boss implements Hero.Doom {
         if(com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.dimandchestmazeCollected>=3){
             ;
             Statistics.bossScores[1] += 1000;
-            if(false){
-                com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.goldRefogreCount++;
-            }
         }
 
         Badges.validateBossSlain();

@@ -6,7 +6,6 @@ import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.particles.Emitter;
 
 public class PhantomLandPiranhaSprite extends MobSprite {
-    private Emitter sparkles;
 
     public PhantomLandPiranhaSprite() {
         super();

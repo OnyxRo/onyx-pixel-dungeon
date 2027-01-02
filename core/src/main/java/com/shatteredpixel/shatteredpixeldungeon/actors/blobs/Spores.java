@@ -59,8 +59,6 @@ public class Spores extends Blob {
 								}
 							}
 						}
-						if(!(ch instanceof Hero)){
-						}
 					}
 				}
 			}

@@ -31,7 +31,10 @@ public class SuspiciousKey extends Trinket {
         }
     }
 
-    public static void initForRun() { //던전을 생성할 때 배열의 값을 결정한다.
+    public static void initForRun() {
+        additionalRoomsThisRun = new int[7];
+        roomsAdded = new boolean[7];
+        //던전을 생성할 때 배열의 값을 결정한다.
         for (int i = 0; i < additionalRoomsThisRun_0.length; i++) {
             additionalRoomsThisRun_0[i] = (int) secretRoomChance(0);
             if (Random.Float() < secretRoomChance(0) % 1f) {
@@ -151,5 +154,7 @@ public class SuspiciousKey extends Trinket {
         additionalRoomsThisRun_3 = bundle.getIntArray(LEVEL_3);
         additionalRoomsThisRun = bundle.getIntArray(THIS_RUN);
         roomsAdded = bundle.getBooleanArray(ADDED);
+        //level 3 always rolls at least 2, so a 0 is a key saved before the rolls were made at all
+        if (additionalRoomsThisRun_3[0] == 0) initForRun();
     }
 }

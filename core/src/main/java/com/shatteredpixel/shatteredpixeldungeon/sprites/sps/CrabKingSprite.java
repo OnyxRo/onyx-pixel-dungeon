@@ -28,7 +28,6 @@ import com.watabou.utils.Callback;
 
 public class CrabKingSprite extends MobSprite {
 
-	private static final float DURATION = 2f;
 	private Animation cast;
 
 	public CrabKingSprite() {

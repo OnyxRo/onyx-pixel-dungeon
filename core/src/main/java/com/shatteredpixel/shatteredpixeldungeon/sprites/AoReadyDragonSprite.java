@@ -9,7 +9,6 @@ import com.watabou.utils.Callback;
 
 public class AoReadyDragonSprite extends MobSprite {
 
-    private static final float DURATION = 2f;
     private Animation cast;
 
     public AoReadyDragonSprite() {

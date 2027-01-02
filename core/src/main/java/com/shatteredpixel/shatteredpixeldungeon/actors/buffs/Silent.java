@@ -25,7 +25,6 @@ public class Silent extends FlavourBuff {
 		type = buffType.NEGATIVE;
 	}
 
-	private static final float DURATION = 5f;
 
 	@Override
 	public String toString() {

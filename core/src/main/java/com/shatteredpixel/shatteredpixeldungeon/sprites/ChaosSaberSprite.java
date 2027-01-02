@@ -28,8 +28,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.watabou.noosa.TextureFilm;
 
 public class ChaosSaberSprite extends MobSprite {
-    private static final int FRAME_WIDTH = 12;
-    private static final int FRAME_HEIGHT = 15;
 
     public ChaosSaberSprite() {
         super();

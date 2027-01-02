@@ -314,7 +314,6 @@ public class Glock extends Weapon {
 
             throwSound();
 
-            Char enemy = Actor.findChar(cell);
 
             ((MissileSprite) user.sprite.parent.recycle(MissileSprite.class)).
                     reset(user.sprite,

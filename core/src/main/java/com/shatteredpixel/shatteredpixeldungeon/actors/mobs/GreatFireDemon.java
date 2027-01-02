@@ -1,7 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import static com.shatteredpixel.shatteredpixeldungeon.levels.InfernalBastionBossLevel.arena;
-import static com.shatteredpixel.shatteredpixeldungeon.levels.InfernalBastionBossLevel.boss;
 import static com.shatteredpixel.shatteredpixeldungeon.levels.Level.set;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -59,16 +58,13 @@ public class GreatFireDemon extends Mob {
         properties.add(Property.FIERY);
     }
 
-    public static int counter = 0;
-    public static int ability1Cooldown = 1;
-    public static int ability2Cooldown = 0;
+    //none of this is static, or the next demon would start partway through its fight
+    private int ability1Cooldown = 1;
+    private int ability2Cooldown = 0;
 
-    private static boolean slowerCooldown = true;
-    private static boolean fasterCooldown = true;
 
-    private static boolean canTeleport = true;
-    private static boolean transformed = false;
-    public static boolean killed = false;
+    private boolean canTeleport = true;
+    private boolean transformed = false;
 
     private ArrayList<Integer> targetedCells = new ArrayList<>();
 
@@ -87,16 +83,22 @@ public class GreatFireDemon extends Mob {
         return Random.NormalIntRange(5, 15);
     }
 
-    public static float phase = 0;
+    public float phase = 0;
 
     private static final String PHASE = "phase";
-    private static final String HEALTH = "hp";
+    private static final String ABILITY_1 = "ability1";
+    private static final String ABILITY_2 = "ability2";
+    private static final String CAN_TELEPORT = "can_teleport";
+    private static final String TRANSFORMED = "transformed";
 
     @Override
     public void storeInBundle(Bundle bundle) {
         super.storeInBundle(bundle);
         bundle.put(PHASE, phase);
-        bundle.put(HEALTH, this.HP);
+        bundle.put(ABILITY_1, ability1Cooldown);
+        bundle.put(ABILITY_2, ability2Cooldown);
+        bundle.put(CAN_TELEPORT, canTeleport);
+        bundle.put(TRANSFORMED, transformed);
 
     }
 
@@ -104,11 +106,16 @@ public class GreatFireDemon extends Mob {
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
         phase = bundle.getFloat(PHASE);
-        HP = bundle.getInt(HEALTH);
+        ability1Cooldown = bundle.getInt(ABILITY_1);
+        ability2Cooldown = bundle.getInt(ABILITY_2);
+        canTeleport = bundle.getBoolean(CAN_TELEPORT);
+        transformed = bundle.getBoolean(TRANSFORMED);
     }
 
     @Override
     protected boolean act() {
+        if (enemy == null) enemy = Dungeon.hero;
+
         if (phase == 0) {
             baseSpeed = 10f;
 
@@ -152,7 +159,7 @@ public class GreatFireDemon extends Mob {
 
             Point c = arena.center();
             properties.add(Property.IMMOVABLE);
-            fieldOfView[Dungeon.hero.pos] = true;
+            if (fieldOfView != null) fieldOfView[Dungeon.hero.pos] = true;
 
             if (pos != c.x + (c.y + 11) * Dungeon.level.width() && canTeleport) {
                 moveSprite(pos, c.x + (c.y + 11) * Dungeon.level.width());
@@ -212,7 +219,7 @@ public class GreatFireDemon extends Mob {
 
             Point c = arena.center();
 
-            if (boss.phase == 5 && !transformed) {
+            if (phase == 5 && !transformed) {
                 transformed = true;
                 GameScene.updateMap();
 
@@ -716,14 +723,14 @@ public class GreatFireDemon extends Mob {
                     GameScene.updateMap(Dungeon.hero.pos);
                 }
 
-                if (Dungeon.level.map[boss.pos] == Terrain.WALL) {
-                    set(boss.pos, Terrain.EMPTY);
-                    GameScene.updateMap(boss.pos);
+                if (Dungeon.level.map[pos] == Terrain.WALL) {
+                    set(pos, Terrain.EMPTY);
+                    GameScene.updateMap(pos);
                 }
 
                 GameScene.updateMap();
 
-                boss.phase = 6;
+                phase = 6;
             }
         }
 
@@ -898,7 +905,6 @@ public class GreatFireDemon extends Mob {
     public void die(Object cause) {
         GameScene.bossSlain();
         Dungeon.level.unseal();
-        killed = true;
         super.die( cause );
 
         yell( Messages.get(this, "defeated") );

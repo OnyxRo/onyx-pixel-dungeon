@@ -115,7 +115,6 @@ public class Resonance extends ArmorAbility {
 	}
 
 	public static void castResonace(ElementalSpell spell, Hero hero) {
-		ClassArmor armor = (ClassArmor)hero.belongings.armor;
 		boolean echoed = false;
 		int charsHit = 0;
 		WandOfBlastWave.BlastWave.blast(hero.pos);

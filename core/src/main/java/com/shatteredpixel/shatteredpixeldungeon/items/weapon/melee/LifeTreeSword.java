@@ -210,7 +210,6 @@ public class LifeTreeSword extends MeleeWeapon {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             dmg = Math.min(dmg, 1);
             super.damage( dmg, src );
         }

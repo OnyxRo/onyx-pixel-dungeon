@@ -85,7 +85,6 @@ public class BlackPsycheChest extends Item {
 
     @Override
     public String desc() {
-        String desc;
         if (Dungeon.cycle < 3){
             return Messages.get(BlackPsycheChest.class, "desc" + Dungeon.cycle) + "\n\n" + super.desc();
         } else {

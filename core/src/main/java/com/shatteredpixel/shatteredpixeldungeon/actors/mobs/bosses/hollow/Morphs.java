@@ -71,7 +71,6 @@ public class Morphs extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if(src == hero){
             interact(hero);
         }

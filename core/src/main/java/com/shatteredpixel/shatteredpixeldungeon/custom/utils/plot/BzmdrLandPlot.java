@@ -117,9 +117,6 @@ public class BzmdrLandPlot extends Plot {
 
     private void process_to_6() {
         diagulewindow.changeText(Messages.get(BzmdrLand.class, "message6"));
-        if(false){
-            Dungeon.level.drop( new BzmdrNewYears.BzmdrGift(), Dungeon.hero.pos+1);
-        }
         skipGetItems_ALT = true;
     }
 

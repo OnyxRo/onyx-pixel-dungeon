@@ -164,10 +164,7 @@ public class PressurePlateModifierUnlockRoom extends ModifierUnlockRoom {
 		if ((p.x == left || p.x == right) && p.y > top + 2 && p.y < bottom - 2) {
 			return true;
 		}
-		if ((p.y == top || p.y == bottom) && p.x > left + 2 && p.x < right - 2) {
-			return true;
-		}
-		return false;
+		return (p.y == top || p.y == bottom) && p.x > left + 2 && p.x < right - 2;
 	}
 
 	public static class CorrosiveGasSeed extends Blob {

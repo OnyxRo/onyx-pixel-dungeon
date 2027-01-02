@@ -61,7 +61,6 @@ public class WaterElemental extends Mob {
 
     private int generation	= 0;
 
-    private static final String GENERATION	= "generation";
 
     @Override
     public int damageRoll() {

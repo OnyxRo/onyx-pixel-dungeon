@@ -59,7 +59,6 @@ public class NewHDKLevel extends Level {
 	private static final int SHOP_CENTER_X = 8;
 	private static final int SHOP_CENTER_Y = 9;
 	private static final int DOOR_IN = 8 + WIDTH * 43;
-	private static final int DOOR_OUT = 8 + WIDTH * 15;
 	private static final int[] SUMMON_WELL = new int[]{5 + WIDTH * 27, 11 + WIDTH * 27, 3 + WIDTH * 32, 13 + WIDTH * 32, 5 + WIDTH * 38, 11 + WIDTH * 38};
 	private static final int KING_STAY_1 = 8 + WIDTH * 27;
 	private static final int KING_STAY_2 = 8 + WIDTH * 33;

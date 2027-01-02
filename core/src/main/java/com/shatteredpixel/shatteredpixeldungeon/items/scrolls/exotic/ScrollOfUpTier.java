@@ -483,10 +483,6 @@ public class ScrollOfUpTier extends ExoticScroll {
         n.cursed = w.cursed;
         n.curseInfusionBonus = w.curseInfusionBonus;
         n.resinBonus = w.resinBonus;
-        if (false) {
-            n.levelKnown = false;
-            n.curChargeKnown = false;
-        }
 
         n.curCharges =  w.curCharges;
         n.updateLevel();

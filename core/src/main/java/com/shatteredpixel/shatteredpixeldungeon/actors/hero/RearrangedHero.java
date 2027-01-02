@@ -553,10 +553,7 @@ public class RearrangedHero {
 		}
 		//the Death Knight spends collected souls to stay alive
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SoulCollect souls = hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SoulCollect.class);
-		if (souls != null && souls.soulUsed(hero)) {
-			return true;
-		}
-		return false;
+		return souls != null && souls.soulUsed(hero);
 	}
 
 	public static boolean attackUsesTurn( Hero hero ){

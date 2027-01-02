@@ -55,7 +55,6 @@ public class Ninja_Energy extends Buff implements ActionIndicator.Action {
     public float energy=5f;
     public float partenergy; //currently unused, abilities had cooldowns prior to v2.5
 
-    private static final float MAX_COOLDOWN = 20;
 
     @Override
     public int icon() {

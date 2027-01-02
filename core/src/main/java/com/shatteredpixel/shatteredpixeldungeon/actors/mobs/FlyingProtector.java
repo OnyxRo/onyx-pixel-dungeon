@@ -37,7 +37,6 @@ public class FlyingProtector extends Mob implements Callback {
 	private static final float SPAWN_DELAY = 0.2f;
 	
 
-	private static final String TXT_LIGHTNING_KILLED = "%s's lightning bolt killed you...";
 
 	{
 		spriteClass = FlyingProtectorSprite.class;

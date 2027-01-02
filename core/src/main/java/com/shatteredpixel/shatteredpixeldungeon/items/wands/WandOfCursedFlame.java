@@ -55,9 +55,6 @@ public class WandOfCursedFlame extends DamageWand {
         icon = false
                 ? ItemSpriteSheet.Icons.WAND_CURSED_FLAME : -1;
         int sprite = super.image();
-        if (false) {
-            icon = ItemSpriteSheet.Icons.WAND_CURSED_FLAME;
-        }
         return sprite;
     }
 

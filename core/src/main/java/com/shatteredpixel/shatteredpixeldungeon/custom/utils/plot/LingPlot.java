@@ -93,12 +93,10 @@ public class LingPlot extends Plot {
 
     private void process_to_4() {
         diagulewindow.changeText(Messages.get(WhiteLing.class, "message4",hero.name()));
-        if (true) {
+        {
             Wand wand = (Wand) Generator.randomUsingDefaults( Generator.Category.WAND );
             wand.cursed = false;
             Dungeon.level.drop( wand, hero.pos );
-        } else {
-            Dungeon.level.drop( ( Generator.randomUsingDefaults( Generator.Category.WAND ) ), hero.pos );
         }
 
     }

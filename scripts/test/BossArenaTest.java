@@ -23,6 +23,7 @@ import java.util.ArrayList;
  */
 public class BossArenaTest {
 
+	static boolean reload = false;
 	static int failures = 0, warnings = 0, headless = 0, fights = 0;
 	static volatile String current = null;
 	static volatile long fightStart = 0;
@@ -53,7 +54,8 @@ public class BossArenaTest {
 		watchdog.setDaemon( true );
 		watchdog.start();
 
-		String only = args.length > 0 ? args[0] : "";
+		reload = java.util.Arrays.asList( args ).contains( "reload" );
+		String only = args.length > 0 && !args[0].equals( "reload" ) ? args[0] : "";
 		int[] depths = {5, 10, 15, 20, 25};
 		for (int world = 0; world < WorldShuffle.worldCount(); world++) {
 			for (int depth : depths) {
@@ -111,7 +113,18 @@ public class BossArenaTest {
 		Dungeon.sandboxWorld = world;
 		Dungeon.depth = depth;
 		Dungeon.branch = 0;
-		Level level = Dungeon.newLevel();
+		Level built = Dungeon.newLevel();
+		//the word reload fights on the floor as it comes back from a save, which finds what a floor forgets to save
+		if (reload) {
+			com.watabou.utils.Bundle b = new com.watabou.utils.Bundle();
+			Dungeon.level = built;
+			b.put( "level", built );
+			java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+			com.watabou.utils.Bundle.write( b, bytes );
+			Dungeon.level = null; //as it is while the game loads one
+			built = (Level) com.watabou.utils.Bundle.read( new java.io.ByteArrayInputStream( bytes.toByteArray() ) ).get( "level" );
+		}
+		final Level level = built;
 		Dungeon.level = level;
 		Actor.clear();
 		//the hero from Dungeon.init has its class, talents and starting items, a bare new Hero does not

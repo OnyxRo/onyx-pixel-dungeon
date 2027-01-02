@@ -177,7 +177,6 @@ Trapper extends Mob {
 	protected boolean act() {
 		trapcooldown--;
 
-		AiState lastState = state;
 		boolean result = super.act();
 
 

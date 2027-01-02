@@ -83,8 +83,6 @@ public class BossTengu extends Mob {
         //3 = ranged again, now throws bombs
         //4 = blind rage after a smokebang, all towers paralyzed forever and blinded, he is one-hit
 
-        if (phase == 1) {
-        }
         if (phase == 1 && phas == 2) {
             speak("Suffer...", CharSprite.WARNING);
             Sample.INSTANCE.play(Assets.Sounds.CHALLENGE,1.3f, 1f);

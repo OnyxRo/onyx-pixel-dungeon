@@ -76,7 +76,6 @@ public class LandPiranha extends Mob{
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
         if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TransformationTalents.fishingTime() > 0){
             dmg*=1.3;
         }

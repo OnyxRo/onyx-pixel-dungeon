@@ -162,11 +162,7 @@ public class Challenges {
 			return true;
 		}
 
-		if (Dungeon.isChallenged(NO_HERBALISM) && item instanceof Dewdrop){
-			return true;
-		}
-
-		return false;
+		return Dungeon.isChallenged(NO_HERBALISM) && item instanceof Dewdrop;
 
 	}
 

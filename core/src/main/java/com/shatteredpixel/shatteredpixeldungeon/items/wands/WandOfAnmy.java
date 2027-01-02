@@ -80,10 +80,8 @@ public class WandOfAnmy extends DamageWand {
 
         @Override
         public void fx(boolean on) {
-            if(true){
-                if (on) {target.sprite.add(CharSprite.State.HEARTS);
-                } else target.sprite.remove(CharSprite.State.HEARTS);
-            }
+            if (on) {target.sprite.add(CharSprite.State.HEARTS);
+            } else target.sprite.remove(CharSprite.State.HEARTS);
         }
 
         @Override
@@ -105,10 +103,8 @@ public class WandOfAnmy extends DamageWand {
 
         @Override
         public void fx(boolean on) {
-            if(true){
-                if (on) {target.sprite.add(CharSprite.State.HEARTS);
-                } else target.sprite.remove(CharSprite.State.HEARTS);
-            }
+            if (on) {target.sprite.add(CharSprite.State.HEARTS);
+            } else target.sprite.remove(CharSprite.State.HEARTS);
         }
 
         @Override

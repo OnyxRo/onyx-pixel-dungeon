@@ -36,7 +36,6 @@ import java.util.HashSet;
 
 public class OrbOfZotMob extends Mob {
 
-	private static final String TXT_DEATHGAZE_KILLED = "%s's deathray killed you...";
 
 	{
 		spriteClass = OrbOfZotSprite.class;
@@ -63,9 +62,6 @@ public class OrbOfZotMob extends Mob {
 		
 		for (int n : PathFinder.NEIGHBOURS8) {
 			int c = pos + n;
-			if (c< Dungeon.level.length() && c>0){
-			    Char ch = Actor.findChar(c);
-			}
 		}
 		//Dungeon.level.heroFOV[Dungeon.hero.pos] &&
 		
@@ -108,7 +104,6 @@ public class OrbOfZotMob extends Mob {
      
      }
 	
-	private int hitCell;
 
 	@Override
 	protected boolean canAttack(Char enemy) {

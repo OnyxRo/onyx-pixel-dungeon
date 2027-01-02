@@ -478,7 +478,6 @@ public class VelTaleth extends Mob {
     }
 
     public static BlackHole findBlackHole(){
-        ArrayList<VelEssence> V = new ArrayList<>();
         for ( Char c : Actor.chars() ){
             if (c instanceof BlackHole){
                 return (BlackHole)c;

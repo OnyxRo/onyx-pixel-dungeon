@@ -661,7 +661,6 @@ public class ScorchedPistol extends Weapon {
 				}
 				else if (ScorchedPistol.this.potionAttrib instanceof PotionOfFrost) {
 					if (enemy == null && !Dungeon.level.solid[cell]) {
-						Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
 						Freezing.affect(cell);
 						Freezing.freeze(cell);
 					}
@@ -885,11 +884,7 @@ public class ScorchedPistol extends Weapon {
 			ScorchedPistol pistol = (ScorchedPistol) ingredients.get(0);
 			Potion potion = (Potion) ingredients.get(1);
 
-			if (pistol.quantity() >= 1 && potion.quantity() >= 1) {
-				return true;
-			}
-
-			return false;
+			return pistol.quantity() >= 1 && potion.quantity() >= 1;
 		}
 
 		@Override

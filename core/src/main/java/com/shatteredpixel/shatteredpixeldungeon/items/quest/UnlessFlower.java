@@ -21,9 +21,6 @@ public class UnlessFlower extends Ankh {
 
     @Override
     public ArrayList<String> actions(Hero hero) {
-        if (false) {
-            return super.actions(hero);
-        }
         return new ArrayList<>();
     }
 

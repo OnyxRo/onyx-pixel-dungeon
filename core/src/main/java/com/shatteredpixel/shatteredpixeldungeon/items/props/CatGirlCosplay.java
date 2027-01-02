@@ -43,7 +43,6 @@ public class CatGirlCosplay extends Prop {
         protected void evolve() {
             super.evolve();
 
-            int damage = 0;
 
             Char ch;
             int cell;
