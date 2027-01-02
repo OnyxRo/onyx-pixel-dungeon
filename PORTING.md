@@ -2079,3 +2079,14 @@ About 17,500 lines of Java went away and nothing in the game changed on purpose.
 - Eleven one-time scripts of finished ports (Blue Archive, Re Blue Archive, DERanged, Unleashed, Shittened). They are in git before this commit.
 - 300 message keys stood in the files twice. 21 monsters and items showed filler text because the filler came last, they have their own text now. 39 more got a description written for them.
 - `python -I scripts/check-parallel.py` runs the whole of `check.sh` three tests at a time, after `check.sh` has compiled.
+
+## Second bug hunt and dead code (2027-01-02)
+
+- Two special floors had no fight. The Infernal Bastion never made its Great Fire Demon, the mod did that in `Level.seal`, and the gate of the Endless Lakes was a tile the hero could walk over, which the level reads as the fight being over. The Bastion's stairs also did nothing, the mod named the pedestal below them as the exit.
+- `Level.entrance` and `Level.exit`, the two fields that floors from older mods use, were never saved. After a load they were 0, so some boss fights did not start and a win could not open the way out. They are saved as `old_entrance` and `old_exit`. Older saves take them from the transitions.
+- The Air challenge floor crashed when the hero walked in after a load, and put Tengu back in his corner on every step.
+- The Suspicious Key did nothing. Its rolls are made in `Dungeon.init`, `SecretRoom.secretsForFloor` adds its rooms and `RegularPainter.paintDoors` hides doors. It only rolls while the key is carried, so floors without it keep their seed. In the mod it hides only entrance doors, here every door, as its text says.
+- Fight state kept in static fields carried into the next run. Fixed for the Great Fire Demon, the Elder Avatar, the Rebel and Roger.
+- About 35 smaller ones, among them one special gift in nine that crashed, guns that could not hit most cells, a vampire whose 33% effects always happened, a bounty hunter who forgot his enchantment, and gold drops with the two amounts swapped.
+- `scripts/prune-java.py` takes out code that does nothing (dead branches, unused locals, fields and private methods, empty ifs) from a PMD report. About 1,400 lines.
+- `BossArenaTest reload` fights every boss on a floor that went through a save first. It is part of `scripts/check.sh`.
