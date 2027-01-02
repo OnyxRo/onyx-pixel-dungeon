@@ -76,7 +76,7 @@ public class WandOfCosmicTravel extends DamageWand {
 			GameScene.updateFog();
 
 		} else {
-			dmg *= 3 / 2;
+			dmg = dmg * 3 / 2;
 		}
 		ch.damage(dmg, this);
 	}

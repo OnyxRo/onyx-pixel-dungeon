@@ -210,7 +210,7 @@ public abstract class ChaosDisciples extends Mob{
                         Buff.affect(enemy, Amok.class,5);
                         Buff.affect(enemy, Weakness.class,5);
                         break;
-                    case 5:
+                    case 4:
                         Buff.affect(enemy, Chill.class,5);
                         Buff.affect(enemy, Slow.class,5);
                         break;

@@ -719,7 +719,7 @@ public class Gun extends MeleeWeapon {
 				if (hero.hasTalent(Talent.SHOT_CONCENTRATION)) {
 					hero.buff(Riot.RiotTracker.class).extend();
 				}
-				Math.round(damage * 0.5f);
+				damage = Math.round(damage * 0.5f);
 			}
 
 			return super.proc(attacker, defender, damage);

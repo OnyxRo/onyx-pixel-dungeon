@@ -204,7 +204,7 @@ public class TowerGods extends Boss {
             if (boss.alignment == Alignment.ENEMY && !(boss instanceof TowerGods || boss instanceof TowerTime|| boss instanceof TowerMachine || boss instanceof TowerMind )) {
                 if(!LastHP){
                     switch (Random.Int(13)){
-                        case 9: case 11: case 12:
+                        case 9: case 10: case 11: case 12:
                             Buff.affect(boss, Double_AttackUP_Palf.class, AttackUP_Palf.DURATION);
                             break;
                         case 6: case 7: case 8:
@@ -219,7 +219,7 @@ public class TowerGods extends Boss {
                     }
                 } else {
                     switch (Random.Int(13)){
-                        case 9: case 11: case 12:
+                        case 9: case 10: case 11: case 12:
                             Buff.affect(boss, AttackUP_Palf.class, AttackUP_Palf.DURATION);
                             break;
                         case 6: case 7: case 8:

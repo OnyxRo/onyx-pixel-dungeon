@@ -75,11 +75,11 @@ public class AbTarget extends HeroSpellTargeted{
                                     if (chMob instanceof BossDwarfKing){
                                         int i = Random.Int(5);
                                         switch (i){
-                                            case 0: default: chMob.speak("SILENCE, MORTAL", CharSprite.NEGATIVE);
-                                            case 1: chMob.speak("YOU WILL DIE SOON, MORTAL", CharSprite.NEGATIVE);
-                                            case 2: chMob.speak("YOU SCREAMS MEAN NOTHING", CharSprite.NEGATIVE);
-                                            case 3: chMob.speak("I AM IMMORTAL!", CharSprite.NEGATIVE);
-                                            case 4: chMob.speak("SILENCE!", CharSprite.NEGATIVE);
+                                            case 0: default: chMob.speak("SILENCE, MORTAL", CharSprite.NEGATIVE); break;
+                                            case 1: chMob.speak("YOU WILL DIE SOON, MORTAL", CharSprite.NEGATIVE); break;
+                                            case 2: chMob.speak("YOU SCREAMS MEAN NOTHING", CharSprite.NEGATIVE); break;
+                                            case 3: chMob.speak("I AM IMMORTAL!", CharSprite.NEGATIVE); break;
+                                            case 4: chMob.speak("SILENCE!", CharSprite.NEGATIVE); break;
                                         }
                                     }
                                     if (chMob instanceof DMW || chMob instanceof DM200){

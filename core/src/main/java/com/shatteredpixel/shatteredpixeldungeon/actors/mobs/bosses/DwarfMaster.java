@@ -241,7 +241,7 @@ public class DwarfMaster extends Boss {
                 Buff.affect( ch, Poison.class ).set( (5f)+(ch.HP/8f) );
                 if(!ch.isAlive()) Dungeon.fail(getClass());
             }
-            ch.sprite.centerEmitter().burst( PurpleParticle.BURST, Random.IntRange( 15, 10 ) );ch.sprite.flash();
+            ch.sprite.centerEmitter().burst( PurpleParticle.BURST, Random.IntRange( 10, 15 ) );ch.sprite.flash();
             return 1;
         }
 

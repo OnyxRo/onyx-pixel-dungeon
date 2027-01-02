@@ -56,12 +56,7 @@ public class ColdGurad extends Mob implements Callback {
 
     @Override
     protected boolean canAttack( Char enemy ) {
-        if(!chainsUsed) {
-            new ColdGurad.Hunting();
-        } else {
-            return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
-        }
-        return false;
+        return chainsUsed && new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
     }
 
 

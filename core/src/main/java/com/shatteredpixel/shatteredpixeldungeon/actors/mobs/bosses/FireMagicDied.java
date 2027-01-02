@@ -1461,7 +1461,7 @@ public class FireMagicDied extends Boss implements Callback, Hero.Doom {
                 Sample.INSTANCE.play(Assets.Sounds.BLAST, Random.Float(1.1f, 1.5f));
                 if(!ch.isAlive()) Dungeon.fail(getClass());
             }
-            ch.sprite.centerEmitter().burst( PurpleParticle.BURST, Random.IntRange( 15, 10 ) );ch.sprite.flash();
+            ch.sprite.centerEmitter().burst( PurpleParticle.BURST, Random.IntRange( 10, 15 ) );ch.sprite.flash();
             return 1;
         }
 

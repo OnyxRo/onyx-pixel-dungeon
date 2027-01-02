@@ -37,7 +37,7 @@ public class DwarfLich extends Mob {
 	{
 		spriteClass = DwarfLichSprite.class;
 
-		HP = HT = 120+(adj(0)*Random.NormalIntRange(7, 5));
+		HP = HT = 120+(adj(0)*Random.NormalIntRange(5, 7));
 		defenseSkill = 24+adj(1);
 	
 		EXP = 14;

@@ -69,7 +69,7 @@ public class IdealBag extends TreasureBag {
                         gift = new BrokenEnderiumBlade(); break;
                     case 6: case 7:
                         gift = new EnergyBottle(); break;
-                    case 9:
+                    case 8:
                         gift = new RingOfElements(); break;
                 }
                 items.add(gift);

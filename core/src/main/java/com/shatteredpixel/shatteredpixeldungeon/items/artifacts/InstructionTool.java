@@ -371,7 +371,7 @@ public class InstructionTool extends Artifact {
         partialCharge += amount;
         if(partialCharge>1){
             charge+=Math.min((int)partialCharge,chargeCap-charge);
-            if(charge>=charge){
+            if(charge>=chargeCap){
                 partialCharge=0;
             }else{
                 partialCharge-=(int)partialCharge;

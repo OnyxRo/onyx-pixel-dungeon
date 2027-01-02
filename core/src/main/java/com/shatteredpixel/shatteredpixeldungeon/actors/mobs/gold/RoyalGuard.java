@@ -72,7 +72,7 @@ public class RoyalGuard extends Mob {
         if(equipment != null)
             return equipment.damageRoll(this);
         else
-            return Random.Int(8,8);
+            return 8;
     }
 
     @Override

@@ -120,6 +120,8 @@ public class BABlastMissile extends Buff implements ActionIndicator.Action {
         if (!mobs.isEmpty()) {
             for (Mob mob : mobs) {
                 BlastMissileAttach attached = mob.buff(BlastMissileAttach.class);
+                //the lightning of an earlier one can have killed it
+                if (attached == null) continue;
                 int dmg = Random.NormalIntRange(5, 15);
                 if (hero.hasTalent(Talent.BA_EXPLOSION_2)) {
                     Shocking shocking = new Shocking();

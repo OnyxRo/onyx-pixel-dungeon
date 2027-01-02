@@ -105,7 +105,7 @@ public class WandOfEarthblast extends DamageWand {
 		for (Char ch : affectedChars){
 			int dmg = damageRoll();
 			switch (Dungeon.level.distance(ch.pos, Dungeon.hero.pos)){
-				case 0: case 1: case 2: dmg *= 1.00d;
+				case 0: case 1: case 2: break;
 				case 3: case 4: dmg *= 0.66d; break;
 				case 5: case 6: dmg *= 0.33d; break;
 				case 7: case 8: dmg *= 0.16d; break;

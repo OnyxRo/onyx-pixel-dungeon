@@ -57,7 +57,7 @@ public class DungeonBomb extends Bomb {
 					terrainAffected = true;
 				}
 
-				if ((Dungeon.level.map[c] == Terrain.WALL || Dungeon.level.map[c] == Terrain.WALL )&& Dungeon.level.insideMap(c)){
+				if ((Dungeon.level.map[c] == Terrain.WALL || Dungeon.level.map[c] == Terrain.WALL_DECO)&& Dungeon.level.insideMap(c)){
 					Level.set(c, Terrain.EMPTY);
 					GameScene.updateMap(c);
 					terrainAffected = true;

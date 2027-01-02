@@ -437,7 +437,7 @@ public class VelTaleth extends Mob {
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(PHASE, phase);
-		bundle.put(TARGETPOS, TARGETPOS);
+		bundle.put(TARGETPOS, targetpos);
 		bundle.put(ABILITYCOOLDOWN, abilityCooldown);
 		bundle.put(BLACKHOLECOOLDOWN, blackHoleCooldown);
 		bundle.put(SHOULDTRAP, shouldTrap);

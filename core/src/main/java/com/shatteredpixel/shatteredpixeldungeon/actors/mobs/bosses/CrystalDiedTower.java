@@ -55,7 +55,6 @@ public class CrystalDiedTower extends Mob implements Mob.NoMobSpawn {
 
     protected int count=0;
     protected State countDown(){
-        if(maxCount() - count > 0 && maxCount() - count < 3);
         if(count >= maxCount()){
             count = Random.Int(0, 3) - 3; return State.SHOOTING;
         }else if(count == maxCount() - 1){

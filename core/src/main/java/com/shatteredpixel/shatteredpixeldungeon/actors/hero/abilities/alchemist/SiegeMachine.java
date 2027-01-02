@@ -319,18 +319,6 @@ public class SiegeMachine extends ArmorAbility {
 					if (pistol.potionAttrib instanceof PotionOfPurity) {
 						com.shatteredpixel.shatteredpixeldungeon.actors.hero.ScorchedAlchemist.purify(enemy.pos);
 					}
-					else if (pistol.potionAttrib instanceof PotionOfLiquidFlame) {
-						if (enemy == null && !Dungeon.level.solid[enemy.pos]) {
-							Fire.burn(enemy.pos);
-						}
-					}
-					else if (pistol.potionAttrib instanceof PotionOfFrost) {
-						if (enemy == null && !Dungeon.level.solid[enemy.pos]) {
-							Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
-							Freezing.affect(enemy.pos);
-							Freezing.freeze(enemy.pos);
-						}
-					}
 					else if (pistol.potionAttrib instanceof PotionOfMagicalSight) {
 						for (int n : PathFinder.NEIGHBOURS9) {
 							if (Dungeon.level.discoverable[enemy.pos + n])

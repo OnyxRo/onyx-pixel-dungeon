@@ -196,7 +196,7 @@ public class VoidTrapLevel extends Level {
             Mob m = new VoidOrb();
             do {
                 m.pos = randomRespawnCell(m);
-            } while (map[m.pos] != Terrain.EMPTY);
+            } while (m.pos >= 0 && map[m.pos] != Terrain.EMPTY);
             if (m.pos < 0) m.pos = length/2;
             mobs.add(m);
             heroLVL--;
