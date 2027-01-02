@@ -115,10 +115,7 @@ public class NewShopKeeper extends NPC {
 
     @Override
     public boolean add(Buff buff) {
-        if (super.add(buff)) {
-            return true;
-        }
-        return false;
+        return super.add(buff);
     }
 
     @Override

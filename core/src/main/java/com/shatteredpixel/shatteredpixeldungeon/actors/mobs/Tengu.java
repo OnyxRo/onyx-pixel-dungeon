@@ -510,11 +510,7 @@ public class Tengu extends Mob {
 				if (abilityCooldown == -1) abilityCooldown = Random.IntRange(1, 4);
 			}
 			
-			if (abilityCooldown == 0){
-				return true;
-			} else {
-				return false;
-			}
+			return abilityCooldown == 0;
 		}
 	}
 	

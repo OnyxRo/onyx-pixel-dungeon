@@ -64,10 +64,8 @@ public class Jjango extends MeleeWeapon {
                 bloodAmount += amt;
             }
             blood.detach();
-            if (true) {
-                Regeneration.regenerate(Dungeon.hero, (int) bloodAmount);
-                Dungeon.hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
-            }
+            Regeneration.regenerate(Dungeon.hero, (int) bloodAmount);
+            Dungeon.hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
         }
         return 0;
     }

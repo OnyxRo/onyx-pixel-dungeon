@@ -45,7 +45,6 @@ public class DungeonDoctor extends NPC {
 
 	@Override
 	public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
 		// The Dungeon Doctor cannot be damaged.
 	}
 

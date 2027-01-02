@@ -34,10 +34,6 @@ public class ExplosionX extends Weapon.Enchantment {
 
         }
 
-        if(attacker instanceof Hero){
-            if(((Hero) attacker).belongings.armor != null && ((Hero) attacker).belongings.armor.glyph != null){
-            }
-        }
 
         return damage;
 

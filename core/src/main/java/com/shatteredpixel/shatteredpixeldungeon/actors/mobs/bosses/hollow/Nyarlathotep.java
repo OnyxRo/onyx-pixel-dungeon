@@ -199,7 +199,6 @@ public class Nyarlathotep extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if(src == Trap.class){
             return;
         }

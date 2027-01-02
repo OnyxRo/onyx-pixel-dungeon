@@ -190,7 +190,6 @@ public class AmbitiousImpRoom extends SpecialRoom {
 		}
 
 		private final int BANNER_1 = 80;
-		private final int BANNER_2 = 81;
 		private final int BANNER__BOTTOM = 82;
 
 		@Override

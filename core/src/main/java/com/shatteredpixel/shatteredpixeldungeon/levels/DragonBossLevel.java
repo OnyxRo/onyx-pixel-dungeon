@@ -142,7 +142,6 @@ public class DragonBossLevel extends Level {
 		cleanWalls();
 		state = State.START;
         entrance = MAP_START.length-86;
-		int y = TOP + 1;
 		int left = pedestal( true );
 		int right = pedestal( false );
 //		map[left] = map[right] = Terrain.PEDESTAL;
@@ -254,27 +253,6 @@ public class DragonBossLevel extends Level {
 		Dungeon.observe();
 	}
 
-	private void clearEntities(Room safeArea){
-		for (Heap heap : heaps.values()){
-			if (safeArea == null || !safeArea.inside(cellToPoint(heap.pos))){
-				for (Item item : heap.items)
-					storedItems.add(item);
-				heap.destroy();
-			}
-		}
-		for (Mob mob : Dungeon.level.mobs.toArray(new Mob[Dungeon.level.mobs.size()])){
-			if (mob != dragon && (safeArea == null || !safeArea.inside(cellToPoint(mob.pos)))){
-				mob.destroy();
-				if (mob.sprite != null)
-					mob.sprite.killAndErase();
-			}
-		}
-		for (Plant plant : plants.values()){
-			if (safeArea == null || !safeArea.inside(cellToPoint(plant.pos))){
-				plants.remove(plant.pos);
-			}
-		}
-	}
 
 
 	public int pedestal( boolean left ) {
@@ -421,20 +399,15 @@ public class DragonBossLevel extends Level {
 
 	private static final int W = Terrain.WALL;
 	private static final int D = Terrain.DOOR;
-	private static final int L = Terrain.LOCKED_DOOR;
 	private static final int e = Terrain.EMPTY;
 
 	private static final int T = Terrain.INACTIVE_TRAP;
-	private static final int w = Terrain.WATER;
 	private static final int C = Terrain.CHASM;
-	private static final int N = Terrain.EMBERS;
 
 	private static final int E = Terrain.ENTRANCE;
 	private static final int X = Terrain.EXIT;
 
 	private static final int M = Terrain.WALL_DECO;
-	private static final int P = Terrain.PIT;
-	private static final int U = Terrain.UNLOCKED_EXIT;
 
 	private static final int[] MAP_START =
 			{       W, W, W, W, W, M, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,

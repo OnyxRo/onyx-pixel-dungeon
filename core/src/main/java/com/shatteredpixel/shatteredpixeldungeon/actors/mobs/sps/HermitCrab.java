@@ -37,9 +37,6 @@ public class HermitCrab extends Mob implements Callback {
 
 	private static final float TIME_TO_ZAP = 2f;
 
-	private static final String TXT_LIGHTNING_KILLED = "%s's lightning bolt killed you...";
-	private static final String TXT_SHELL_ABSORB = "Hermit Crab absorbed the attack in its shell.";
-	private static final String TXT_SHELL_CHARGE = "Lightning Shell charged by %s.";
 
 	{
 		spriteClass = HermitCrabSprite.class;

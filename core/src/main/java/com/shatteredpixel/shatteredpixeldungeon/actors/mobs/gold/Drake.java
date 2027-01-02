@@ -46,7 +46,6 @@ public class Drake extends GoldMob {
     private boolean gotClose = false;
     private int ultimatum = 2;
 
-    private boolean isNotice = false;
     private boolean isStopHiding = false;
 
 
@@ -125,7 +124,6 @@ public class Drake extends GoldMob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if (state == PASSIVE){
             alignment = Alignment.ENEMY;
             stopHiding();

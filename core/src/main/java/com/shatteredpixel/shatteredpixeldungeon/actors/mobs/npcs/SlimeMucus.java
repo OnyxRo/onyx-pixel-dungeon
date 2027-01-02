@@ -101,7 +101,6 @@ public class SlimeMucus extends NPC{
                         Messages.get(SlimeMucus.class, "absorb_cancel") ){
                     @Override
                     protected void onSelect(int index) {
-                        int healHP = 0;
                         if (index == 0){
                             die(null);
                             sprite.die();

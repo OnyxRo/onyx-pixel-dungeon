@@ -27,7 +27,6 @@ import com.watabou.noosa.particles.Emitter;
 
 public class BountyHunterSprite extends MobSprite {
 
-	private Emitter emitter;
 
 	public BountyHunterSprite() {
 		super();

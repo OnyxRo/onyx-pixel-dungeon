@@ -236,7 +236,7 @@ public class BoomSword extends MeleeWeapon {
         super.restoreFromBundle(bundle);
         ammo = bundle.getInt("ammo");
         if (ammo > 0) {
-            nextBomb = generateBomb();
+            nextBomb = bundle.contains("bomb") ? (Bomb) bundle.get("bomb") : generateBomb();
         }
     }
 

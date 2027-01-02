@@ -47,7 +47,6 @@ public class Pumking_Ghost extends Mob {
 
     @Override
     public boolean attack( Char enemy, float dmgMulti, float dmgBonus, float accMulti ) {
-		DamageType type = DamageType.PHYSICAL;
         boolean result = super.attack( enemy, dmgMulti, dmgBonus, accMulti );
         if(enemy !=null && enemy == hero) {
             for (Buff buff : hero.buffs()) {

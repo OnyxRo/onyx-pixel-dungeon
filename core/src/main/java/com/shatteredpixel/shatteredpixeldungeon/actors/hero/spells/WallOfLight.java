@@ -168,7 +168,6 @@ public class WallOfLight extends TargetedClericSpell {
 			Dungeon.level.blobs.get(LightWall.class).fullyClear();
 		}
 
-		boolean placedWall = false;
 
 		int knockBackDir = PathFinder.CIRCLE8[closestIdx];
 

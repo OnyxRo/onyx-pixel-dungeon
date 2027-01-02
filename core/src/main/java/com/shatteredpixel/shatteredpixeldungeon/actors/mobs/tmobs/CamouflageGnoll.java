@@ -68,7 +68,6 @@ public class CamouflageGnoll extends Mob {
 
 	@Override
 	public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
 		damage = super.attackProc( enemy, damage );
 		applyPoison(enemy, damage);
 		return damage;

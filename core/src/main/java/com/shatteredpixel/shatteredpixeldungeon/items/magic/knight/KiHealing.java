@@ -62,9 +62,6 @@ public class KiHealing extends AdHocSpell {
     }
 
     private int intHeal(){
-        if (false){
-            return 0;
-        }
         switch (level()){
             case 1: return 35;
             case 2: return 60;

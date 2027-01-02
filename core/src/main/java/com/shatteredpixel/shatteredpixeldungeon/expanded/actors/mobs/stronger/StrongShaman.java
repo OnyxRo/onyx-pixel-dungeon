@@ -70,8 +70,7 @@ public abstract class StrongShaman extends Mob {
     private boolean hasShamanBless(Char ch){
         if (ch.buff(ShamanBlessing.Red.class)    != null) return true;
         if (ch.buff(ShamanBlessing.Blue.class)   != null) return true;
-        if (ch.buff(ShamanBlessing.Purple.class) != null) return true;
-        return false;
+        return ch.buff(ShamanBlessing.Purple.class) != null;
     }
 
     private ArrayList<Char> availableAllies(){

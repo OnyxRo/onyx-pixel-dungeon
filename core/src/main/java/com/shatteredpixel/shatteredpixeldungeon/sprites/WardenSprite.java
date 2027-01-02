@@ -27,7 +27,6 @@ import com.watabou.noosa.particles.Emitter;
 
 public class WardenSprite extends MobSprite {
 
-	private Emitter teleParticles;
 
 	public WardenSprite() {
 		super();

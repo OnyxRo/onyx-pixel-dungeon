@@ -123,7 +123,6 @@ public class SpawnEvil extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if (dmg >= 20){
             dmg = 19 + (int)(Math.sqrt(8*(dmg - 19) + 1) - 1)/2;
         }

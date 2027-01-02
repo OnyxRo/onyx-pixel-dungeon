@@ -26,3 +26,4 @@ The cloud routine does the first unchecked task and checks it off. Ports of Summ
 - [x] Onyx allows java.exe through Controlled Folder Access, so the desktop app can update again (blocked since 2026-12-21, updated 2026-12-25)
 - [x] Two hour bug hunt, crashes, saves and missing texts (2027-01-02, see PORTING.md, Bug hunt)
 - [x] Cleanup, unused classes, imports, duplicates and old one-time scripts (2027-01-02, see PORTING.md, Cleanup)
+- [x] Second bug hunt and dead code, two bosses that never appeared and boss floors after a reload (2027-01-02, see PORTING.md)

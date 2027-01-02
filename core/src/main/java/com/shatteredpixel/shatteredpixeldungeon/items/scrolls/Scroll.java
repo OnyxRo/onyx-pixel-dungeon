@@ -359,13 +359,9 @@ public abstract class Scroll extends Item {
 		
 		@Override
 		public boolean testIngredients(ArrayList<Item> ingredients) {
-			if (ingredients.size() != 1
+			return !(ingredients.size() != 1
 					|| !(ingredients.get(0) instanceof Scroll)
-					|| !stones.containsKey(ingredients.get(0).getClass())){
-				return false;
-			}
-			
-			return true;
+					|| !stones.containsKey(ingredients.get(0).getClass()));
 		}
 		
 		@Override

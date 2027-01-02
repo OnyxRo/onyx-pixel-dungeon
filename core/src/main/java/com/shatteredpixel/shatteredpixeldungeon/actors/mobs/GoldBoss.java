@@ -96,7 +96,6 @@ public abstract class GoldBoss extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
         dmg = Math.min(100, dmg);
         LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);
         if (lock != null && !isImmune(src.getClass()) && !isInvulnerable(src.getClass())){
@@ -130,7 +129,6 @@ public abstract class GoldBoss extends Mob {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
             if(src==hero && ((hero.belongings.attackingWeapon() instanceof MissileWeapon) || (hero.belongings.attackingWeapon() instanceof SpiritBow))){
                 yell(Messages.get(this, "missileweapon"));
                 Buff.affect(this, Adrenaline.class,5);
@@ -152,7 +150,6 @@ public abstract class GoldBoss extends Mob {
 
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             damage = super.attackProc( enemy, damage );
             return damage;
         }
@@ -190,7 +187,6 @@ public abstract class GoldBoss extends Mob {
         }
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
 
             if(Random.Int(4)==0){
                 Buff.affect(enemy, Paralysis.class,1);
@@ -220,7 +216,6 @@ public abstract class GoldBoss extends Mob {
                 }
 
                 int spawned = 0;
-                int a = respawnPoints.size();
                 while (spawned < 4 && respawnPoints.size() > 0) {
                     int index1 = Random.index( respawnPoints );
                     Mob mob =  new Elemental.ShockElemental();
@@ -270,7 +265,6 @@ public abstract class GoldBoss extends Mob {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
 
             super.damage( dmg, src );
         }

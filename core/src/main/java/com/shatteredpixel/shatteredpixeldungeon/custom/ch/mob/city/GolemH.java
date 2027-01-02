@@ -220,10 +220,7 @@ public class GolemH extends MobHard {
         if (enemyTeleCooldown > 0) return false;
         PathFinder.buildDistanceMap(target, BArray.not(Dungeon.level.solid, null), Dungeon.level.distance(pos, target)+1);
         //zaps can go around blocking terrain, but not through it
-        if (PathFinder.distance[pos] == Integer.MAX_VALUE){
-            return false;
-        }
-        return true;
+        return PathFinder.distance[pos] != Integer.MAX_VALUE;
     }
 
     private class Wandering extends Mob.Wandering{

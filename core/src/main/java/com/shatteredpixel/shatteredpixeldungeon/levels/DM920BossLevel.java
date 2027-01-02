@@ -81,7 +81,8 @@ public class DM920BossLevel extends Level {
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
-		enteredArena = bundle.getBoolean( ENTERED );
+		arenaDoor = bundle.getInt( DOOR );
+	enteredArena = bundle.getBoolean( ENTERED );
 		keyDropped = bundle.getBoolean( DROPPED );
 	}
 

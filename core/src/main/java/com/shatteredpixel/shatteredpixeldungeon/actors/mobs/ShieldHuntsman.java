@@ -75,7 +75,7 @@ public class ShieldHuntsman extends Mob {
             switch (Random.Int(3)){
                 case 0:
                     if (weapon != null) {
-                        if(true){
+                        {
                             if (hitsToDisarm == 0) hitsToDisarm = Random.NormalIntRange(5, 7);
 
                             if (--hitsToDisarm == 0) {

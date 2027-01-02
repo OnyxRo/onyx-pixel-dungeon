@@ -28,10 +28,6 @@ public class EmptyPotionFlask extends Item {
 
     @Override
     public boolean doPickUp(Hero hero, int pos) {
-        if (super.doPickUp(hero, pos)) {
-            return true;
-        } else {
-            return false;
-        }
+        return super.doPickUp(hero, pos);
     }
 }

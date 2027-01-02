@@ -603,7 +603,7 @@ public class EarthDwarfKing extends Mob {
 		@Override
 		public void detach() {
 			super.detach();
-			for (Mob m : Dungeon.level.mobs){
+			for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
 				if (m instanceof EarthDwarfKing){
 					m.damage(m.HT/12, this);
 				}

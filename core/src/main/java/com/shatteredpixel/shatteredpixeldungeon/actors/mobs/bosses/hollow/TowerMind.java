@@ -77,7 +77,6 @@ public class TowerMind extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if(src == TowerMachine.class){
             return;
         }

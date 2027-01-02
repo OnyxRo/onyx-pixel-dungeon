@@ -126,7 +126,6 @@ public class Immortality extends ArtifactWeapon {
     @Override
     public String info() {
 
-        final String p = "\n\n";
 
         StringBuilder info = new StringBuilder(desc());
 

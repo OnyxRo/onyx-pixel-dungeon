@@ -10,8 +10,6 @@ import java.io.File;
 public class FlashDecks {
 	public static final int MAX_DECKS = 8;
 	private static List<IFlashDeck> decks = load();
-	private static final String DECK_STRING = "decks";
-	private static final String SAVE_LOC = "saved_decks.dat";
 
 	public static void addDeck(IFlashDeck newDeck) {
 		decks.add(newDeck);

@@ -10,7 +10,6 @@ import com.watabou.utils.Callback;
 
 public class ClearElementalSprites extends MobSprite {
 
-    private Animation cast;
 
     public ClearElementalSprites() {
         super();

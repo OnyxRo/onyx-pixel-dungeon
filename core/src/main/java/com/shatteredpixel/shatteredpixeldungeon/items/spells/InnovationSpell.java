@@ -62,11 +62,9 @@ public class InnovationSpell extends InventorySpell {
 
 	public static boolean isInnovationable( Item item ){
 		if (item.isIdentified()) {
-			if (item instanceof MeleeWeapon
+			return item instanceof MeleeWeapon
 					|| item instanceof Armor
-					|| item instanceof Ring) {
-				return true;
-			} else return false;
+					|| item instanceof Ring;
 		}
 		return false;
 	}
@@ -108,8 +106,7 @@ public class InnovationSpell extends InventorySpell {
 			if (Dungeon.hero.subClass != HeroSubClass.INNOVATOR) return false;
 			if (ingredients.size() != 1) return false;
 			if (ingredients.get(0) instanceof AlchemicalCatalyst) return true;
-			if (ingredients.get(0) instanceof ArcaneCatalyst) return true;
-			return false;
+			return ingredients.get(0) instanceof ArcaneCatalyst;
 		}
 
 		@Override

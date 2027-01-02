@@ -34,11 +34,7 @@ public class Fortify extends FlavourBuff {
 
 	@Override
 	public boolean attachTo( Char target ) {
-		if (super.attachTo( target )) {
-			return true;
-		} else {
-			return false;
-		}
+		return super.attachTo( target );
 	}
 	@Override
 	public void detach() {

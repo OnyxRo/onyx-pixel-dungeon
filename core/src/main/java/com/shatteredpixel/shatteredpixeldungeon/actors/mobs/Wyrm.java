@@ -247,7 +247,6 @@ public class Wyrm extends Mob
 
     @Override
     public void damage(int dmg, Object src) {
-        int preHP = HP;
         int hpBracket = HT / 3;
 
         int curbracket = HP / hpBracket;

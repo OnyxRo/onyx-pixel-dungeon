@@ -69,18 +69,6 @@ public class StrongPiranha extends Piranha {
 	}
 
 
-    private int randomCell(){
-        ArrayList<Integer> candidates = new ArrayList<>();
-        for (int n : PathFinder.NEIGHBOURS8) {
-            int cell = pos + n;
-            if (!Dungeon.level.solid[cell] && Actor.findChar( cell ) == null
-                    && (!hasProp(this,Property.LARGE) || Dungeon.level.openSpace[cell])) {
-                candidates.add( cell );
-            }
-        }
-
-        return !candidates.isEmpty() ? Random.element(candidates) : -1;
-    }
 
     @Override
     protected boolean getCloser( int target ) {
@@ -115,37 +103,6 @@ public class StrongPiranha extends Piranha {
     }
 
 
-    private void doRandomMove(){
-        ArrayList<Integer> candidates = new ArrayList<>();
-        for (int n : PathFinder.NEIGHBOURS8) {
-            int cell = pos + n;
-            if (!Dungeon.level.solid[cell] && Actor.findChar( cell ) == null
-                    && (!hasProp(this,Property.LARGE) || Dungeon.level.openSpace[cell])) {
-                candidates.add( cell );
-            }
-        }
-
-        if (candidates.isEmpty()){
-            return;
-        }
-
-        int newPos = Random.element(candidates);
-
-        if (sprite != null && sprite.visible || (Dungeon.hero.fieldOfView != null && Dungeon.hero.fieldOfView[newPos])){
-            Pushing push = new Pushing(this, pos, newPos, new Callback() {
-                @Override
-                public void call() {
-                    randomMove(newPos);
-                    next();
-                }
-            });
-            add(push);
-            return;
-        }else{
-            randomMove(newPos);
-            return;
-        }
-    }
 
     private void randomMove(int newPos){
         pos = newPos;

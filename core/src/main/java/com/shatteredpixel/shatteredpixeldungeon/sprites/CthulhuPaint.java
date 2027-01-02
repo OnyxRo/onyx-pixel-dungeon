@@ -188,16 +188,6 @@ public class CthulhuPaint {
 		return y > h[1] + h[3] * Math.sqrt( 1 - nx * nx );
 	}
 
-	//a grey streak where the tentacle just was
-	private static void smear( Buf b, ArrayList<double[]> pts, int a ){
-		for (int k = pts.size() / 3; k < pts.size(); k++){
-			double[] q = pts.get( k );
-			double r = q[2] * 0.8;
-			int R = (int) Math.ceil( r );
-			for (int j = -R; j <= R; j++) for (int i = -R; i <= R; i++)
-				if (i * i + j * j <= r * r) b.dither( q[0] + i, q[1] + j, SKIN[0], 0.45, a );
-		}
-	}
 
 
 	// ---- the tentacle the way arms.png draws it, five flat colours, one outline, the light on the left
@@ -803,57 +793,9 @@ public class CthulhuPaint {
 		//nothing flies about, the hole and its cracks are enough
 	}
 
-	private static void cracks( Buf b, double x, double y, double fade, int seed ){
-		for (int n = 0; n < 9; n++){
-			double a = n * 0.7 + hash( n, seed ) * 0.5, X = x, Y = y;
-			int len = 7 + (int)(hash( seed, n ) * 9);
-			for (int k = 0; k < len; k++){
-				if (hash( Math.floor( X ), Math.floor( Y ) ) < fade){
-					b.px( X, Y, 0x000000, 255 );
-					if (k < len / 2) b.px( X, Y + 1, ROCK[2], 255 );
-				}
-				X += Math.cos( a ) * 1.3 + (hash( k, seed + n ) - 0.5) * 1.3;
-				Y += Math.sin( a ) * 0.8 + (hash( seed + n, k ) - 0.5) * 0.9;
-			}
-		}
-	}
 
-	//broken floor heaped over the caught tip
-	private static void buried( Buf b, double x, double y ){
-		for (int n = 0; n < 11; n++){
-			double a = n * 0.571 + 0.2, r = 5 + hash( n, 4 ) * 2.5;
-			double X = x + Math.cos( a ) * r, Y = y + Math.sin( a ) * r * 0.6 + 1;
-			int s = hash( n, 9 ) > 0.5 ? 3 : 2;
-			for (int j = 0; j < s; j++) for (int i = 0; i < s; i++) b.px( X + i, Y + j, ROCK[Math.min( 3, j + (i == s - 1 ? 1 : 0) )], 255 );
-		}
-	}
 
-	private static void rocks( Buf b, double x0, double y0, double t, int n, int seed ){
-		double g = 260;
-		for (int k = 0; k < n; k++){
-			double tau = t - hash( k, seed + 3 ) * 0.05;
-			if (tau < 0) continue;
-			double a = hash( k, seed ) * 6.283, v = 46 * (0.4 + hash( seed, k )), vz = 50 + hash( k + 9, seed ) * 70, tl = 2 * vz / g;
-			if (tau > tl + 0.4) continue;
-			double tt = Math.min( tau, tl ), x = x0 + Math.cos( a ) * v * tt, y = y0 + Math.sin( a ) * v * tt * 0.6, z = Math.max( 0, vz * tt - g * tt * tt / 2 );
-			if (z > 1) b.px( x, y, 0, 100 );
-			y -= z;
-			b.px( x, y, ROCK[1], 255 ); b.px( x + 1, y, ROCK[2], 255 ); b.px( x, y + 1, ROCK[3], 255 ); b.px( x + 1, y + 1, ROCK[3], 255 );
-			if (hash( k, seed + 1 ) > 0.6){ b.px( x, y - 1, ROCK[0], 255 ); b.px( x + 1, y - 1, ROCK[1], 255 ); b.px( x + 2, y, ROCK[2], 255 ); }
-		}
-	}
 
-	private static void puff( Buf b, double x0, double y0, double t, double dur, double size, int seed ){
-		if (t < 0 || t > dur) return;
-		double u = t / dur, rad = 3 + size * (1 - (1 - u) * (1 - u)), cy = y0 - u * 5, dens = 0.6 * (1 - u);
-		int R = (int) Math.ceil( rad );
-		for (int j = -R; j <= R; j++) for (int i = -R; i <= R; i++){
-			double d = Math.hypot( i, j * 1.5 );
-			if (d > rad || d < rad * 0.35 * u) continue;
-			double X = Math.floor( x0 + i ), Y = Math.floor( cy + j );
-			if (hash( X * 3 + seed, Y * 5 ) < dens) b.px( X, Y, hash( X, Y + seed ) > 0.5 ? DUST : 0x64585E, 190 );
-		}
-	}
 
 	private static void ichor( Buf b, double x0, double y0, double t ){
 		for (int k = 0; k < 22; k++){
@@ -883,10 +825,6 @@ public class CthulhuPaint {
 		gaze( b, eyes, tx, ty, t, 1.0, hot, mid, deep );
 	}
 
-	//the light is thin over whoever stands in it, or a see-through hero could not be made out
-	private static double thin( double dx, double dy ){
-		return lerp( 0.12, 1, ph( Math.hypot( dx / 10, dy / 13 ), 0.75, 1.15 ) );
-	}
 
 	/** The same light, held until it is let go at a time of its own. It fades over the 0.3 seconds after. */
 	public static void gaze( Buf b, double[] eyes, double tx, double ty, double t, double end, int hot, int mid, int deep, boolean turns ){
@@ -959,10 +897,6 @@ public class CthulhuPaint {
 	private static final int[][] SIGNS = {
 			{4,10,21,10,4}, {31,17,21,17,31}, {17,10,4,10,4}, {14,17,21,17,14}, {4,14,4,21,14}, {17,14,10,14,17}, {21,21,31,4,4}, {4,4,10,17,31}
 	};
-	private static void sign( Buf b, int n, double x, double y, int c, int a ){
-		int[] s = SIGNS[n % SIGNS.length];
-		for (int j = 0; j < 5; j++) for (int i = 0; i < 5; i++) if ((s[j] >> i & 1) == 1) b.px( x - 2 + i, y - 2 + j, c, a );
-	}
 
 	public static final double MIND = 1.5, MIND_REACH = 145;
 	/** The mind blast, wobbling rings of thought with signs riding on them. */

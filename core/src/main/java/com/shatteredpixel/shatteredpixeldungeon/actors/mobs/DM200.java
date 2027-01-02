@@ -146,8 +146,7 @@ public class DM200 extends Mob {
 			return false;
 		}
 		//Short Range, it will not vent at anything further than five cells away
-		if (PathFinder.distance[pos] > 5 && com.shatteredpixel.shatteredpixeldungeon.Randomizer.getCreatureNerf(DM200.class) == 3) return false;
-		return true;
+		return !(PathFinder.distance[pos] > 5 && com.shatteredpixel.shatteredpixeldungeon.Randomizer.getCreatureNerf(DM200.class) == 3);
 	}
 
 	private class Hunting extends Mob.Hunting{

@@ -89,11 +89,7 @@ public class Alchemize extends Spell {
 				return true;
 			}
 
-			if (ingredients.get(0) instanceof Runestone && ingredients.get(1) instanceof Plant.Seed){
-				return true;
-			}
-
-			return false;
+			return ingredients.get(0) instanceof Runestone && ingredients.get(1) instanceof Plant.Seed;
 		}
 
 		@Override

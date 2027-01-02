@@ -50,7 +50,6 @@ public class PlagueGuard extends Statue {
 
     @Override
     public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
         damage = super.attackProc( enemy, damage );
         if (enemy != null && enemy.isAlive()) Infection.addStacks(enemy, 1);
         return damage;

@@ -36,9 +36,6 @@ public class ClearSword extends MeleeWeapon {
 
     
     public int iceCoinValue() {
-        if (false){
-            return (int) (850 * 0.9f);
-        }
         return 850;
     }
 

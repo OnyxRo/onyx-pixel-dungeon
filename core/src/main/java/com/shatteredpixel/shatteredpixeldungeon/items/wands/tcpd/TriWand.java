@@ -224,9 +224,6 @@ public abstract class TriWand extends Wand {
 		return super.isSimilar( item ) && augment() == ((TriWand) item).augment();
 	}
 
-	private AlchemyPredicate predicate() {
-		return new AlchemyPredicate( this, ( i ) -> i.getClass() == getClass() && ((TriWand) i).augment() == augment() );
-	}
 
 	public boolean canImbueStaff() {
 		return false;

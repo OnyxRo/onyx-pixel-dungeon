@@ -150,7 +150,6 @@ public class SkullShaman extends Mob implements Callback {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         if (state == PASSIVE) {
             state = HUNTING;

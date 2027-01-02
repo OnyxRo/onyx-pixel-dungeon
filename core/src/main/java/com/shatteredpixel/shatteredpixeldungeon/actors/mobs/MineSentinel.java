@@ -247,9 +247,6 @@ public class MineSentinel extends Mob {
 		boolean check = false;
 
 		for (Mob mob : Dungeon.level.mobs) {
-			if (false) {
-				check=true;
-			}
 		}
 		return check;
 	}

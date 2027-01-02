@@ -46,8 +46,7 @@ public class SoulCache extends Buff {
     private final String SOUL = "soul";
 
     public static void investHealth(float health){
-        if (true)
-            Buff.affect(Dungeon.hero, SoulCache.class).health += health;
+        Buff.affect(Dungeon.hero, SoulCache.class).health += health;
     }
 
     public static void investSoul(float soul){

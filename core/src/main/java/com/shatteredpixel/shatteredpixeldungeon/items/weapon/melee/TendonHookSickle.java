@@ -319,7 +319,6 @@ public class TendonHookSickle extends MeleeWeapon {
                 Char enemy = Actor.findChar(chain.collisionPos);
                 if(enemy != null && !(enemy instanceof NPC) ){
                     curUser.busy();
-                    int damage = 0;
 
                     curUser.sprite.parent.add(new Chains(
                                     curUser.sprite.center(),
@@ -572,12 +571,14 @@ public class TendonHookSickle extends MeleeWeapon {
         public static final String ENERGY_LEFT = "energy_left";
         @Override
         public void storeInBundle(Bundle bundle) {
+            super.storeInBundle(bundle);
             bundle.put(TOTAL_ENERGY, totalEnergy);
             bundle.put(ENERGY_LEFT, energyLeft);
         }
 
         @Override
         public void restoreFromBundle(Bundle bundle) {
+            super.restoreFromBundle(bundle);
             totalEnergy = bundle.getInt(TOTAL_ENERGY);
             energyLeft = bundle.getInt(ENERGY_LEFT);
         }

@@ -120,7 +120,6 @@ public class RuneMark extends Buff {
             CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
         }
 
-        boolean terrainAffected = false;
         boolean[] explodable = new boolean[Dungeon.level.length()];
         BArray.not( Dungeon.level.solid, explodable);
         BArray.or( Dungeon.level.flamable, explodable, explodable);

@@ -84,7 +84,6 @@ public class Qliphoth extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         LockedFloor lock = hero.buff(LockedFloor.class);
         if (lock != null) lock.addTime(dmg * 2);
 
@@ -535,17 +534,6 @@ public class Qliphoth extends Boss {
         amount = bundle.getInt(AMOUNT);
     }
 
-    private void pullEnemy( Char enemy, int pullPos ){
-        enemy.pos = pullPos;
-        enemy.sprite.place(pullPos);
-        Dungeon.level.occupyCell(enemy);
-        Cripple.prolong(enemy, Cripple.class, 4f);
-        if (enemy == Dungeon.hero) {
-            Dungeon.hero.interrupt();
-            Dungeon.observe();
-            GameScene.updateFog();
-        }
-    }
 
 
     @Override

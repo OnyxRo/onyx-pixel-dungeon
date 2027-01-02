@@ -133,7 +133,6 @@ public class NormalZeroFiveLevel extends Level {
     private static final int Y = ENTRANCE;
     private static final int A = ALCHEMY;
     private static final int T = WATER;
-    private static final int J = CHASM;
 
     private static final int[] codedMap = {
             W,W,W,W,W,W,W,W,W,S,S,S,S,S,S,S,W,W,W,W,W,W,W,W,W,
@@ -406,16 +405,12 @@ public class NormalZeroFiveLevel extends Level {
         // 种子稳定性修复：徽章奖励装备生成隔离到独立随机流，不再扰动关卡生成流
         Random.pushGenerator(Dungeon.seedCurDepth() + 0x5EED03L);
         try {
-            if (true) {
-                drop((Generator.random(Generator.Category.RING)), 259);
-            }
+            drop((Generator.random(Generator.Category.RING)), 259);
 
-            if (true) {
-                if (Dungeon.isChallenged(Challenges.NO_ARMOR)) {
-                    drop((Generator.random(Generator.Category.WAND)), 260);
-                } else {
-                    drop((Generator.random(Generator.Category.ARMOR)),260);
-                }
+            if (Dungeon.isChallenged(Challenges.NO_ARMOR)) {
+                drop((Generator.random(Generator.Category.WAND)), 260);
+            } else {
+                drop((Generator.random(Generator.Category.ARMOR)),260);
             }
         } finally {
             Random.popGenerator();
@@ -465,15 +460,6 @@ public class NormalZeroFiveLevel extends Level {
 
     protected void createMobs() {
 
-        if(false){
-            FayiNa npc222= new FayiNa();
-            npc222.pos = 860;
-            mobs.add(npc222);
-            ZeroTomb npc1s2= new ZeroTomb();
-            npc1s2.pos = 861;
-            mobs.add(npc1s2);
-            drop( new LingJing(),  859);
-        }
 
         float moonLowRoll = Random.Float();
         if(!com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.moonlowgetAloneRoom){
@@ -517,7 +503,7 @@ public class NormalZeroFiveLevel extends Level {
         moRuoS.pos = 258;
         mobs.add(moRuoS);
 
-        if (true){
+        {
             Nyz ny= new Nyz();
             ny.pos = 303;
             mobs.add(ny);
@@ -557,7 +543,7 @@ public class NormalZeroFiveLevel extends Level {
         archettoNewYears.pos = 593;
         mobs.add(archettoNewYears);
 
-        if (true) {
+        {
             WaloKe shopking = new WaloKe();
             shopking.pos = 545;
             mobs.add(shopking);
@@ -650,25 +636,7 @@ public class NormalZeroFiveLevel extends Level {
             }
         }
 
-        if(false){
-            drop( new ElixirOfNukeCole(), 737  );
-            new com.shatteredpixel.shatteredpixeldungeon.items.Ankh().collect();
-            drop( new ElixirOfNukeCole(), 687  );
-            // 种子稳定性修复：随机藏品生成隔离到独立随机流，不再扰动关卡生成流
-            Random.pushGenerator(Dungeon.seedCurDepth() + 0x5EED07L);
-            try {
-                Prop p1 = Prop.randomPropA(true);
-                drop(p1, 738);
-            } finally {
-                Random.popGenerator();
-            }
-        }
 
-        if(false){
-            drop( com.shatteredpixel.shatteredpixeldungeon.items.Generator.random(), 736  );
-            drop( new ElixirOfMight(),735 );
-            drop( com.shatteredpixel.shatteredpixeldungeon.items.Generator.random(), 761  );
-        }
     }
 
     //magicling, the side door leads to the hotel (another special floor), the other stairs work as usual

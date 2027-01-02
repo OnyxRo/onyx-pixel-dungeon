@@ -33,7 +33,6 @@ public class PotionOfVenom extends MiniPotion {
 
     public static class LimitedToxicGas extends ToxicGas {
 
-        private static final int SPREAD_RANGE = 3; // 扩散范围为3x3
         private int originCell; // 记录初始位置
 
         public LimitedToxicGas() {

@@ -15,8 +15,7 @@ public abstract class RBAFighterConsoleContent extends RBAYuzuConsoleContent {
     @Override
     public boolean execute(Hero hero, int target) {
         if (!hero.ready) return false;
-        if (hero.buff(FighterConsoleBuff.class) == null) return false;
-        return true;
+        return hero.buff(FighterConsoleBuff.class) != null;
     }
 
     @Override

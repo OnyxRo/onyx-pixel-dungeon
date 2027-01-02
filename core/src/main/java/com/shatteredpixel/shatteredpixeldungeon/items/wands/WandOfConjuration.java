@@ -83,10 +83,6 @@ public class WandOfConjuration extends Wand {
 
 	@Override
 	public boolean tryToZap(Hero owner, int target) {
-		if (false){
-			GLog.warning( Messages.get(this, "no_magic") );
-			return false;
-		}
 		int swordCount = 0;
 		for (Char ch : Actor.chars()){
 			if (ch instanceof ChaosSaber){

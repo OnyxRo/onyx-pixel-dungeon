@@ -31,7 +31,6 @@ public class FireGhost extends Mob {
     }
 
     public int attackProc(Char enemy, int damage) {
-        int combo = 4;
         int damage2 = FireGhost.super.attackProc(enemy, damage);
         if (Dungeon.level.flamable[enemy.pos]) {
             GameScene.add(Blob.seed(enemy.pos, 1, Fire.class));

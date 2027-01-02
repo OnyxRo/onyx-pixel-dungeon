@@ -41,8 +41,6 @@ public class Water extends Weapon.Enchantment {
             } else {
                 weapon.ACC = 1.3f;
 
-                if (counter == 0) {
-                }
 
             }
         } else {

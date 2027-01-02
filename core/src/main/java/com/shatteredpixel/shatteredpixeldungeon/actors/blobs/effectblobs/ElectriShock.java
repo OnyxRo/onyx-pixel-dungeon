@@ -44,7 +44,6 @@ public class ElectriShock extends Blob {
 		for (int pos = from; pos < to; pos++) {
 
 			int shock;
-			boolean shelf = false;
 			
 			if (cur[pos] > 0) {
 
@@ -52,7 +51,6 @@ public class ElectriShock extends Blob {
 
 				shock = cur[pos] - 1;
 				
-                if (shock <= 0){   }
 			} else {
 				shock = 0;
 			}

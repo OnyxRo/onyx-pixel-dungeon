@@ -172,20 +172,6 @@ public class MyCoreHeart extends Boss {
 
     public void onZapComplete(){
         for (Mob enemy : Dungeon.level.mobs.toArray(new Mob[0])) {
-            if(false){
-                for (Buff b : enemy.buffs(AllyBuff.class)){
-                    if(b != null){
-                        if (sprite.visible || enemy.sprite.visible) {
-                            if(sprite.parent != null){
-                                sprite.parent.add(new Beam.DeathRay(sprite.center(), enemy.sprite.center()));
-                            }
-                        }
-                        enemy.damage(10000,this,DamageType.REAL);
-                        if (enemy.sprite.visible)
-                            enemy.sprite.emitter().burst( Speck.factory( Speck.STAR ), 1 );
-                    }
-                }
-            }
             next();
         }
 
@@ -324,7 +310,6 @@ public class MyCoreHeart extends Boss {
         @Override
         public String desc() {
             int s = 0;
-            int r = 0;
             for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])){
                 if (mob instanceof MyCoreHeart) {
                     s = ((MyCoreHeart) mob).summonedmobsCount;
@@ -392,7 +377,6 @@ public class MyCoreHeart extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         if(src != enemy){
             return;

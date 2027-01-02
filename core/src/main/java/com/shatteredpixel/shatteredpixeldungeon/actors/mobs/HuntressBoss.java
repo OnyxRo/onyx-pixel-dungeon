@@ -1870,7 +1870,6 @@ public class HuntressBoss extends Mob implements PhysicalRangedAttack {
 
 	@Override
 	public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
 		int preHP = HP;
 		super.damage( cappedIncomingDamage(dmg), src );
 		int damageTaken = preHP - HP;
@@ -2188,7 +2187,6 @@ public class HuntressBoss extends Mob implements PhysicalRangedAttack {
 
 		@Override
 		public void damage( int damage, Object source ) {
-		DamageTag[] tags = new DamageTag[0];
 			if (damage > 0 && protectedHits > 0 && isAlive()) {
 				protectedHits--;
 				if (sprite != null && sprite.visible) {
@@ -2585,7 +2583,6 @@ public class HuntressBoss extends Mob implements PhysicalRangedAttack {
 
 		@Override
 		public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
 			if (isHuntressFaction(enemy)) {
 				return 0;
 			}

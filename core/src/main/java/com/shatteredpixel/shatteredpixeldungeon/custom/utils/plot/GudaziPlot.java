@@ -99,15 +99,7 @@ public class GudaziPlot extends Plot {
         diagulewindow.hideAll();
         Dungeon.hero.interrupt();
 
-        if(false){
-            diagulewindow.setMainAvatar(new Image(Assets.Splashes.GQGDZ));
-        } else if(false){
-            diagulewindow.setMainAvatar(new Image(Assets.Splashes.YSGDZ));
-        } else if(false){
-            diagulewindow.setMainAvatar(new Image(Assets.Splashes.XMS_GDZ));
-        } else {
-            diagulewindow.setMainAvatar(new Image(Assets.Splashes.GDZ));
-        }
+        diagulewindow.setMainAvatar(new Image(Assets.Splashes.GDZ));
         diagulewindow.setLeftName(Messages.get(Gudazi.class, "name"));
         diagulewindow.changeText(Messages.get(Gudazi.class, "message1"));
     }
@@ -233,13 +225,7 @@ public class GudaziPlot extends Plot {
         private void process_to_1() {
             diagulewindow.hideAll();
             Dungeon.hero.interrupt();
-            if(false){
-                diagulewindow.setMainAvatar(new Image(Assets.Splashes.GQGDZ));
-            } else if(false){
-                diagulewindow.setMainAvatar(new Image(Assets.Splashes.XMS_GDZ));
-            } else {
-                diagulewindow.setMainAvatar(new Image(Assets.Splashes.GDZ));
-            }
+            diagulewindow.setMainAvatar(new Image(Assets.Splashes.GDZ));
             diagulewindow.setLeftName(Messages.get(Gudazi.class, "name"));
             diagulewindow.changeText(Messages.get(Gudazi.class, "message11",hero.name()));
         }

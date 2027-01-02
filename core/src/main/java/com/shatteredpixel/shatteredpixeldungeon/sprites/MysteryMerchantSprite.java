@@ -30,7 +30,6 @@ import com.watabou.noosa.particles.PixelParticle;
 
 public class MysteryMerchantSprite extends MobSprite {
 
-    private PixelParticle coin;
 
     public MysteryMerchantSprite() {
         super();

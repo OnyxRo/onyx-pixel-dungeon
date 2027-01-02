@@ -141,7 +141,7 @@ public class WaterChallengeBossLevel extends Level {
 
         for (int i=0; i < length(); i++) {
             if (map[i] == Terrain.EMPTY && Random.Int( 6 ) == 0) {
-                map[i] = Terrain.WALL;
+                map[i] = Terrain.INACTIVE_TRAP; //the mod put walls here, one in front of the door shut the hero in
                 Trap t = new ToxicTrap().reveal();
                 t.active = false;
                 setTrap(t, i);

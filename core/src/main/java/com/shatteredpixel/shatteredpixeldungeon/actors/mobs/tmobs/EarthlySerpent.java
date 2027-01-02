@@ -92,7 +92,6 @@ public class EarthlySerpent extends Mob {
 
 	@Override
 	public boolean attack( Char enemy, float dmgMulti, float dmgBonus, float accMulti ) {
-		DamageTag[] damageTags = new DamageTag[0];
 		boolean melee = canMeleeAttack(enemy);
 		int healthBefore = enemy == null ? 0 : enemy.HP;
 		boolean hit = super.attack( enemy, dmgMulti, dmgBonus, accMulti );
@@ -104,7 +103,6 @@ public class EarthlySerpent extends Mob {
 
 	@Override
 	public void damage( int damage, Object source ) {
-		DamageTag[] damageTags = new DamageTag[0];
         Char target = null;
         if(source instanceof Char){
             target = (Char)source;

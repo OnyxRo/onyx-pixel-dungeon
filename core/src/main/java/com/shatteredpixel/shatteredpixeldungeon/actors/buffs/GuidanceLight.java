@@ -68,9 +68,6 @@ public class GuidanceLight extends FlavourBuff {
 			if (0 > 1 && false){
 				int count = 0;
 				for (Buff b: target.buffs()){
-					if (false){
-						count++;
-					}
 				}
 				chargeAmount += 0.25f*count;
 			}

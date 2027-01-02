@@ -24,7 +24,6 @@ import com.watabou.noosa.TextureFilm;
 
 public class ShellSprite extends MobSprite {
 
-	private int[] points = new int[2];
 
 	public ShellSprite() {
 		super();

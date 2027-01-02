@@ -39,10 +39,6 @@ public class PusherHero {
 		return Dungeon.hero;
 	}
 
-	private static int points( Talent t ){
-		Hero h = hero();
-		return h == null ? 0 : h.pointsInTalent(t);
-	}
 
 	//The mod's kit. Studded gloves, the water gun in the first quickslot, three bloodvenom dartblades.
 	//The class text also says three items start known, so they are identified here.

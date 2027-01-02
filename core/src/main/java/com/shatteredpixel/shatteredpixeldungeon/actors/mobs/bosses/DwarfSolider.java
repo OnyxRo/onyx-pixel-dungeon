@@ -68,7 +68,6 @@ public class DwarfSolider extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         super.damage( dmg, src );
         LockedFloor lock = hero.buff(LockedFloor.class);
         if (lock != null){

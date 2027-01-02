@@ -506,7 +506,6 @@ public class ColdhouseBossLevel extends Level {
 	private static final short n = -1; //used when a tile shouldn't be changed
 	private static final short W = Terrain.WALL;
 	private static final short e = Terrain.EMPTY;
-	private static final short s = Terrain.EMPTY_SP;
 
 	private static final short i = Terrain.REGION_DECO;
 

@@ -400,6 +400,10 @@ if [ $QUICK -eq 0 ] || [ -n "${BOSS_ONLY:-}" ]; then
   run "BossArenaTest" BossArenaTest ${BOSS_ONLY:-}; rc=$?
   tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|WARN|HEADLESS|SUMMARY boss)" | sed 's/^/  /' | tail -30
   [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+  #the same fights on floors loaded from a save
+  run "BossArenaTest from a save" BossArenaTest ${BOSS_ONLY:-} reload; rc=$?
+  tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|WARN|HEADLESS|SUMMARY boss)" | sed 's/^/  /' | tail -30
+  [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
 fi
 
 # git-aware list of changed monster classes for --new is resolved inside MobArenaTest

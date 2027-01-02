@@ -83,9 +83,6 @@ public class TempleNewLevel extends Level {
         return (int)(WIDTH/2f)+WIDTH*(int)(WIDTH/2f);
     }
 
-    private Point centerPoint() {
-        return this.cellToPoint(centerCell());
-    }
 
     @Override
     public String tilesTex() {

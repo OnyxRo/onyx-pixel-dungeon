@@ -28,7 +28,6 @@ import com.watabou.noosa.TextureFilm;
 
 public class ShamanLeaderSprite extends MobSprite {
 
-    private int cellToAttack;
 
     public ShamanLeaderSprite() {
         super();

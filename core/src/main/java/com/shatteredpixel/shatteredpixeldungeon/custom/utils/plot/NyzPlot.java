@@ -73,33 +73,15 @@ public class NyzPlot extends Plot {
         Dungeon.hero.interrupt();
         diagulewindow.setMainAvatar(new Image(Assets.Splashes.NYZ));
         diagulewindow.setLeftName(Messages.get(Nyz.class, "name"));
-        if(false) {
-            diagulewindow.changeText(Messages.get(Nyz.class, "xhat_1",hero.name()));
-        } else if(false) {
-            diagulewindow.changeText(Messages.get(Nyz.class, "dhat_1",hero.name()));
-        } else {
-            diagulewindow.changeText(Messages.get(Nyz.class, "chat_1",hero.name()));
-        }
+        diagulewindow.changeText(Messages.get(Nyz.class, "chat_1",hero.name()));
     }
 
     private void process_to_2() {
-        if(false) {
-            diagulewindow.changeText(Messages.get(Nyz.class, "xhat_2",hero.name()));
-        } else if(false) {
-            diagulewindow.changeText(Messages.get(Nyz.class, "dhat_2",hero.name()));
-        } else {
-            diagulewindow.changeText(Messages.get(Nyz.class, "chat_2",hero.name()));
-        }
+        diagulewindow.changeText(Messages.get(Nyz.class, "chat_2",hero.name()));
     }
 
     private void process_to_3() {
-        if(false) {
-            diagulewindow.changeText(Messages.get(Nyz.class, "xhat_3",hero.name()));
-        } else if(false) {
-            diagulewindow.changeText(Messages.get(Nyz.class, "dhat_3",hero.name()));
-        } else {
-            diagulewindow.changeText(Messages.get(Nyz.class, "chat_3",hero.name()));
-        }
+        diagulewindow.changeText(Messages.get(Nyz.class, "chat_3",hero.name()));
     }
 
     public static class EndPlot extends Plot {
@@ -159,16 +141,7 @@ public class NyzPlot extends Plot {
             Dungeon.hero.interrupt();
             diagulewindow.setMainAvatar(new Image(Assets.Splashes.NYZ));
             diagulewindow.setLeftName(Messages.get(Nyz.class, "name"));
-            if(false) {
-                if(Statistics.amuletObtained){
-                    diagulewindow.changeText(Messages.get(Nyz.class, "xhat_5", hero.name()));
-                } else {
-                    diagulewindow.changeText(Messages.get(Nyz.class, "xhat_4", hero.name()));
-                }
-
-            } else {
-                diagulewindow.changeText(Messages.get(Nyz.class, "chat_4"));
-            }
+            diagulewindow.changeText(Messages.get(Nyz.class, "chat_4"));
 
         }
     }

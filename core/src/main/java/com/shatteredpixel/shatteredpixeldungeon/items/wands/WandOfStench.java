@@ -82,10 +82,6 @@ public class WandOfStench extends Wand {
             StenchHolder buff = Buff.affect(ch, StenchHolder.class, 4*powerLevel());
             buff.minDamage = 1 + Dungeon.hero.lvl/5;
             buff.maxDamage = 1 + Dungeon.hero.lvl/5;
-            if (false){
-                buff.minDamage = 1;
-                buff.maxDamage = 1;
-            }
 
             ch.sprite.burst(0xFF1d4636, level() / 2 + 2);
 

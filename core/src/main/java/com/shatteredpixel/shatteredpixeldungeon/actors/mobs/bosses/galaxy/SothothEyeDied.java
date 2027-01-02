@@ -344,7 +344,6 @@ public class SothothEyeDied extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         int count = 0;
 
         if(HP<=250 && second){

@@ -201,7 +201,6 @@ public class YogSoul extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         BossHealthBar.assignBoss(this);
         LockedFloor lock = hero.buff(LockedFloor.class);
         if (lock != null) {

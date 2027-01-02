@@ -19,8 +19,6 @@ public class MagicalCircle extends Buff {
 
     private ArrayList<Integer> areaPositions = new ArrayList<>();
     private ArrayList<Emitter> areaEmitters = new ArrayList<>();
-    private ArrayList<Char> targets = new ArrayList<>();
-    private ArrayList<Char> enemy = new ArrayList<>();
 
     private static final float DURATION = 20;
     int left = 0;

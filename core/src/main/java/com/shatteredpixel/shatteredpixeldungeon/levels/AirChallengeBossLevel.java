@@ -22,7 +22,20 @@ public class AirChallengeBossLevel extends Level {
     private final int ROOM_LEFT_POS = 9 + width * 19;
     private final int ROOM_RIGHT_POS = 39 + width * 19;
 
-    public Tengu2 tengu;
+    private boolean tenguAdded = false;
+
+    @Override
+    public void storeInBundle( com.watabou.utils.Bundle bundle ) {
+        super.storeInBundle( bundle );
+        bundle.put( "tengu_added", tenguAdded );
+    }
+
+    @Override
+    public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
+        super.restoreFromBundle( bundle );
+        tenguAdded = bundle.getBoolean( "tengu_added" );
+        for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : mobs) if (m instanceof Tengu2) tenguAdded = true;
+    }
 
     @Override
     public String waterTex() {
@@ -55,7 +68,6 @@ public class AirChallengeBossLevel extends Level {
         Shinobi guard = (Shinobi) createMob();
         guard.pos = KEY_POS;
         mobs.add( guard );
-        tengu = new Tengu2();
     }
 
     private boolean insideRoomLeft(int cell) {
@@ -70,18 +82,13 @@ public class AirChallengeBossLevel extends Level {
     public void occupyCell( Char ch ) {
         super.occupyCell( ch );
         int cell = ch.pos;
-        if (ch == Dungeon.hero) {
-            //tengu = new Tengu2();
-            //hero enters tengu's chamber
-            if (insideRoomLeft(cell)) {
-                tengu.pos = ROOM_LEFT_POS;
-                GameScene.add(tengu);
-                tengu.notice();
-            } else if (insideRoomRight(cell)) {
-                tengu.pos = ROOM_RIGHT_POS;
-                GameScene.add(tengu);
-                tengu.notice();
-            }
+        //Tengu appears once, when the hero enters either chamber. He used to be put back on every step taken in there
+        if (ch == Dungeon.hero && !tenguAdded && (insideRoomLeft(cell) || insideRoomRight(cell))) {
+            tenguAdded = true;
+            Tengu2 tengu = new Tengu2();
+            tengu.pos = insideRoomLeft(cell) ? ROOM_LEFT_POS : ROOM_RIGHT_POS;
+            GameScene.add(tengu);
+            tengu.notice();
         }
     }
 

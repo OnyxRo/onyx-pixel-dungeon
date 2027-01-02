@@ -371,7 +371,7 @@ public class InstructionTool extends Artifact {
         partialCharge += amount;
         if(partialCharge>1){
             charge+=Math.min((int)partialCharge,chargeCap-charge);
-            if(charge>=charge){
+            if(charge>=chargeCap){
                 partialCharge=0;
             }else{
                 partialCharge-=(int)partialCharge;
@@ -608,7 +608,6 @@ public class InstructionTool extends Artifact {
         }
     }
 
-    private static final String CUR_SEED_EFFECT = "cur_seed_effect";
 
     public static class Drone extends DirectableAlly {
 
@@ -729,7 +728,6 @@ public class InstructionTool extends Artifact {
 
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             damage = super.attackProc( enemy, damage );
             if(hero!=null && hero.hasTalent(Talent.BATTLE_UPGRADE)){
                 damage *= 1.075f+0.075f*hero.pointsInTalent(Talent.BATTLE_UPGRADE);
@@ -753,7 +751,6 @@ public class InstructionTool extends Artifact {
 
         @Override
         public int defenseProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             damage = super.defenseProc( enemy, damage );
             if(hero.pointsInTalent(Talent.SHINKAGE)>1){
                 Buff.affect(hero, Adrenaline.class,0.5f+0.5f*(int)(hero.pointsInTalent(Talent.SHINKAGE)/2));
@@ -763,7 +760,6 @@ public class InstructionTool extends Artifact {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
 
             //TODO improve this when I have proper damage source logic
 

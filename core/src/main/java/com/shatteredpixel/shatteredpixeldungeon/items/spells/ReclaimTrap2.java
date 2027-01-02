@@ -52,10 +52,7 @@ public class ReclaimTrap2 extends TargetedSpell {
 	private Class<?extends Trap> storedTrap = null;
 
 	public boolean isTrapStored(){
-		if(storedTrap==null){
-			return false;
-		}
-		return true;
+		return storedTrap != null;
 	}
 
 	public void storeTrap(Class<?extends Trap> trapp){

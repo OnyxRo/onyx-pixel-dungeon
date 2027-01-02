@@ -181,11 +181,13 @@ public class SpearShield extends Trinket{
 
         @Override
         public void storeInBundle( Bundle bundle ) {
+            super.storeInBundle( bundle );
             bundle.put( RECOVERY, levelRecovery );
         }
 
         @Override
         public void restoreFromBundle( Bundle bundle ) {
+            super.restoreFromBundle( bundle );
             levelRecovery = bundle.getFloat( RECOVERY );
         }
     };

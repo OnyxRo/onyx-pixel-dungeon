@@ -414,6 +414,7 @@ public class Dungeon {
 			com.shatteredpixel.shatteredpixeldungeon.levels.rooms.modifierunlocks.ModifierUnlockRoom.initForRun();
 
 			Generator.fullReset();
+			com.shatteredpixel.shatteredpixeldungeon.items.trinkets.SuspiciousKey.initForRun(); //last, so it shifts no other roll
 
 		Random.resetGenerators();
 		
@@ -736,14 +737,11 @@ public class Dungeon {
 
 	public static boolean interfloorTeleportAllowed(){
 		if (TooCruel.blockInterfloor()) return false; //toocruel, Crumbled Stairs
-		if (Dungeon.branch == BRANCH_ARENA || Dungeon.branch == BRANCH_BLACK
+		return !(Dungeon.branch == BRANCH_ARENA || Dungeon.branch == BRANCH_BLACK
 				|| Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ThievesGuildLevel
 				|| Dungeon.level.locked
 				|| Dungeon.level instanceof MiningLevel || Dungeon.level instanceof VaultLevel
-				|| (Dungeon.hero != null && Dungeon.hero.belongings.getItem(Amulet.class) != null)){
-			return false;
-		}
-		return true;
+				|| (Dungeon.hero != null && Dungeon.hero.belongings.getItem(Amulet.class) != null));
 	}
 	
 	public static void switchLevel( final Level level, int pos ) {
@@ -838,8 +836,7 @@ public class Dungeon {
 		int targetPOSLeft = 2 - floorThisSet/2;
 		if (floorThisSet % 2 == 1 && Random.Int(2) == 0) targetPOSLeft --;
 
-		if (targetPOSLeft < posLeftThisSet) return true;
-		else return false;
+		return targetPOSLeft < posLeftThisSet;
 
 	}
 	
@@ -936,7 +933,6 @@ public class Dungeon {
 	private static final String GOLD		= "gold";
 	private static final String ENERGY		= "energy";
 	private static final String DROPPED     = "dropped%d";
-	private static final String PORTED      = "ported%d";
 	private static final String LEVEL		= "level";
 	private static final String LIMDROPS    = "limited_drops";
 	private static final String CHAPTERS	= "chapters";
@@ -1295,6 +1291,7 @@ public class Dungeon {
 		cycle++;
 		SpecialRoom.initForRun();
 		SecretRoom.initForRun();
+		com.shatteredpixel.shatteredpixeldungeon.items.trinkets.SuspiciousKey.initForRun();
 		Generator.generalReset();
 		generatedLevels.clear();
 		com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.curTransition = new LevelTransition(Dungeon.level, -1, LevelTransition.Type.REGULAR_EXIT, 1, Dungeon.branch, null);

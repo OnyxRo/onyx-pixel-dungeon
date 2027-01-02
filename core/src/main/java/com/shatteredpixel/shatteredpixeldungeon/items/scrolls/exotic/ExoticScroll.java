@@ -160,11 +160,7 @@ public abstract class ExoticScroll extends Scroll {
 		
 		@Override
 		public boolean testIngredients(ArrayList<Item> ingredients) {
-			if (ingredients.size() == 1 && regToExo.containsKey(ingredients.get(0).getClass())){
-				return true;
-			}
-
-			return false;
+			return ingredients.size() == 1 && regToExo.containsKey(ingredients.get(0).getClass());
 		}
 		
 		@Override

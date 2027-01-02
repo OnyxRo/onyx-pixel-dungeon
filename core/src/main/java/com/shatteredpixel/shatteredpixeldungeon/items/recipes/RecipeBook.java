@@ -43,8 +43,7 @@ public abstract class RecipeBook extends Item {
 
         RecipeBook recipeBook = Dungeon.hero.belongings.getItem(recipeType);
 
-        if (recipeBook == null) return false;
-        else return true;
+        return recipeBook != null;
     }
 
     @Override

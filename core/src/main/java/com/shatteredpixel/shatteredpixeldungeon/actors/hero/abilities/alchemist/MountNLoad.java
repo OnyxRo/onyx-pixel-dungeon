@@ -84,7 +84,6 @@ public class MountNLoad extends ArmorAbility {
 			return Messages.get(this, "name");
 		}
 
-		private static final float STEP = 1f;
 		private static final String POS	= "pos";
 		private int pos;
 

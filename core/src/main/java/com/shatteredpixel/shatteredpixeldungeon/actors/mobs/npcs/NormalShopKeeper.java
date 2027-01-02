@@ -195,8 +195,7 @@ public class NormalShopKeeper extends NewShopKeeper {
         if (item.value() <= 0)                                              return false;
         if (item.unique && !item.stackable)                                 return false;
         if (item instanceof Armor && ((Armor) item).checkSeal() != null)    return false;
-        if (item.isEquipped(Dungeon.hero) && item.cursed)                   return false;
-        return true;
+        return !(item.isEquipped(Dungeon.hero) && item.cursed);
     }
     public static WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {
 

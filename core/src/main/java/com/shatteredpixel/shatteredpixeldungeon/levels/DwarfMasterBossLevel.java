@@ -141,7 +141,6 @@ public class DwarfMasterBossLevel extends Level {
 
     private static final Rect end = new Rect(0, 0, 15, 22);
 
-    private static final int topDoor = 7 + arena.top*15;
 
     public static final int throne;
 

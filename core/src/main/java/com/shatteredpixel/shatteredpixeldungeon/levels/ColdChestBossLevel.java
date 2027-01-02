@@ -109,8 +109,6 @@ public class ColdChestBossLevel extends Level {
     }
     private static final short W = Terrain.WALL;
 
-    private static final short X =Terrain.WALL;
-    private static final short A = Terrain.CHASM;
 
     private static final short M = Terrain.WELL;
     private static final short E = Terrain.CHASM;
@@ -119,7 +117,6 @@ public class ColdChestBossLevel extends Level {
     private static final short P = Terrain.EMPTY_SP;
     private static final short B = Terrain.EMPTY_SP;
     private static final short K = Terrain.EMPTY;
-    private static final short L = Terrain.EMPTY;
     private static final short D = Terrain.DOOR;
     private static final short T = Terrain.PEDESTAL;
     private static final short S = Terrain.STATUE;
@@ -310,10 +307,8 @@ public class ColdChestBossLevel extends Level {
 
                 ArrayList<Ankh> ankh = hero.belongings.getAllItems(Ankh.class);
                 for (Ankh w : ankh.toArray(new Ankh[0])){
-                    if(true){
-                        GameScene.add(Mimic.spawnAt(1102, CrystalMimic.class,w));
-                        w.detachAll(hero.belongings.backpack);
-                    }
+                    GameScene.add(Mimic.spawnAt(1102, CrystalMimic.class,w));
+                    w.detachAll(hero.belongings.backpack);
                 }
 
                 set( getBossDoor, Terrain.LOCKED_DOOR );

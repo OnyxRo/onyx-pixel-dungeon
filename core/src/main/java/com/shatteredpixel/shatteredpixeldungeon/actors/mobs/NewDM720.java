@@ -466,7 +466,6 @@ public class NewDM720 extends MolotovHuntsman implements Mob.NoMobSpawn {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         super.damage( dmg, src );
         if (isInvulnerable(src.getClass())){
             return;

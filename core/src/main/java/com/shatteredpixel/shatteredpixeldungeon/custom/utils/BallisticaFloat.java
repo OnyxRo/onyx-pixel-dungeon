@@ -112,15 +112,6 @@ public class BallisticaFloat{
         this(pointIntToFloat(cellToPoint(from)), angle, range, params);
     }
 
-    private void reset(){
-        pathI.clear();
-        pathF.clear();
-        sourcePosI = null;
-        collisionPosI = null;
-        dist = 0;
-        sourcePosF = null;
-        collisionPosF = null;
-    }
 
     private void buildTraceF(PointF from, PointF to, boolean stopTarget, boolean stopChars, boolean stopTerrain, boolean ignoreSoftSolid){
         //we start from the upleft corner of one block, and then offset 0.5, 0.5 for VFX
@@ -214,50 +205,6 @@ public class BallisticaFloat{
         }
     }
 
-    // y positive is towards the ground...
-    private PointF getCollisionPointWithBoundary(PointF from, PointF to){
-        PointF downRight = new PointF(Dungeon.level.width()-1, 1);
-        PointF downLeft = new PointF(1, 1);
-        PointF upRight = new PointF(Dungeon.level.width()-1, Dungeon.level.height()-1);
-        PointF upLeft = new PointF(1, Dungeon.level.height()-1);
-        PointF up = getCrossPoint(from, to, upRight, upLeft);
-        PointF down = getCrossPoint(from, to, downRight, downLeft);
-        PointF left = getCrossPoint(from, to, upLeft, downLeft);
-        PointF right = getCrossPoint(from, to, upRight, downRight);
-
-        int available = 0;
-        available += (up!=null? 1:0);
-        available += (down!=null? 2:0);
-        available += (left!=null? 4:0);
-        available += (right!=null? 8:0);
-
-        boolean direction = to.x - from.x > 0;
-        float min_distance = 1000f;
-        int min_distance_index = -1;
-        for(int i=0; i<4; ++i){
-            if((available&(1<<i))>0){
-                PointF temp;
-                switch(i){
-                    case 0: temp = up.clone(); break;
-                    case 1: temp = down.clone(); break;
-                    case 2: temp = left.clone(); break;
-                    case 3: default: temp = right.clone(); break;
-                }
-                if(direction == (temp.x - to.x > 0)){
-                    if(Math.abs(temp.x - to.x) < min_distance){
-                        min_distance_index = i;
-                        min_distance = Math.abs(temp.x - to.x);
-                    }
-                }
-            }
-        }
-        switch (min_distance_index){
-            case 0: return up.clone();
-            case 1: return down.clone();
-            case 2: return left.clone();
-            case 3: default: return right.clone();
-        }
-     }
 
     //library methods, static
     private static final float A2P = 0.0174533f;

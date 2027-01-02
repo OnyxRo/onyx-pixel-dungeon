@@ -35,7 +35,6 @@ public class NonBossGoo extends Mob {
         properties.add(Property.ACIDIC);
         resistances.add(Grim.class);
         baseSpeed = 2f;
-        int cooldown = 0;
     }
 
     private int pumpedUp = 0;

@@ -131,7 +131,7 @@ public class KeyCreature extends Mob implements Callback {
                 Buff.prolong(enemy, Blindness.class, 2);
             } else Buff.affect(enemy, Slow.class, 2);
 
-            int dmg = Random.Int(1, 1);
+            int dmg = 1;
             enemy.damage(dmg, this);
 
             if (!enemy.isAlive() && enemy == Dungeon.hero) {

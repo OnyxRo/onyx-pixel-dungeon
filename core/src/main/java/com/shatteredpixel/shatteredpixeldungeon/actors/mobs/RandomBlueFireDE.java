@@ -31,8 +31,6 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Random;
 
 public class RandomBlueFireDE extends Mob {
-    private static final String COMBO = "combo";
-    private final int combo = 0;
     public RandomBlueFireDE() {
         this.spriteClass = FireBallMobSprite.class;
         this.HT = 40;
@@ -45,7 +43,6 @@ public class RandomBlueFireDE extends Mob {
 
     @Override
 	public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 		//半血狂暴
 		super.damage( dmg, src );
 		if (HP <= HT / 2) {

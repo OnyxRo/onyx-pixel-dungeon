@@ -5,7 +5,6 @@ import com.watabou.noosa.TextureFilm;
 
 public class RatKingAvatarSprite extends MobSprite {
 
-    private Animation speak;
 
     public RatKingAvatarSprite() {
         super();

@@ -120,7 +120,7 @@ abstract public class GunWeapon extends Weapon {
 					GLog.i(Messages.get(GunWeapon.class, "nothing_here"));
 				} else {
 					final Ballistica shot = new Ballistica( curUser.pos, cell, Ballistica.PROJECTILE);
-					if (shot.collisionPos != cell || Dungeon.level.distance( curUser.pos, cell ) > 10) {
+					if (!shot.collisionPos.equals( cell ) || Dungeon.level.distance( curUser.pos, cell ) > 10) {
 						GLog.i(Messages.get(GunWeapon.class, "nothing_here"));
 					} else if (!curUser.attack( enemy )) {
 						//a hit already fires the shot through proc, a miss fires it here

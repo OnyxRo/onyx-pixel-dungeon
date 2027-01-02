@@ -25,7 +25,6 @@ public class Locked extends FlavourBuff {
 		type = buffType.NEGATIVE;
 	}
 
-	private static final float DURATION = 10f;
 
 	@Override
 	public String toString() {

@@ -125,7 +125,6 @@ public class ClearElemtGuard extends Statue {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         if (clearCount>=2 ) {
             super.damage( dmg, src );

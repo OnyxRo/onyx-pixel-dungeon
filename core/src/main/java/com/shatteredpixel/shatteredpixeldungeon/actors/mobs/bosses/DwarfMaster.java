@@ -241,7 +241,7 @@ public class DwarfMaster extends Boss {
                 Buff.affect( ch, Poison.class ).set( (5f)+(ch.HP/8f) );
                 if(!ch.isAlive()) Dungeon.fail(getClass());
             }
-            ch.sprite.centerEmitter().burst( PurpleParticle.BURST, Random.IntRange( 15, 10 ) );ch.sprite.flash();
+            ch.sprite.centerEmitter().burst( PurpleParticle.BURST, Random.IntRange( 10, 15 ) );ch.sprite.flash();
             return 1;
         }
 
@@ -606,7 +606,6 @@ public class DwarfMaster extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         if(HP > 400 && dmg > 300){
             dmg = 300;
@@ -890,11 +889,7 @@ public class DwarfMaster extends Boss {
                 }
             }
 
-            if (abilityCooldown == 0){
-                return true;
-            } else {
-                return false;
-            }
+            return abilityCooldown == 0;
         }
     }
 
@@ -947,9 +942,6 @@ public class DwarfMaster extends Boss {
 
     //starts at 2, so one turn and then first ability
 
-    private static final int BOMB_ABILITY    = 0;
-    private static final int FIRE_ABILITY    = 1;
-    private static final int SHOCKER_ABILITY = 2;
 
     public static class BombAbility extends Buff {
 
@@ -1521,18 +1513,6 @@ public class DwarfMaster extends Boss {
         return super.defenseProc(enemy, damage);
     }
 
-    private void summonMiniGoo(){
-        ArrayList<Integer> candidates = new ArrayList<>();
-        boolean[] solid = Dungeon.level.solid;
-
-        for (int n : PathFinder.NEIGHBOURS8) {
-            int p = n + pos;
-            if (!solid[p] && Actor.findChar( p ) == null) {
-                candidates.add( p );
-            }
-        }
-
-    }
 
     @Override
     public void updateSpriteState() {

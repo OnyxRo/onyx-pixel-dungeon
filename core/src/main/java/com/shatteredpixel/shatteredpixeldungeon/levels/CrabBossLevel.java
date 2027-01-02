@@ -76,7 +76,7 @@ public class CrabBossLevel extends Level {
 		super.storeInBundle(bundle);
 		bundle.put(DOOR, arenaDoor);
 		bundle.put(ENTERED, enteredArena);
-
+		bundle.put("key_dropped", keyDropped);
 	}
 
 	@Override
@@ -84,7 +84,7 @@ public class CrabBossLevel extends Level {
 		super.restoreFromBundle(bundle);
 		arenaDoor = bundle.getInt(DOOR);
 		enteredArena = bundle.getBoolean(ENTERED);
-
+		keyDropped = bundle.getBoolean("key_dropped");
 	}
 
 	@Override

@@ -58,10 +58,6 @@ public abstract class LegendWeapon extends MeleeWeapon {
             return cursed;
         }
 
-        public void charge(Hero target, float amount){
-            this.charge(target, amount);
-        }
-
     }
 
     protected LegendWeapon.LegendWeaponBuff passiveBuff() {

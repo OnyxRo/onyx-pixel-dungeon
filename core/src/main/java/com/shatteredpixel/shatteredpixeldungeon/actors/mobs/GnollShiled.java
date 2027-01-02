@@ -18,7 +18,6 @@ import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 public class GnollShiled extends Gnoll {
-    private static final String COMBO = "combo";
     private int combo = 0;
 
     public GnollShiled() {
@@ -106,19 +105,13 @@ public class GnollShiled extends Gnoll {
         if (this.state != this.HUNTING) {
             return GnollShiled.super.getCloser(target);
         }
-        if (!this.enemySeen || !getFurther(target)) {
-            return false;
-        }
-        return true;
+        return !(!this.enemySeen || !getFurther(target));
     }
 
     public void die(Object cause) {
         GnollShiled.super.die(cause);
         //赋予红龙权限
         for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
-            if (false) {
-                ;
-            }
             //Statistics.questScores[2] += 1200;
         }
 

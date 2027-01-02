@@ -544,8 +544,7 @@ public class WorldShuffle {
 		//quest floors, since each region's quest is guaranteed to spawn by its 4th floor
 		if (depth == 4 || depth == 9 || depth == 14 || depth == 19) return false;
 		//prismatic, a floor that rolled one of Prismatic PD's puzzles is that puzzle, not a shuffled world
-		if (PuzzleFloors.builds(depth)) return false;
-		return true;
+		return !PuzzleFloors.builds(depth);
 	}
 
 	/** Set by the boss fight test to build one particular variant, -1 lets the seed decide. */

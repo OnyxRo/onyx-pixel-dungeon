@@ -44,15 +44,9 @@ public class Nyz extends NTNPC {
 
         chat = new ArrayList<String>() {
             {
-                if(false) {
-                    add(Messages.get(Nyz.class, "dhat_1",Dungeon.hero != null ?hero.name():"?"));
-                    add(Messages.get(Nyz.class, "dhat_2",Dungeon.hero != null ?hero.name():"?"));
-                    add(Messages.get(Nyz.class, "dhat_3"));
-                } else {
-                    add(Messages.get(Nyz.class, "chat_1"));
-                    add(Messages.get(Nyz.class, "chat_2"));
-                    add(Messages.get(Nyz.class, "chat_3"));
-                }
+                add(Messages.get(Nyz.class, "chat_1"));
+                add(Messages.get(Nyz.class, "chat_2"));
+                add(Messages.get(Nyz.class, "chat_3"));
             }
         };
     }
@@ -112,15 +106,6 @@ public class Nyz extends NTNPC {
     public static Bomb bomb5;
     public static Bomb bomb6;
 
-    private void tell(String text) {
-        Game.runOnRenderThread(new Callback() {
-            @Override
-                public void call() {
-                    GameScene.show(new WndQuest(new Nyz(), text));
-                }
-            }
-        );
-    }
 
     private boolean first=true;
     private boolean secnod=true;
@@ -151,14 +136,7 @@ public class Nyz extends NTNPC {
         sprite.turnTo(pos, hero.pos);
         NyzPlot plot = new NyzPlot();
         NyzPlot.EndPlot plot2= new NyzPlot.EndPlot();
-        if(false) {
-            Game.runOnRenderThread(new Callback() {
-                @Override
-                public void call() {
-                    GameScene.show(new WndDialog(plot2,false)); //magicling, the mod opened its ice coin shop here, this game has no ice coins
-                }
-            });
-        } else if (first && Dungeon.depth == 0) {
+        if (first && Dungeon.depth == 0) {
             Game.runOnRenderThread(new Callback() {
                 @Override
                 public void call() {

@@ -26,7 +26,6 @@ public class Disarm extends FlavourBuff {
 		type = buffType.NEGATIVE;
 	}
 
-	private static final float DURATION = 5f;
 
 	@Override
 	public int icon() {

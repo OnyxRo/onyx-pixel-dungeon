@@ -81,8 +81,6 @@ public class GnollArcher extends Mob {
 	@Override
 	public void die(Object cause) {
 		super.die(cause);
-		if (Dungeon.depth > 25) {
-		}
 
 		com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled++;
 		GLog.w(Messages.get(Mob.class, "killcount", com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled));
@@ -92,17 +90,8 @@ public class GnollArcher extends Mob {
 		} else {
 		}
 
-		if (com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled == 25) {
-		}
 
-		if (com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled == 50) {
-		}
 
-		if (com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled == 100) {
-		}
 
-		if (com.shatteredpixel.shatteredpixeldungeon.SpsStats.goldThievesKilled > 99 && com.shatteredpixel.shatteredpixeldungeon.SpsStats.skeletonsKilled > 99
-				&& com.shatteredpixel.shatteredpixeldungeon.SpsStats.albinoPiranhasKilled > 99 && com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled == 100 ) {
-		}
 	}
 }

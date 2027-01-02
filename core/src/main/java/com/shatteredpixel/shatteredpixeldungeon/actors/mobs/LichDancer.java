@@ -50,7 +50,6 @@ import static com.shatteredpixel.shatteredpixeldungeon.actors.damagetype.DamageT
 
 public class LichDancer extends Mob {
 
-	private static final int MAX_ARMY_SIZE = 4;
 
 
 	{

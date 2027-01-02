@@ -253,10 +253,7 @@ public class CursedWand {
 		@Override
 		public boolean valid(Item origin, Char user, Ballistica bolt, boolean positiveOnly) {
 			Char target = Actor.findChar(bolt.collisionPos);
-			if (positiveOnly && (target == null || Char.hasProp(target, Char.Property.IMMOVABLE))){
-				return false;
-			}
-			return true;
+			return !(positiveOnly && (target == null || Char.hasProp(target, Char.Property.IMMOVABLE)));
 		}
 
 		//might be nice to have no fx if self teleports?
@@ -444,14 +441,10 @@ public class CursedWand {
 		public boolean valid(Item origin, Char user, Ballistica bolt, boolean positiveOnly) {
 			int pos = bolt.collisionPos;
 
-			if (Dungeon.level.map[pos] != Terrain.ALCHEMY
+			return Dungeon.level.map[pos] != Terrain.ALCHEMY
 					&& !Dungeon.level.pit[pos]
 					&& Dungeon.level.traps.get(pos) == null
-					&& !Dungeon.isChallenged(Challenges.NO_HERBALISM)) {
-				return true;
-			} else {
-				return false;
-			}
+					&& !Dungeon.isChallenged(Challenges.NO_HERBALISM);
 		}
 
 		@Override
@@ -1232,10 +1225,7 @@ public class CursedWand {
 		@Override
 		public boolean valid(Item origin, Char user, Ballistica bolt, boolean positiveOnly) {
 			//can't happen on floors where chasms aren't allowed
-			if( Dungeon.bossLevel() || Dungeon.depth > 25 || Dungeon.branch != 0){
-				return false;
-			}
-			return true;
+			return !(Dungeon.bossLevel() || Dungeon.depth > 25 || Dungeon.branch != 0);
 		}
 
 		@Override

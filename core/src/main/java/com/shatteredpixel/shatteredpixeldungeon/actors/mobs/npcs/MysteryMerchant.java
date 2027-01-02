@@ -77,7 +77,6 @@ public class MysteryMerchant extends NPC {
 
         if (!Stats.hasSeenBefore){
             final String msg1Final = Messages.get(this, "intro");
-            final String msg2Final = Messages.get(this, "suggest", Stats.pricing);
 
             Game.runOnRenderThread(new Callback() {
                 @Override

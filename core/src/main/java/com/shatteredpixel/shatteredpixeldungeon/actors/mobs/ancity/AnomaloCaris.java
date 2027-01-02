@@ -39,7 +39,6 @@ public class AnomaloCaris extends Mob {
 
     @Override
     public boolean attack( Char enemy, float dmgMulti, float dmgBonus, float accMulti ) {
-		DamageType type = DamageType.PHYSICAL;
         boolean result = super.attack( enemy, dmgMulti, dmgBonus, accMulti );
         if (first) {
             first=false;

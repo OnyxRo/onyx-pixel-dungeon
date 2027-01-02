@@ -36,7 +36,6 @@ public class BoomSkull extends GoldMob {
 
     @Override
     public boolean attack( Char enemy, float dmgMulti, float dmgBonus, float accMulti ) {
-		DamageType type = DamageType.PHYSICAL;
         die(Hero.class);
         return super.attack( enemy, dmgMulti, dmgBonus, accMulti );
     }

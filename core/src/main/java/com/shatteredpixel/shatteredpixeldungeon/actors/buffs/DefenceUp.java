@@ -53,7 +53,6 @@ public class DefenceUp extends FlavourBuff {
 		type = buffType.POSITIVE;
 	}
 
-	private static final float DURATION = 20f;
 
 	public boolean act() {
 

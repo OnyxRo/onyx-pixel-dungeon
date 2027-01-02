@@ -94,7 +94,7 @@ public class WaterBossLevel extends Level {
 		setSize(WIDTH, HEIGHT);
 
 		//These signs are visually overridden with custom tile visuals
-		Painter.fill(this, gate, Terrain.EMPTY_DECO);
+		Painter.fill(this, gate, Terrain.CUSTOM_DECO); //solid, the fight only starts while the gate is closed
 
 		//set up main boss arena
 		Painter.fillEllipse(this, mainArena, Terrain.EMPTY);
@@ -287,7 +287,7 @@ public class WaterBossLevel extends Level {
 	public void unseal() {
 		super.unseal();
 
-		blobs.get(WaterPylonEnergy.class).fullyClear();
+		if (blobs.get(WaterPylonEnergy.class) != null) blobs.get(WaterPylonEnergy.class).fullyClear();
 
 		set( entrance, Terrain.ENTRANCE );
 		int i = 14 + 13*width();
@@ -345,7 +345,7 @@ public class WaterBossLevel extends Level {
 				pylonsRemaining++;
 			}
 		}
-		if (pylonsRemaining > 2) {
+		if (pylonsRemaining > 2 && blobs.get(WaterPylonEnergy.class) != null) {
 			blobs.get(WaterPylonEnergy.class).fullyClear();
 		}
 	}

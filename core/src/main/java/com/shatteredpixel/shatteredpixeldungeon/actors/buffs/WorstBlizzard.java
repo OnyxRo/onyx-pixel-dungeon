@@ -49,11 +49,7 @@ public class WorstBlizzard extends FlavourBuff{
     public String desc() {
         String desc;
 
-        if(false){
-            desc = Messages.get(this, "effect", (int)(100-speedFactor()*100), Dungeon.depth*15/5, Dungeon.depth*6/5);
-        } else {
-            desc = Messages.get(this, "desc", (int)(100-speedFactor()*100));
-        }
+        desc = Messages.get(this, "desc", (int)(100-speedFactor()*100));
 
         return desc;
     }

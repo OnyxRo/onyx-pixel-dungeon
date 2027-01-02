@@ -46,7 +46,6 @@ public class GhoulPlus extends Mob {
 
     @Override
     public void damage( int damage, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         int nearbyGhouls = 0;
         for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
             if (mob instanceof Ghoul) {

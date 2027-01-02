@@ -1285,7 +1285,6 @@ public class RBAGun extends MeleeWeapon {
 
         private boolean explosiveShot(int cell) {
             boolean killedEnemy = false;
-            Char chInPos = Actor.findChar(cell);
             ArrayList<Char> targets = new ArrayList<>();
             int[] shootArea = PathFinder.NEIGHBOURS9;
 

@@ -151,7 +151,6 @@ public class ShubNiggurath extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         super.damage( dmg, src );
         BossHealthBar.assignBoss(this);
         LockedFloor lock = hero.buff(LockedFloor.class);

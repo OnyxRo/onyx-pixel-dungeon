@@ -95,7 +95,6 @@ public class Magic_mark extends Buff implements ActionIndicator.Action {
         if (target == null) return;
 
         if (target instanceof Hero){
-            Hero hero = (Hero) target;
             partialmark += markGain;
             if (partialmark>=1){
                 mark += (int)partialmark;

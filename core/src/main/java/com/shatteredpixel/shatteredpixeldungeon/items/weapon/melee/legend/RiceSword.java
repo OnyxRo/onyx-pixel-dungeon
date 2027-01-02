@@ -27,9 +27,6 @@ public class RiceSword extends MeleeWeapon {
 
     
     public int iceCoinValue() {
-        if (false){
-            return (int) (200 * 0.9f);
-        }
         return 200;
     }
 

@@ -206,7 +206,7 @@ public class QuakeWolf extends CragWolf {
 
 			Char t = ref.enemy;
 
-			if (t == null || ref.fieldOfView == null ||ref == null || !(ref.fieldOfView[t.pos])) {
+			if (t == null || ref.fieldOfView == null || !(ref.fieldOfView[t.pos])) {
 				scale = 1;
 				return true;
 			}

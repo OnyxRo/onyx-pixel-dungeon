@@ -100,8 +100,7 @@ public class ElementalTalents {
 		int chem = hero.pointsInTalent(Talent.CHEMICAL_RESISTANCE);
 		if (chem >= 1 && effect == Chill.class) return true;
 		if (chem >= 2 && effect == Electricity.class) return true;
-		if (chem >= 3 && effect == Corrosion.class) return true;
-		return false;
+		return chem >= 3 && effect == Corrosion.class;
 	}
 
 	public static void onDefense( Hero hero, Char enemy ){

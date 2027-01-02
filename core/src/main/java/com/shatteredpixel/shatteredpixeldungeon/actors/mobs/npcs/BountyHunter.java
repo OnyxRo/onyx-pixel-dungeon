@@ -247,7 +247,6 @@ public class BountyHunter extends NPC {
 		private static final String NODE	= "bountyhunter";
 
 		private static final String TYPE    	= "type";
-		private static final String ALTERNATIVE	= "alternative";
 
 		private static final String SPAWNED		= "spawned";
 		private static final String GIVEN		= "given";
@@ -335,6 +334,10 @@ public class BountyHunter extends NPC {
 
 				if (node.contains( SMITH_REWARDS )){
 					smithRewards = new ArrayList<>((Collection<Item>) ((Collection<?>) node.getCollection( SMITH_REWARDS )));
+					if (node.contains(ENCHANT)) {
+						smithEnchant = (Weapon.Enchantment) node.get(ENCHANT);
+						smithGlyph   = (Armor.Glyph) node.get(GLYPH);
+					}
 				} else {
 					smithRewards = null;
 				}

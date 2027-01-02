@@ -36,7 +36,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.SRPDHBLRTT;
 import com.watabou.utils.Random;
 
 public class xykl extends Mob {
-    private static final String COMBO = "combo";
     public MeleeWeapon weapon;
     private int combo = 0;
 

@@ -569,6 +569,18 @@ public abstract class Level implements Bundlable {
 			transitions.add((LevelTransition) b);
 		}
 
+		//these two were never saved, so floors from older mods lost their stairs on a load, their boss fights did not
+		//start and winning could not open the way out (2027-01-02). Saves from before that take them from the transitions
+		if (bundle.contains( "old_entrance" )) {
+			entrance = bundle.getInt( "old_entrance" );
+			exit = bundle.getInt( "old_exit" );
+		} else {
+			for (LevelTransition t : transitions){
+				if (t.type == LevelTransition.Type.REGULAR_ENTRANCE) entrance = t.cell();
+				if (t.type == LevelTransition.Type.REGULAR_EXIT) exit = t.cell();
+			}
+		}
+
 		locked      = bundle.getBoolean( LOCKED );
 		
 		Collection<Bundlable> collection = bundle.getCollection( HEAPS );
@@ -665,6 +677,8 @@ public abstract class Level implements Bundlable {
 		bundle.put( VISITED, visited );
 		bundle.put( MAPPED, mapped );
 		bundle.put( TRANSITIONS, transitions );
+		bundle.put( "old_entrance", entrance );
+		bundle.put( "old_exit", exit );
 		bundle.put( LOCKED, locked );
 		bundle.put( HEAPS, heaps.valueList() );
 		bundle.put( PLANTS, plants.valueList() );

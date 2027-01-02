@@ -420,7 +420,6 @@ public class GreenStingCV extends Boss {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if (isInvulnerable(src.getClass())){
             super.damage( dmg, src );
             return;

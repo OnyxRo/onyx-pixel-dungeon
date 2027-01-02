@@ -39,7 +39,6 @@ public class DarkGas extends Blob {
 			if (cur[pos] > 0) {
 				dark(pos);
 				dark = cur[pos] - 1;
-				if (dark <= 0){ }
 			} else {
 				dark = 0;
 			}

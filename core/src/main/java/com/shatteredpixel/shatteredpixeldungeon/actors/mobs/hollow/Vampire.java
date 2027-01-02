@@ -125,16 +125,16 @@ public class Vampire extends Mob {
     @Override
     public int attackProc( Char enemy, int damage ) {
         //33% 中毒
-        if(Random.Float() <= 33f){
+        if(Random.Float() <= 0.33f){
             Buff.affect( enemy, Poison.class ).set(Random.Int(5, 7) );
         }
         //33% 虚弱
-        if(Random.Float() <= 33f){
+        if(Random.Float() <= 0.33f){
             Buff.prolong( enemy, Weakness.class, Random.Int(5, 7) );
         }
         int reg = (int) Math.min( damage * 0.8f, HT - HP );
         //33% 吸血
-        if(Random.Float() <= 33f){
+        if(Random.Float() <= 0.33f){
             HP += reg;
             sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(reg), FloatingText.HEALING);
         }

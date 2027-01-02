@@ -99,8 +99,6 @@ public class Hacatu extends Minion implements Callback {
                 if (enemy.isWet()) multipler = 1f;
                 if (Dungeon.hero.buff(Attunement.class) != null) multipler *= Attunement.empowering();
 
-                int min = minDamage;
-                int max = maxDamage;
 
                 for (Char ch : affected){
 					if (ch.alignment != Alignment.ALLY) {

@@ -56,7 +56,6 @@ public class ShitSprite extends MobSprite {
     @Override
     public void attack(int cell) {
         if (!Dungeon.level.adjacent(cell, ch.pos)) {
-            Char enemy = Actor.findChar(cell);
             ((MissileSprite) parent.recycle(MissileSprite.class)).reset(ch.pos,
                     cell, new ShitBall(), new Callback() {
                         @Override

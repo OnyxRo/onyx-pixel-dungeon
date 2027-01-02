@@ -79,9 +79,6 @@ public class BanditKing extends Mob {
 		if (Dungeon.depth <25){
 		yell(Messages.get(this, "die"));
 		GLog.n(Messages.get(this, "dis"));
-		if (false) {
-		yell(Messages.get(this, "spork"));	
-		}
 	  }
 	}
 }

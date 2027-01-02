@@ -72,7 +72,7 @@ public class WhiteLingLand extends GodNPC {
         super.storeInBundle(bundle);
         bundle.put(FIRST, first);
         bundle.put(SECNOD, secnod);
-        bundle.put(RD, RD);
+        bundle.put(RD, rd);
     }
 
 
@@ -87,7 +87,6 @@ public class WhiteLingLand extends GodNPC {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
     }
 
     @Override

@@ -46,7 +46,6 @@ public class Dongyusangyu extends NPC {
 
 	@Override
 	public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
 		// Dongyusangyu cannot be damaged.
 	}
 

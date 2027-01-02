@@ -265,13 +265,8 @@ public class Blandfruit extends Food {
 			Blandfruit fruit = (Blandfruit) ingredients.get(0);
 			Seed seed = (Seed) ingredients.get(1);
 			
-			if (fruit.quantity() >= 1 && fruit.potionAttrib == null
-				&& seed.quantity() >= 1){
-
-				return true;
-			}
-			
-			return false;
+			return fruit.quantity() >= 1 && fruit.potionAttrib == null
+				&& seed.quantity() >= 1;
 		}
 		
 		@Override

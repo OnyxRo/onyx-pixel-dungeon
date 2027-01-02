@@ -58,7 +58,6 @@ public class Ghost_Junko extends GhostTemplate {  // 蓝鬼
 
     private int lastEnemyPos = -1;
     // 定义视野范围和最大距离
-    private static final int SIGHT_DISTANCE = 6;
     private static final int MAX_BLINKY_DISTANCE = 6;
 
     @Override
@@ -179,7 +178,6 @@ public class Ghost_Junko extends GhostTemplate {  // 蓝鬼
                 heroTargetX = Math.max(0, Math.min(Dungeon.level.width() - 1, heroTargetX));
                 heroTargetY = Math.max(0, Math.min(Dungeon.level.height() - 1, heroTargetY));
 
-                int heroTargetPos = heroTargetY * Dungeon.level.width() + heroTargetX;
 
                 // 计算目标位置：将红鬼与玩家目标位置连线，并延长一倍
                 int blinkyX = blinkyPos % Dungeon.level.width();

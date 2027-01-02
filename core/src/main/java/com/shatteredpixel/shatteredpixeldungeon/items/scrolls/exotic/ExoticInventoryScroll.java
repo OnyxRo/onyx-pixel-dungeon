@@ -43,27 +43,6 @@ public abstract class ExoticInventoryScroll extends ExoticScroll {
         GameScene.selectItem( itemSelector );
     }
 
-    private void confirmCancelation() {
-        GameScene.show( new WndOptions(new ItemSprite(this),
-                Messages.titleCase(name()),
-                Messages.get(this, "warning"),
-                Messages.get(this, "yes"),
-                Messages.get(this, "no") ) {
-            @Override
-            protected void onSelect( int index ) {
-                switch (index) {
-                    case 0:
-                        curUser.spendAndNext( TIME_TO_READ );
-                        identifiedByUse = false;
-                        break;
-                    case 1:
-                        GameScene.selectItem( itemSelector );
-                        break;
-                }
-            }
-            public void onBackPressed() {}
-        } );
-    }
 
     private String inventoryTitle(){
         return Messages.get(this, "inv_title");

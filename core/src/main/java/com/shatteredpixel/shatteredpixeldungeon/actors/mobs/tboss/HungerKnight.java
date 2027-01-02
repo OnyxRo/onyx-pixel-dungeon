@@ -495,7 +495,6 @@ public class HungerKnight extends TowerBoss {
 
     @Override
     public int defenseProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
         ensureEquipment();
         damage = armor.proc(enemy, this, damage);
         return super.defenseProc( enemy, damage );

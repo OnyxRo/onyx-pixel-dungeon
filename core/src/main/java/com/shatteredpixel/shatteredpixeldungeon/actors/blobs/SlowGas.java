@@ -47,7 +47,6 @@ public class SlowGas extends Blob {
 				ice(pos);
 
 				ice = cur[pos] - 1;
-				if (ice <= 0){ }
 			} else {
 				ice = 0;
 			}

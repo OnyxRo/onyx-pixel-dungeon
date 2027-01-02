@@ -42,7 +42,6 @@ public class CrystalLingTower extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         if (dmg >= 15){
             dmg = 15 + (int)(Math.sqrt(8*(dmg - 4) + 1) - 1)/2;
         }
@@ -51,7 +50,6 @@ public class CrystalLingTower extends Mob {
 
     protected int count=0;
     protected CrystalDiedTower.State countDown(){
-        if(maxCount() - count > 0 && maxCount() - count < 3);
         if(count >= maxCount()){
             count = Random.Int(0, 3) - 3; return CrystalDiedTower.State.SHOOTING;
         }else if(count == maxCount() - 1){
@@ -139,7 +137,10 @@ public class CrystalLingTower extends Mob {
     protected int lastTargeting=-1;
     @Override
     protected boolean act(){
-        if(alignment == Alignment.NEUTRAL) return true;
+        if(alignment == Alignment.NEUTRAL){
+            spend(TICK);
+            return true;
+        }
         //红莲真火蓄力期间，莲娜进入绝招蓄力阶段，塔暂停一切激光
         for (Mob m : Dungeon.level.mobs){
             if (m instanceof FireMagicDied && ((FireMagicDied) m).isRedLotusCharging()){

@@ -551,8 +551,6 @@ public class Arena extends Level {
             completeStage();
             return;
         }
-        if (wave > maxWaves+2){
-        }
         if (wave > maxWaves+8){
             completeStage();
             return;
@@ -832,8 +830,6 @@ public class Arena extends Level {
 
 
             //adjusting the projectile speed for the game to run smoothly
-            if (com.shatteredpixel.shatteredpixeldungeon.Dungeon.level.mobs!=null) {
-            }
 
 
 

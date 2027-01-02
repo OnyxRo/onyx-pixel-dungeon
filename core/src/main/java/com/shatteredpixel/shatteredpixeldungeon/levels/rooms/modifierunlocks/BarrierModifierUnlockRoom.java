@@ -71,9 +71,6 @@ public class BarrierModifierUnlockRoom extends ModifierUnlockRoom {
 		if (p.x == right - 1 && p.y == bottom - 1) {
 			return true;
 		}
-		if (p.x != left && p.y != right && p.y == bottom) {
-			return true;
-		}
-		return false;
+		return p.x != left && p.y != right && p.y == bottom;
 	}
 }

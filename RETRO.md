@@ -744,3 +744,9 @@ Most bosses only appear once the hero walks into the arena, and pylons are tagge
 - The full check ran for over an hour because its tests wait for each other. `scripts/check-parallel.py` runs them side by side and reads the list from `check.sh`.
 - Porting adds text at the end of a message file, and the last copy of a key in a file wins. Look for an existing key before adding one.
 - Overrides that repeat their parent are safe to remove only when no class in between declares a name the code uses. 21 were left alone for that reason.
+
+## 2027-01-02, second bug hunt
+
+- `BossArenaTest` had warned about both missing bosses for months ("sealed but showed no boss", "never started a fight by walking"), and nobody read the warnings because there are 58 of them. Fix, read the WARN lines when hunting. Open improvement, make those two kinds a failure with a short list of floors that are known to be fine.
+- The compiler stopped at one unreachable line per run, two minutes each. Fix, `fastjavac.sh` passes `--should-stop=ifError=FLOW`, which prints them all.
+- Running the same test on a reloaded floor took ten lines and found two crashes at once. Worth doing for any test that builds a floor.

@@ -657,7 +657,6 @@ public abstract class Gun<T extends Item & Ammo> extends Weapon implements Range
 
 	private static final String CHARGEKNOWN = "chargeknown";
 	private static final String LOAD = "load";
-	private static final String ATTACHMENTS = "attachmanager";
 	private static final String AMMO_CLASS = "ammo_class";
 	private static final String UNFAMILIRIARITY = "unfamiliarity";
 	private static final String AMMO_LOAD = "ammo_load";

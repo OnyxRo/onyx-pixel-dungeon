@@ -67,13 +67,11 @@ import java.util.HashSet;
 //克里弗斯之果 本体
 public class CrivusFruits extends Boss {
     //the actual affected cells
-    private HashSet<Integer> affectedCells;
     private static final int MIN_ABILITY_CD = 7;
     private int lastHeroPos;
     private static final int MAX_ABILITY_CD = 12;
     private ArrayList<Integer> targetedCells = new ArrayList<>();
     //the cells to trace fire shots to, for visual effects.
-    private HashSet<Integer> visualCells;
 
 
     @Override
@@ -102,20 +100,12 @@ public class CrivusFruits extends Boss {
 
     private float summonCooldown = 0;
     private float abilityCooldown = 3;
-    private static final int MIN_COOLDOWN = 7;
-    private static final int MAX_COOLDOWN = 11;
 
     private static float[] chanceMap = {0f, 100f, 100f, 100f, 100f, 100f, 100f};
     private int wave=0;
 
     private int lastAbility = 0;
     private static final int NONE = 0;
-    private static final int LINK = 1;
-    private static final int TELE = 2;
-    private static final int ENRAGE = 3;
-    private static final int DEATHRATTLE = 4;
-    private static final int SACRIFICE = 5;
-    private static final int SUMMON = 6;
 
     private static final String PHASE = "phase";
     private static final String SUMMONS_MADE = "summons_made";
@@ -212,7 +202,6 @@ public class CrivusFruits extends Boss {
     //回合
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         LockedFloor lock = hero.buff(LockedFloor.class);
         if (lock != null) lock.addTime(dmg * 2);
         super.damage( dmg, src );

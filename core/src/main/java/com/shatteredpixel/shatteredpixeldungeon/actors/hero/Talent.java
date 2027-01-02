@@ -1999,7 +1999,6 @@ public enum Talent {
 	private static void processFriarReasonLoss( Hero hero, int dmg, Object src ){
 		if (hero.heroClass != HeroClass.FRIAR || !(src instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob)) return;
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob mob = (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob) src;
-		Class R = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Reason.class;
 		if (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Wraith){
 			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Reason.loseReason(hero, 5);
 			if (Random.Int(3) == 0){
@@ -2028,7 +2027,6 @@ public enum Talent {
 	//called when the hero's side kills an enemy, the Friar's rewards for it
 	public static void onFriarKill( Hero hero, Char enemy ){
 		onNinjaKill(hero, enemy);
-		Class P = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Panic.class;
 		if (hero.heroClass == HeroClass.FRIAR){
 			int virtueKillExtend = hero.subClass.is(HeroSubClass.PIOUS) && hero.hasTalent(BRIGHT_WARRIOR) ? 3 + hero.pointsInTalent(BRIGHT_WARRIOR)*3 : 3;
 			if (enemy instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogDzewa){

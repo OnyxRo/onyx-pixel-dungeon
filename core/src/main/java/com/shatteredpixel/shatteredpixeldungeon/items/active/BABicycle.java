@@ -225,11 +225,7 @@ public class BABicycle extends Item {
 		if (move == ProfessionalRideMove.ACCELERATE && hero.buff(AccelerationBuff.class) != null) {
 			return false;
 		}
-		if (move == ProfessionalRideMove.DRIFT && hero.buff(DriftCooldown.class) != null) {
-			return false;
-		}
-
-		return true;
+		return !(move == ProfessionalRideMove.DRIFT && hero.buff(DriftCooldown.class) != null);
 
 	}
 

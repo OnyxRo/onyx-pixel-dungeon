@@ -28,7 +28,6 @@ public class StartLevel extends Level {
     }
 
     //keep track of that need to be removed as the level is changed. We dump 'em back into the level at the end.
-    private ArrayList<Item> storedItems = new ArrayList<>();
 
     @Override
     public String tilesTex() {

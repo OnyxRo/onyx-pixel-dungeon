@@ -779,7 +779,6 @@ public class FireMagicDied extends Boss implements Callback, Hero.Doom {
             return;
         }
         int fallback = -1;
-        int w = Dungeon.level.width();
         for (int i : PathFinder.NEIGHBOURS8){
             int c = throne + i;
             if (Dungeon.level.insideMap(c) && !Dungeon.level.solid[c] && !Dungeon.level.pit[c] && Actor.findChar(c) == null){
@@ -1101,7 +1100,6 @@ public class FireMagicDied extends Boss implements Callback, Hero.Doom {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         super.damage( dmg, src );
         BossHealthBar.assignBoss(this);
         LockedFloor lock = hero.buff(LockedFloor.class);
@@ -1461,7 +1459,7 @@ public class FireMagicDied extends Boss implements Callback, Hero.Doom {
                 Sample.INSTANCE.play(Assets.Sounds.BLAST, Random.Float(1.1f, 1.5f));
                 if(!ch.isAlive()) Dungeon.fail(getClass());
             }
-            ch.sprite.centerEmitter().burst( PurpleParticle.BURST, Random.IntRange( 15, 10 ) );ch.sprite.flash();
+            ch.sprite.centerEmitter().burst( PurpleParticle.BURST, Random.IntRange( 10, 15 ) );ch.sprite.flash();
             return 1;
         }
 
@@ -1517,7 +1515,6 @@ public class FireMagicDied extends Boss implements Callback, Hero.Doom {
         }
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             super.damage( dmg, src );
             LockedFloor lock = hero.buff(LockedFloor.class);
             if (lock != null){
@@ -1545,7 +1542,6 @@ public class FireMagicDied extends Boss implements Callback, Hero.Doom {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             super.damage( dmg, src );
             LockedFloor lock = hero.buff(LockedFloor.class);
             if (lock != null){

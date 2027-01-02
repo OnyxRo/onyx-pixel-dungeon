@@ -46,7 +46,6 @@ public class GoblinCurse extends Elixir {
 	@Override
 	public void apply(Hero hero) {
 		hero.sprite.emitter().burst(PoisonParticle.SPLASH, 10);
-		int size = Dungeon.level.width() * Dungeon.level.height();
 		try {
 			for (int i = 0; i < 5 + Dungeon.depth + Dungeon.hero.lvl; i++) {
 				Goblin goblin = Goblin.random();

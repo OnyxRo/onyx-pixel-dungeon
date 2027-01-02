@@ -164,7 +164,6 @@ public class StfNPC extends NPC{
                     || level.map[npc.pos] == Terrain.EMPTY_SP){
                 validPos = false;
             }
-            Char ch = Actor.findChar(npc.pos);
         } while (!validPos);
         level.mobs.add( npc );
     }

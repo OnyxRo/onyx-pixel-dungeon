@@ -80,8 +80,6 @@ public class Assassin extends Mob {
 	com.shatteredpixel.shatteredpixeldungeon.SpsStats.assassinsKilled++;
 	GLog.w(Messages.get(Mob.class,"killcount", com.shatteredpixel.shatteredpixeldungeon.SpsStats.assassinsKilled));
 	
-	if (com.shatteredpixel.shatteredpixeldungeon.SpsStats.assassinsKilled == 100){
-	}
 	}
 	
 	@Override

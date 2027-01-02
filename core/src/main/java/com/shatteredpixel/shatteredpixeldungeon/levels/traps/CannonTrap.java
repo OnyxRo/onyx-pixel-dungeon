@@ -64,7 +64,6 @@ public class CannonTrap extends Trap {
 			if (target != null) {
 				final Char finalTarget = target;
 				final Char finalTarget2 = target2;
-				final CannonTrap trap = this;
 				if (Dungeon.level.heroFOV[pos] || Dungeon.level.heroFOV[target.pos]) {
 					Actor.add(new Actor() {
 

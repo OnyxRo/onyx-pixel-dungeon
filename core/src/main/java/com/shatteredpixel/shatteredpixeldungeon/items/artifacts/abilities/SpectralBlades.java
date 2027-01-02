@@ -73,9 +73,6 @@ public class SpectralBlades extends Ability {
             return;
         }
 
-        if ((false)){
-            return;
-        }
 
         if (Actor.findChar(target) == hero){
             GLog.warning(Messages.get(this, "self_target"));

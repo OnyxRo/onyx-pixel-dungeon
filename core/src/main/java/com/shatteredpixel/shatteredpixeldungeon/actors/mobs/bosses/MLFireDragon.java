@@ -117,7 +117,6 @@ public class MLFireDragon extends Boss implements Callback {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         LockedFloor lock = hero.buff(LockedFloor.class);
         if (lock != null){
@@ -275,9 +274,6 @@ public class MLFireDragon extends Boss implements Callback {
         }
 
         for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])){
-           if(false){
-               checkMob = mob;
-           }
         }
 
         if(HP<=0 && !noAlive){

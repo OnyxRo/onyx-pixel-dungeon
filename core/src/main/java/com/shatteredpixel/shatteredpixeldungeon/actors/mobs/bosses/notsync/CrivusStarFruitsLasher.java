@@ -80,7 +80,6 @@ public class CrivusStarFruitsLasher extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         if(com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.crivusfruitslevel2 && !com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.crivusfruitslevel3){
             Buff.affect(hero, MindVision.class,1f);

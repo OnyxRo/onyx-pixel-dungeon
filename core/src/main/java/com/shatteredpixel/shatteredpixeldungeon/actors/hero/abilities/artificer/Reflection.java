@@ -66,7 +66,6 @@ public class Reflection extends ArmorAbility {
 			type = buffType.POSITIVE;
 		}
 
-		private int m_LastDamage;
 
 		@Override
 		public int icon() {

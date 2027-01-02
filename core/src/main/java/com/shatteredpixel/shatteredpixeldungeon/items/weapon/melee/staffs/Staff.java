@@ -212,7 +212,6 @@ public class Staff extends Weapon implements Tierable {
             case 1: dmg = table.min2; break;
             case 2: dmg = table.min3; break;
         }
-        if (false) dmg /= 3;
         return dmg;
     }
 
@@ -227,7 +226,6 @@ public class Staff extends Weapon implements Tierable {
             case 1: dmg = table.max2; break;
             case 2: dmg = table.max3; break;
         }
-        if (false) dmg /= 3;
         return dmg;
     }
 

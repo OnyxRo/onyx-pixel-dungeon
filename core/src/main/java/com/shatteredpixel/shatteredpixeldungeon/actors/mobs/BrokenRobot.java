@@ -49,7 +49,6 @@ import static com.shatteredpixel.shatteredpixeldungeon.actors.damagetype.DamageT
 
 public class BrokenRobot extends Mob {
 
-	private static final String TXT_DEATHGAZE_KILLED = "%s's deathray killed you...";
 	private static final float SPAWN_DELAY = 2f;
 
 	{

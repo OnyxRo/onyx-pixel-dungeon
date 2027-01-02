@@ -67,7 +67,6 @@ public abstract class YogRealFirst extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         int preHP = HP;
         super.damage( dmg, src );
         int dmgTaken = HP - preHP;
@@ -285,7 +284,6 @@ public abstract class YogRealFirst extends Mob {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             int grassCells = 0;
             for (int i : PathFinder.NEIGHBOURS9) {
                 if (Dungeon.level.map[pos+i] == Terrain.FURROWED_GRASS
@@ -365,7 +363,6 @@ public abstract class YogRealFirst extends Mob {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             if (!isInvulnerable(src.getClass()) && !(src instanceof Bleeding)){
                 if (dmg < 0){
                     return;
@@ -428,7 +425,6 @@ public abstract class YogRealFirst extends Mob {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             if (!isInvulnerable(src.getClass()) && !(src instanceof Viscosity.DeferedDamage)){
                 if (dmg >= 0) {
                     Buff.affect(this, Viscosity.DeferedDamage.class).extend(dmg);
@@ -487,7 +483,6 @@ public abstract class YogRealFirst extends Mob {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             int beforeHP = HP;
             super.damage( dmg, src );
             if (isAlive() && beforeHP > HT/2 && HP < HT/2){
@@ -556,7 +551,6 @@ public abstract class YogRealFirst extends Mob {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
             int beforeHP = HP;
             super.damage( dmg, src );
             if (isAlive() && beforeHP > HT/2 && HP < HT/2){

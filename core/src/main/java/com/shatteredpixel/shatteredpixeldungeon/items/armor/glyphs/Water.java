@@ -45,8 +45,6 @@ public class Water extends Armor.Glyph {
             } else {
                 Dungeon.hero.defenseSkill += Math.round(Dungeon.depth * 0.867f);
 
-                if (counter == 0) {
-                }
 
             }
         } else {

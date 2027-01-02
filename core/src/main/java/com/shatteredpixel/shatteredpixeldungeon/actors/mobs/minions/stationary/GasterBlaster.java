@@ -49,8 +49,7 @@ public class GasterBlaster extends StationaryMinion {
     @Override
     protected boolean canAttack( Char enemy ) {
         Ballistica ballistica = new Ballistica(pos, enemy.pos, Ballistica.STOP_SOLID);
-        if (ballistica.subPath(1, ballistica.dist).contains(enemy.pos)) return true;
-        return false;
+        return ballistica.subPath(1, ballistica.dist).contains(enemy.pos);
     }
 
     @Override

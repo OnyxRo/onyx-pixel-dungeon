@@ -198,7 +198,6 @@ public class Decoy extends ArmorAbility {
 
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             damage = super.attackProc( enemy, damage );
             if(hero.hasTalent(Talent.ALLHUNTING)){
                 Buff.affect(enemy, ShadowMark.class,2*hero.pointsInTalent(Talent.ALLHUNTING));
@@ -242,7 +241,6 @@ public class Decoy extends ArmorAbility {
 
         @Override
         public int defenseProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             damage = super.defenseProc( enemy, damage );
             if(hero.pointsInTalent(Talent.SHINKAGE)>1){
                 Buff.affect(hero, Adrenaline.class,0.5f+0.5f*(int)(hero.pointsInTalent(Talent.SHINKAGE)/2));
@@ -252,7 +250,6 @@ public class Decoy extends ArmorAbility {
 
         @Override
         public void damage( int dmg, Object src ) {
-		DamageTag[] damageTags = new DamageTag[0];
 
             //TODO improve this when I have proper damage source logic
 

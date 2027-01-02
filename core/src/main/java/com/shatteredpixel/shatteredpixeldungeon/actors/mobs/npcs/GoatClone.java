@@ -92,7 +92,6 @@ public class GoatClone extends NPC {
     @Override
     public int damageRoll() {
         int i = Random.NormalIntRange(Dungeon.hero.lvl / 3, Dungeon.hero.lvl);
-        if (false) i /= 3;
         return i;
     }
 
@@ -113,7 +112,6 @@ public class GoatClone extends NPC {
 
     @Override
     public int attackProc(Char enemy, int damage) {
-        if (true)
         Dungeon.hero.HP = Math.min(Dungeon.hero.HT, Dungeon.hero.HP+1);
         damage = super.attackProc(enemy, damage);
         if (Dungeon.hero.belongings.weapon != null){

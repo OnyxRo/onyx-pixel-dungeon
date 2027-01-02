@@ -210,10 +210,7 @@ public class DM275 extends Mob {
         if (ventCooldown > 0) return false;
         PathFinder.buildDistanceMap(target, BArray.not(Dungeon.level.solid, null), Dungeon.level.distance(pos, target)+1);
         //vent can go around blocking terrain, but not through it
-        if (PathFinder.distance[pos] == Integer.MAX_VALUE){
-            return false;
-        }
-        return true;
+        return PathFinder.distance[pos] != Integer.MAX_VALUE;
     }
 
     private class Hunting extends Mob.Hunting{

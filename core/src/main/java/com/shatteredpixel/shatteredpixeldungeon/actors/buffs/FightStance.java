@@ -169,10 +169,7 @@ public class FightStance extends Buff implements ActionIndicator.Action {
     }
     public static class  WndFightStance extends WndOptions {
 
-        private static final int WIDTH_P = 120;
-        private static final int WIDTH_L = 180;
 
-        private static final int MARGIN  = 2;
         private FightStance fightStance;
 
         public WndFightStance( FightStance fightStance ){
@@ -267,11 +264,7 @@ public class FightStance extends Buff implements ActionIndicator.Action {
         @Override
         protected boolean enabled(int index) {
             FightStance current = hero == null ? null : hero.buff(FightStance.class);
-            if(current != null && current.stance==index){
-                return false;
-            }else{
-                return true;
-            }
+            return !(current != null && current.stance==index);
         }
 
     }

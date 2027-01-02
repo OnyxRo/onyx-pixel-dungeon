@@ -41,8 +41,6 @@ public class Air extends Weapon.Enchantment {
             } else {
                 weapon.DLY = 0.65f;
 
-                if (counter == 0) {
-                }
 
             }
         } else {

@@ -84,11 +84,8 @@ public class WndDialog extends Window {
         settedPlot = plot;
 
         boolean landscape = false;
-        if(true)
-        {
-            landscape = SPDSettings.landscape();//yeah it sounds stupid but without it when entering game first time
-            // without minding this would cause crash.And mostly android device don't use landscape as default
-        }
+        landscape = SPDSettings.landscape();//yeah it sounds stupid but without it when entering game first time
+        // without minding this would cause crash.And mostly android device don't use landscape as default
 
         int heightUnit = landscape ? 4 : 5;
         int fontSize = landscape ? 10 : 8;
@@ -144,7 +141,6 @@ public class WndDialog extends Window {
 
 
 
-        float modifier = 0;
 
        /* switch (PDSettings.language()) {
             case CHINESE: modifier = 1f;
@@ -446,11 +442,8 @@ public class WndDialog extends Window {
         ArrayList<ChoiceButton> buttons = new ArrayList<ChoiceButton>();
 
         boolean landscape = false;
-        if(true)
-        {
-            landscape = SPDSettings.landscape();//yeah it sounds stupid but without it when entering game first time
-            // without minding this would cause crash.And mostly android device don't use landscape as default
-        }
+        landscape = SPDSettings.landscape();//yeah it sounds stupid but without it when entering game first time
+        // without minding this would cause crash.And mostly android device don't use landscape as default
 
         if(landscape)
         {

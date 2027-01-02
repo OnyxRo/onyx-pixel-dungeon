@@ -230,7 +230,6 @@ public class PestilenceKnight extends TowerBoss implements MagicalRangedAttack {
 
     @Override
     public int attackProc( Char target, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
         damage = super.attackProc( target, damage );
         if (target != null && Dungeon.level != null
                 && Dungeon.level.adjacent(pos, target.pos)) Infection.addStacks(target, 1);
@@ -246,7 +245,6 @@ public class PestilenceKnight extends TowerBoss implements MagicalRangedAttack {
 
     @Override
     public void damage( int damage, Object source ) {
-		DamageTag[] damageTags = new DamageTag[0];
         int hpBefore = HP;
         super.damage( damage, source );
         if (HP >= hpBefore || HP <= 0 || !TowerBoss.towerRulesActive()

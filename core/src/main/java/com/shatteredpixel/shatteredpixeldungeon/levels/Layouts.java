@@ -22,7 +22,6 @@ class Layouts {
     private static final int M = Terrain.STATUE;
     private static final int F = Terrain.EMPTY_DECO;
     private static final int B = Terrain.BOOKSHELF;
-    private static final int T = Terrain.BARRICADE;
 
 
     static final int[] SAFE_ROOM_DEFAULT =	{

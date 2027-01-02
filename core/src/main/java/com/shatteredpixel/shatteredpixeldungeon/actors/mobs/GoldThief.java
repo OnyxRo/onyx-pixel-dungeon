@@ -33,7 +33,6 @@ import com.watabou.utils.Random;
 public class GoldThief extends Mob {
 
 	protected static final String TXT_STOLE = "%s stole %s gold from you!";
-	private static final String TXT_KILLCOUNT = "Gold Thief Kill Count: %s";
 
 	public Item item;
 
@@ -92,18 +91,9 @@ public class GoldThief extends Mob {
 		} else {
 		}
 		
-	if(com.shatteredpixel.shatteredpixeldungeon.SpsStats.goldThievesKilled == 25) {
-	}
 
-	if(com.shatteredpixel.shatteredpixeldungeon.SpsStats.goldThievesKilled == 50) {
-	}	
 	
-	if(com.shatteredpixel.shatteredpixeldungeon.SpsStats.goldThievesKilled == 100) {
-	}		
 	
-	if (com.shatteredpixel.shatteredpixeldungeon.SpsStats.goldThievesKilled == 100 && com.shatteredpixel.shatteredpixeldungeon.SpsStats.skeletonsKilled>99 
-			&& com.shatteredpixel.shatteredpixeldungeon.SpsStats.albinoPiranhasKilled>99 && com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled>99){
-	}
 
 	}
 

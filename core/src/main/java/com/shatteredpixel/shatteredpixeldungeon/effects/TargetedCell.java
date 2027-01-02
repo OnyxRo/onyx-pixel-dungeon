@@ -94,7 +94,6 @@ public class TargetedCell extends Image implements Bundlable {
 	}
 
 	private static final String POS = "pos";
-	private static final String COLOR = "color";
 	private static final String TIME = "time";
 
 	@Override

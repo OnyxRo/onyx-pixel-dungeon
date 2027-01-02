@@ -23,6 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.secret;
 
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.SuspiciousKey;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
@@ -88,7 +89,18 @@ public abstract class SecretRoom extends SpecialRoom {
 		}
 		
 		regionSecretsThisRun[region] -= (int)secrets;
-		return (int)secrets;
+		return (int)secrets + keySecrets(depth, floorsLeft);
+	}
+	
+	//ReARranged, Suspicious Key. Only rolls while the key is carried, so floors without it keep their seed
+	private static int keySecrets(int depth, int floorsLeft){
+		int left = SuspiciousKey.additionalSecretRoom(depth);
+		if (left <= 0) return 0;
+		float share = left / (float)Math.max(1, floorsLeft);
+		int extra = (int)share;
+		if (Random.Float() < share % 1f) extra++;
+		SuspiciousKey.secretUse(Math.min(depth/5, 6), extra);
+		return extra;
 	}
 	
 	public static SecretRoom createRoom(){
@@ -108,6 +120,7 @@ public abstract class SecretRoom extends SpecialRoom {
 	private static final String REGIONS	= "region_secrets";
 	
 	public static void restoreRoomsFromBundle( Bundle bundle ) {
+		SuspiciousKey.initForRun(); //a carried key loads its own rolls over these
 		runSecrets.clear();
 		if (bundle.contains( ROOMS )) {
 			for (Class<? extends SecretRoom> type : bundle.getClassArray(ROOMS)) {

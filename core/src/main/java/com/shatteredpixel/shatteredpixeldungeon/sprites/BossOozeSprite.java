@@ -40,9 +40,7 @@ import java.util.ArrayList;
 
 public class BossOozeSprite extends MobSprite {
 
-    private Animation jumpAttack;
 
-    private Animation cast;
 
     private Animation jump;
 

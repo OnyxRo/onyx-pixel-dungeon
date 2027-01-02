@@ -33,7 +33,6 @@ public class GrowSeed extends Buff implements Hero.Doom {
 		type = buffType.NEGATIVE;
 	}
 
-	private static final float DURATION = 10f;
 	
 	private float left;
 

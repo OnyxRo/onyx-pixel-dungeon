@@ -413,9 +413,6 @@ public class TowerRoseBush extends TowerCSpawning{
         public float stealth() {
             float stealth = super.stealth();
 
-            if (bush != null && bush.armor != null){
-                
-            }
 
             return stealth;
         }

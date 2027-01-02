@@ -116,7 +116,6 @@ public class AttackDrone  extends InstructionTool.Drone {
 
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             //enemy.damage(damageRoll(),new WandOfMagicMissile());
             damage = super.attackProc( enemy, damage );
             if(enemy.buff(InstructionTool.InstructionMark.class)!=null){
@@ -203,7 +202,6 @@ public class AttackDrone  extends InstructionTool.Drone {
 
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             enemy.damage(damageRoll(), this, DamageTag.MAGICAL);
             applyLaserEffect(enemy);
             return -1;
@@ -247,7 +245,6 @@ public class AttackDrone  extends InstructionTool.Drone {
 
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             damage = super.attackProc( enemy, damage );
             if(enemy.buff(InstructionTool.InstructionMark.class)!=null && Random.Int(3)==0){
                 Buff.affect(enemy, Vertigo.class,3);
@@ -313,7 +310,6 @@ public class AttackDrone  extends InstructionTool.Drone {
 
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             damage = super.attackProc( enemy, damage );
             if(enemy.buff(InstructionTool.InstructionMark.class)!=null && Random.Int(6)==0){
                 Buff.affect(enemy, Amok.class,3);
@@ -355,7 +351,6 @@ public class AttackDrone  extends InstructionTool.Drone {
 
         @Override
         public int attackProc( Char enemy, int damage ) {
-		DamageTag[] damageTags = new DamageTag[0];
             damage = super.attackProc( enemy, damage );
             if(enemy.buff(InstructionTool.InstructionMark.class)!=null && Random.Int(3)==0){
                 Buff.affect(enemy, Terror.class,8).object = id();;

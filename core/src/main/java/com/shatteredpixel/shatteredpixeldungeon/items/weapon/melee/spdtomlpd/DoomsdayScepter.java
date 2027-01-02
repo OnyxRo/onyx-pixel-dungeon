@@ -69,10 +69,9 @@ public class DoomsdayScepter extends MeleeWeapon {
             // 视为读取一张灵爆秘卷：走读卷轴完整流程（限制、效果、读卷轴联动），真正读出才扣等级
             ScrollOfPsionicBlast scroll = new ScrollOfPsionicBlast();
             scroll.curUser = hero;
-            if (true) { //magicling, the mod checked whether the hero could read here
+            //magicling, the mod checked whether the hero could read here
                 degrade();
                 updateQuickslot();
-            }
         }
     }
 

@@ -31,7 +31,7 @@ public class DragonRider extends Mob {
 		spriteClass = DragonRiderSprite.class;
 		baseSpeed = 1.5f;
 
-		HP = HT = 140+(adj(0)*Random.NormalIntRange(7, 5));
+		HP = HT = 140+(adj(0)*Random.NormalIntRange(5, 7));
 		defenseSkill = 30+adj(1);
 		EXP = 14;
 		maxLvl = 30;

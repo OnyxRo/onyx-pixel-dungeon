@@ -22,7 +22,6 @@ public class DewGas extends Blob {
 	protected void evolve() {
 		super.evolve();
 
-		Char ch;
 		int cell;
 
 		ArrayList<Blob> blobs = new ArrayList<>();

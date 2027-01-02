@@ -32,7 +32,6 @@ import com.watabou.utils.Random;
 
 public class AlbinoPiranha extends Mob {
 	
-	private static final String TXT_KILLCOUNT = "Albino Piranha Kill Count: %s";
 
 	{
 		spriteClass = AlbinoPiranhaSprite.class;
@@ -117,18 +116,9 @@ public class AlbinoPiranha extends Mob {
 		  Dungeon.level.drop(new NutVegetable(), pos).sprite.drop();
 		}
 		
-	if(com.shatteredpixel.shatteredpixeldungeon.SpsStats.albinoPiranhasKilled == 25) {
-	}
 		
-	if(com.shatteredpixel.shatteredpixeldungeon.SpsStats.albinoPiranhasKilled == 50) {
-	}	
 	
-	if(com.shatteredpixel.shatteredpixeldungeon.SpsStats.albinoPiranhasKilled == 100) {
-	}		
 	
-	if (com.shatteredpixel.shatteredpixeldungeon.SpsStats.goldThievesKilled>99 && com.shatteredpixel.shatteredpixeldungeon.SpsStats.skeletonsKilled>99 
-			&& com.shatteredpixel.shatteredpixeldungeon.SpsStats.albinoPiranhasKilled == 100 && com.shatteredpixel.shatteredpixeldungeon.SpsStats.archersKilled>99){
-	}	
 		
 		
 

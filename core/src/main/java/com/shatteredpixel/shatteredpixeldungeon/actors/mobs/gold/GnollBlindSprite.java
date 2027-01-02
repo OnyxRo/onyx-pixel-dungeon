@@ -6,7 +6,6 @@ import com.watabou.noosa.TextureFilm;
 
 public class GnollBlindSprite extends MobSprite {
 
-    private Animation cast;
 
     public GnollBlindSprite() {
         super();

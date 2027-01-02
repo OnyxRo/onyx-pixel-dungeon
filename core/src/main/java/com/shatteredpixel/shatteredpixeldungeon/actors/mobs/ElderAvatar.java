@@ -81,7 +81,7 @@ public class ElderAvatar extends Mob {
 
 	private int orbAlive = 0;
 	private int waves = 0;
-	public static int breaks = 0;
+	public int breaks = 0; //not static, the next run's avatar would start with no waves left
 
 	private static final String WAVES	= "waves";
 	private static final String BREAKS	= "breaks";
@@ -663,15 +663,15 @@ public class ElderAvatar extends Mob {
 		@Override
 		protected boolean act() {
 
-			if (3 - ElderAvatar.breaks > 4 * HP / HT) {
-				ElderAvatar.breaks++;
-				for (Mob mob : Dungeon.level.mobs) {
-					if (mob instanceof ElderAvatar) {
-						mob.HP = 600;
-					}
+			boolean broke = false;
+			for (Mob mob : Dungeon.level.mobs) {
+				if (mob instanceof ElderAvatar && 3 - ((ElderAvatar) mob).breaks > 4 * HP / HT) {
+					((ElderAvatar) mob).breaks++;
+					mob.HP = 600;
+					broke = true;
 				}
-				return true;
 			}
+			if (broke) return true;
 			return super.act();
 		}
 

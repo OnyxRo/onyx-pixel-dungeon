@@ -197,8 +197,7 @@ public class PrecognitiveEye extends Artifact {
 	public static boolean consumeMomentaryForesight(Char attacker, Char defender) {
 		if (!isEnemyAttackOnHero(attacker, defender)) return false;
 		MomentaryForesight moment = defender.buff(MomentaryForesight.class);
-		if (moment == null || !moment.consumeDodge()) return false;
-		return true;
+		return !(moment == null || !moment.consumeDodge());
 	}
 
 	public static float rollEvasion(Char attacker, Char defender, float maximum) {

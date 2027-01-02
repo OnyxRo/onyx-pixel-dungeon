@@ -47,7 +47,6 @@ public class EarthEffectDamage extends Blob {
 
 				hit = cur[pos] - 1;
 				
-                if (hit <= 0){   }
 			} else {
 				hit = 0;
 			}

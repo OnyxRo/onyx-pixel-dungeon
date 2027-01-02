@@ -39,7 +39,6 @@ public class BloodsSwarm extends Mob {
 
     @Override
     public void damage( int damage, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
 
         ArrayList<Integer> candidates = new ArrayList<>();
 

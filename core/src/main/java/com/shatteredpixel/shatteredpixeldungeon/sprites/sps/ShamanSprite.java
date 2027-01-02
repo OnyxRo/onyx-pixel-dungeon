@@ -26,7 +26,6 @@ import com.watabou.noosa.TextureFilm;
 
 public class ShamanSprite extends MobSprite {
 
-	private int[] points = new int[2];
 
 	public ShamanSprite() {
 		super();

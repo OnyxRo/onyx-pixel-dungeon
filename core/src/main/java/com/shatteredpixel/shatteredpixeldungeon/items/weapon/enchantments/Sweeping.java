@@ -45,7 +45,6 @@ public class Sweeping extends Weapon.Enchantment {
         // lvl 1 ~ 23%
         // lvl 2 ~ 26%
         //float procChance = (level+5f)/(level+25f) * procChanceMultiplier(attacker);
-        float procChance = 1;
         ArrayList<Char> targets = new ArrayList<>();
         Char closest = null;
         for (Char ch : Actor.chars()) {

@@ -104,32 +104,16 @@ public class BzmdrLand extends NTNPC {
         sprite.turnTo(pos, hero.pos);
         BzmdrLandPlot plot = new BzmdrLandPlot();
 
-        if(false){
-            if(Statistics.amuletObtained && secnod){
-                WndQuest.chating(this,X_chat);
-                secnod = false;
-            } else if(first) {
-                WndQuest.chating(this,chat);
-                Item item = ( Generator.randomUsingDefaults( Generator.Category.STONE ));
-                Dungeon.level.drop( item , hero.pos );
-                Item item2 = ( Generator.randomUsingDefaults( Generator.Category.STONE ));
-                Dungeon.level.drop( item2 , hero.pos );
-                first = false;
-            } else {
-                yell("……");
-            }
+        if (first) {
+            Game.runOnRenderThread(new Callback() {
+                @Override
+                public void call() {
+                    GameScene.show(new WndDialog(plot,false));
+                }
+            });
+            first=false;
         } else {
-            if (first) {
-                Game.runOnRenderThread(new Callback() {
-                    @Override
-                    public void call() {
-                        GameScene.show(new WndDialog(plot,false));
-                    }
-                });
-                first=false;
-            } else {
-                yell("……");
-            }
+            yell("……");
         }
         return true;
     }

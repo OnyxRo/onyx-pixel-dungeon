@@ -63,7 +63,6 @@ public class PirahaKing extends Boss {
     }
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         Char dmgSource = null;
         if (src instanceof Char) dmgSource = (Char)src;
         if (src instanceof Wand) dmgSource = Dungeon.hero;

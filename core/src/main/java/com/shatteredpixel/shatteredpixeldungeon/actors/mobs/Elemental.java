@@ -666,7 +666,6 @@ public abstract class Elemental extends Mob {
 
         }
 
-        private int pumpedUp;
 
         @Override
         public float lootChance() {

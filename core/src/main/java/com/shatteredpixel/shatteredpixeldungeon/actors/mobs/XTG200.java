@@ -31,12 +31,6 @@ public class XTG200 extends Mob {
         return var2;
     }
     int generation	= 0;
-    private XTG200 split() {
-        XTG200 clone = new XTG200();
-        clone.generation = generation + 1;
-        clone.EXP = 0;
-        return clone;
-    }
 
 
 

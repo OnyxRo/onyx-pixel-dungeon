@@ -58,11 +58,7 @@ public class SpectralShamanRoom extends StandardRoom {
 		return false;
 	}
 
-	private static final int TOP			= 2;
-	private static final int HALL_WIDTH		= 7;
-	private static final int HALL_HEIGHT	= 15;
 
-	private static final int LEFT	= 0;
 
 	@Override
 	public void paint(Level level) {

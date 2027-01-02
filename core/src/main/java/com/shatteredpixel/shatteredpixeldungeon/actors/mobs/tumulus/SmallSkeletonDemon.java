@@ -37,7 +37,6 @@ public class SmallSkeletonDemon extends Mob {
 
     @Override
     public void damage( int dmg, Object src ) {
-		DamageType type = DamageType.PHYSICAL;
         super.damage( dmg, src );
         reduceMaxHp(0.02f);
     }

@@ -72,11 +72,7 @@ public class Cookware extends Item{
                 return true;
             }
 
-            if (ingredients.get(1) instanceof Alchemize && ingredients.get(0) instanceof LiquidMetal && ingredients.get(0).quantity>=10){
-                return true;
-            }
-
-            return false;
+            return ingredients.get(1) instanceof Alchemize && ingredients.get(0) instanceof LiquidMetal && ingredients.get(0).quantity>=10;
         }
 
         @Override

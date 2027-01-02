@@ -49,9 +49,7 @@ public class Vilebloom extends Item {
         hero.spend( 1 );
         hero.busy();
         Sample.INSTANCE.play( Assets.Sounds.EAT);
-        if (false){
-            Buff.affect(hero, Vile.class);
-        } else Buff.affect(hero, Doom.class);
+        Buff.affect(hero, Doom.class);
         hero.sprite.operate( hero.pos );
     }
 

@@ -77,11 +77,11 @@ public class Rebel extends Mob {
 	int cleanCooldown = (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)) ? 200 : 300;
 
 	public boolean isDied = false;
-	private static boolean telling_1 = false;
-	private static boolean telling_2 = false;
-	private static boolean telling_3 = false;
-	private static boolean telling_4 = false;
-	private static boolean telling_5 = false;
+	private boolean telling_1 = false;
+	private boolean telling_2 = false;
+	private boolean telling_3 = false;
+	private boolean telling_4 = false;
+	private boolean telling_5 = false;
 
 	private static final String ISDIED = "isdied";
 	private static final String TELLING_1 = "telling_1";

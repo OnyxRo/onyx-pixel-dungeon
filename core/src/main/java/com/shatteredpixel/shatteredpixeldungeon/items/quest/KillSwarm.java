@@ -45,10 +45,6 @@ public class KillSwarm extends Item {
                 }
             }
             for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])){
-                if(!com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.RandMode){
-                }
-            }
-            if(!com.shatteredpixel.shatteredpixeldungeon.MagicLingStats.RandMode){
             }
             count++;
             if(count >= 2){

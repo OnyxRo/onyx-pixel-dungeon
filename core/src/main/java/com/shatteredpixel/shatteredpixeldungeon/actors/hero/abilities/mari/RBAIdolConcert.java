@@ -55,7 +55,6 @@ public class RBAIdolConcert extends ArmorAbility {
         Buff.affect(hero, ConcertBuff.class);
         Buff.affect(hero, MindVision.class, 50f);
 
-        float beat = 0.3f;
 
         Sample.INSTANCE.play(Assets.Sounds.LULLABY, 1f, 1.1f);
     }

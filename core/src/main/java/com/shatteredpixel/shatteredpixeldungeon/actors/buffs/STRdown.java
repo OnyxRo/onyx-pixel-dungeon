@@ -24,7 +24,6 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 
 public class STRdown extends FlavourBuff {
 
-	private static final float DURATION = 40f;
 
 	{
 		type = buffType.NEGATIVE;

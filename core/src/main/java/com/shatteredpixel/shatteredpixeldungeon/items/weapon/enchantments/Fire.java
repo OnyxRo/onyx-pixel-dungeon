@@ -49,8 +49,6 @@ public class Fire extends Weapon.Enchantment {
                     Buff.affect(Dungeon.hero, Bless.class, 10);
                 }
 
-                if (counter == 0) {
-                }
 
             }
         } else {
