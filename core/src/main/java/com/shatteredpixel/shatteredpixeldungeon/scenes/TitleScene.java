@@ -381,7 +381,7 @@ public class TitleScene extends PixelScene {
 			smallLeft = btnFriend.right() + 2;
 		}
 
-		//straight to the last part of Cthulhu's fight, for playtesting like the sandbox, see LaserPractice
+		//straight to the start of Cthulhu's fight, for playtesting like the sandbox, see LaserPractice
 		if (!com.shatteredpixel.shatteredpixeldungeon.ModsUnlock.publicMode()) {
 			StyledButton btnLaser = new StyledButton(GREY_TR, Messages.get(this, "laser_fight"), 6){
 				@Override

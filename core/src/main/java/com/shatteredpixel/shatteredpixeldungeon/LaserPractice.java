@@ -1,23 +1,26 @@
 package com.shatteredpixel.shatteredpixeldungeon;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.watabou.noosa.Game;
 
-//The title screen's Laser fight button (Onyx, 2026-12-27). It goes straight to the last part of Cthulhu's fight, inside his
-//head with the eye already looking. It is a sandbox run in a save slot of its own that no list shows, written over every
+//The title screen's Laser fight button (Onyx, 2026-12-27). It opens Cthulhu's fight at its very start, the arena sealed and
+//him still asleep, and runs through every phase to the eye in his head (from the start since 2027-01-02). It is a sandbox run in a save slot of its own that no list shows, written over every
 //time, so it never takes a slot from a saved game and never earns badges or a place in the rankings
 public class LaserPractice {
 
 	//far past GamesInProgress.MAX_SLOTS
 	public static final int SLOT = 999;
-	//what a hero who walked down here would be
-	private static final int LEVEL = 24;
+	//the same hero the arena test window gives Onyx, strong enough to see every phase. His light takes a share of the health
+	private static final int HEALTH = 2000, STRENGTH = 200;
+	//where the hero stands when the arena closes, six rows below the pit
+	private static final int START = 41 * 27 + 20;
 
 	private static boolean starting = false;
 
@@ -56,15 +59,22 @@ public class LaserPractice {
 		FinalLevel level = (FinalLevel) Dungeon.level;
 		//the light has to hurt
 		Dungeon.sandboxGod = false;
-		Dungeon.hero.lvl = LEVEL;
-		Dungeon.hero.updateHT( true );
-		Dungeon.hero.HP = Dungeon.hero.HT;
+		Hero hero = Dungeon.hero;
+		//the highest level, so nothing levels him up in the middle of it
+		hero.lvl = Hero.MAX_LEVEL;
+		hero.STR = STRENGTH;
+		hero.updateHT( true );
+		hero.HTBoost += HEALTH - hero.HT;
+		hero.updateHT( true );
+		hero.HP = hero.HT;
+		Item bow = new SpiritBow().identify();
+		if (bow.collect()) Dungeon.quickslot.setSlot( 0, bow );
 
 		level.progress();
-		level.cthulhuWakes();
-		for (Mob m : level.mobs.toArray( new Mob[0] )) if (m instanceof Cthulhu) ((Cthulhu) m).swallowNow();
+		hero.pos = START;
+		level.occupyCell( hero );
+		Dungeon.observe();
 		for (Mob m : level.mobs.toArray( new Mob[0] )){
-			if (m instanceof CthulhuEye) ((CthulhuEye) m).look();
 			//there is no game screen yet, so nobody else has given them their turns
 			if (!Actor.all().contains( m )) Actor.add( m );
 		}

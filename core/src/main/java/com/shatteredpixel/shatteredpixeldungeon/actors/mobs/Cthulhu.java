@@ -1112,12 +1112,6 @@ public class Cthulhu extends Mob {
 		if (Dungeon.level instanceof FinalLevel) ((FinalLevel) Dungeon.level).openHead( this );
 	}
 
-	/** Straight into his head, for the title screen's Laser fight button (LaserPractice). */
-	public void swallowNow(){
-		awake = true;
-		swallowHero();
-	}
-
 	//The eye is dead. The rest waits for a turn of its own, so whatever killed it can finish first
 	void eyeSlain(){
 		swallow = SLAIN;

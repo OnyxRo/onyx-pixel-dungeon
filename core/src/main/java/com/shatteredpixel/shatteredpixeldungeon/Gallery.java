@@ -148,8 +148,8 @@ public class Gallery {
 			return;
 		}
 
-		//-Donyx.gallery.only=laser goes through the title screen's Laser fight button. The first hero stands still and
-		//dies, the second gets through it and comes back to the title
+		//-Donyx.gallery.only=laser goes through the title screen's Laser fight button. It pictures the start of the
+		//fight, wakes him with a strike on three tentacles, and quits
 		if ("laser".equals(System.getProperty("onyx.gallery.only"))) {
 			LaserPractice.start();
 			return;
@@ -891,40 +891,19 @@ public class Gallery {
 	private static float soakLog = 0, soakLast = 0;
 
 	//steps about near the pit, strikes every standing tentacle, hides now and then, and wears him down a little each turn
-	private static int laserRun = 0, laserShots = 0;
-	private static float laserNext = 0;
+	private static int laserStep = 0;
+	private static float laserNext = 4f;
 	private static void laser(){
-		if (time < laserNext) return;
-		laserNext = time + 0.4f;
-		if (Game.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.CthulhuEndScene) {
-			if (laserRun == 2) return;
-			laserRun = 2;
-			capture( "ending" );
-			System.out.println( "[LASER] ending shown" );
-			((com.shatteredpixel.shatteredpixeldungeon.scenes.CthulhuEndScene) Game.scene()).end();
-			return;
-		}
-		if (Dungeon.hero == null || Dungeon.level == null) return;
-		if (!Dungeon.hero.isAlive()) {
-			if (laserRun != 0) { capture( "died" ); LaserPractice.start(); laserNext = time + 3f; return; }
-			laserRun = 1;
-			laserNext = time + 5f;
-			System.out.println( "[LASER] died, slot " + GamesInProgress.curSlot + ", free slot " + GamesInProgress.firstEmpty() );
-			return;
-		}
-		if (laserRun == 1 && Dungeon.hero.HP > 0 && laserShots >= 0) { laserShots = -1; System.out.println( "[LASER] second try" ); }
-		for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : Dungeon.level.mobs.toArray( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob[0] )) {
-			if (!(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye)) continue;
-			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye eye = (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuEye) m;
-			if (eye.choosing()) { System.out.println( "[LASER] got through it" ); eye.say( 0 ); return; }
-			com.shatteredpixel.shatteredpixeldungeon.sprites.CthulhuDodgeView.steer = laserRun == 0 ? new float[]{ 0, 0 }
-					: new float[]{ com.watabou.utils.Random.Int( 3 ) - 1, com.watabou.utils.Random.Int( 3 ) - 1 };
-			if (laserRun == 0 && laserShots++ % 8 == 1) {
-				capture( "laser_" + laserShots );
-				System.out.println( "[LASER] fighting " + eye.fighting() + ", health " + Dungeon.hero.HP + " of " + Dungeon.hero.HT );
-			}
-			if (laserRun == 1) Dungeon.hero.HP = Dungeon.hero.HT;
-		}
+		if (time < laserNext || Dungeon.hero == null || !Dungeon.hero.ready) return;
+		laserNext = time + 3f;
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cthulhu b = cthuBoss();
+		System.out.println( "[LASER] step " + laserStep + ", " + (b == null ? "NO BOSS" : "awake " + b.awake() + " phase " + b.phase() + " HP " + b.HP)
+				+ ", hero " + Dungeon.hero.HP + " of " + Dungeon.hero.HT + " at " + Dungeon.hero.pos + ", sealed " + Dungeon.level.locked
+				+ ", bow " + (Dungeon.hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.class ) != null) );
+		capture( "laser_" + laserStep );
+		if (b == null || ++laserStep == 5) { Game.instance.finish(); return; }
+		if (laserStep == 2) for (int i = 0; i < 3; i++) b.armStruck( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CthulhuArm(), 1, Dungeon.hero );
+		else Dungeon.hero.rest( false );
 	}
 
 	private static void cthuSoak( com.shatteredpixel.shatteredpixeldungeon.levels.FinalLevel l ){
