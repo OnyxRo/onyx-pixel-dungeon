@@ -180,8 +180,8 @@ public class Armor extends EquipableItem {
 		super.restoreFromBundle(bundle);
 		if (bundle.contains( "modify" )) modify = bundle.getEnum( "modify", Modification.class ); //xun
 		modDurability = bundle.getInt( "mod_durability" );
-		usesLeftToID = bundle.getInt( USES_LEFT_TO_ID );
-		availableUsesToID = bundle.getInt( AVAILABLE_USES );
+		usesLeftToID = bundle.getFloat( USES_LEFT_TO_ID );
+		availableUsesToID = bundle.getFloat( AVAILABLE_USES );
 		inscribe((Glyph) bundle.get(GLYPH));
 		glyphHardened = bundle.getBoolean(GLYPH_HARDENED);
 		curseInfusionBonus = bundle.getBoolean( CURSE_INFUSION_BONUS );

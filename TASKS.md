@@ -24,3 +24,5 @@ The cloud routine does the first unchecked task and checks it off. Ports of Summ
 - [ ] Measure the Rat King with a player's 8 tier 3 talent points instead of all 36 maxed, and decide on the Echo Adventurer's Allrounder (BALANCE.md, Bosses and hero skills)
 - [x] Hero select with Start, info and settings on the right, every menu fitted to the screen, gold backgrounds for beaten modes and boss crawls, and a diamond for badges with no icon (2026-12-24)
 - [x] Onyx allows java.exe through Controlled Folder Access, so the desktop app can update again (blocked since 2026-12-21, updated 2026-12-25)
+- [x] Two hour bug hunt, crashes, saves and missing texts (2027-01-02, see PORTING.md, Bug hunt)
+- [ ] Cleanup, unused classes, imports, duplicates and old one-time scripts

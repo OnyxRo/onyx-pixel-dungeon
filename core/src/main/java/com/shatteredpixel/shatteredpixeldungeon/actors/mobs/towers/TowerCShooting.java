@@ -28,7 +28,7 @@ public class TowerCShooting extends TowerNotliving{
         String attackSkillShow = ac + "%";
         if (ac >= 10000) attackSkillShow = Messages.get(this.getClass(),"nevermiss");
         info.append(Messages.get(this, "stats", HT , damageMin, damageMax, attackSkillShow, attackDelayShow, attackRange));
-        info.append(Messages.get(this, "descstats"));
+        info.append(Messages.getOrEmpty(this, "descstats"));
         return info.toString();
     }
 

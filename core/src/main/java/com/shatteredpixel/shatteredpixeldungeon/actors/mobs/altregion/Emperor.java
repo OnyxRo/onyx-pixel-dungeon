@@ -415,7 +415,8 @@ public class Emperor extends Mob {
 		super.restoreFromBundle( bundle );
 
 		explodeattack = bundle.getBoolean( EXPLODEATTACK );
-		explodeturn = bundle.getInt( EXPLODEATTACK );
+		explodeturn = bundle.getInt( EXPLODETURN );
+		Tile = bundle.getInt( TILE );
 		explodetimer = bundle.getInt( EXPLODETIMER );
 
 		int[] tempconversion = new int[0];

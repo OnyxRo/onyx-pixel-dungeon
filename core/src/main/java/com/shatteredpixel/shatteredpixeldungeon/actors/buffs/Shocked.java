@@ -60,7 +60,7 @@ public class Shocked extends Buff implements Hero.Doom {
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		pos = bundle.getInt(POS);
-		left = bundle.getInt(LEFT);
+		left = bundle.getFloat(LEFT);
 	}
 
 	@Override

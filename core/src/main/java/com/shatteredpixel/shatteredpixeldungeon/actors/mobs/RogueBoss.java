@@ -690,7 +690,7 @@ public class RogueBoss extends Mob implements PhysicalRangedAttack {
         public void restoreFromBundle( Bundle bundle ) {
 
             super.restoreFromBundle( bundle );
-            InvisibilityAttack = bundle.getInt(INVIS_ATTACK);
+            InvisibilityAttack = bundle.getFloat(INVIS_ATTACK);
 
 
         }
@@ -787,8 +787,8 @@ public class RogueBoss extends Mob implements PhysicalRangedAttack {
         @Override
         public void restoreFromBundle( Bundle bundle ) {
             super.restoreFromBundle( bundle );
-            left = bundle.getInt( LEFT );
-            recovery = bundle.getInt( RECOVERY );
+            left = bundle.getFloat( LEFT );
+            recovery = bundle.getFloat( RECOVERY );
 
         }
     }

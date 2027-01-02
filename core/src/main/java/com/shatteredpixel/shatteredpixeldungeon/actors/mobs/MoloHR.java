@@ -145,6 +145,12 @@ public class MoloHR extends Boss {
     }
 
     @Override
+    public void restoreFromBundle(Bundle var1) {
+        super.restoreFromBundle(var1);
+        this.combo = var1.getInt("combo");
+    }
+
+    @Override
     public void notice() {
         if (!BossHealthBar.isAssigned()) {
             BossHealthBar.assignBoss(this);

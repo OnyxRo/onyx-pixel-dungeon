@@ -50,7 +50,7 @@ public class PotionOfMimicry extends MiniPotion {
 
         @Override
         public String desc() {
-            return Messages.get(this, "desc");
+            return Messages.get(this, "desc", dispTurns());
         }
 
         public void setEffect(Bundlable effect){

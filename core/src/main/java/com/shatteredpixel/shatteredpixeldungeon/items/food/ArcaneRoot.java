@@ -119,7 +119,7 @@ public class ArcaneRoot extends Food {
                 detach();
             }
 
-            for (Mob m : Dungeon.level.mobs) {
+            for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
                 //ToDo: Add this class to magical damage dealers
                 if (arenaPositions.contains(m.pos)) {
                     m.damage(Math.max(1, m.HT/45), this);

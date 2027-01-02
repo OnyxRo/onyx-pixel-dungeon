@@ -304,7 +304,7 @@ public class BruteBot extends Mob implements Callback,Hero.Doom {
         super.restoreFromBundle(bundle);
         count = bundle.getInt(NUM_CONTS);
         hasRaged = bundle.getBoolean(HAS_RAGED);
-        focusCooldown = bundle.getInt( FOCUS_COOLDOWN );
+        focusCooldown = bundle.getFloat( FOCUS_COOLDOWN );
     }
 
     @Override

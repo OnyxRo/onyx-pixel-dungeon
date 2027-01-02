@@ -199,6 +199,7 @@ public class NewPrisonBossLevel extends Level {
 		super.restoreFromBundle(bundle);
 		state = bundle.getEnum( STATE, State.class );
 		spawned = bundle.getInt( SPAWNED );
+		canspawnmob = bundle.getBoolean( CANSPAWNMOB );
 
 		//in some states tengu won't be in the world, in others he will be.
 		if (state == State.START || state == State.TRAP_MAZES || state == State.FIGHT_PAUSE) {

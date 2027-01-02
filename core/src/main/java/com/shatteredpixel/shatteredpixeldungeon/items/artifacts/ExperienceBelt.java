@@ -56,7 +56,7 @@ public class ExperienceBelt extends Artifact {
             exp += expObt;
             if (level() < levelCap && exp >= (level()+1)*BOLT_UPGRADE_SCALE){
                 upgrade();
-				GLog.p(Messages.get(this, "levelup"));
+				GLog.p(Messages.get(ExperienceBelt.class, "levelup"));
                 exp = 0;
             }
         }

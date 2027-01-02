@@ -65,7 +65,7 @@ public class LanFire extends NPC {
                                 hero.spend( 3f );
                                 hero.busy();
                                 hero.sprite.operate(hero.pos);
-                                GLog.p(Messages.get(this,"cook_one"));
+                                GLog.p(Messages.get(LanFire.class,"cook_one"));
                             } else if(index == 1 ) {
                                 if(mysteryMeat.quantity() >= 3){
                                     hero.HP = Math.min(hero.HT, hero.HP + (Math.max(0, 3)));
@@ -77,16 +77,16 @@ public class LanFire extends NPC {
                                     hero.spend(9f);
                                     hero.busy();
                                     hero.sprite.operate(hero.pos);
-                                    GLog.p(Messages.get(this,"cook_three"));
+                                    GLog.p(Messages.get(LanFire.class,"cook_three"));
                                 } else {
-                                    GLog.p(Messages.get(this,"cook_none"));
+                                    GLog.p(Messages.get(LanFire.class,"cook_none"));
                                 }
                             } else if (index == 2){
                                 GameScene.pickUp(chargrilledMeat, Dungeon.hero.pos);
                                 hero.HP = Math.min(hero.HT, hero.HP + (Math.max(0,mysteryMeat.quantity())));
                                 chargrilledMeat.quantity(mysteryMeat.quantity()).collect();
                                 mysteryMeat.detachAll( hero.belongings.backpack );
-                                GLog.p(Messages.get(this,"cook_all"));
+                                GLog.p(Messages.get(LanFire.class,"cook_all"));
                                 hero.busy();
                                 hero.spend( mysteryMeat.quantity()/5f < 1 ? 10f : mysteryMeat.quantity()/5f );
                                 hero.sprite.operate(hero.pos);

@@ -68,7 +68,7 @@ public class BarricadeCurse extends Weapon.Enchantment {
         @Override
         public void restoreFromBundle( Bundle bundle ) {
             super.restoreFromBundle( bundle );
-            strength = bundle.getInt(STRENGTH);
+            strength = bundle.getFloat(STRENGTH);
         }
     }
 

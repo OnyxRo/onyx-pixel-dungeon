@@ -220,9 +220,6 @@ public class PlagueDoctor extends NPC {
 			firstTierReq.clear();
 			secondTierReq.clear();
 			thirdTierReq.clear();
-			firstTierPrize.clear();
-			secondTierPrize.clear();
-			thirdTierPrize.clear();
 
 			firstTierReq.add(new RatHide());
 
@@ -263,6 +260,14 @@ public class PlagueDoctor extends NPC {
 			//thirdTierReq.add(new ElixirOfMight());
 			thirdTierReq.add(new ElixirOfToxicEssence());
 
+			fillPrizes();
+		}
+
+		private static void fillPrizes() {
+			firstTierPrize.clear();
+			secondTierPrize.clear();
+			thirdTierPrize.clear();
+
 			firstTierPrize.add(new Bomb());
 			firstTierPrize.add(new Honeypot());
 
@@ -297,8 +302,8 @@ public class PlagueDoctor extends NPC {
 		private static final String SREQ	= "sreq";
 		private static final String TREQ	= "treq";
 		private static final String FPRIZE	= "fprize";
-		private static final String SPRIZE	= "fprize";
-		private static final String TPRIZE	= "fprize";
+		private static final String SPRIZE	= "sprize";
+		private static final String TPRIZE	= "tprize";
 
 		private static final String ORDER   = "order";
 
@@ -340,9 +345,14 @@ public class PlagueDoctor extends NPC {
 				secondTierReq = node.getCollection(SREQ);
 				thirdTierReq = node.getCollection(TREQ);
 
-				firstTierPrize = node.getCollection(FPRIZE);
-				secondTierPrize = node.getCollection(SPRIZE);
-				thirdTierPrize = node.getCollection(TPRIZE);
+				//saves from before 2027-01-02 kept only the last list, under the first one's name
+				if (node.contains(SPRIZE)) {
+					firstTierPrize = node.getCollection(FPRIZE);
+					secondTierPrize = node.getCollection(SPRIZE);
+					thirdTierPrize = node.getCollection(TPRIZE);
+				} else {
+					fillPrizes();
+				}
 
 				orderNumber = node.getInt(ORDER);
 

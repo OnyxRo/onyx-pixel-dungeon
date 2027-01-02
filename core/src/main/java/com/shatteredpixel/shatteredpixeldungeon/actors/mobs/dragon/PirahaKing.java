@@ -396,11 +396,8 @@ public class PirahaKing extends Boss {
         lastAbility = bundle.getInt( LAST_ABILITY );
         wave = bundle.getInt("wavePhase2");
         if (phase == 2) properties.add(Property.IMMOVABLE);
-        int[] bundleArr = new int[targetedCells.size()];
-        for (int i = 0; i < targetedCells.size(); i++){
-            bundleArr[i] = targetedCells.get(i);
-        }
-        bundle.put(TARGETED_CELLS, bundleArr);
+        targetedCells.clear();
+        if (bundle.contains(TARGETED_CELLS)) for (int cell : bundle.getIntArray(TARGETED_CELLS)) targetedCells.add(cell);
         if (state != SLEEPING) BossHealthBar.assignBoss(this);
         if ((HP*2 <= HT)) BossHealthBar.bleed(true);
         lastEnemyPos = bundle.getInt(LAST_ENEMY_POS);

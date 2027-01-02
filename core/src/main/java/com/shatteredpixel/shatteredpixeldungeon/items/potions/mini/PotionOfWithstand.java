@@ -106,7 +106,7 @@ public class PotionOfWithstand extends MiniPotion {
         public void restoreFromBundle(Bundle bundle) {
             super.restoreFromBundle(bundle);
             shieldAccumulator = bundle.getInt(SHIELD_ACC);
-            left = bundle.getInt(LEFT);
+            left = bundle.getFloat(LEFT);
         }
     }
 }

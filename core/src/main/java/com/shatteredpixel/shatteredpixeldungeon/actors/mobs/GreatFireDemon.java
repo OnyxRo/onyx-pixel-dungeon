@@ -103,7 +103,7 @@ public class GreatFireDemon extends Mob {
     @Override
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
-        phase = bundle.getInt(PHASE);
+        phase = bundle.getFloat(PHASE);
         HP = bundle.getInt(HEALTH);
     }
 

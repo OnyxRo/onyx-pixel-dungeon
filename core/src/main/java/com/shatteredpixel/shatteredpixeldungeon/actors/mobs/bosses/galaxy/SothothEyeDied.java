@@ -181,7 +181,7 @@ public class SothothEyeDied extends Boss {
     protected boolean hasRaged = false;
 
     private static final String FIRST = "first";
-    private static final String SECOND = "first";
+    private static final String SECOND = "second";
 
 
     @Override
@@ -197,7 +197,7 @@ public class SothothEyeDied extends Boss {
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
         first = bundle.getBoolean(FIRST);
-        second = bundle.getBoolean(SECOND);
+        second = bundle.getBoolean(bundle.contains(SECOND) ? SECOND : FIRST);
         endAttack = bundle.getBoolean("ENDATC2");
         endAttackCount = bundle.getInt("ENDATC");
     }

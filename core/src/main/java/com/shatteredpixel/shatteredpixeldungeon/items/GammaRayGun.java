@@ -132,7 +132,7 @@ public class GammaRayGun extends Item {
         public void onSelect( Integer target ) {
             if (target != null) {
                 if (target == curUser.pos) {
-                    GLog.w(Messages.get(this, "cannot_self"));
+                    GLog.w(Messages.get(GammaRayGun.class, "cannot_self"));
                     return;
                 } else {
                     Ballistica beam = new Ballistica(curUser.pos, target, Ballistica.PROJECTILE);

@@ -150,7 +150,7 @@ public class RockFallBuff extends Buff implements ActionIndicator.Action {
         GameScene.selectCell(new CellSelector.Listener() {
             @Override
             public String prompt() {
-                if (CD <= 0) return Messages.get(this, "prompt");
+                if (CD <= 0) return Messages.get(RockFallBuff.class, "prompt");
                 else         return Messages.get(this, "prompt_rock");
             }
 
@@ -235,7 +235,7 @@ public class RockFallBuff extends Buff implements ActionIndicator.Action {
     CellSelector.Listener throwRock = new CellSelector.Listener() {
         @Override
         public String prompt() {
-            return Messages.get(this, "prompt");
+            return Messages.get(RockFallBuff.class, "prompt");
         }
 
         @Override

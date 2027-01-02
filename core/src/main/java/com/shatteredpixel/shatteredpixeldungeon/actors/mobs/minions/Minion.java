@@ -158,12 +158,12 @@ public abstract class Minion extends Mob {
         maxDamage = bundle.getInt("maxDamage");
         baseDefense = bundle.getInt("maxDR");
         strength = bundle.getInt("str");
-        attunement = bundle.getInt("att");
+        attunement = bundle.getFloat("att");
         lvl = bundle.getInt("level");
         enchantment = (Weapon.Enchantment) bundle.get("enchantment");
         minionClass = bundle.getEnum("class", MinionClass.class);
         timer = bundle.getInt("deathtimer");
-        partialHealing = bundle.getFloat("partialHealing");
+        partialHealing = bundle.getFloat("partialhp");
         if (bundle.contains(DEFEND_POS)) defendingPos = bundle.getInt(DEFEND_POS);
         movingToDefendPos = bundle.getBoolean(MOVING_TO_DEFEND);
 

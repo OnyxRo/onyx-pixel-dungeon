@@ -96,7 +96,7 @@ public class MonkH extends MobHard {
     public void restoreFromBundle(Bundle b){
         super.restoreFromBundle(b);
         hitsToDisarm = b.getInt("hitToDisarm");
-        focusCooldown = b.getInt( FOCUS_COOLDOWN );
+        focusCooldown = b.getFloat( FOCUS_COOLDOWN );
     }
 
     @Override

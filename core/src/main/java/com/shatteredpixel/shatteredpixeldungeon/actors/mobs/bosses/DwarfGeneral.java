@@ -413,7 +413,7 @@ public class DwarfGeneral extends Boss {
     private static final String ARMORCOOLDOWN = "armorcooldown";
     private static final String LIMITDAMAGE = "limitdamage";
 
-    private static final String PHASE = "limitdamage";
+    private static final String PHASE = "phase";
 
     private static final String SWORDCOOLDOWN = "swordcooldown";
 
@@ -465,7 +465,8 @@ public class DwarfGeneral extends Boss {
 
         armorCooldown = bundle.getInt(ARMORCOOLDOWN);
         limitDamage = bundle.getInt(LIMITDAMAGE);
-        phase = bundle.getInt(PHASE);
+        //saves from before 2027-01-02 kept the phase under the other key
+        phase = bundle.getInt(bundle.contains(PHASE) ? PHASE : LIMITDAMAGE);
 
         swordCooldown = bundle.getInt(SWORDCOOLDOWN);
         lastEnemyPos = bundle.getInt(LAST_ENEMY_POS);

@@ -123,6 +123,12 @@ public class Messages {
 		return get(o.getClass(), k, args);
 	}
 
+	/** The text, or nothing when this class has none, for a line that only some items have. */
+	public static String getOrEmpty(Object o, String k, Object...args){
+		String text = get(o, k, args);
+		return text.equals(NO_TEXT_FOUND) ? "" : text;
+	}
+
 	public static String get(Class c, String k, Object...args){
 		String key;
 		if (c != null){

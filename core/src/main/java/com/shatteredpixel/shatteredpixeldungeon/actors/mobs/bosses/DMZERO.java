@@ -430,6 +430,8 @@ public class DMZERO extends Mob
         public void restoreFromBundle(Bundle bundle)
         {
             super.restoreFromBundle(bundle);
+            pumpedUp = bundle.getInt( PUMPEDUP );
+            healInc = bundle.getInt( HEALINC );
             BossHealthBar.assignBoss(this);
         }
 

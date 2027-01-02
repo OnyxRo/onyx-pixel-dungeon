@@ -174,6 +174,6 @@ public class DragonWall extends Buff {
         for (int cell : targetCells) {
             cells.add(cell);
         }
-        cooldown = bundle.getInt(COOLDOWN);
+        cooldown = bundle.getFloat(COOLDOWN);
     }
 }

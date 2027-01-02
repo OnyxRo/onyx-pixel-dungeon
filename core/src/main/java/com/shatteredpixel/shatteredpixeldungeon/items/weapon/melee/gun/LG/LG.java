@@ -105,7 +105,7 @@ public class LG extends Gun {
                     if (ch == hero && !ch.isAlive()) {
                         Dungeon.fail(getClass());
                         Badges.validateDeathFromFriendlyMagic();
-                        GLog.n(Messages.get(this, "ondeath"));
+                        GLog.n(Messages.get(LG.class, "ondeath"));
                     }
                 }
             }

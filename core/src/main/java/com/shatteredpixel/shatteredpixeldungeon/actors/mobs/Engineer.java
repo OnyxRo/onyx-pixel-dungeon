@@ -95,6 +95,6 @@ public class Engineer extends Mob {//专门恶心叠甲流 :)
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
-		prickCD = bundle.getInt(PRICK_COOLDOWN);
+		prickCD = bundle.getFloat(PRICK_COOLDOWN);
 	}
 }

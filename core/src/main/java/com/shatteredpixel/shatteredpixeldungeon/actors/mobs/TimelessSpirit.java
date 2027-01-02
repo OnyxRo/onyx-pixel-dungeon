@@ -82,12 +82,12 @@ public class TimelessSpirit extends Mob{
     @Override
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
-        bundle.put(DODGES, dodges);
+        dodges = bundle.getInt(DODGES);
     }
 
     @Override
     public void storeInBundle(Bundle bundle) {
         super.storeInBundle(bundle);
-        dodges = bundle.getInt(DODGES);
+        bundle.put(DODGES, dodges);
     }
 }

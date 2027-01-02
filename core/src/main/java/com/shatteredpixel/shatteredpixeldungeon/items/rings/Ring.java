@@ -254,7 +254,8 @@ public class Ring extends KindofMisc {
 		if (isKnown()) {
 			desc += "\n\n" + statsInfo();
 			if (Dungeon.hero != null && Dungeon.hero.hasTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.MYSTICAL_PUNCH)) {
-				desc += "\n\n" + Messages.get(this, "special_effect"); //rearranged
+				String effect = Messages.getOrEmpty(this, "special_effect"); //rearranged, its own rings are the only ones with an effect
+				if (!effect.isEmpty()) desc += "\n\n" + effect;
 			}
 		}
 		

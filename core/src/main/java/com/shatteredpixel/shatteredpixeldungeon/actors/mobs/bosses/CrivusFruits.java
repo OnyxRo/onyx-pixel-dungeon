@@ -160,11 +160,8 @@ public class CrivusFruits extends Boss {
         if (phase == 2) properties.add(Property.IMMOVABLE);
 
         //暴力Boss
-        int[] bundleArr = new int[targetedCells.size()];
-        for (int i = 0; i < targetedCells.size(); i++){
-            bundleArr[i] = targetedCells.get(i);
-        }
-        bundle.put(TARGETED_CELLS, bundleArr);
+        targetedCells.clear();
+        if (bundle.contains(TARGETED_CELLS)) for (int cell : bundle.getIntArray(TARGETED_CELLS)) targetedCells.add(cell);
     }
 
     //无敌也要扣减！

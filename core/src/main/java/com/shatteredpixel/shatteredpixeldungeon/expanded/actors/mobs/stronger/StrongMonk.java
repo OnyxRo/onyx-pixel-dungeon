@@ -313,7 +313,7 @@ public class StrongMonk extends Mob {
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
-		energy = bundle.getInt( ENERGY );
+		energy = bundle.getFloat( ENERGY );
 	}
 	
 //	public static class Focus extends Buff {

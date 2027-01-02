@@ -262,7 +262,7 @@ public class SwordAura extends Buff implements ActionIndicator.Action {
         public void onSelect( Integer target ) {
             if (target != null) {
                 if (target == hero.pos) {
-                    GLog.w(Messages.get(this, "cannot_hero"));
+                    GLog.w(Messages.get(SwordAura.class, "cannot_hero"));
                 } else {
                     knockAura().cast(hero, target);
                 }

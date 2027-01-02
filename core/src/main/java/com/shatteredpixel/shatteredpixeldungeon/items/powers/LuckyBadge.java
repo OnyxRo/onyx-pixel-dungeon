@@ -162,7 +162,7 @@ public class LuckyBadge extends Power {
         super.restoreFromBundle(bundle);
         triesToDrop = bundle.getFloat(TRIES_TO_DROP);
         dropsToRare = bundle.getInt(DROPS_TO_RARE);
-        dropsToUpgrade = bundle.getInt(DROPS_TO_UPGRADE);
+        dropsToUpgrade = bundle.getFloat(DROPS_TO_UPGRADE);
         returnDepth = bundle.getInt( RETURN_DEPTH );
         returnPos = bundle.getInt( RETURN_POS );
         type = bundle.getInt(TYPE);

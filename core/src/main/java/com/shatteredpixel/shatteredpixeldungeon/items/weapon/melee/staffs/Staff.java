@@ -534,7 +534,7 @@ public class Staff extends Weapon implements Tierable {
         super.restoreFromBundle(bundle);
 
         usesLeftToID = bundle.getInt( USES_LEFT_TO_DO );
-        availableUsesToID = bundle.getInt( AVAILABLE_USES );
+        availableUsesToID = bundle.getFloat( AVAILABLE_USES );
 
         curCharges = bundle.getInt( CUR_CHARGES );
         partialCharge = bundle.getFloat( PARTIAL_CHARGE );

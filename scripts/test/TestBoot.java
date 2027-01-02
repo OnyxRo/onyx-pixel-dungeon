@@ -81,4 +81,12 @@ public class TestBoot {
 		s.visible = false;
 		return s;
 	}
+
+	/** The lines of scripts/test/<name>-baseline.txt, problems that were looked at and left alone. */
+	static java.util.TreeSet<String> baseline( String name ) throws java.io.IOException {
+		java.util.TreeSet<String> known = new java.util.TreeSet<>();
+		java.io.File f = new java.io.File( System.getProperty( "src.root", "." ), "scripts/test/" + name + "-baseline.txt" );
+		if (f.isFile()) for (String line : java.nio.file.Files.readAllLines( f.toPath() )) if (!line.startsWith( "#" ) && !line.trim().isEmpty()) known.add( line.trim() );
+		return known;
+	}
 }

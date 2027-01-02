@@ -238,7 +238,7 @@ public class Ropes extends Item {
                         //TODO temporary until 0.8.0a, when all languages will get this phrase
                         if (Messages.lang() == Languages.ENGLISH) {
                             GLog.newLine();
-                            GLog.negative(Messages.get(this, "you_cant_have", item.name()));
+                            GLog.negative(Messages.get(Ropes.class, "you_cant_have", item.name()));
                         }
                     }
 

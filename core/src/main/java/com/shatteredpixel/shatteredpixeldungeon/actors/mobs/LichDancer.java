@@ -341,7 +341,7 @@ public class LichDancer extends Mob {
 		public void die(Object cause) {
 			AddBomb addbomb = new AddBomb();
 			addbomb.explode(pos);
-			for (Mob mob : Dungeon.level.mobs) {
+			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
 				if (mob instanceof LichDancer) {
 					Mob	ma = new LinkXBomb();
 					GameScene.add(ma);
@@ -387,7 +387,7 @@ public class LichDancer extends Mob {
 		public void die(Object cause) {
 			XBomb xbomb = new XBomb();
 			xbomb.explode(pos);
-			for (Mob mob : Dungeon.level.mobs) {
+			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
 				if (mob instanceof LichDancer) {
 					Mob	mb = new LinkAddBomb();
 					GameScene.add(mb);

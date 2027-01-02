@@ -60,13 +60,13 @@ public class IceWall extends TowerCWall {
         @Override
         public void restoreFromBundle(Bundle bundle) {
             super.restoreFromBundle(bundle);
-            bundle.put(BUILDTODAMAGE, buildToDamage);
+            buildToDamage = bundle.getFloat(BUILDTODAMAGE);
         }
 
         @Override
         public void storeInBundle(Bundle bundle) {
             super.storeInBundle(bundle);
-            buildToDamage = bundle.getFloat(BUILDTODAMAGE);
+            bundle.put(BUILDTODAMAGE, buildToDamage);
         }
     }
 }

@@ -219,7 +219,7 @@ public class Thymor extends Mob {
 				CellEmitter.get(cell).burst(Speck.factory(Speck.ROCK), 5);
 				if (Actor.findChar(cell) != null) {
 					Actor.findChar(cell).damage(Random.NormalIntRange(6, 8), this);
-					Buff.affect(Actor.findChar(cell), Paralysis.class, 4f);
+					if (Actor.findChar(cell) != null) Buff.affect(Actor.findChar(cell), Paralysis.class, 4f);
 				}
 			}
 

@@ -91,8 +91,8 @@ public class TrollJump extends Buff implements ActionIndicator.Action {
 	@Override
 	public String desc() {
 		String desc;
-		if (target == Dungeon.hero) desc = Messages.get(this, "desc_hero", left);
-		else desc = Messages.get(this, "desc_mob", left);
+		if (target == Dungeon.hero) desc = Messages.get(this, "desc_hero", dispTurns(left));
+		else desc = Messages.get(this, "desc_mob", dispTurns(left));
 		return desc;
 	}
 	

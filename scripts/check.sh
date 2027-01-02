@@ -95,6 +95,25 @@ run "CthulhuDodgeTest" CthulhuDodgeTest; rc=$?
 tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY cthulhu|sees|stands|circles)" | sed 's/^/  /'
 [ $rc -eq 0 ] && say "  passed" || say "  FAILED"
 
+#everything that can be saved comes back from a save with the same values
+run "SaveRoundTripTest" SaveRoundTripTest; rc=$?
+tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY saves)" | tail -12 | sed 's/^/  /'
+[ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+
+#every status effect has a name and a description, and works on the hero, on a monster and after a reload
+run "BuffTest" BuffTest; rc=$?
+tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY buffs)" | tail -12 | sed 's/^/  /'
+[ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+
+#every item, monster, plant, trap, talent and ability has a name and a description with no holes in it
+run "TextTest" TextTest; rc=$?
+tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY text)" | tail -12 | sed 's/^/  /'
+[ $rc -eq 0 ] && say "  passed" || say "  FAILED"
+
+#every message the code asks for is in the message files
+say "== missing-text"
+if python -I scripts/missing-text.py > build/missing-text.out 2>&1; then say "  passed"; else tail -12 build/missing-text.out | sed 's/^/  /'; say "  FAILED"; FAIL=1; fi
+
 #every catalog item has a picture on the item sheet, a missing one crashes the journal
 run "ItemSpriteTest" ItemSpriteTest; rc=$?
 tail -n +$SEG_START "$LOG" | grep -E "^(FAIL|SUMMARY item)" | tail -12 | sed 's/^/  /'

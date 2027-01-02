@@ -34,7 +34,7 @@ public class TowerCWall extends TowerNotliving{
         StringBuilder info = new StringBuilder();
         info.append(description());
         info.append(Messages.get(this, "stats", HT , defMin, defMax));
-        info.append(Messages.get(this, "descstats"));
+        info.append(Messages.getOrEmpty(this, "descstats"));
         return info.toString();
     }
 

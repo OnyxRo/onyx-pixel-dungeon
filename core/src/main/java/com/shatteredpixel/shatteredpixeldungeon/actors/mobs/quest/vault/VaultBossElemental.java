@@ -1498,7 +1498,7 @@ public class VaultBossElemental extends Mob {
 		@Override
 		public void restoreFromBundle(Bundle bundle) {
 			super.restoreFromBundle(bundle);
-			direction = bundle.getInt(DIRECTION);
+			direction = bundle.getFloat(DIRECTION);
 			curCell = bundle.getInt(CUR_CELL);
 			midCell = bundle.getInt(MID_CELL);
 			endCell = bundle.getInt(END_CELL);

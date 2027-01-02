@@ -357,7 +357,7 @@ public class CrivusStarFruits extends Boss implements Hero.Doom {
         mobCooldown = bundle.getInt(CooldownX);
 
         hasRaged = bundle.getBoolean(HAS_RAGED);
-        focusCooldown = bundle.getInt( FOCUS_COOLDOWN );
+        focusCooldown = bundle.getFloat( FOCUS_COOLDOWN );
         if (state != SLEEPING) BossHealthBar.assignBoss(this);
         if ((HP*2 <= HT)) BossHealthBar.bleed(true);
 

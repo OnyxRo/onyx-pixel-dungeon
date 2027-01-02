@@ -2057,3 +2057,13 @@ Shuffled Halls floors (21 to 24) had no demon spawners, since Shattered adds its
 Onyx approved fixing the balance findings. New Tengu's arena spawns at most 4 monsters (3 at once, `NewPrisonBossLevel.SPAWN_CAP` and `SPAWN_ALIVE`, saved as `spawned`). Old and Cursed Tengu pay for a throw once instead of twice and throw faster in their arena. Code.E's melee range was reversed, his bolt now deals damage and his accuracy matches Yog-Dzewa's fists. Super Nova's lucky roll and Hoshino's Chase no longer kill a boss or miniboss outright. Mika's SMG melee, the Ritual Dagger's speed and the Blood Knight's explosion were lowered. `AgentDFightReport claims` now also fires 40 Super Novas at each boss. Before and after numbers in BALANCE.md, Bosses and hero skills. Compiled with javac into the scratchpad again (Controlled Folder Access).
 
 Cthulhu fixes (2026-12-26). The mind blast no longer gives Vertigo, it only hurts. The attack button beside the quickslots showed his whole sprite, so his eight resting tentacles were drawn round the toolbar. It shows his head now (`AttackIndicator`, `CthulhuSprite.portrait`), and a copy of his sprite not linked to him never draws them. `scripts/gallery.sh` compiles before it starts, so `final` always opens the newest fight.
+
+## Bug hunt (2027-01-02)
+
+Six crashes, about 15 things a save forgot and about 500 missing texts, found by three new tests and a checker that now run in `scripts/check.sh`.
+
+- `SaveRoundTripTest` saves and reloads every monster, item, effect and blob and compares each field. `save-baseline.txt` lists the fields that are allowed to differ.
+- `BuffTest` puts every status effect on the hero and a monster, lets it run, saves and reloads it. Known ones are in `buff-baseline.txt`.
+- `TextTest` reads the name and description of every item, monster, plant, trap, talent and ability. `text-baseline.txt` holds the base classes and thrown pictures the player never reads.
+- `scripts/missing-text.py` finds every `Messages.get` whose text is in no file, for nested and unnamed classes too. Inside an unnamed class write `Messages.get(Outer.class, key)`, `this` does not find the outer class's text. For text that only some classes have, use `Messages.getOrEmpty`.
+- Write a bare percent sign as `%%` in the message files. A single one makes the whole line print without its numbers.

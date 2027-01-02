@@ -108,6 +108,6 @@ public class SwarmIntelTracker extends Buff {
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		alertRange = bundle.getInt(ALERT_RANGE);
-		leftAtZero = bundle.getInt(LEFT);
+		leftAtZero = bundle.getFloat(LEFT);
 	}
 }

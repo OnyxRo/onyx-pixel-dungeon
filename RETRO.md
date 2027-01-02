@@ -733,3 +733,9 @@ Most bosses only appear once the hero walks into the arena, and pylons are tagge
 ## 2026-12-27 Laser fight button
 - `Hero.interrupt` needs a game screen that has been open once, so setting up a fight before the first floor is shown crashed. `GameScene.resetKeyHold` checks for that now.
 - A faster hero made the dodge test fail because its player held each direction for a tenth of a second and ran past the gaps. Tie a planner's thinking time to the speed, not the clock.
+
+## 2027-01-02, bug hunt without playing
+- Reading code found the crashes, but the tests that try every class found ten times more. When a kind of bug turns up once, write the test that looks for it everywhere before fixing the next one by hand.
+- The text checker passed while it skipped every class inside another class. The nameless books in the catalog test gave it away. After writing a checker, feed it one known miss of each kind.
+- One scroll label of 16 (PERTHRO) had no text, so one unknown scroll in every game had no name. Anything dealt from a shuffled list needs a check of the whole list.
+- `git grep` in a loop over this repo takes minutes. One Python pass that reads every file once takes 15 seconds.

@@ -419,7 +419,7 @@ public class RBANinjaCape extends Artifact {
 				if (charge < 0) {
 					charge = 0;
 					detach();
-					GLog.w(Messages.get(this, "no_charge"));
+					GLog.w(Messages.get(RBANinjaCape.class, "no_charge"));
 					((Hero) target).interrupt();
 				} else {
 					//target hero level is 1 + 2*cloak level

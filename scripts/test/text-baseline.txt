@@ -1,0 +1,374 @@
+# base classes, pictures of thrown things and empty slots that never show a name or description to the player (2027-01-02)
+actors.blobs.effectblobs.AcidWater description
+actors.blobs.effectblobs.FrostCloud description
+actors.blobs.effectblobs.HolyLight description
+actors.blobs.effectblobs.ShadowGas description
+actors.buffs.BAStickyGrenade$Sticker description
+actors.buffs.BAStickyGrenade$Sticker description once known
+actors.buffs.BAStickyGrenade$Sticker name
+actors.buffs.BAStickyGrenade$Sticker name once known
+actors.buffs.Command$SupportShot description
+actors.buffs.Command$SupportShot description once known
+actors.buffs.Command$SupportShot name
+actors.buffs.Command$SupportShot name once known
+actors.hero.Belongings$Backpack description
+actors.hero.Belongings$Backpack description once known
+actors.hero.abilities.RBAAbilityTemplate description
+actors.hero.abilities.RBAAbilityTemplate name
+actors.hero.abilities.archer.Snipe$SnipeArrow name
+actors.hero.abilities.archer.Snipe$SnipeArrow name once known
+actors.hero.abilities.heretic.Metamorphosis$CripplingStingShot description
+actors.hero.abilities.heretic.Metamorphosis$CripplingStingShot description once known
+actors.hero.abilities.heretic.Metamorphosis$CripplingStingShot name
+actors.hero.abilities.heretic.Metamorphosis$CripplingStingShot name once known
+actors.hero.abilities.izuna.RBAThrowingThunder$PotOThunder description
+actors.hero.abilities.izuna.RBAThrowingThunder$PotOThunder description once known
+actors.hero.abilities.izuna.RBAThrowingThunder$PotOThunder name
+actors.hero.abilities.izuna.RBAThrowingThunder$PotOThunder name once known
+actors.hero.abilities.miyu.RBAFlashbang$FlashBangGrenade description
+actors.hero.abilities.miyu.RBAFlashbang$FlashBangGrenade description once known
+actors.hero.abilities.miyu.RBAFlashbang$FlashBangGrenade name
+actors.hero.abilities.miyu.RBAFlashbang$FlashBangGrenade name once known
+actors.hero.abilities.shiroko.RBAWeakeningGrenade$WeakeningGrenadeItem description
+actors.hero.abilities.shiroko.RBAWeakeningGrenade$WeakeningGrenadeItem description once known
+actors.hero.abilities.shiroko.RBAWeakeningGrenade$WeakeningGrenadeItem name
+actors.hero.abilities.shiroko.RBAWeakeningGrenade$WeakeningGrenadeItem name once known
+actors.hero.console.fantasy.RBAIceLance$IceLanceVFX description
+actors.hero.console.fantasy.RBAIceLance$IceLanceVFX description once known
+actors.hero.console.fantasy.RBAIceLance$IceLanceVFX name
+actors.hero.console.fantasy.RBAIceLance$IceLanceVFX name once known
+actors.hero.spells.HolyLance$HolyLanceVFX description
+actors.hero.spells.HolyLance$HolyLanceVFX description once known
+actors.hero.spells.HolyLance$HolyLanceVFX name
+actors.hero.spells.HolyLance$HolyLanceVFX name once known
+actors.hero.spells.Sacred_Blade$HolBladeVFX description
+actors.hero.spells.Sacred_Blade$HolBladeVFX description once known
+actors.hero.spells.Sacred_Blade$HolBladeVFX name
+actors.hero.spells.Sacred_Blade$HolBladeVFX name once known
+actors.mobs.BossImage description
+actors.mobs.BossImage name
+actors.mobs.GnollGeomancer$Boulder description
+actors.mobs.GnollGeomancer$Boulder description once known
+actors.mobs.GnollGeomancer$Boulder name
+actors.mobs.GnollGeomancer$Boulder name once known
+actors.mobs.HuntressBoss$GaleArrowVFX description
+actors.mobs.HuntressBoss$GaleArrowVFX description once known
+actors.mobs.HuntressBoss$GaleArrowVFX name
+actors.mobs.HuntressBoss$GaleArrowVFX name once known
+actors.mobs.Target description
+actors.mobs.Target name
+actors.mobs.bosses.QliphothLasher$Forest_Kill description
+actors.mobs.bosses.QliphothLasher$Forest_Kill description once known
+actors.mobs.bosses.QliphothLasher$Forest_Kill name
+actors.mobs.bosses.QliphothLasher$Forest_Kill name once known
+actors.mobs.fox.RBAFox description
+actors.mobs.fox.RBAFox name
+actors.mobs.minions.stationary.StationaryMinion description
+actors.mobs.npcs.DirectableAlly description
+actors.mobs.npcs.DirectableAlly name
+actors.mobs.npcs.building.Building description
+actors.mobs.npcs.building.Building name
+actors.mobs.towers.Tower description
+actors.mobs.towers.Tower name
+actors.mobs.towers.TowerCShooting description
+actors.mobs.towers.TowerCShooting name
+actors.mobs.towers.TowerCWall description
+actors.mobs.towers.TowerCWall name
+actors.mobs.tumulus.NecroPioneer$BoneKnife description
+actors.mobs.tumulus.NecroPioneer$BoneKnife description once known
+actors.mobs.tumulus.NecroPioneer$BoneKnife name
+actors.mobs.tumulus.NecroPioneer$BoneKnife name once known
+custom.ch.ChallengeItem description
+custom.ch.ChallengeItem description once known
+custom.ch.ChallengeItem name
+custom.ch.ChallengeItem name once known
+custom.ch.boss.Boss description
+custom.ch.boss.Boss name
+custom.ch.mob.sewer.GnollH$DartShot description
+custom.ch.mob.sewer.GnollH$DartShot description once known
+custom.ch.mob.sewer.GnollH$DartShot name
+custom.ch.mob.sewer.GnollH$DartShot name once known
+custom.testmode.TestItem description
+custom.testmode.TestItem description once known
+custom.testmode.TestItem name
+custom.testmode.TestItem name once known
+custom.utils.plot.hollow.GalaxyHeartDeadEndPlot$RedEnd description
+custom.utils.plot.hollow.GalaxyHeartDeadEndPlot$RedEnd description once known
+custom.utils.plot.hollow.GalaxyHeartDeadEndPlot$RedEnd name
+custom.utils.plot.hollow.GalaxyHeartDeadEndPlot$RedEnd name once known
+custom.utils.plot.hollow.MorphsGodEndTheaterPlot$Shadow description
+custom.utils.plot.hollow.MorphsGodEndTheaterPlot$Shadow description once known
+custom.utils.plot.hollow.MorphsGodEndTheaterPlot$Shadow name
+custom.utils.plot.hollow.MorphsGodEndTheaterPlot$Shadow name once known
+expanded.actors.mobs.stronger.StrongGnoll$GnollStone description
+expanded.actors.mobs.stronger.StrongGnoll$GnollStone description once known
+expanded.actors.mobs.stronger.StrongGnoll$GnollStone name
+expanded.actors.mobs.stronger.StrongGnoll$GnollStone name once known
+items.Item description
+items.Item description once known
+items.Item name
+items.Item name once known
+items.active.BAGrenade description
+items.active.BAGrenade description once known
+items.active.BAGrenade name
+items.active.BAGrenade name once known
+items.active.RBAGrenade description
+items.active.RBAGrenade description once known
+items.active.RBAGrenade name
+items.active.RBAGrenade name once known
+items.active.console.RBAConsole description
+items.active.console.RBAConsole description once known
+items.active.console.RBAConsole name
+items.active.console.RBAConsole name once known
+items.alcohol.Alcohol description
+items.alcohol.Alcohol description once known
+items.allies.DragonCrystal description
+items.allies.DragonCrystal description once known
+items.allies.DragonCrystal name
+items.allies.DragonCrystal name once known
+items.artifacts.Artifact description
+items.artifacts.Artifact description once known
+items.artifacts.Artifact name
+items.artifacts.Artifact name once known
+items.bags.Bag description
+items.bags.Bag description once known
+items.helmets.Helmet description
+items.helmets.Helmet description once known
+items.helmets.Helmet name
+items.helmets.Helmet name once known
+items.journal.AlchemyPage description
+items.journal.AlchemyPage description once known
+items.journal.GuidePage description
+items.journal.GuidePage description once known
+items.magic.Stars$ProjectileStar description
+items.magic.Stars$ProjectileStar description once known
+items.magic.Stars$ProjectileStar name
+items.magic.Stars$ProjectileStar name once known
+items.pills.Pill description
+items.pills.Pill description once known
+items.pills.Pill name
+items.pills.Pill name once known
+items.potions.Potion description once known
+items.potions.Potion name once known
+items.props.Prop description
+items.props.Prop description once known
+items.props.Prop name
+items.props.Prop name once known
+items.rings.Ring description once known
+items.rings.Ring name once known
+items.spellbook.SpellBook description
+items.spellbook.SpellBook description once known
+items.spellbook.SpellBook name
+items.spellbook.SpellBook name once known
+items.upgrade.WeaponEnhancer description
+items.upgrade.WeaponEnhancer description once known
+items.upgrade.WeaponEnhancer name
+items.upgrade.WeaponEnhancer name once known
+items.upgrade.WeaponGhostShard description
+items.upgrade.WeaponGhostShard description once known
+items.upgrade.WeaponGhostShard name
+items.upgrade.WeaponGhostShard name once known
+items.wands.WandOfRegrowth$Dewcatcher$Seed name
+items.wands.WandOfRegrowth$Dewcatcher$Seed name once known
+items.wands.WandOfRegrowth$Seedpod$Seed name
+items.wands.WandOfRegrowth$Seedpod$Seed name once known
+items.weapon.melee.MeleeWeapon description
+items.weapon.melee.MeleeWeapon description once known
+items.weapon.melee.MeleeWeapon name
+items.weapon.melee.MeleeWeapon name once known
+items.weapon.melee.TestWeapon description
+items.weapon.melee.TestWeapon description once known
+items.weapon.melee.TestWeapon name
+items.weapon.melee.TestWeapon name once known
+items.weapon.melee.bow.BowWeapon description
+items.weapon.melee.bow.BowWeapon description once known
+items.weapon.melee.bow.BowWeapon name
+items.weapon.melee.bow.BowWeapon name once known
+items.weapon.melee.gun.AR.AR description
+items.weapon.melee.gun.AR.AR description once known
+items.weapon.melee.gun.AR.AR name
+items.weapon.melee.gun.AR.AR name once known
+items.weapon.melee.gun.AR.BAAR description
+items.weapon.melee.gun.AR.BAAR description once known
+items.weapon.melee.gun.AR.BAAR name
+items.weapon.melee.gun.AR.BAAR name once known
+items.weapon.melee.gun.AR.RBAAR description
+items.weapon.melee.gun.AR.RBAAR description once known
+items.weapon.melee.gun.AR.RBAAR name
+items.weapon.melee.gun.AR.RBAAR name once known
+items.weapon.melee.gun.BAGun description
+items.weapon.melee.gun.BAGun description once known
+items.weapon.melee.gun.BAGun name
+items.weapon.melee.gun.BAGun name once known
+items.weapon.melee.gun.FT.FT description
+items.weapon.melee.gun.FT.FT description once known
+items.weapon.melee.gun.FT.FT name
+items.weapon.melee.gun.FT.FT name once known
+items.weapon.melee.gun.GL.BAGL description
+items.weapon.melee.gun.GL.BAGL description once known
+items.weapon.melee.gun.GL.BAGL name
+items.weapon.melee.gun.GL.BAGL name once known
+items.weapon.melee.gun.GL.GL description
+items.weapon.melee.gun.GL.GL description once known
+items.weapon.melee.gun.GL.GL name
+items.weapon.melee.gun.GL.GL name once known
+items.weapon.melee.gun.GL.RBAGL description
+items.weapon.melee.gun.GL.RBAGL description once known
+items.weapon.melee.gun.GL.RBAGL name
+items.weapon.melee.gun.GL.RBAGL name once known
+items.weapon.melee.gun.Gun description
+items.weapon.melee.gun.Gun description once known
+items.weapon.melee.gun.Gun name
+items.weapon.melee.gun.Gun name once known
+items.weapon.melee.gun.HG.BAHG description
+items.weapon.melee.gun.HG.BAHG description once known
+items.weapon.melee.gun.HG.BAHG name
+items.weapon.melee.gun.HG.BAHG name once known
+items.weapon.melee.gun.HG.HG description
+items.weapon.melee.gun.HG.HG description once known
+items.weapon.melee.gun.HG.HG name
+items.weapon.melee.gun.HG.HG name once known
+items.weapon.melee.gun.HG.RBAHG description
+items.weapon.melee.gun.HG.RBAHG description once known
+items.weapon.melee.gun.HG.RBAHG name
+items.weapon.melee.gun.HG.RBAHG name once known
+items.weapon.melee.gun.LG.LG description
+items.weapon.melee.gun.LG.LG description once known
+items.weapon.melee.gun.LG.LG name
+items.weapon.melee.gun.LG.LG name once known
+items.weapon.melee.gun.MG.BAMG description
+items.weapon.melee.gun.MG.BAMG description once known
+items.weapon.melee.gun.MG.BAMG name
+items.weapon.melee.gun.MG.BAMG name once known
+items.weapon.melee.gun.MG.MG description
+items.weapon.melee.gun.MG.MG description once known
+items.weapon.melee.gun.MG.MG name
+items.weapon.melee.gun.MG.MG name once known
+items.weapon.melee.gun.MG.RBAMG description
+items.weapon.melee.gun.MG.RBAMG description once known
+items.weapon.melee.gun.MG.RBAMG name
+items.weapon.melee.gun.MG.RBAMG name once known
+items.weapon.melee.gun.MT.RBAMT description
+items.weapon.melee.gun.MT.RBAMT description once known
+items.weapon.melee.gun.MT.RBAMT name
+items.weapon.melee.gun.MT.RBAMT name once known
+items.weapon.melee.gun.RBAGun description
+items.weapon.melee.gun.RBAGun description once known
+items.weapon.melee.gun.RBAGun name
+items.weapon.melee.gun.RBAGun name once known
+items.weapon.melee.gun.RL.RL description
+items.weapon.melee.gun.RL.RL description once known
+items.weapon.melee.gun.RL.RL name
+items.weapon.melee.gun.RL.RL name once known
+items.weapon.melee.gun.SG.BASG description
+items.weapon.melee.gun.SG.BASG description once known
+items.weapon.melee.gun.SG.BASG name
+items.weapon.melee.gun.SG.BASG name once known
+items.weapon.melee.gun.SG.RBASG description
+items.weapon.melee.gun.SG.RBASG description once known
+items.weapon.melee.gun.SG.RBASG name
+items.weapon.melee.gun.SG.RBASG name once known
+items.weapon.melee.gun.SG.SG description
+items.weapon.melee.gun.SG.SG description once known
+items.weapon.melee.gun.SG.SG name
+items.weapon.melee.gun.SG.SG name once known
+items.weapon.melee.gun.SMG.BASMG description
+items.weapon.melee.gun.SMG.BASMG description once known
+items.weapon.melee.gun.SMG.BASMG name
+items.weapon.melee.gun.SMG.BASMG name once known
+items.weapon.melee.gun.SMG.RBASMG description
+items.weapon.melee.gun.SMG.RBASMG description once known
+items.weapon.melee.gun.SMG.RBASMG name
+items.weapon.melee.gun.SMG.RBASMG name once known
+items.weapon.melee.gun.SMG.SMG description
+items.weapon.melee.gun.SMG.SMG description once known
+items.weapon.melee.gun.SMG.SMG name
+items.weapon.melee.gun.SMG.SMG name once known
+items.weapon.melee.gun.SR.BASR description
+items.weapon.melee.gun.SR.BASR description once known
+items.weapon.melee.gun.SR.BASR name
+items.weapon.melee.gun.SR.BASR name once known
+items.weapon.melee.gun.SR.RBASR description
+items.weapon.melee.gun.SR.RBASR description once known
+items.weapon.melee.gun.SR.RBASR name
+items.weapon.melee.gun.SR.RBASR name once known
+items.weapon.melee.gun.SR.SR description
+items.weapon.melee.gun.SR.SR description once known
+items.weapon.melee.gun.SR.SR name
+items.weapon.melee.gun.SR.SR name once known
+items.weapon.melee.quick.QuickWeapon description
+items.weapon.melee.quick.QuickWeapon description once known
+items.weapon.melee.quick.QuickWeapon name
+items.weapon.melee.quick.QuickWeapon name once known
+items.weapon.melee.quick.RBAQuickWeapon description
+items.weapon.melee.quick.RBAQuickWeapon description once known
+items.weapon.melee.quick.RBAQuickWeapon name
+items.weapon.melee.quick.RBAQuickWeapon name once known
+items.weapon.melee.rka.ExoKnife$RunicMissile description
+items.weapon.melee.rka.ExoKnife$RunicMissile description once known
+items.weapon.melee.rka.ExoKnife$RunicMissile name
+items.weapon.melee.rka.ExoKnife$RunicMissile name once known
+items.weapon.melee.rka.RunicBladeMkII$RunicMissile description
+items.weapon.melee.rka.RunicBladeMkII$RunicMissile description once known
+items.weapon.melee.rka.RunicBladeMkII$RunicMissile name
+items.weapon.melee.rka.RunicBladeMkII$RunicMissile name once known
+items.weapon.melee.spdtomlpd.SpikedChakram$TempChakramThrow description
+items.weapon.melee.spdtomlpd.SpikedChakram$TempChakramThrow description once known
+items.weapon.melee.spdtomlpd.SpikedChakram$TempChakramThrow name
+items.weapon.melee.spdtomlpd.SpikedChakram$TempChakramThrow name once known
+items.weapon.melee.staffs.Staff name
+items.weapon.melee.staffs.Staff name once known
+items.weapon.melee.staffs.StationaryStaff name
+items.weapon.melee.staffs.StationaryStaff name once known
+plants.Plant$Seed description
+plants.Plant$Seed description once known
+plants.Plant$Seed name
+plants.Plant$Seed name once known
+plants.herbs.Herb description
+plants.herbs.Herb description once known
+plants.herbs.Herb name
+plants.herbs.Herb name once known
+plants.itemplants.PlantItem description
+plants.itemplants.PlantItem description once known
+plants.itemplants.PlantItem name
+plants.itemplants.PlantItem name once known
+sprites.BallistaSprite$BallistaShot description
+sprites.BallistaSprite$BallistaShot description once known
+sprites.BallistaSprite$BallistaShot name
+sprites.BallistaSprite$BallistaShot name once known
+sprites.BlinkingManSprite$TenguJavelin description
+sprites.BlinkingManSprite$TenguJavelin description once known
+sprites.BlinkingManSprite$TenguJavelin name
+sprites.BlinkingManSprite$TenguJavelin name once known
+sprites.DronesSprite$Bullet description
+sprites.DronesSprite$Bullet description once known
+sprites.DronesSprite$Bullet name
+sprites.DronesSprite$Bullet name once known
+sprites.DronesSprite$RBullet description
+sprites.DronesSprite$RBullet description once known
+sprites.DronesSprite$RBullet name
+sprites.DronesSprite$RBullet name once known
+sprites.DronesSprite$SBullet description
+sprites.DronesSprite$SBullet description once known
+sprites.DronesSprite$SBullet name
+sprites.DronesSprite$SBullet name once known
+sprites.EchSprite$RunicMissile description
+sprites.EchSprite$RunicMissile description once known
+sprites.EchSprite$RunicMissile name
+sprites.EchSprite$RunicMissile name once known
+sprites.MachineGunSprite$MachineGunBullet description
+sprites.MachineGunSprite$MachineGunBullet description once known
+sprites.MachineGunSprite$MachineGunBullet name
+sprites.MachineGunSprite$MachineGunBullet name once known
+sprites.STenguSprite$TenguShuriken description
+sprites.STenguSprite$TenguShuriken description once known
+sprites.STenguSprite$TenguShuriken name
+sprites.STenguSprite$TenguShuriken name once known
+sprites.SpitterSprite$SpitterShot description
+sprites.SpitterSprite$SpitterShot description once known
+sprites.SpitterSprite$SpitterShot name
+sprites.SpitterSprite$SpitterShot name once known
+sprites.TenguSprite$TenguShuriken description
+sprites.TenguSprite$TenguShuriken description once known
+sprites.TenguSprite$TenguShuriken name
+sprites.TenguSprite$TenguShuriken name once known

@@ -86,10 +86,11 @@ public class RBALightBullet extends RBATargetedMariMiracle {
     public void onMiracleCast(RBACrossNecklace cross, Hero hero) {
         super.onMiracleCast(cross, hero);
 
-        Buff.affect(hero, LightMagazine.class).stack(getEquippedGun(hero), 1);
-
         RBAGun gun = getEquippedGun(hero);
-        if (gun != null) gun.manualReload();
+        if (gun != null) {
+            Buff.affect(hero, LightMagazine.class).stack(gun, 1);
+            gun.manualReload();
+        }
     }
 
     public class LightBulletItem extends Item {

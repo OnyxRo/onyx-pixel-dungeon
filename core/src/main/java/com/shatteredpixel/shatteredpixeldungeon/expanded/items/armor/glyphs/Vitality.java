@@ -123,7 +123,7 @@ public class Vitality extends Armor.Glyph {
         }
 
         private static final String LEVEL = "level";
-        private static final String DETACH = "level";
+        private static final String DETACH = "detach";
 
         @Override
         public void storeInBundle(Bundle bundle) {

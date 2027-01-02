@@ -56,7 +56,7 @@ public class InscribedKnife extends MeleeWeapon {
 
     @Override
     public void restoreFromBundle(Bundle bundle) {
-        charge = bundle.getInt(CHARGE);
+        charge = bundle.getFloat(CHARGE);
         super.restoreFromBundle(bundle);
     }
 
@@ -130,7 +130,7 @@ public class InscribedKnife extends MeleeWeapon {
 
         @Override
         public String prompt() {
-            return Messages.get(this, "prompt_curse");
+            return Messages.get(InscribedKnife.class, "prompt_curse");
         }
     };
 
@@ -156,7 +156,7 @@ public class InscribedKnife extends MeleeWeapon {
 
         @Override
         public String prompt() {
-            return Messages.get(this, "prompt_summon");
+            return Messages.get(InscribedKnife.class, "prompt_summon");
         }
     };
 

@@ -254,7 +254,7 @@ public class FirstAidBuff extends Buff implements ActionIndicator.Action {
         public void restoreFromBundle(Bundle bundle) {
             super.restoreFromBundle(bundle);
             maxCoolDown = bundle.getInt( MAXCOOLDOWN );
-            coolDown = bundle.getInt( COOLDOWN );
+            coolDown = bundle.getFloat( COOLDOWN );
         }
     }
 }

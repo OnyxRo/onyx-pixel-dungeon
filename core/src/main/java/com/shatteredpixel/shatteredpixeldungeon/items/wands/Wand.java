@@ -380,7 +380,8 @@ public abstract class Wand extends Item {
 		}
 
 		if (Dungeon.hero != null && Dungeon.hero.subClass.is(HeroSubClass.BATTLEMAGE)){
-			desc += "\n\n" + Messages.get(this, "bmage_desc");
+			String onHit = Messages.getOrEmpty(this, "bmage_desc");
+			if (!onHit.isEmpty()) desc += "\n\n" + onHit;
 		}
 
 		if (modify != null) desc += "\n\n" + Messages.get(Wand.class, "has_modify", modify.title(), modDurability) + modify.desc(); //xun
@@ -737,8 +738,8 @@ public abstract class Wand extends Item {
 		super.restoreFromBundle( bundle );
 		if (bundle.contains( "modify" )) modify = bundle.getEnum( "modify", Modification.class ); //xun
 		modDurability = bundle.getInt( "mod_durability" );
-		usesLeftToID = bundle.getInt( USES_LEFT_TO_ID );
-		availableUsesToID = bundle.getInt( AVAILABLE_USES );
+		usesLeftToID = bundle.getFloat( USES_LEFT_TO_ID );
+		availableUsesToID = bundle.getFloat( AVAILABLE_USES );
 		curseInfusionBonus = bundle.getBoolean(CURSE_INFUSION_BONUS);
 		resinBonus = bundle.getInt(RESIN_BONUS);
 

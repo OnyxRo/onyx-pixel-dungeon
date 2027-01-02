@@ -177,7 +177,7 @@ public class MIME extends Item {
     @Override
     public void storeInBundle( Bundle bundle ) {
         super.storeInBundle(bundle);
-        isMimeSupported = bundle.getBoolean(COMBO);
+        bundle.put(COMBO, isMimeSupported);
     }
     @Override
     public void restoreFromBundle( Bundle bundle ) {

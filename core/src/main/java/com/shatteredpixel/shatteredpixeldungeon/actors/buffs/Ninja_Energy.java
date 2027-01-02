@@ -97,7 +97,7 @@ public class Ninja_Energy extends Buff implements ActionIndicator.Action {
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
         energy = bundle.getFloat(ENERGY);
-        partenergy = bundle.getInt(PARTENERGY);
+        partenergy = bundle.getFloat(PARTENERGY);
     }
 
     @Override

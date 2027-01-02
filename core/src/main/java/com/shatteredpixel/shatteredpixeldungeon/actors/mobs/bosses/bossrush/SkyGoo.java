@@ -446,7 +446,7 @@ public class SkyGoo extends Boss implements Callback {
 		lastPos = bundle.getInt(LASTPOS);
 		skill1 = bundle.getBoolean(SKILL1);
 		skill2 = bundle.getBoolean(SKILL2);
-		skill2 = bundle.getBoolean(SKILL3);
+		skill3 = bundle.getBoolean(SKILL3);
 	}
 
 	private int lastEnemyPos = -1;

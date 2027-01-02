@@ -100,7 +100,7 @@ public class RBAThunderLance extends RBATargetedMariMiracle {
 
             onMiracleCast(cross, hero);
             Splash.at(cell, 0xFFFFFFFF, 3);
-            hero.buff(RBALightBullet.LightMagazine.class).detach();
+            Buff.detach(hero, RBALightBullet.LightMagazine.class);
         }
 
         @Override

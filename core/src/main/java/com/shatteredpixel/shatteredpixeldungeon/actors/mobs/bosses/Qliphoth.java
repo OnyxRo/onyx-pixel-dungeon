@@ -525,7 +525,7 @@ public class Qliphoth extends Boss {
     @Override
     public void restoreFromBundle( Bundle bundle ) {
         super.restoreFromBundle( bundle );
-        bundle.put(STATE_TWO_BOSS, state_two_phase);
+        state_two_phase = bundle.getInt(STATE_TWO_BOSS);
         state_boss = bundle.getInt(STATE_BOSS);
         boss_teleport = bundle.getInt(TELEPORT_BOSS);
         if (state != SLEEPING) BossHealthBar.assignBoss(this);

@@ -48,7 +48,7 @@ public class LightShootAttack extends Buff {
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		pos = bundle.getInt(POS);
-		left = bundle.getInt(LEFT);
+		left = bundle.getFloat(LEFT);
 	}
 	
 	{
